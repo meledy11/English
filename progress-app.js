@@ -1,0 +1,359 @@
+/* ═══════════════════════════════════════════════════════════════════
+   progress-app.js — сохранение прогресса в JSON
+   ───────────────────────────────────────────────────────────────────
+   • «Сохранить в файл» — выгружает весь прогресс браузера в один JSON
+   • «Загрузить из файла» — восстанавливает из выбранного JSON
+   • «Восстановить из снимка» — берёт progress/latest.json из репозитория
+     (там хранятся 3 последних снимка, их обновляет scripts/save_progress.py)
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var APP = 'english-cards';
+  var FORMAT = 1;
+  var SNAPSHOT_URL = 'progress/latest.json';
+  var INDEX_URL = 'progress/index.json';
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ── собрать всё из localStorage ─────────────────────────────────── */
+  var SECRET_KEYS = ['ghProgressToken:v1'];   // никогда не выгружаем в файл
+
+  function collect() {
+    var data = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && SECRET_KEYS.indexOf(k) === -1) data[k] = localStorage.getItem(k);
+      }
+    } catch (e) {}
+    return data;
+  }
+
+  function summary(data) {
+    var out = { steps: 0, stepsTotal: 0, favorites: 0, keys: Object.keys(data).length };
+    try {
+      var lp = JSON.parse(data['levelProgress:v1'] || '{}');
+      out.steps = Object.keys(lp).length;
+    } catch (e) {}
+    if (window.Levels && Levels.levels) Levels.levels.forEach(function (l) { out.stepsTotal += l.steps.length; });
+    try {
+      var fav = JSON.parse(data['enFavorites:v1'] || '[]');
+      out.favorites = Array.isArray(fav) ? fav.length : (fav && fav.items ? fav.items.length : 0);
+    } catch (e) {}
+    return out;
+  }
+
+  function buildPayload() {
+    var data = collect();
+    return {
+      app: APP,
+      format: FORMAT,
+      savedAt: new Date().toISOString(),
+      summary: summary(data),
+      data: data
+    };
+  }
+
+  function stamp() {
+    var d = new Date();
+    function p(n) { return n < 10 ? '0' + n : '' + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes());
+  }
+
+  /* ── сохранить в файл ────────────────────────────────────────────── */
+  function saveToFile() {
+    var payload = buildPayload();
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'english-progress-' + stamp() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    toast('💾 Файл сохранён. Пришли его в чат — и он уедет в гит.');
+  }
+
+  /* ── применить данные ────────────────────────────────────────────── */
+  function apply(payload) {
+    if (!payload || payload.app !== APP || !payload.data) {
+      toast('❌ Это не файл прогресса этого приложения');
+      return false;
+    }
+    var n = 0;
+    Object.keys(payload.data).forEach(function (k) {
+      try { localStorage.setItem(k, payload.data[k]); n++; } catch (e) {}
+    });
+    toast('✅ Восстановлено ' + n + ' записей. Обновляю страницу…');
+    setTimeout(function () { location.reload(); }, 900);
+    return true;
+  }
+
+  function loadFromFile(file) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      try { apply(JSON.parse(String(reader.result))); }
+      catch (e) { toast('❌ Файл повреждён или это не JSON'); }
+    };
+    reader.readAsText(file);
+  }
+
+  /* ── последний снимок из репозитория ─────────────────────────────── */
+  var lastInfo = null;
+  function loadIndex() {
+    return fetch(INDEX_URL + '?cb=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; });
+  }
+  function restoreFromRepo() {
+    fetch(SNAPSHOT_URL + '?cb=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('нет снимка'); return r.json(); })
+      .then(function (payload) { apply(payload); })
+      .catch(function () { toast('😔 Снимка в репозитории пока нет — сначала сохрани файл'); });
+  }
+
+  function toast(msg) {
+    var host = document.getElementById('homeProgressToast');
+    if (!host) { console.log(msg); return; }
+    host.textContent = msg;
+    host.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { host.hidden = true; }, 4000);
+  }
+
+  /* ── отправка в GitHub по токену ─────────────────────────────────── */
+  var REPO = 'meledy11/English';
+  var BRANCH = 'main';
+  var TOKEN_KEY = 'ghProgressToken:v1';
+  var API = 'https://api.github.com/repos/' + REPO + '/contents/';
+
+  function getToken() {
+    try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+  }
+  function setToken(t) {
+    try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+  }
+
+  function ghHeaders(token) {
+    return {
+      'Authorization': 'Bearer ' + token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28'
+    };
+  }
+  function b64(str) {
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+  function b64decode(str) {
+    return decodeURIComponent(escape(atob(String(str).replace(/\s/g, ''))));
+  }
+
+  /** GET содержимого файла в репозитории → {text, sha} или null (404). */
+  function ghGet(path, token) {
+    return fetch(API + path + '?ref=' + BRANCH + '&cb=' + Date.now(), { headers: ghHeaders(token), cache: 'no-store' })
+      .then(function (r) {
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error('GET ' + path + ' → ' + r.status);
+        return r.json().then(function (j) {
+          return { text: j.content ? b64decode(j.content) : '', sha: j.sha };
+        });
+      });
+  }
+  /** PUT файла; token нужен с правом Contents: write. */
+  function ghPut(path, text, message, token, sha) {
+    var body = { message: message, content: b64(text), branch: BRANCH };
+    if (sha) body.sha = sha;
+    return fetch(API + path, {
+      method: 'PUT',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders(token)),
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.text().then(function (t) {
+          var msg = '';
+          try { msg = JSON.parse(t).message || ''; } catch (e) {}
+          throw new Error('PUT ' + path + ' → ' + r.status + (msg ? ' · ' + msg : ''));
+        });
+      }
+      return r.json();
+    });
+  }
+  function ghDelete(path, message, token, sha) {
+    return fetch(API + path, {
+      method: 'DELETE',
+      headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders(token)),
+      body: JSON.stringify({ message: message, sha: sha, branch: BRANCH })
+    }).then(function (r) { return r.ok; });
+  }
+
+  /**
+   * Полный цикл: положить снимок, обновить latest.json и index.json,
+   * удалить снимки старше трёх последних.
+   */
+  function pushToGit(token, onStep) {
+    onStep = onStep || function () {};
+    var payload = buildPayload();
+    var name = 'progress-' + stamp() + '.json';
+    var idxPath = 'progress/index.json';
+    var oldIndex = { snapshots: [] };
+
+    return ghGet(idxPath, token)
+      .then(function (idxFile) {
+        if (idxFile && idxFile.text) {
+          try { oldIndex = JSON.parse(idxFile.text); } catch (e) {}
+          oldIndex._sha = idxFile.sha;
+        }
+        onStep('1/4 · снимок ' + name);
+        return ghPut('progress/' + name, JSON.stringify(payload, null, 2),
+          'progress: снимок ' + name, token, null);
+      })
+      .then(function () {
+        onStep('2/4 · latest.json');
+        return ghGet('progress/latest.json', token).then(function (f) {
+          return ghPut('progress/latest.json', JSON.stringify(payload, null, 2),
+            'progress: latest → ' + name, token, f ? f.sha : null);
+        });
+      })
+      .then(function () {
+        onStep('3/4 · index.json');
+        var snaps = (oldIndex.snapshots || []).filter(function (s) { return s.file !== name; });
+        snaps.unshift({ file: name, savedAt: payload.savedAt, summary: payload.summary });
+        var keep = snaps.slice(0, 3);
+        var drop = snaps.slice(3);
+        var index = { updatedAt: new Date().toISOString(), keep: 3, snapshots: keep };
+        return ghPut(idxPath, JSON.stringify(index, null, 2), 'progress: index (' + keep.length + ')', token, oldIndex._sha)
+          .then(function () { return drop; });
+      })
+      .then(function (drop) {
+        if (!drop.length) { onStep('4/4 · удалять нечего'); return; }
+        onStep('4/4 · удаляю старые: ' + drop.length);
+        return drop.reduce(function (chain, s) {
+          return chain.then(function () {
+            return ghGet('progress/' + s.file, token).then(function (f) {
+              if (f && f.sha) return ghDelete('progress/' + s.file, 'progress: удалён старый ' + s.file, token, f.sha);
+            });
+          });
+        }, Promise.resolve());
+      })
+      .then(function () { return payload; });
+  }
+
+  /* ── рендер блока на Главной ─────────────────────────────────────── */
+  function render() {
+    var host = document.getElementById('homeProgress');
+    if (!host) return;
+    var s = summary(collect());
+    var html = '<div class="pg-card">' +
+      '<div class="pg-head"><span class="pg-ico">💾</span><div>' +
+      '<b>Мой прогресс</b>' +
+      '<span>Отметки учебного пути, избранное, статистика тестов и настроек — всё в одном JSON. ' +
+      'Файл можно отдать в чат: в репозитории хранятся <b>3 последних снимка</b>.</span></div></div>' +
+      '<div class="pg-stats">' +
+      '<span class="pg-stat"><b>' + s.steps + '/' + (s.stepsTotal || '—') + '</b> шагов пути</span>' +
+      '<span class="pg-stat"><b>' + s.favorites + '</b> в избранном</span>' +
+      '<span class="pg-stat"><b>' + s.keys + '</b> записей в браузере</span>' +
+      '</div>' +
+      '<div class="pg-actions">' +
+      '<button type="button" class="t-pill on" id="pgSave">💾 Сохранить в файл</button>' +
+      '<label class="t-pill pg-file">📥 Загрузить из файла<input type="file" id="pgLoad" accept="application/json,.json" hidden></label>' +
+      '<button type="button" class="t-pill" id="pgRestore">☁️ Из последнего снимка</button>' +
+      '</div>' +
+      '<div class="pg-git">' +
+      '<div class="pg-git-head">☁️ <b>Отправить снимок прямо в гит</b>' +
+      '<span>Нужен токен GitHub с правом <b>Contents: write</b> только на этот репозиторий. ' +
+      'Токен хранится лишь в этом браузере и никогда не попадает в файл прогресса.</span></div>' +
+      '<div class="pg-git-row">' +
+      '<input type="password" id="pgToken" class="num-conv-input pg-token" placeholder="github_pat_…" autocomplete="off" spellcheck="false">' +
+      '<button type="button" class="t-pill on" id="pgPush">☁️ Загрузить в гит</button>' +
+      '</div>' +
+      '<label class="pg-remember"><input type="checkbox" id="pgRemember"' + (getToken() ? ' checked' : '') + '> запомнить токен на этом устройстве' +
+      (getToken() ? ' · <button type="button" class="pg-forget" id="pgForget">забыть</button>' : '') + '</label>' +
+      '<div class="pg-git-status" id="pgGitStatus"></div>' +
+      '</div>' +
+      '<div class="pg-last" id="pgLast">проверяю снимки в репозитории…</div>' +
+      '<div class="pg-toast" id="homeProgressToast" hidden></div>' +
+      '</div>';
+    host.innerHTML = html;
+
+    document.getElementById('pgSave').addEventListener('click', saveToFile);
+    document.getElementById('pgRestore').addEventListener('click', restoreFromRepo);
+    document.getElementById('pgLoad').addEventListener('change', function (e) {
+      var f = e.target.files && e.target.files[0];
+      if (f) loadFromFile(f);
+    });
+
+    var tokenInput = document.getElementById('pgToken');
+    if (tokenInput && getToken()) tokenInput.value = getToken();
+    var statusEl = document.getElementById('pgGitStatus');
+
+    document.getElementById('pgPush').addEventListener('click', function () {
+      var token = (tokenInput.value || '').trim();
+      if (!token) { statusEl.textContent = '⚠️ Сначала вставь токен GitHub'; return; }
+      if (document.getElementById('pgRemember').checked) setToken(token);
+      var btn = this;
+      btn.disabled = true;
+      statusEl.textContent = '⏳ отправляю…';
+      pushToGit(token, function (step) { statusEl.textContent = '⏳ ' + step; })
+        .then(function (payload) {
+          var s2 = payload.summary || {};
+          statusEl.innerHTML = '✅ Снимок в гите · шагов: <b>' + (s2.steps || 0) + '</b> · файл <code>' +
+            'progress/progress-' + stamp() + '.json</code>';
+          toast('☁️ Прогресс загружен в гит');
+          loadIndex().then(function (idx) { renderLast(idx); });
+        })
+        .catch(function (err) {
+          var m = String(err.message || err);
+          if (/401|403/.test(m)) statusEl.innerHTML = '❌ Токен не подошёл (401/403). Проверь права <b>Contents: write</b> и что он не истёк.';
+          else if (/409/.test(m)) statusEl.innerHTML = '❌ Конфликт версий (409) — нажми ещё раз.';
+          else statusEl.innerHTML = '❌ ' + esc(m);
+        })
+        .then(function () { btn.disabled = false; });
+    });
+    var forget = document.getElementById('pgForget');
+    if (forget) forget.addEventListener('click', function () {
+      setToken('');
+      if (tokenInput) tokenInput.value = '';
+      statusEl.textContent = '🧹 Токен удалён с этого устройства';
+    });
+
+    loadIndex().then(function (idx) {
+      renderLast(idx);
+    });
+  }
+
+  function renderLast(idx) {
+      var el = document.getElementById('pgLast');
+      if (!el) return;
+      if (!idx || !idx.snapshots || !idx.snapshots.length) {
+        el.textContent = '📭 В репозитории пока нет снимков — сделай первый файл кнопкой «Сохранить в файл».';
+        return;
+      }
+      lastInfo = idx;
+      var list = idx.snapshots.map(function (s) {
+        var d = new Date(s.savedAt);
+        var when = isNaN(d) ? s.savedAt : d.toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        return '<li>' + esc(when) + (s.summary && s.summary.steps ? ' · шагов: ' + s.summary.steps : '') + '</li>';
+      }).join('');
+      el.innerHTML = '🗂 Последние снимки в гит (хранится 3):<ul class="pg-list">' + list + '</ul>';
+  }
+
+  window.Progress = {
+    render: render,
+    build: buildPayload,
+    apply: apply,
+    saveToFile: saveToFile,
+    pushToGit: pushToGit,
+    getToken: getToken,
+    setToken: setToken
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', render);
+  } else {
+    render();
+  }
+})();

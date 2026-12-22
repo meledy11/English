@@ -1,0 +1,253 @@
+/* ═══════════════════════════════════════════════════════════════════
+   cheats-style.css — вкладка «📌 Шпаргалки»
+   Тот же бумажный язык, что в «Моих таблицах»: кремовые карточки,
+   коричневые обводки, пилюли, стикеры-картинки, выделение цветом.
+   ═══════════════════════════════════════════════════════════════════ */
+
+#cheatsRoot { font-family: var(--t-font); color: #3d2b1a; }
+
+/* ── шапка ───────────────────────────────────────────────────────── */
+.ch-hero {
+  display: flex; gap: 12px; align-items: center;
+  background: linear-gradient(135deg, #fdf3e0, #f6e7c9);
+  border: 2px solid #ead9b4; border-radius: 22px; padding: 14px 16px; margin-bottom: 14px;
+  box-shadow: 0 6px 16px rgba(120, 88, 46, .10);
+}
+.ch-hero-emoji {
+  flex: 0 0 auto; width: 54px; height: 54px; border-radius: 16px;
+  background: #fff8ea; border: 1.5px solid #e6d5b8; font-size: 1.7rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.ch-hero-txt h2 { margin: 0 0 2px; font-size: 1.15rem; font-weight: 900; color: #3a2817; }
+.ch-hero-txt p { margin: 0; font-size: .84rem; line-height: 1.35; color: #7a5a35; }
+
+.ch-filters { margin-bottom: 12px; }
+
+.ch-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px; align-items: start;
+}
+
+/* ── карточка ────────────────────────────────────────────────────── */
+.ch-card {
+  background: var(--t-paper, #fffdf7);
+  border: 2px solid #ead9b4; border-radius: 20px;
+  padding: 13px 13px 11px; min-width: 0;
+  box-shadow: 0 6px 16px rgba(120, 88, 46, .09);
+}
+.ch-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.ch-sticker {
+  flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center; font-size: 1.45rem;
+  background: #fdf3e0; border: 1.5px solid #ecdcbd;
+  box-shadow: inset 0 -3px 0 rgba(196, 154, 108, .18);
+}
+.ch-sticker.c-mint  { background: #eaf5df; border-color: #cfe3b6; }
+.ch-sticker.c-blue  { background: #e6eefb; border-color: #c6d8f2; }
+.ch-sticker.c-lav   { background: #eeebfa; border-color: #d5cdf0; }
+.ch-sticker.c-pink  { background: #fce8ec; border-color: #f2c9d2; }
+.ch-sticker.c-peach { background: #fdeade; border-color: #f2cdb4; }
+.ch-sticker.c-yellow{ background: #fcf3d0; border-color: #ecd97f; }
+.ch-sticker.c-cream { background: #fdf3e0; border-color: #ecdcbd; }
+
+.ch-headtxt { flex: 1; min-width: 0; }
+.ch-word {
+  margin: 0; font-family: Consolas, ui-monospace, monospace;
+  font-size: 1.3rem; font-weight: 800; color: #2d1f10; line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.ch-sub { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; font-size: .76rem; font-weight: 700; color: #8b6f4e; }
+.ch-who {
+  background: #f3e8d0; border: 1px solid #e6d5b8; border-radius: 999px;
+  padding: 0 8px; color: #7a5a35; font-size: .72rem;
+}
+.ch-ipa { font-family: Consolas, monospace; color: #8b6f4e; }
+.ch-ru { color: #8b6f4e; }
+.ch-headbtns { display: flex; gap: 5px; align-items: center; flex: 0 0 auto; }
+.ch-headbtns .fav-btn,
+.ch-headbtns .t-say-btn { min-width: 0 !important; min-height: 0 !important; width: 30px; height: 30px; padding: 0; font-size: .8rem; }
+.ch-badge {
+  font-size: .7rem; font-weight: 900; color: #7a5a35; background: #f3e8d0;
+  border: 1px solid #e6d5b8; border-radius: 999px; padding: 2px 8px;
+}
+
+/* ── вспомогательные глаголы ─────────────────────────────────────── */
+.ch-aux .ch-word { font-size: 1.5rem; text-transform: lowercase; }
+.ch-sense {
+  font-size: .82rem; font-weight: 700; color: #6b5133; background: #fdf6e6;
+  border-radius: 12px; padding: 6px 10px; margin-bottom: 8px;
+}
+.ch-rules { margin: 0 0 9px; padding-left: 20px; }
+.ch-rules li { font-size: .82rem; line-height: 1.4; color: #5a3f22; margin-bottom: 2px; }
+.ch-rules li::marker { color: #c49a6c; }
+.ch-exs { display: flex; flex-direction: column; gap: 6px; }
+.ch-ex {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: #fdf7ea; border: 1.5px solid #ecdcbd; border-radius: 12px; padding: 7px 9px;
+}
+.ch-ex-main { flex: 1; min-width: 0; }
+.ch-en { display: block; font-size: .9rem; font-weight: 700; color: #2d1f10; overflow-wrap: anywhere; }
+.ch-en em,
+.ch-arrow-ex em { font-style: normal; font-weight: 900; color: #b2453c; background: #fbe6e2; border-radius: 5px; padding: 0 3px; }
+.ch-ex-ru { display: block; font-size: .8rem; color: #6b5133; overflow-wrap: anywhere; }
+
+/* ── сочетания слов ──────────────────────────────────────────────── */
+.ch-arrows { display: flex; flex-direction: column; gap: 5px; }
+.ch-arrow-row { display: flex; align-items: flex-start; gap: 7px; }
+.ch-arrow { color: #c49a6c; font-weight: 900; line-height: 1.25; }
+.ch-arrow-body { flex: 1; min-width: 0; }
+.ch-arrow-main { font-size: .88rem; color: #2d1f10; overflow-wrap: anywhere; }
+.ch-arrow-main b { color: #1f1409; }
+.ch-arrow-ex { font-size: .78rem; color: #8b6f4e; line-height: 1.3; overflow-wrap: anywhere; }
+.ch-arrow-row .t-say-btn { min-width: 0 !important; min-height: 0 !important; width: 26px; height: 26px; padding: 0; font-size: .72rem; }
+
+/* ── фразовые глаголы ────────────────────────────────────────────── */
+.ch-list { display: flex; flex-direction: column; gap: 7px; }
+.ch-row {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: #fdf7ea; border: 1.5px solid #ecdcbd; border-radius: 12px; padding: 8px 10px;
+}
+.ch-row-main { flex: 1; min-width: 0; }
+.ch-row-head { font-size: .88rem; color: #2d1f10; overflow-wrap: anywhere; }
+.ch-row-head b { color: #1f1409; }
+.ch-row-head .ch-part { color: #b2453c; }
+.ch-row-ex { font-size: .78rem; color: #8b6f4e; line-height: 1.3; margin-top: 2px; overflow-wrap: anywhere; }
+.ch-row-exru { display: block; color: #9a7d57; font-style: italic; }
+.ch-row-btns { display: flex; flex-direction: column; gap: 4px; }
+.ch-row-btns .fav-btn,
+.ch-row-btns .t-say-btn { min-width: 0 !important; min-height: 0 !important; width: 28px; height: 28px; padding: 0; font-size: .76rem; }
+
+/* ── семьи слов ──────────────────────────────────────────────────── */
+.ch-fam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 7px; }
+.ch-fam-item {
+  display: flex; align-items: flex-start; gap: 7px;
+  background: #fdf7ea; border: 1.5px solid #ecdcbd; border-radius: 12px; padding: 8px 9px;
+  min-width: 0;
+}
+.ch-fam-emoji { font-size: 1.05rem; line-height: 1.2; }
+.ch-fam-body { flex: 1; min-width: 0; }
+.ch-fam-word { font-size: .88rem; font-weight: 800; color: #1f1409; overflow-wrap: anywhere; }
+.ch-fam-affix {
+  display: inline-block; font-family: Consolas, monospace; font-size: .68rem;
+  color: #8a6b2a; background: #fff7d6; border: 1px solid #e6d488;
+  border-radius: 999px; padding: 0 6px; margin: 2px 0;
+}
+.ch-fam-ru { font-size: .76rem; color: #6b5133; line-height: 1.25; }
+.ch-fam-btns .t-say-btn { min-width: 0 !important; min-height: 0 !important; width: 24px; height: 24px; padding: 0; font-size: .68rem; }
+
+/* ── синонимы ────────────────────────────────────────────────────── */
+.ch-syn-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ch-syn-chip {
+  display: inline-flex; flex-direction: column; gap: 0;
+  background: #fdf7ea; border: 1.5px solid #ecdcbd; border-radius: 12px;
+  padding: 5px 10px; cursor: pointer; min-width: 0;
+}
+.ch-syn-chip:hover { background: #f8eed9; border-color: #dcc39a; }
+.ch-syn-chip b { font-size: .88rem; color: #1f1409; overflow-wrap: anywhere; }
+.ch-syn-chip i { font-size: .72rem; color: #8b6f4e; font-style: normal; }
+
+.ch-head-note { font-size: .72rem; font-weight: 700; color: #9a7d57; }
+
+/* ── телефон ─────────────────────────────────────────────────────── */
+@media (max-width: 620px) {
+  .ch-grid { grid-template-columns: 1fr; gap: 12px; }
+  .ch-hero { padding: 12px; border-radius: 18px; }
+  .ch-hero-emoji { width: 46px; height: 46px; font-size: 1.45rem; border-radius: 13px; }
+  .ch-hero-txt h2 { font-size: 1.05rem; }
+  .ch-hero-txt p { font-size: .8rem; }
+  .ch-card { padding: 12px 11px 10px; border-radius: 18px; }
+  .ch-word { font-size: 1.18rem; }
+  .ch-fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* семьи слов: слова не ломаются — карточка сама озвучивает по нажатию */
+.ch-fam-item{ cursor:pointer; }
+.ch-fam-item:hover{ background:#f8eed9; border-color:#dcc39a; }
+.ch-fam-word{ hyphens:none; }
+
+/* ── переключатель «шпаргалки / тренировка» ──────────────────────── */
+.ch-viewbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+.ch-viewbar .tool-btn { padding: 9px 16px; font-size: .86rem; }
+.ch-plus { color: #c49a6c; font-weight: 900; }
+.ch-suf .ch-row { cursor: pointer; }
+.ch-suf .ch-fam-affix { margin: 0 2px; }
+
+/* «Прослушать всё» и режим «только ошибки» */
+.ch-play {
+  display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 9px;
+  background: #fff8ea; border: 1.5px solid #e2cfa8; border-radius: 999px;
+  padding: 5px 13px; font-family: var(--t-font, Georgia, serif); font-size: .78rem;
+  font-weight: 800; color: #8a5f2e; cursor: pointer;
+}
+.ch-play:hover { background: #fbeecb; border-color: #d9c096; }
+.ch-play.playing { background: #8b5e34; border-color: #8b5e34; color: #fff; }
+.q-chip.bad { color: #8f2f27; background: #fbdedb; border-color: #e0b1ac; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   🔢 ЧИСЛА — карточки с числами, правилами и переводчиком
+   ═══════════════════════════════════════════════════════════════════ */
+.num-card {
+  background: var(--t-paper, #fffdf7); border: 2px solid #ead9b4; border-radius: 20px;
+  padding: 12px 13px; margin-bottom: 14px; box-shadow: 0 6px 16px rgba(120,88,46,.09);
+  font-family: var(--t-font); min-width: 0;
+}
+.num-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+.num-row {
+  position: relative; min-height: 52px; box-sizing: border-box;
+  background: #fdf7ea; border: 1.5px solid #ecdcbd; border-radius: 12px;
+  padding: 7px 36px 7px 10px; min-width: 0;
+}
+.num-row.is-big { background: #fff7d6; border-color: #e6d488; }
+.num-word { font-size: .92rem; font-weight: 800; color: #2d1f10; overflow-wrap: anywhere; margin-right: 5px; }
+.num-ipa { font-family: Consolas, monospace; font-size: .72rem; color: #8b6f4e; white-space: nowrap; }
+.num-ru { display: block; font-size: .8rem; color: #6b5133; line-height: 1.3; margin-top: 2px; }
+.num-row .t-say-btn {
+  position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+  min-width: 0 !important; min-height: 0 !important; width: 26px; height: 26px;
+  padding: 0; font-size: .70rem; line-height: 1; border-radius: 50%;
+}
+.num-examples { background: #fdf3e0; }
+.num-ex-title { font-size: .8rem; font-weight: 900; color: #8b6f4e; letter-spacing: .3px; margin-bottom: 8px; }
+.num-tip {
+  font-size: .84rem; line-height: 1.45; color: #4a3418;
+  background: #fdf3d9; border-left: 4px solid #e0b95e;
+}
+.num-tip code { background: #fff; border: 1px solid #e6d5b8; border-radius: 6px; padding: 0 5px; font-family: Consolas, monospace; }
+.num-tip span { color: #b2453c; font-weight: 800; }
+.num-rules { display: flex; flex-direction: column; gap: 7px; }
+.num-rule {
+  display: flex; gap: 10px; align-items: baseline;
+  background: #fdf7ea; border: 1.5px solid #ecdcbd; border-radius: 12px; padding: 8px 11px;
+  font-size: .84rem; color: #4a3418;
+}
+.num-rule b { flex: 0 0 62px; font-family: Consolas, monospace; color: #b2453c; font-size: .82rem; }
+
+/* переводчик чисел */
+.num-conv { background: linear-gradient(135deg, #fdf3e0, #f8ebd2); }
+.num-conv-label { display: block; font-size: .82rem; font-weight: 800; color: #6b5133; margin-bottom: 6px; }
+.num-conv-input {
+  width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 14px;
+  border: 2px solid #e2cfa8; background: #fffdf7; font-family: Consolas, monospace;
+  font-size: 1.05rem; font-weight: 700; color: #2d1f10;
+}
+.num-conv-input:focus { outline: none; border-color: #c49a6c; }
+.num-conv-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.num-conv-out {
+  background: #fffdf7; border: 2px solid #ecdcbd; border-radius: 16px; padding: 12px 14px;
+  min-height: 64px;
+}
+.num-conv-hint { font-size: .84rem; color: #9a7d57; }
+.num-conv-num { font-family: Consolas, monospace; font-size: .82rem; font-weight: 800; color: #b2453c; letter-spacing: .5px; }
+.num-conv-main { font-size: 1.15rem; font-weight: 800; color: #2d1f10; line-height: 1.25; margin-top: 2px; overflow-wrap: anywhere; }
+.num-conv-ipa { font-family: Consolas, monospace; font-size: .76rem; color: #8b6f4e; }
+.num-conv-ru { font-size: .86rem; color: #6b5133; margin-top: 2px; }
+.num-conv-ord { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e8d8b8; font-size: .84rem; font-weight: 700; color: #8a5f2e; }
+
+@media (max-width: 620px) {
+  .num-rows { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 5px; }
+  .num-row { padding: 6px 34px 6px 8px; min-height: 50px; }
+  .num-word { font-size: .84rem; }
+  .num-ipa { font-size: .68rem; }
+  .num-ru { font-size: .74rem; }
+  .num-rule b { flex-basis: 54px; }
+}

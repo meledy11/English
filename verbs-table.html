@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Таблица глаголов">
+<meta name="theme-color" content="#c4a35a">
+<title>📋 Таблица неправильных глаголов — English Cards</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    background:#d9c8a9;
+    background-image:radial-gradient(circle at 10% 20%, rgba(180,140,80,.12) 2%, transparent 2.5%);
+    background-size:40px 40px;
+    font-family:-apple-system, BlinkMacSystemFont, Georgia, 'Times New Roman', serif;
+    padding:20px 12px; min-height:100vh; color:#3d2b1a;
+  }
+  .container { max-width:980px; margin:0 auto; }
+  .header { text-align:center; margin-bottom:16px; }
+  .header h1 { font-size:1.8rem; }
+  .header p { color:#5f451f; margin-top:8px; font-size:.95rem; line-height:1.45; }
+  .back-btn {
+    background:#c49a6c; padding:10px 20px; border-radius:40px; color:white;
+    font-size:.9rem; display:inline-block; text-decoration:none; margin:0 4px 10px; font-weight:700;
+  }
+  .audio-bar {
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    background:#fff6e8; border:2px solid #cbad7a; border-radius:24px;
+    padding:12px 16px; margin-bottom:16px;
+  }
+  .audio-bar .seg { display:flex; background:#efdfb7; border-radius:999px; padding:3px; }
+  .audio-bar .seg button {
+    border:0; background:transparent; padding:8px 14px; border-radius:999px;
+    font-weight:700; cursor:pointer; font-family:inherit; color:#4a2e1b; min-height:38px;
+  }
+  .audio-bar .seg button.active { background:#8b5e34; color:#fff; }
+  .audio-bar select {
+    padding:9px 12px; border-radius:999px; border:2px solid #e1cba1; background:#fff;
+    font-family:inherit; font-weight:600; min-height:40px; color:#3d2b1a;
+  }
+  .audio-btn { background:#c49a6c; border:none; padding:10px 18px; border-radius:999px; color:#fff; font-size:.88rem; cursor:pointer; font-weight:700; font-family:inherit; min-height:40px; }
+  .audio-btn.ghost { background:#8b6946; }
+  #audioVoiceStatus { font-size:.83rem; color:#6d4c2f; width:100%; }
+  .toolbar {
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    background:#f9eec1; border-radius:24px; padding:12px 14px; margin-bottom:14px;
+  }
+  .toolbar .search-input {
+    flex:1 1 220px; padding:12px 16px; font-size:1rem; border:2px solid #e1cba1;
+    border-radius:50px; outline:none; background:white; font-family:inherit; min-height:44px;
+  }
+  .toolbar .search-input:focus { border-color:#c49a6c; }
+  .toolbar select {
+    padding:11px 14px; border-radius:999px; border:2px solid #e1cba1; background:#fff;
+    font-family:inherit; font-weight:700; color:#3d2b1a; min-height:44px; cursor:pointer;
+  }
+  .stats {
+    background:#f9eec1; border-radius:40px; padding:10px 20px; text-align:center;
+    margin-bottom:14px; font-size:.9rem; color:#5f451f; font-weight:700;
+  }
+  .table-wrapper {
+    background:#fff6e8; border:2px solid #cbad7a; border-radius:20px;
+    overflow:auto; max-height:70vh; box-shadow:0 10px 25px rgba(0,0,0,.1);
+    -webkit-overflow-scrolling:touch;
+  }
+  .verbs-table { width:100%; border-collapse:collapse; min-width:660px; font-size:.98rem; }
+  .verbs-table th {
+    background:#dbbc87; color:#2c1a0c; padding:12px 10px; position:sticky; top:0;
+    z-index:2; text-align:left; font-size:.9rem;
+  }
+  .verbs-table td { padding:10px; border-bottom:1px solid #e1cba1; vertical-align:middle; }
+  .verbs-table tbody tr:nth-child(even) { background:#fffdf4; }
+  .verbs-table tbody tr:hover { background:#f7ead0; }
+  .f-v1 { font-weight:800; font-size:1.05rem; }
+  .f-v2 { font-weight:700; color:#b45f06; }
+  .f-v3 { font-weight:700; color:#7a4fa3; }
+  .pattern-badge {
+    display:inline-block; margin-left:6px; background:#ecdca8; color:#6d4c2f;
+    font-size:.68rem; font-weight:800; padding:2px 8px; border-radius:999px; vertical-align:middle;
+  }
+  .tts-btn {
+    min-width:40px; height:40px; border-radius:50%; border:2px solid #c49a6c; background:#fff;
+    color:#8b5e34; cursor:pointer; font-size:1rem; margin-right:4px; padding:0;
+    display:inline-flex; align-items:center; justify-content:center;
+  }
+  .tts-btn:hover { background:#c49a6c; color:#fff; }
+  .tts-btn.tts-all { border-radius:999px; padding:0 10px; font-size:.8rem; font-weight:800; }
+  .is-speaking { outline:3px solid #6b8e23 !important; outline-offset:2px; }
+  button.is-speaking { background:#6b8e23 !important; color:#fff !important; }
+  .show-more-btn {
+    display:block; width:100%; margin-top:12px; background:#c49a6c; border:none; padding:14px;
+    border-radius:999px; color:#fff; font-size:1rem; cursor:pointer; font-weight:800;
+    font-family:inherit; min-height:48px;
+  }
+  footer { text-align:center; margin-top:18px; color:#5f451f; font-size:.82rem; line-height:1.5; }
+  .form-wrap { text-align:right; }
+  @media (max-width:640px) {
+    .verbs-table { min-width:0; }
+    .verbs-table thead { position:absolute; left:-9999px; }
+    .verbs-table, .verbs-table tbody, .verbs-table tr, .verbs-table td { display:block; width:100%; }
+    .verbs-table tr { border:2px solid #e1cba1; border-radius:18px; margin:10px; padding:8px 12px; background:#fffdf4; }
+    .verbs-table td {
+      border:0; padding:6px 0; display:flex; justify-content:space-between;
+      align-items:center; gap:10px; text-align:right;
+    }
+    .verbs-table td::before {
+      content:attr(data-label); font-size:.72rem; font-weight:800; color:#8b6946;
+      text-transform:uppercase; letter-spacing:.04em; text-align:left;
+    }
+    .table-wrapper { max-height:none; border:0; background:transparent; overflow:visible; box-shadow:none; }
+  }
+  :focus-visible { outline:3px solid #8b5e34; outline-offset:2px; }
+  @media (max-width:640px) {
+    .verbs-table td[data-label="🎯"]::before { content:none; }
+    .verbs-table td[data-label="🎯"] { justify-content:center; }
+  }
+
+
+  .ipa { display:inline-block; color:#8b6946; font-family:Georgia,serif; font-size:.82em; margin-left:4px; }
+  .fav-btn { min-width:40px; height:40px; border-radius:999px; border:2px solid #c49a6c; background:#fff6e8; color:#8b5e34; font-size:1rem; cursor:pointer; padding:0 10px; margin-right:4px; display:inline-flex; align-items:center; justify-content:center; }
+  .fav-btn.active { background:#8b5e34; color:#fff; border-color:#8b5e34; }
+  .fav-toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:#3d2b1a; color:#fff; padding:12px 20px; border-radius:999px; font-size:.92rem; z-index:2000; opacity:0; pointer-events:none; transition:.25s; box-shadow:0 10px 30px rgba(0,0,0,.35); max-width:92vw; text-align:center; }
+  .fav-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+  .audio-wrap { position:relative; margin-bottom:16px; }
+  .audio-toggle { background:#fff6e8; border:2px solid #cbad7a; color:#3d2b1a; border-radius:999px; padding:9px 16px; font-family:inherit; font-weight:800; font-size:.88rem; cursor:pointer; min-height:42px; box-shadow:0 6px 16px rgba(60,35,10,.15); }
+  .audio-panel[hidden] { display:none !important; }
+  .audio-panel { position:absolute; top:calc(100% + 8px); left:0; right:0; z-index:400; margin-bottom:0; box-shadow:0 18px 40px rgba(60,35,10,.35); max-height:62vh; overflow-y:auto; }
+  .quick-nav { position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); z-index:950; display:flex; flex-direction:column; gap:10px; }
+  .quick-nav button, .quick-nav a { width:52px; height:52px; border-radius:50%; border:2px solid #cbad7a; background:#fff6e8; font-size:1.3rem; cursor:pointer; box-shadow:0 8px 20px rgba(60,35,10,.3); display:flex; align-items:center; justify-content:center; padding:0; text-decoration:none; }
+  .quick-nav button:hover, .quick-nav a:hover { background:#faeecb; border-color:#8b5e34; }
+
+  /* Режим скрытия переводов */
+  body.hide-ru td[data-label="Перевод"] { filter:blur(7px); user-select:none; cursor:pointer; }
+  body.hide-ru td[data-label="Перевод"].ru-shown { filter:none; user-select:auto; }
+  .audio-wrap { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .audio-toggle.active-toggle { background:#3d2b1a; color:#fff6e8; border-color:#3d2b1a; }
+  .quick-nav a.quick-nav-pill, .quick-nav button.quick-nav-pill { width:auto; height:48px; border-radius:999px; padding:0 16px; font-size:.85rem; font-weight:800; background:#8b6946; color:#fff; border-color:#6f4f30; font-family:inherit; text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <a href="index.html#tab6" class="back-btn">← В приложение: таблица</a>
+    <a href="index.html#tab2" class="back-btn">🎴 Карточки с примерами</a>
+    <h1>📋 Неправильные глаголы ⚡</h1>
+    <p>Все формы в одном месте. 🔊 у формы — послушать только её, кнопка ▶▶ — все три подряд. На телефоне таблица превращается в карточки.</p>
+  </div>
+
+  <div class="audio-wrap" id="audioWrap">
+  <button type="button" class="audio-toggle" id="audioSettingsBtn" aria-expanded="false" aria-controls="audioSettingsPanel">🔊 Озвучка и настройки ⚙️</button>
+  <button type="button" class="audio-toggle" id="hideRuToggle" aria-pressed="false" title="Скрыть переводы в таблице. Нажми на перевод, чтобы временно показать его обратно">🙈 Скрыть переводы</button>
+  <div class="audio-bar audio-panel" id="audioSettingsPanel" aria-label="Настройки озвучки" hidden>
+    <span style="font-weight:800;">🔊 Озвучка</span>
+    <div class="seg" role="group" aria-label="Акцент английского">
+      <button type="button" data-audio-accent="en-US">🇺🇸 US</button>
+      <button type="button" data-audio-accent="en-GB">🇬🇧 UK</button>
+    </div>
+    <select id="audioRateSelect" aria-label="Скорость речи">
+      <option value="0.7">0.7× — медленно</option>
+      <option value="0.85">0.85×</option>
+      <option value="0.92" selected>0.92× — обычная</option>
+      <option value="1">1.0×</option>
+      <option value="1.1">1.1× — быстро</option>
+    </select>
+    <select id="audioSourceSelect" aria-label="Источник звука">
+      <option value="auto" selected>🎧 Записи слов + нейроголос</option>
+      <option value="neural">🤖 Только нейроголос</option>
+    </select>
+    <button type="button" class="audio-btn" id="audioTestBtn">▶ Проверить</button>
+    <button type="button" class="audio-btn ghost" id="audioStopBtn">⏹ Стоп</button>
+    <div id="audioVoiceStatus" role="status">Загружаю голос…</div>
+  </div>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" class="search-input" id="tableSearchInput" placeholder="Найти: go, went или «идти»…">
+    <select id="tableSort" aria-label="Сортировка">
+      <option value="v1">По V1 (A→Z)</option>
+      <option value="v1desc">По V1 (Z→A)</option>
+      <option value="trans">По переводу</option>
+      <option value="pattern">⚖️ По одинаковым формам</option>
+      <option value="v2">По V2 (A→Z)</option>
+      <option value="v3">По V3 (A→Z)</option>
+      <option value="v2end">🎵 По окончании V2</option>
+      <option value="v3end">🎵 По окончании V3</option>
+    </select>
+  </div>
+
+  <div class="stats" id="stats">📊 Загрузка глаголов…</div>
+
+  <div class="table-wrapper">
+    <table class="verbs-table">
+      <thead>
+        <tr>
+          <th style="width:46px;text-align:center;">🎯</th>
+          <th>V1 · инфинитив</th>
+          <th>V2 · прошедшее</th>
+          <th>V3 · причастие</th>
+          <th>Перевод</th>
+          <th style="text-align:center;">🔊 Слушать</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+        <tr><td colspan="6" style="text-align:center;">Загрузка…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button id="verbsTableMore" class="show-more-btn" type="button" style="display:none;">Показать ещё</button>
+
+  <footer>📌 Слова озвучиваются записями бесплатного DictionaryAPI (Wikimedia Commons, CC BY / CC BY-SA) — если записи нет, говорит английский нейроголос браузера (Microsoft Neural / Google English). Плашка «V2 = V3» подсказывает одинаковые формы.</footer>
+</div>
+
+<script src="audio.js"></script>
+<script src="favorites.js"></script>
+<script src="ipa-data.js"></script>
+<script src="ipa.js"></script>
+<script src="verbs.js"></script>
+<script>
+  var verbsTableShownStandalone = 60;
+  var STEP = 60;
+
+  function escHtml(str) {
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function patternBadge(v) {
+    if (v.v1 === v.v2 && v.v2 === v.v3) return 'V1 = V2 = V3';
+    if (v.v2 === v.v3) return 'V2 = V3';
+    if (v.v1 === v.v3) return 'V1 = V3';
+    if (v.v1 === v.v2) return 'V1 = V2';
+    return '';
+  }
+  function filteredVerbs() {
+    var list = (typeof verbs !== 'undefined') ? verbs.slice() : [];
+    var q = document.getElementById('tableSearchInput').value.toLowerCase().trim();
+    var out = list;
+    if (q) out = list.filter(function (v) {
+      return [v.v1, v.v2, v.v3, v.trans].some(function (x) { return x && String(x).toLowerCase().indexOf(q) !== -1; });
+    });
+    var mode = document.getElementById('tableSort').value;
+    if (mode === 'pattern') out.sort(function (a, b) { function r(v) { return (v.v1 === v.v2 && v.v2 === v.v3) ? 0 : (v.v2 === v.v3 ? 1 : (v.v1 === v.v3 ? 2 : (v.v1 === v.v2 ? 3 : 4))); } return r(a) - r(b) || String(a.v2).localeCompare(String(b.v2)) || String(a.v3).localeCompare(String(b.v3)) || String(a.v1).localeCompare(String(b.v1)); });
+    else if (mode === 'v2') out.sort(function (a, b) { return String(a.v2).localeCompare(String(b.v2)) || String(a.v1).localeCompare(String(b.v1)); });
+    else if (mode === 'v3') out.sort(function (a, b) { return String(a.v3).localeCompare(String(b.v3)) || String(a.v1).localeCompare(String(b.v1)); });
+    else if (mode === 'v2end' || mode === 'v3end') out.sort(function (a, b) { var k = mode === 'v2end' ? 'v2' : 'v3'; var ra = String(a[k]).split('').reverse().join(''); var rb = String(b[k]).split('').reverse().join(''); return ra.localeCompare(rb) || String(a.v2).localeCompare(String(b.v2)) || String(a.v1).localeCompare(String(b.v1)); });
+    else if (mode === 'trans') out.sort(function (a, b) { return String(a.trans).localeCompare(String(b.trans), 'ru'); });
+    else if (mode === 'v1desc') out.sort(function (a, b) { return String(b.v1).localeCompare(String(a.v1)); });
+    else out.sort(function (a, b) { return String(a.v1).localeCompare(String(b.v1)); });
+    return out;
+  }
+  function renderTable() {
+    var tbody = document.getElementById('tableBody');
+    var stats = document.getElementById('stats');
+    var moreBtn = document.getElementById('verbsTableMore');
+    if (typeof verbs === 'undefined') {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:red;padding:40px;">❌ Ошибка: файл verbs.js не загружен.</td></tr>';
+      stats.innerHTML = '❌ Ошибка: verbs.js не загружен';
+      return;
+    }
+    var list = filteredVerbs();
+    var shown = Math.min(verbsTableShownStandalone, list.length);
+    stats.textContent = '📊 Показано ' + shown + ' из ' + list.length + ' глаголов' + (list.length !== verbs.length ? ' (всего ' + verbs.length + ')' : '');
+    if (!list.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:40px;">😔 Ничего не найдено. Попробуй другой запрос.</td></tr>';
+      moreBtn.style.display = 'none';
+      return;
+    }
+    var html = '';
+    list.slice(0, verbsTableShownStandalone).forEach(function (v) {
+      var badge = patternBadge(v);
+      var i1 = window.IPA ? IPA.get(v.v1) : '', i2 = window.IPA ? IPA.get(v.v2) : '', i3 = window.IPA ? IPA.get(v.v3) : '';
+      html += '<tr>'
+        + '<td data-label="🎯" style="text-align:center;font-size:1.35rem;">' + escHtml(v.emoji || '📖') + '</td>'
+        + '<td data-label="V1" class="f-v1"><span class="form-wrap">' + escHtml(v.v1) + (badge ? '<span class="pattern-badge">' + badge + '</span>' : '') + (i1 ? '<div class="ipa">[' + escHtml(i1) + ']</div>' : '') + '</span></td>'
+        + '<td data-label="V2" class="f-v2"><span class="form-wrap">' + escHtml(v.v2) + (i2 ? '<div class="ipa">[' + escHtml(i2) + ']</div>' : '') + '</span></td>'
+        + '<td data-label="V3" class="f-v3"><span class="form-wrap">' + escHtml(v.v3) + (i3 ? '<div class="ipa">[' + escHtml(i3) + ']</div>' : '') + '</span></td>'
+        + '<td data-label="Перевод">' + escHtml(v.trans) + '</td>'
+        + '<td data-label="🔊 Слушать" style="white-space:nowrap;text-align:right;">'
+        + (window.favButtonHtml ? favButtonHtml({ id: 'verb:' + v.v1, type: 'verb', title: v.v1, subtitle: v.v1 + ' — ' + v.v2 + ' — ' + v.v3, translation: v.trans, speakText: v.v1 + ', ' + v.v2 + ', ' + v.v3, note: 'Глагол' }) : '')
+        + '<button type="button" class="tts-btn" data-speak="' + escHtml(v.v1) + '" title="V1: ' + escHtml(v.v1) + '" aria-label="Озвучить ' + escHtml(v.v1) + '">🔊</button>'
+        + '<button type="button" class="tts-btn" data-speak="' + escHtml(v.v2) + '" title="V2: ' + escHtml(v.v2) + '" aria-label="Озвучить ' + escHtml(v.v2) + '">🔊</button>'
+        + '<button type="button" class="tts-btn" data-speak="' + escHtml(v.v3) + '" title="V3: ' + escHtml(v.v3) + '" aria-label="Озвучить ' + escHtml(v.v3) + '">🔊</button>'
+        + '<button type="button" class="tts-btn tts-all" data-speak-verbs="' + escHtml(v.v1) + '|' + escHtml(v.v2) + '|' + escHtml(v.v3) + '" title="Все три формы подряд" aria-label="Озвучить все формы">▶▶</button>'
+        + '</td></tr>';
+    });
+    tbody.innerHTML = html;
+    var hasMore = list.length > verbsTableShownStandalone;
+    moreBtn.style.display = hasMore ? 'block' : 'none';
+    if (hasMore) moreBtn.textContent = 'Показать ещё (осталось: ' + (list.length - verbsTableShownStandalone) + ')';
+  }
+
+  document.getElementById('tableSearchInput').addEventListener('input', function () { verbsTableShownStandalone = 60; renderTable(); });
+  document.getElementById('tableSort').addEventListener('change', function () { verbsTableShownStandalone = 60; renderTable(); });
+  document.getElementById('verbsTableMore').addEventListener('click', function () { verbsTableShownStandalone += STEP; renderTable(); });
+
+  renderTable();
+
+
+  // Режим скрытия переводов (запоминается)
+  (function () {
+    var btn = document.getElementById('hideRuToggle');
+    var KEY = 'enHideRu:v1';
+    function isOn() { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } }
+    function apply() {
+      var on = isOn();
+      document.body.classList.toggle('hide-ru', on);
+      if (btn) {
+        btn.textContent = on ? '🙈 Переводы скрыты' : '🙈 Скрыть переводы';
+        btn.classList.toggle('active-toggle', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    if (btn) btn.addEventListener('click', function () { try { localStorage.setItem(KEY, isOn() ? '0' : '1'); } catch (e) {} apply(); });
+    document.addEventListener('click', function (e) {
+      if (!document.body.classList.contains('hide-ru')) return;
+      if (e.target.closest && e.target.closest('button')) return;
+      var t = e.target.closest ? e.target.closest('td[data-label="Перевод"]') : null;
+      if (t) { t.classList.toggle('ru-shown'); e.stopPropagation(); e.preventDefault(); }
+    }, true);
+    apply();
+  })();
+
+  // Компактная озвучка: кнопка открывает окошко
+  (function () {
+    var btn = document.getElementById('audioSettingsBtn');
+    var panel = document.getElementById('audioSettingsPanel');
+    var wrap = document.getElementById('audioWrap');
+    if (!btn || !panel) return;
+    function setOpen(open) { panel.hidden = !open; btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(panel.hidden); });
+    document.addEventListener('click', function (e) { if (!panel.hidden && wrap && !wrap.contains(e.target)) setOpen(false); });
+    panel.addEventListener('click', function (e) { e.stopPropagation(); });
+  })();
+</script>
+<div class="quick-nav" aria-label="Быстрая навигация">
+  <button type="button" onclick="history.back()" title="Назад">⬅</button>
+  <a href="index.html#tab16" class="quick-nav-pill" title="Режим скрытия перевода: слова, предложения и всё остальное без подсказок">🙈 Без перевода</a>
+  <a href="index.html" title="На главную">🏠</a>
+</div>
+</body>
+</html>
