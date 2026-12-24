@@ -806,6 +806,74 @@
     return box;
   }
 
+  /* ── ответ ИИ (объект) → читаемый markdown для наработок ───────── */
+  var FIELD_RU = {
+    was: 'Было', should: 'Нужно', why: 'Почему', type: 'Тип', phrase: 'Фраза',
+    form: 'Форма', name: 'Конструкция', note: 'Заметка', word: 'Слово', role: 'Роль',
+    sentence: 'Предложение', answer: 'Ответ', hint: 'Подсказка', q: 'Вопрос',
+    correct: 'Верно', en: 'Английский', ru: 'Перевод', options: 'Варианты',
+    short: 'Коротко', example: 'Пример', tip: 'Подсказка', title: 'Тема', body: 'Суть',
+    en_text: 'Английский', ru_text: 'Русский', fix: 'Как лучше', tips: 'Советы',
+    meaning: 'Значение', exists: 'Существует', pos: 'Часть речи', parts: 'Части',
+    forms: 'Формы', steps: 'Ступени', rule: 'Правило', from: 'Из', to: 'В',
+    kind: 'Тип', mean: 'Что значит', mins: 'Минут', tag: 'Метка', part: 'Кусок',
+    score: 'Оценка', count: 'Сколько', variants: 'Варианты', level_ru: 'Уровень'
+  };
+  var SECTION_RU = {
+    summary: 'Кратко', level: 'Уровень', mistakes: 'Ошибки', tenses: 'Времена',
+    constructions: 'Конструкции', particles: 'Частицы', tips: 'Советы', cloze: 'Пропуски',
+    questions: 'Вопросы', words: 'Слова', fixed: 'Исправленный текст',
+    fixed_ru: 'Перевод исправленного', useful: 'Полезное', advice: 'Что улучшить',
+    dictation: 'Диктант', drills: 'Задания', steps: 'Шаги', homework: 'Домашка'
+  };
+
+  function valText(v) {
+    if (v == null || v === '') return '';
+    if (v === true) return 'да';
+    if (v === false) return 'нет';
+    if (Array.isArray(v)) return v.map(valText).filter(Boolean).join(' / ');
+    if (typeof v === 'object') return itemLine(v);
+    return String(v);
+  }
+  function itemLine(x) {
+    var parts = [];
+    Object.keys(x).forEach(function (k) {
+      if (k === 'raw') return;
+      var t = valText(x[k]);
+      if (!t) return;
+      parts.push('**' + (FIELD_RU[k] || k) + ':** ' + t);
+    });
+    return parts.join(' · ');
+  }
+  // превращает любой ответ ИИ в текст, который потом читается в наработках
+  function objToText(o) {
+    if (o == null) return '';
+    if (typeof o === 'string') return o;
+    if (Array.isArray(o)) return o.map(function (x) {
+      return typeof x === 'object' ? '- ' + itemLine(x) : '- ' + String(x);
+    }).join('\n');
+    if (typeof o !== 'object') return String(o);
+    var out = [];
+    Object.keys(o).forEach(function (k) {
+      var v = o[k];
+      if (v == null || v === '' || (Array.isArray(v) && !v.length)) return;
+      var head = SECTION_RU[k] || FIELD_RU[k] || k;
+      if (typeof v === 'boolean') {
+        out.push('**' + head + ':** ' + (v ? 'да' : 'нет'));
+      } else if (typeof v === 'string' || typeof v === 'number') {
+        out.push('**' + head + ':** ' + v);
+      } else if (Array.isArray(v)) {
+        out.push('\n**' + head + ':**');
+        v.forEach(function (x) {
+          out.push(typeof x === 'object' ? '- ' + itemLine(x) : '- ' + String(x));
+        });
+      } else {
+        out.push('**' + head + ':** ' + itemLine(v));
+      }
+    });
+    return out.join('\n');
+  }
+
   /* ── наработки ИИ: всё, что ответил ИИ, можно найти поиском и удалить ── */
   var SAVED = 'enAI:saved:v1';
   var SAVED_MAX = 150;
@@ -841,6 +909,35 @@
     notifyProgress();
     return item;
   }
+  // короткое всплывающее подтверждение, что ответ ушёл в наработки
+  var savedToastTimer = null;
+  function savedToast(title) {
+    var el = document.getElementById('aiSavedToast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'aiSavedToast';
+      document.body.appendChild(el);
+    }
+    el.textContent = '💾 «' + String(title || 'ответ ИИ').slice(0, 46) + '» — в наработках · поиск Ctrl/⌘+K';
+    el.classList.add('on');
+    if (savedToastTimer) clearTimeout(savedToastTimer);
+    savedToastTimer = setTimeout(function () { el.classList.remove('on'); }, 2800);
+  }
+
+  // единая точка сохранения: строку сохраняем как есть, объект — в читаемый текст
+  function saveArt(type, title, data, tab) {
+    var body = (data && typeof data === 'object') ? objToText(data) : String(data == null ? '' : data);
+    if (!String(body).trim()) return null;
+    var item = saveArtifact({
+      type: type || 'ai',
+      title: String(title || 'Ответ ИИ').slice(0, 160),
+      body: body,
+      tab: tab || (document.querySelector('.tab-content.active') || {}).id || ''
+    });
+    if (item) savedToast(title);
+    return item;
+  }
+
   function removeArtifact(id) {
     var list = artifacts().filter(function (x) { return x.id !== id; });
     setTimeout(notifyProgress, 0);
@@ -1034,6 +1131,8 @@
     lessonAsk: lessonAsk,
     artifacts: artifacts,
     saveArtifact: saveArtifact,
+    saveArt: saveArt,
+    objToText: objToText,
     removeArtifact: removeArtifact,
     renderText: renderText,
     showResult: showResult,

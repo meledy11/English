@@ -116,6 +116,7 @@
       ' <span class="tk-bar-role">· я ' + esc(sc.role) + '</span>' +
       (sc.id === 'free' && state.topic ? ' <span class="tk-bar-topic">· тема: ' + esc(state.topic) + '</span>' : '') + '</div>' +
       '<button type="button" class="tk-btn ghost" id="tkReset">🔄 Заново</button>' +
+      '<button type="button" class="tk-btn ghost" id="tkSave"' + (state.msgs.length < 2 ? ' disabled' : '') + ' title="Диалог уйдёт в наработки: его можно найти поиском (Ctrl/⌘ + K) и удалить">💾 В наработки</button>' +
       '<button type="button" class="tk-btn primary" id="tkReview"' + (state.msgs.length < 2 ? ' disabled' : '') + '>📊 Разбор диалога</button>' +
       '</div>';
 
@@ -270,6 +271,12 @@
     AI.talkReview(state.msgs, sc.title).then(function (d) {
       state.busy = false;
       state.review = (d && d.data) || d || null;
+      if (window.AI && AI.saveArt && state.review) {
+        var revBody = (window.AI.objToText ? AI.objToText(state.review) : '') ||
+          ('Диалог: ' + state.msgs.map(function (m) { return (m.who === 'me' ? '— ' : 'AI: ') + m.en; }).join('\n'));
+        AI.saveArt('ai', 'Разбор диалога: ' + (sc.title || 'разговор'), revBody + '\n\n**Диалог:**\n' +
+          state.msgs.map(function (m) { return (m.who === 'me' ? '— ' : 'AI: ') + m.en; }).join('\n'), 'tab30');
+      }
       save(); render();
       var el = root.querySelector('.tk-card');
       if (el) { try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }
@@ -349,6 +356,24 @@
     if (reset) reset.addEventListener('click', function () { start(state.scene); });
     var rv = root.querySelector('#tkReview');
     if (rv) rv.addEventListener('click', review);
+    var sv = root.querySelector('#tkSave');
+    if (sv) sv.addEventListener('click', saveDialogArt);
+
+    function saveDialogArt() {
+      if (!state.msgs.length) return;
+      var sc = sceneById(state.scene) || { title: 'разговор' };
+      var body = (state.topic ? '**Тема:** ' + state.topic + '\n' : '') +
+        state.msgs.map(function (m) {
+          return (m.who === 'me' ? '— ' : 'AI: ') + m.en +
+            (m.ru ? ' — ' + m.ru : '') +
+            (m.fix && m.fix.should ? '\n  ✅ ' + m.fix.should + (m.fix.why ? ' — ' + m.fix.why : '') : '');
+        }).join('\n');
+      if (window.AI && AI.saveArt) {
+        AI.saveArt('ai', 'Диалог: ' + (state.topic || sc.title || 'разговор'), body, 'tab30');
+      }
+      sv.textContent = '✅ Сохранено';
+      sv.disabled = true;
+    }
     var sendBtn = root.querySelector('#tkSend');
     if (sendBtn) sendBtn.addEventListener('click', send);
     var micBtn = root.querySelector('#tkMic');

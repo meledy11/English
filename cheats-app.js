@@ -360,6 +360,9 @@
       lab.busy = false;
       var payload = d && d.data ? d.data : d;
       lab.res = (payload && typeof payload === 'object') ? payload : { raw: 'Пустой ответ модели.' };
+      if (!lab.res.raw && window.AI && AI.saveArt) {
+        AI.saveArt('ai', 'Лаборатория слова: ' + w, lab.res, 'tab19');
+      }
       labRenderResult();
       if (btn) { btn.disabled = false; btn.textContent = '🤖 Проверить слово'; }
     }).catch(function (e) {
@@ -383,6 +386,9 @@
     AI.wordTransforms(base).then(function (d) {
       var payload2 = d && d.data ? d.data : d;
       lab.chain = (payload2 && typeof payload2 === 'object') ? payload2 : { raw: 'Пустой ответ модели.' };
+      if (!lab.chain.raw && window.AI && AI.saveArt) {
+        AI.saveArt('ai', 'Все превращения слова: ' + base, lab.chain, 'tab19');
+      }
       labRenderResult();
       if (btn) { btn.disabled = false; btn.textContent = '🔗 Все превращения слова'; }
     }).catch(function (e) {

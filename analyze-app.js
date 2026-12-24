@@ -350,6 +350,9 @@
     AI.textExercises(text).then(function (res) {
       state.exBusy = false;
       state.ex = (res && res.data) || { raw: 'Пустой ответ модели.' };
+      if (!state.ex.raw && window.AI && AI.saveArt) {
+        AI.saveArt('ai', 'Упражнения по моему тексту: ' + text.replace(/\s+/g, ' ').slice(0, 60), state.ex, 'tab29');
+      }
       render();
     }).catch(function (e) {
       state.exBusy = false;
@@ -409,6 +412,9 @@
       state.busy = false;
       state.result = (res && res.data) || { raw: 'Пустой ответ модели.' };
       state.fromCache = !!(res && res.cached);
+      if (!state.result.raw && window.AI && AI.saveArt) {
+        AI.saveArt('ai', 'Разбор текста: ' + text.replace(/\s+/g, ' ').slice(0, 60), state.result, 'tab29');
+      }
       persist();
       render();
       var box = root.querySelector('#anResult');

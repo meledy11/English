@@ -226,7 +226,7 @@
           if (pos < 0) { ok = false; break; }
           sc += pos === 0 ? 3 : (pos < 12 ? 2 : 1);
         }
-        if (ok) scored.push({ e: e, sc: sc + (e.t === 'слово' ? 1 : 0) });
+        if (ok) scored.push({ e: e, sc: sc + (e.t === 'слово' ? 1 : (e.t === 'наработка' ? 2 : 0)) });
         if (scored.length > 4000) break;
       }
       scored.sort(function (a, b) { return b.sc - a.sc; });

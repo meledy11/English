@@ -470,3 +470,13 @@
   .ai-tbl th, .ai-tbl td { padding: 5px 7px; }
   .ar-body { padding: 10px 12px; }
 }
+
+/* ── подтверждение «сохранено в наработки» ───────────────────────── */
+#aiSavedToast {
+  position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
+  background: #2f6b45; color: #fff; font-size: .84rem; font-weight: 700;
+  padding: 10px 16px; border-radius: 12px; box-shadow: 0 10px 30px rgba(20,40,25,.3);
+  opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 9600;
+  max-width: min(520px, 92vw); text-align: center;
+}
+#aiSavedToast.on { opacity: .97; transform: translate(-50%, 0); }
