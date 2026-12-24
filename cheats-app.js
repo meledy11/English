@@ -245,8 +245,10 @@
           (r.example ? '<div class="lab-ex">' + esc(r.example) + '</div>' : '') +
           (r.why ? '<div class="lab-why">💡 ' + esc(r.why) + '</div>' : '') +
           '<div class="lab-actions">' +
-          (r.correct ? '<button type="button" class="lab-btn" data-lab-srs="' + esc(r.correct) + '" data-lab-srs-ru="' + esc(r.meaning || '') + '">📌 В повтор</button>' : '') +
+          (r.correct ? '<button type="button" class="lab-btn" data-lab-srs="' + esc(r.correct) + '" data-lab-srs-ru="' + esc(r.meaning || '') + '">📌 В повторение</button>' : '') +
+          (r.correct ? '<button type="button" class="lab-btn" data-lab-my="' + esc(r.correct) + '" data-lab-my-ru="' + esc(r.meaning || '') + '">➕ В мои слова</button>' : '') +
           '</div>' +
+          (r.correct ? '<div class="lab-hint">📌 — слово пойдёт в повторение («Сегодня»), ➕ — появится в шпаргалках, раздел «⭐ Ядро» → «Мои слова», и его найдёт поиск.</div>' : '') +
           (r.close && r.close.length ? '<div class="lab-close"><div class="lab-sub">Похожие настоящие слова</div>' +
             r.close.filter(function (c) { return c && c.word; }).map(function (c) {
               return '<button type="button" class="lab-close-item" data-lab-srs="' + esc(c.word) + '" data-lab-srs-ru="' + esc(c.ru || '') + '">' +
@@ -279,7 +281,8 @@
               '<span class="lab-chain-word">' + sayText(f.word) + '<b>' + esc(f.word) + '</b></span>' +
               '<span class="lab-chain-ru">' + esc(f.ru || '') + '</span>' +
               (f.affix ? '<span class="lab-chain-affix">' + esc(f.affix) + '</span>' : '') +
-              '<button type="button" class="lab-btn tiny" data-lab-srs="' + esc(f.word) + '" data-lab-srs-ru="' + esc(f.ru || '') + '">📌</button>' +
+              '<button type="button" class="lab-btn tiny" data-lab-srs="' + esc(f.word) + '" data-lab-srs-ru="' + esc(f.ru || '') + '" title="В повторение">📌</button>' +
+              '<button type="button" class="lab-btn tiny" data-lab-my="' + esc(f.word) + '" data-lab-my-ru="' + esc(f.ru || '') + '" title="В мои слова">➕</button>' +
               '</div>';
           }).join('') + '</div>' +
           (c.rule ? '<div class="lab-why">💡 ' + esc(c.rule) + '</div>' : '') +
@@ -802,13 +805,29 @@
           if (t && window.speakText) speakText(t);
           return;
         }
+        var myBtn = e.target.closest ? e.target.closest('[data-lab-my]') : null;
+        if (myBtn) {
+          var mw = myBtn.getAttribute('data-lab-my');
+          var mru = myBtn.getAttribute('data-lab-my-ru') || '';
+          if (!mw || !window.MyCards) return;
+          var existed = MyCards.all('core').filter(function (x) { return String(x.en || '').toLowerCase() === mw.toLowerCase(); }).length;
+          if (!existed) MyCards.add('core', { en: mw, ru: mru });
+          myBtn.textContent = existed ? '✅ уже в моих словах' : '✅ Добавлено';
+          myBtn.disabled = true;
+          if (window.Guard) Guard.toast('➕ ' + mw + ' — в шпаргалках, раздел «⭐ Ядро» → «Мои слова»', {
+            action: 'Открыть', onAction: function () { try { switchTab('tab19'); } catch (er) {} }
+          });
+          return;
+        }
         var srsBtn = e.target.closest ? e.target.closest('[data-lab-srs]') : null;
         if (srsBtn) {
           var en = srsBtn.getAttribute('data-lab-srs');
           if (!en || !window.Memory) return;
-          Memory.record({ en: en, ru: srsBtn.getAttribute('data-lab-srs-ru') || '', type: 'word' }, 'bad');
+          Memory.record({ en: en, ru: srsBtn.getAttribute('data-lab-srs-ru') || '', type: 'word' }, 'new');
           srsBtn.textContent = '✅ В повторении';
           srsBtn.disabled = true;
+          if (window.Guard) Guard.toast('📌 ' + en + ' — в повторении, появится в «🔥 Сегодня»');
+          return;
         }
       });
     }

@@ -4,7 +4,7 @@
 // кэш — офлайн-фолбэк и обновление в фоне.
 // ═══════════════════════════════════════════════════════════
 
-const CACHE_VERSION = 'english-cards-v78';
+const CACHE_VERSION = 'english-cards-v79';
 const CACHE_NAME = `${CACHE_VERSION}-cache`;
 
 // Файлы для предзагрузки (важно: одного 404 не должно быть —
@@ -87,6 +87,8 @@ const PRECACHE_ASSETS = [
   './git-sync.js',
   './guard.js',
   './diag.js',
+  './dev-app.js',
+  './dev-style.css',
   './diag-style.css',
   './guard-style.css',
   './trans-app.js',

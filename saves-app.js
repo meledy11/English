@@ -119,105 +119,6 @@
       (kb > 3500 ? '<div class="sv-warn">⚠ Место в браузере почти закончилось. Выгрузи JSON (📥 Экспорт) и удали то, что уже не нужно — иначе новые сохранения могут не влезть.</div>' : '');
   }
 
-  /* ── ☁️ архив в git ────────────────────────────────────────────── */
-  function gitHtml() {
-    var st = (window.GitSync && GitSync.state) ? GitSync.state() : { token: false, auto: false, lastPush: '', lastPull: '' };
-    var push = st.lastPush ? new Date(st.lastPush).toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-    var pull = st.lastPull ? new Date(st.lastPull).toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
-    return '<div class="sv-git">' +
-      '<div class="sv-git-head">☁️ Архив в git — сохранения в репозитории' +
-        '<span class="sv-git-badge' + (st.token ? ' on' : '') + '">' + (st.token ? 'токен есть' : 'нужен токен') + '</span>' +
-        '<span class="sv-git-badge' + (st.auto && st.token ? ' on' : '') + '">' + (st.auto ? 'авто' : 'вручную') + '</span>' +
-      '</div>' +
-      (st.isPublicRisk ? '<div class="sv-git-warn">🔐 <b>Внимание.</b> Архив лежит в том же <b>публичном</b> репозитории, что и само приложение, — ' +
-        'значит письма, эссе и разборы сможет прочитать любой, кто знает ссылку. Сделай отдельный <b>закрытый</b> репозиторий ' +
-        '(например <code>meledy11/English-archive</code>, Private) и впиши его в поле выше — данные останутся только у тебя.</div>' : '') +
-      '<div class="sv-git-note"><b>Зачем вторая копия.</b> В браузере (localStorage) — <b>рабочая</b> копия: её читает приложение, ' +
-        'и она работает без интернета. JSON-файл — снимок руками. Git — <b>архив навсегда</b>: бесплатно, с историей, ' +
-        'открывается с любого устройства. Файл в репозитории: <code>' + esc((window.GitSync && GitSync.path) || 'data/my-saves.json') + '</code></div>' +
-      '<div class="sv-git-row">' +
-        '<input type="password" id="svGitToken" class="sv-git-token" placeholder="github_pat_… (тот же, что в «Мой прогресс»)" ' +
-          'autocomplete="off" spellcheck="false" value="' + (st.token ? '••••••••' : '') + '">' +
-        '<input type="text" id="svGitRepo" class="sv-git-repo" placeholder="meledy11/English" ' +
-          'autocomplete="off" spellcheck="false" value="' + esc(st.repo || '') + '" title="Репозиторий для архива: owner/name. Лучше отдельный ЗАКРЫТЫЙ">' +
-        '<button type="button" class="sv-btn" data-sv-git="token">🔑 Сохранить</button>' +
-        (st.token ? '<button type="button" class="sv-btn" data-sv-git="forget">🚪 Забыть токен</button>' : '') +
-      '</div>' +
-      '<div class="sv-git-actions">' +
-        '<button type="button" class="sv-btn primary" data-sv-git="push">⬆️ Отправить в git</button>' +
-        '<button type="button" class="sv-btn" data-sv-git="pull">⬇️ Забрать из git</button>' +
-        '<button type="button" class="sv-btn" data-sv-git="auto">' + (st.auto ? '🔕 Выключить авто' : '🔔 Включить авто') + '</button>' +
-        '<span class="sv-git-status' + (state.gitErr ? ' err' : '') + '" data-sv-git-status="1">' + esc(state.gitMsg || '') + '</span>' +
-      '</div>' +
-      (push || pull ? '<div class="sv-git-when">' +
-        (push ? '⬆️ отправка: ' + esc(push) : '') + (push && pull ? ' · ' : '') +
-        (pull ? '⬇️ получение: ' + esc(pull) : '') + '</div>' : '') +
-      '</div>';
-  }
-
-  function gitStatus(msg, err) {
-    state.gitMsg = msg || '';
-    state.gitErr = !!err;
-    var el = document.querySelector('[data-sv-git-status]');
-    if (el) {
-      el.textContent = state.gitMsg;
-      el.className = 'sv-git-status' + (err ? ' err' : '');
-    }
-  }
-
-  function gitAction(what) {
-    if (!window.GitSync) { gitStatus('модуль не подключён', true); return; }
-    if (what === 'token') {
-      var inp = document.getElementById('svGitToken');
-      var val = inp ? String(inp.value || '').trim() : '';
-      var masked = !val || val.indexOf('•') === 0;
-      var hasTok = GitSync.state().token;
-      if (masked && !hasTok) { gitStatus('вставь токен целиком (github_pat_…)', true); return; }
-      var rp = document.getElementById('svGitRepo');
-      var newRepo = rp ? String(rp.value || '').trim() : '';
-      if (!masked) GitSync.setToken(val);
-      if (newRepo && newRepo !== GitSync.state().repo) GitSync.setRepo(newRepo);
-      if (inp) inp.value = '••••••••';
-      var st2 = GitSync.state();
-      gitStatus('✅ сохранено: ' + (masked ? 'репозиторий ' + st2.repo : 'токен и репозиторий ' + st2.repo));
-      render();
-      return;
-    }
-    if (what === 'forget') {
-      GitSync.setToken('');
-      var i2 = document.getElementById('svGitToken'); if (i2) i2.value = '';
-      gitStatus('🚪 токен удалён из этого браузера');
-      render();
-      return;
-    }
-    if (what === 'auto') {
-      var now = GitSync.state().auto;
-      GitSync.setAuto(!now);
-      render();
-      gitStatus(!now ? '🔔 авто включено: после каждого сохранения архив обновится сам' : '🔕 авто выключено');
-      return;
-    }
-    if (what === 'push') {
-      gitStatus('⏳ отправляю…');
-      GitSync.push().then(function (r) {
-        if (r.ok) { GitSync.allowPublic(false); gitStatus('✅ в git: ' + r.count + ' наработок · ' + r.myCards + ' своих карточек'); render(); return; }
-        if (r.needsConfirm) { GitSync.allowPublic(true); gitStatus('🔐 ' + r.error, true); return; }
-        gitStatus('⚠ ' + r.error, true);
-      });
-      return;
-    }
-    if (what === 'pull') {
-      gitStatus('⏳ забираю…');
-      GitSync.pull().then(function (r) {
-        if (r.ok) {
-          state.limit = 50;
-          gitStatus(r.added ? '✅ добавлено из git: ' + r.added : '✅ всё уже на месте');
-          render();
-        } else { gitStatus('⚠ ' + r.error, true); }
-      });
-    }
-  }
-
   /* ── панель инструментов ───────────────────────────────────────── */
   function toolsHtml() {
     var kc = kindCounts();
@@ -240,6 +141,7 @@
 
     var checkedCount = Object.keys(state.checked).filter(function (k) { return state.checked[k]; }).length;
     h += '<div class="sv-bulk">' +
+      '<button type="button" class="sv-btn primary" data-sv="new">➕ Новая запись</button>' +
       '<button type="button" class="sv-btn" data-sv="export">📥 Экспорт в JSON</button>' +
       '<button type="button" class="sv-btn" data-sv="check-all">☑️ Выбрать все</button>' +
       '<button type="button" class="sv-btn danger" data-sv="delete-checked"' + (checkedCount ? '' : ' disabled') + '>🗑 Удалить выбранные' + (checkedCount ? ' (' + checkedCount + ')' : '') + '</button>' +
@@ -327,7 +229,7 @@
     root = root || document.getElementById('savesRoot');
     if (!root) return;
     var body = state.view === 'view' ? viewHtml() : (state.view === 'edit' ? editHtml() : listHtml());
-    root.innerHTML = headHtml() + toolsHtml() + gitHtml() + body;
+    root.innerHTML = headHtml() + toolsHtml() + body;
     if (state.view === 'edit') {
       var t = root.querySelector('#svEditTitle');
       var b = root.querySelector('#svEditBody');
@@ -391,6 +293,20 @@
     render();
     toast('Все сохранения удалены');
   }
+  /* ➕ своя запись: пустая карточка, которую можно заполнить руками */
+  function newRecord() {
+    var item = null;
+    try { item = AI.saveArtifact({ type: 'user', title: 'Моя запись', body: '', tab: 'tab35' }); } catch (e) { item = null; }
+    if (!item) { state.msg = 'не удалось создать запись'; render(); return; }
+    state.view = 'edit';
+    state.editId = item.id;
+    state.editTitle = item.title;
+    state.editBody = item.body || '';
+    render();
+    var t = document.getElementById('svEditTitle');
+    if (t) { t.focus(); t.select(); }
+  }
+
   function exportJson() {
     try { localStorage.setItem('enBackup:v1', JSON.stringify({ exportedAt: new Date().toISOString(), count: list().length })); } catch (e) {}
     var data = { app: 'english-cards', kind: 'ai-saves', savedAt: new Date().toISOString(), count: list().length, items: list() };
@@ -430,6 +346,7 @@
     if (b) {
       var act = b.getAttribute('data-sv');
       if (act === 'export') exportJson();
+      if (act === 'new') newRecord();
       else if (act === 'check-all') {
         var all = filtered();
         var anyOff = all.some(function (a) { return !state.checked[a.id]; });
@@ -457,8 +374,6 @@
     if (srs) { toSrs(srs.getAttribute('data-sv-srs')); return; }
     var ty = t.closest('[data-sv-type]');
     if (ty) { state.type = ty.getAttribute('data-sv-type'); state.limit = 50; render(); return; }
-    var gt = t.closest('[data-sv-git]');
-    if (gt) { gitAction(gt.getAttribute('data-sv-git')); return; }
     var kd = t.closest('[data-sv-kind]');
     if (kd) { state.kind = kd.getAttribute('data-sv-kind'); state.limit = 50; render(); return; }
     var so = t.closest('[data-sv-sort]');
