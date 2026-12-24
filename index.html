@@ -504,6 +504,17 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 .story-body{flex:1;}
 .story-eng{font-size:1.02rem;color:#3d2b1a;line-height:1.55;}
 .story-ru{color:#5f451f;font-size:.9rem;}
+/* Мобильный вид рассказа: текст шире, кнопки ⭐/🔈 уходят под предложение */
+@media (max-width: 560px) {
+  #stories300Container .story-sentence { display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start; }
+  #stories300Container .story-num { width:20px; min-width:20px; height:20px; font-size:.72rem; }
+  #stories300Container .story-body { flex:1 1 calc(100% - 26px); min-width:0; }
+  #stories300Container .story-eng { font-size:.98rem; line-height:1.45; }
+  #stories300Container .story-body .ipa { font-size:.76rem; }
+  #stories300Container .story-sentence .fav-btn,
+  #stories300Container .story-sentence .speak-btn-small { width:32px; min-width:32px; height:32px; font-size:.8rem; margin-left:auto; }
+  #stories300Container .story-sentence .speak-btn-small { margin-left:0; }
+}
 .posters-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-top:10px;}
 .poster-card{border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.12);background:#fff6e8;}
 .poster-head{padding:12px 14px;color:#fff;}
@@ -530,6 +541,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <link rel="stylesheet" href="course-style.css">
 <link rel="stylesheet" href="speech-style.css">
 <link rel="stylesheet" href="prod-style.css">
+<link rel="stylesheet" href="stories-quiz.css">
 </head>
 <body>
 <div class="app-container">
@@ -1272,6 +1284,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="lessonData.js"></script>
 <script src="quizgen.js"></script>
 <script src="stories-data.js"></script>
+<script src="stories-quiz.js"></script>
 <script src="posters-data.js"></script>
 <script src="tables-data.js"></script>
 <script src="tables2-data.js"></script>
@@ -3820,6 +3833,7 @@ function renderStories300() {
       const sIpa = ipaText(plain);
       html += '<div class="story-sentence"><div class="story-num">' + (si + 1) + '</div><div class="story-body"><div class="story-eng">' + storyHighlight(sn.en) + '</div>' + (sIpa ? '<div class="ipa">[' + escHtml(sIpa) + ']</div>' : '') + '<div class="story-ru">' + escHtml(sn.ru) + '</div></div><button type="button" class="speak-btn-small" onclick="speakText(\'' + plain.replace(/'/g, "\\'") + '\')">🔈</button></div>';
     });
+    html += '<div class="sq-wrap"><button type="button" class="sq-open" data-sq-open="' + st.id + '">🎧 Вопросы по рассказу</button><div class="sq-box" id="sq-box-' + st.id + '" hidden></div></div>';
     html += '</div>';
   });
   box.innerHTML = html;

@@ -4,7 +4,7 @@
 // кэш — офлайн-фолбэк и обновление в фоне.
 // ═══════════════════════════════════════════════════════════
 
-const CACHE_VERSION = 'english-cards-v43';
+const CACHE_VERSION = 'english-cards-v44';
 const CACHE_NAME = `${CACHE_VERSION}-cache`;
 
 // Файлы для предзагрузки (важно: одного 404 не должно быть —
@@ -36,6 +36,8 @@ const PRECACHE_ASSETS = [
   './lessonData.js',
   './quizgen.js',
   './stories-data.js',
+  './stories-quiz.js',
+  './stories-quiz.css',
   './posters-data.js',
   './tables-data.js',
   './tables2-data.js',
