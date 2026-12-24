@@ -1,10 +1,10 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T19:27:02.124Z",
+  "savedAt": "2026-12-24T19:27:16.763Z",
   "summary": {
     "artifacts": 27,
-    "myCards": 6,
+    "myCards": 7,
     "words": 1
   },
   "artifacts": [
@@ -242,6 +242,58 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "wake up",
+        "emoji": "⏰",
+        "ru": "просыпаться; будить",
+        "forms": [
+          {
+            "word": "wake",
+            "affix": "корень",
+            "ru": "просыпаться; будить",
+            "emoji": "👀"
+          },
+          {
+            "word": "woke",
+            "affix": "корень (Past Simple)",
+            "ru": "проснулся; разбудил",
+            "emoji": "🌅"
+          },
+          {
+            "word": "woken",
+            "affix": "корень (Past Participle)",
+            "ru": "проснувшийся; разбуженный",
+            "emoji": "🛏️"
+          },
+          {
+            "word": "waking",
+            "affix": "-ing",
+            "ru": "просыпающийся; бодрствующий",
+            "emoji": "😴"
+          },
+          {
+            "word": "awake",
+            "affix": "a-",
+            "ru": "бодрствующий; не спящий",
+            "emoji": "👁️"
+          },
+          {
+            "word": "awaken",
+            "affix": "a- + -en",
+            "ru": "будить; пробуждать (книжн.)",
+            "emoji": "🔔"
+          },
+          {
+            "word": "wake-up",
+            "affix": "сложение",
+            "ru": "пробуждение; звонок-будильник",
+            "emoji": "📞"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my1ydtrl0aa"
+      },
       {
         "base": "food",
         "emoji": "🍲",
