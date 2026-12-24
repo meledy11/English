@@ -28,8 +28,12 @@
     checked: false,
     transcript: '',
     result: null,
-    session: { ok: 0, bad: 0, miss: [] },
-    micError: ''
+    session: { ok: 0, bad: 0, nohear: 0, miss: [] },
+    micError: '',
+    noHear: false,      // микрофон ничего не разобрал — это не ошибка
+    typing: false,      // клавиатурная подстраховка, если распознавание молчит
+    startedAt: 0,       // время старта записи (для темпа чтения)
+    readInfo: null      // { words, seconds, wpm, heard, heardPct, zone }
   };
 
   // микрофон
@@ -123,6 +127,9 @@
     } catch (e) {}
     return out;
   }
+  function countWords(text) {
+    return String(text || '').replace(/[^A-Za-z' ]/g, ' ').split(/\s+/).filter(Boolean).length;
+  }
   function shuffle(a) {
     var r = a.slice();
     for (var i = r.length - 1; i > 0; i--) {
@@ -146,6 +153,33 @@
     var ok = 0;
     t.forEach(function (w, i) { if (u[i] === w) ok++; });
     return { statuses: t.map(function (w, i) { return { word: w, st: u[i] === w ? 'ok' : 'wrong' }; }), okWords: ok, acc: t.length ? ok / t.length : 0, extras: [], correct: ok === t.length };
+  }
+
+  /* ── чтение вслух: темп и паузы ────────────────────────────────── */
+  // Мелодию микрофон не измеряет, поэтому честно оцениваем то, что
+  // измеримо: сколько слов в минуту и сколько слов разобрало распознавание.
+  function scoreReading(o) {
+    o = o || {};
+    var words = parseInt(o.words, 10) || 0;
+    var seconds = Math.max(1, Math.round(o.seconds || 0));
+    var heard = parseInt(o.heard, 10) || 0;
+    var wpm = words ? Math.round(words / (seconds / 60)) : 0;
+    var zone = wpm === 0 ? 'none'
+      : wpm < 80 ? 'slow'
+      : wpm <= 170 ? 'good'
+      : 'fast';
+    var heardPct = words ? Math.round(Math.min(heard, words) / words * 100) : 0;
+    var good = zone === 'good' && (!o.sr || heardPct >= 60);
+    return {
+      words: words, seconds: seconds, heard: Math.min(heard, words), heardPct: heardPct,
+      wpm: wpm, zone: zone, good: good, slowSec: Math.round(words / 130 * 60)
+    };
+  }
+  function zoneText(z) {
+    if (z === 'slow') return '🐢 медленновато';
+    if (z === 'good') return '✅ хороший темп';
+    if (z === 'fast') return '⚡ быстро';
+    return '—';
   }
 
   /* ── микрофон и распознавание ──────────────────────────────────── */
@@ -230,7 +264,8 @@
     words:     { label:'Слова', emoji:'🔤', hint:'одно слово: чистые звуки' },
     phrases:   { label:'Фразы', emoji:'💬', hint:'бытовые фразы целиком' },
     sentences: { label:'Предложения', emoji:'📖', hint:'примеры конструкций' },
-    pairs:     { label:'Минимальные пары', emoji:'👂', hint:'ship / sheep — услышь и скажи' }
+    pairs:     { label:'Минимальные пары', emoji:'👂', hint:'ship / sheep — услышь и скажи' },
+    text:      { label:'Абзац', emoji:'📜', hint:'связная речь: темп, паузы, интонация' }
   };
 
   function setupHtml() {
@@ -240,7 +275,8 @@
         '<div class="sp-hero-emoji" aria-hidden="true">🗣</div>' +
         '<div class="sp-hero-txt"><h2>Произношение: скажи и проверь</h2>' +
         '<p>Микрофон записывает твой голос, распознавание показывает, что услышалось, и сравнивает с эталоном по словам. ' +
-        'Хочешь чистые звуки — начни с минимальных пар: <b>ship / sheep</b>, <b>thin / tin</b>.</p></div>' +
+        'Хочешь чистые звуки — начни с минимальных пар: <b>ship / sheep</b>, <b>thin / tin</b>. ' +
+        'Хочешь связную речь — режим <b>📜 Абзац</b>: темп, паузы и интонация.</p></div>' +
       '</div>';
     html += '<div class="sp-statline">' + (s.rounds
       ? 'Попыток: <b>' + s.rounds + '</b> · удачных: <b>' + s.ok + '</b> (' + acc + '%) · лучший результат: <b>' + s.best + '%</b>'
@@ -263,11 +299,20 @@
     if (state.mode === 'pairs' && !SR) {
       html += '<div class="sp-start-note">Распознавания речи нет — пары пойдут в режиме «услышь и выбери» (выбор из двух слов).</div>';
     }
-    var n = state.mode === 'pairs' ? ((typeof MINIMAL_PAIRS !== 'undefined') ? MINIMAL_PAIRS.length : 0) : buildPool(state.mode).length;
+    var n = state.mode === 'pairs' ? ((typeof MINIMAL_PAIRS !== 'undefined') ? MINIMAL_PAIRS.length : 0)
+      : state.mode === 'text' ? ((typeof READING_PARAGRAPHS !== 'undefined') ? READING_PARAGRAPHS.length : 0)
+      : buildPool(state.mode).length;
+    var willDo = state.mode === 'pairs' ? 10 : Math.min(state.size, n || state.size);
     html += '<button type="button" class="sp-start" data-sp-go="1"' + (n ? '' : ' disabled') + '>▶ Начать</button>';
     html += '<div class="sp-start-note">' + (n
-      ? 'Доступно <b>' + n + '</b> ' + plural(n, 'запись', 'записи', 'записей') + ' · будет ' + (state.mode === 'pairs' ? 10 : state.size)
+      ? 'Доступно <b>' + n + '</b> ' + (state.mode === 'text' ? plural(n, 'абзац', 'абзаца', 'абзацев') : plural(n, 'запись', 'записи', 'записей')) +
+        ' · будет ' + willDo
       : 'Для этого режима нет данных') + '</div>';
+
+    if (state.mode === 'text') {
+      html += '<div class="sp-start-note">📜 Читаешь абзац вслух: приложение замеряет время и темп (слов в минуту), ' +
+        'показывает, что разобрало распознавание, и даёт чек-лист интонации. Оценки мелодии нет — её слышишь ты сам.</div>';
+    }
 
     // справочник трудных звуков
     if (typeof HARD_SOUNDS !== 'undefined' && HARD_SOUNDS.length) {
@@ -292,6 +337,32 @@
       html += '</div>';
     }
 
+    // 📈 справочник интонации: 10 схем со стрелками и примерами
+    if (typeof INTONATION_SCHEMES !== 'undefined' && INTONATION_SCHEMES.length) {
+      html += '<div class="sp-sounds-wrap">' +
+        '<button type="button" class="sp-sounds-toggle" data-sp-into="1">📈 Интонация — ' + INTONATION_SCHEMES.length + ' схем ' +
+        (state.intoOpen ? '▲' : '▼') + '</button>';
+      if (state.intoOpen) {
+        html += '<div class="sp-sounds">';
+        INTONATION_SCHEMES.forEach(function (x) {
+          html += '<div class="sp-sound sp-into">' +
+            '<div class="sp-sound-top"><b class="sp-sound-sign">' + esc(x.glyph) + '</b>' +
+            '<span class="sp-sound-words">' + esc(x.title) + '</span>' +
+            '<button type="button" class="sp-mini" data-sp-say="' + esc(x.examples[0].en) + '">🔊</button></div>' +
+            '<div class="sp-into-pattern">' + esc(x.pattern) + '</div>' +
+            '<div class="sp-sound-how">' + esc(x.when) + '</div>' +
+            x.examples.map(function (e) {
+              return '<div class="sp-into-ex"><button type="button" class="sp-mini" data-sp-say="' + esc(e.en) + '">🔊</button>' +
+                '<b>' + esc(e.en) + '</b><span>' + esc(e.ru) + '</span><i>' + esc(e.note) + '</i></div>';
+            }).join('') +
+            '<div class="sp-sound-fix"><span>→</span> ' + esc(x.tip) + '</div>' +
+          '</div>';
+        });
+        html += '</div>';
+      }
+      html += '</div>';
+    }
+
     html += '<div class="sp-support">' +
       '<div class="sp-support-row"><b>Запись голоса:</b> ' + (rcSupported() ? '✅ поддерживается' : '❌ браузер не умеет MediaRecorder') + '</div>' +
       '<div class="sp-support-row"><b>Распознавание речи:</b> ' + (SR ? '✅ поддерживается (Chrome / Edge / Safari)' : '❌ недоступно — останется запись и самооценка') + '</div>' +
@@ -303,16 +374,95 @@
   /* ── разметка: задание ─────────────────────────────────────────── */
   function micBlockHtml() {
     if (state.checked) return '';
-    return '<div class="sp-mic">' +
+    var html = '<div class="sp-mic">' +
       '<button type="button" class="sp-mic-btn' + (recActive ? ' is-rec' : '') + '" data-sp-talk="1">' +
-        '<span class="sp-mic-ico">🎤</span><span>' + (recActive ? 'Слушаю… нажми, чтобы закончить' : 'Говорить') + '</span>' +
+        '<span class="sp-mic-ico">🎤</span><span>' + (recActive ? 'Слушаю… нажми, чтобы закончить'
+          : (state.mode === 'text' ? 'Читать вслух' : 'Говорить')) + '</span>' +
       '</button>' +
       (recActive ? '<div class="sp-live">' + (state.transcript ? esc(state.transcript) : '…') + '</div>' : '') +
-    '</div>';
+      '<button type="button" class="sp-type-toggle" data-sp-type="1">⌨️ ' +
+        (state.typing ? 'Скрыть ввод' : 'Напечатать, если микрофон не слышит') + '</button>';
+    if (state.typing) {
+      html += '<div class="sp-typebox">' +
+        '<input type="text" id="spTypeInput" class="sp-type-input" autocomplete="off" autocapitalize="off" ' +
+          'placeholder="набери то, что сказал" value="">' +
+        '<button type="button" class="sp-mini ok" data-sp-type-check="1">Проверить</button>' +
+      '</div>';
+    }
+    return html + '</div>';
+  }
+
+  /* ── режим «📖 Абзац»: чтение вслух ────────────────────────────── */
+  function paragraphHtml() {
+    var p = state.queue[state.idx];
+    if (!p) return '';
+    var total = state.queue.length;
+    var info = state.readInfo;
+    var html = '<div class="sp-bar"><div class="sp-bar-fill" style="width:' + Math.round(state.idx / total * 100) + '%"></div></div>';
+    html += '<div class="sp-topline">' +
+      '<button type="button" class="sp-back" data-sp-quit="1">← Выйти</button>' +
+      '<span class="sp-progress">' + (state.idx + 1) + ' / ' + total + '</span>' +
+      '<span class="sp-tag">📜 Абзац</span></div>';
+
+    html += '<div class="sp-card">' +
+      '<div class="sp-para-head"><b>' + p.emoji + ' ' + esc(p.title) + '</b>' +
+        '<span class="sp-para-meta">' + countWords(p.text) + ' слов · цель ~' +
+        Math.round(countWords(p.text) / 130 * 60) + ' с</span></div>' +
+      '<div class="sp-para">' + esc(p.text) + '</div>' +
+      '<div class="sp-para-btns">' +
+        '<button type="button" class="sp-play" data-sp-say="' + esc(p.text) + '" title="Прочитать эталон">🔊</button>' +
+        '<button type="button" class="sp-play sp-play-slow" data-sp-say-slow="' + esc(p.text) + '" title="Медленно">🐢</button>' +
+        '<button type="button" class="sp-play" data-sp-para-ru="1" title="Перевод">🇷🇺</button>' +
+      '</div>' +
+      (state.showRu ? '<div class="sp-para-ru ru">' + esc(p.ru) + '</div>' : '');
+
+    if (!state.checked) {
+      html += '<div class="sp-focus"><b>На что смотреть:</b><ul>' +
+        p.focus.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+      html += micBlockHtml();
+      html += '<div class="sp-help">Прочитай абзац целиком: 120–150 слов в минуту — нормальный учебный темп. ' +
+        'Запись проверит время и то, что разобрало распознавание; мелодию проверяешь ты сам по чек-листу.</div>';
+    } else {
+      var noHear = !!(state.result && state.result.noHear);
+      var good = !!(info && info.good);
+      html += '<div class="sp-result ' + (noHear ? 'neutral' : good ? 'ok' : 'bad') + '">' +
+        '<div class="sp-verdict">' + (noHear
+          ? '🤷 Не расслышал — это не ошибка'
+          : good ? '✅ Темп и полнота в норме' : '⚠ Есть над чем поработать') + '</div>' +
+        (info ? '<div class="sp-readgrid">' +
+          '<div class="sp-readcell"><b>' + info.seconds + ' с</b><span>записано</span></div>' +
+          '<div class="sp-readcell"><b>' + (info.zone === 'none' ? '—' : info.wpm) + '</b><span>' +
+            (info.zone === 'none' ? 'темп без речи не считается' : 'слов/мин · ' + zoneText(info.zone)) + '</span></div>' +
+          '<div class="sp-readcell"><b>' + info.heardPct + '%</b><span>разобрало распознавание</span></div>' +
+        '</div>' : '') +
+        (state.transcript ? '<div class="sp-said"><b>Услышалось:</b> ' + esc(state.transcript) + '</div>' : '') +
+        (info && info.zone === 'fast' ? '<div class="sp-tip">⚡ ' + info.wpm + ' слов/мин — быстро: делай паузы на точках, не глотай окончания.</div>' : '') +
+        (info && info.zone === 'slow' ? '<div class="sp-tip">🐢 ' + info.wpm + ' слов/мин — медленно: попробуй ближе к ' + info.slowSec + ' с на этот абзац.</div>' : '') +
+        (noHear ? '<div class="sp-tip">Распознавание молчит не из-за тебя: говори ближе к микрофону и без фонового шума, ' +
+          'либо нажми ⌨️ и напечатай фразу — проверка будет по тексту.</div>' : '') +
+        '</div>';
+      // чек-лист самопроверки по интонации — честная замена «оценки мелодии»
+      html += '<div class="sp-focus sp-check"><b>Прослушай себя и отметь:</b><ul>' +
+        p.focus.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') +
+        '<li>вопросы (если есть) — голос вверх, утверждения — вниз</li></ul></div>';
+      if (audioUrl) html += '<div class="sp-mine"><b>Мой голос:</b> <audio controls src="' + esc(audioUrl) + '"></audio></div>';
+      html += '<div class="sp-actions">' +
+        '<button type="button" class="sp-primary" data-sp-next="1">' + (state.idx + 1 >= total ? 'К результату →' : 'Дальше →') + '</button>' +
+        '<button type="button" class="sp-ghost" data-sp-again="1">Ещё раз</button></div>';
+    }
+    html += '</div>';
+    html += '<div class="sp-sessionline">' + sessionLine() + '</div>';
+    return html;
+  }
+
+  function sessionLine() {
+    var s = state.session;
+    return '✅ ' + s.ok + ' · ❌ ' + s.bad + (s.nohear ? ' · 🤷 не расслышано: ' + s.nohear : '');
   }
 
   function playHtml() {
     if (state.mode === 'pairs') return pairsHtml();
+    if (state.mode === 'text') return paragraphHtml();
     var it = state.queue[state.idx];
     if (!it) return '';
     var total = state.queue.length;
@@ -344,15 +494,22 @@
     } else {
       var r = state.result || { statuses: [], acc: 0, correct: false };
       var pctAcc = Math.round((r.acc || 0) * 100);
-      var verdict = state.selfMarked
-        ? (r.correct ? '✅ Отмечено: похоже' : '❌ Отмечено: не похоже')
-        : (r.correct ? '✅ Чисто!' : pctAcc >= 70 ? '👍 Почти: ' + pctAcc + '%' : '❌ ' + pctAcc + '% совпадения');
-      html += '<div class="sp-result ' + (r.correct || pctAcc >= 70 ? 'ok' : 'bad') + '">' +
+      var noHear = !!(r.noHear || state.noHear);
+      var verdict = noHear
+        ? '🤷 Не расслышал — это не ошибка'
+        : state.selfMarked
+          ? (r.correct ? '✅ Отмечено: похоже' : '❌ Отмечено: не похоже')
+          : (r.correct ? '✅ Чисто!' : pctAcc >= 70 ? '👍 Почти: ' + pctAcc + '%' : '❌ ' + pctAcc + '% совпадения');
+      html += '<div class="sp-result ' + (noHear ? 'neutral' : (r.correct || pctAcc >= 70 ? 'ok' : 'bad')) + '">' +
         '<div class="sp-verdict">' + verdict + '</div>' +
         '<div class="sp-said"><b>Услышалось:</b> ' + (state.transcript ? esc(state.transcript) : '<i>ничего не распознано</i>') + '</div>' +
-        (r.statuses && r.statuses.length ? '<div class="sp-diff">' + r.statuses.map(function (x) {
+        // разбор цветом строим только когда было что сравнивать:
+        // иначе эталон выглядит зачёркнутым «неверным»
+        (r.statuses && r.statuses.length && String(state.transcript || '').trim() ? '<div class="sp-diff">' + r.statuses.map(function (x) {
           return '<span class="sp-w-' + x.st + '">' + esc(x.word) + '</span>';
         }).join(' ') + '</div>' : '') +
+        (noHear ? '<div class="sp-tip">Скажи ещё раз ближе к микрофону и без фонового шума. Микрофон может не слышать сам по себе — ' +
+          'тогда нажми ⌨️ и напечатай фразу: проверка будет по тексту.</div>' : '') +
       '</div>';
       if (audioUrl) {
         html += '<div class="sp-mine"><b>Мой голос:</b> <audio controls src="' + esc(audioUrl) + '"></audio></div>';
@@ -363,7 +520,7 @@
       '</div>';
     }
     html += '</div>';
-    html += '<div class="sp-sessionline">✅ ' + state.session.ok + ' · ❌ ' + state.session.bad + '</div>';
+    html += '<div class="sp-sessionline">' + sessionLine() + '</div>';
     return html;
   }
 
@@ -406,7 +563,7 @@
         '<button type="button" class="sp-ghost" data-sp-again="1">Ещё раз</button></div>';
     }
     html += '</div>';
-    html += '<div class="sp-sessionline">✅ ' + state.session.ok + ' · ❌ ' + state.session.bad + '</div>';
+    html += '<div class="sp-sessionline">' + sessionLine() + '</div>';
     return html;
   }
 
@@ -445,7 +602,7 @@
 
   /* ── сессии ────────────────────────────────────────────────────── */
   function begin() {
-    state.session = { ok: 0, bad: 0, miss: [] };
+    state.session = { ok: 0, bad: 0, nohear: 0, miss: [] };
     state.checked = false; state.transcript = ''; state.result = null; state.micError = '';
     if (state.mode === 'pairs') {
       state.queue = [];
@@ -453,6 +610,10 @@
         var p = pair();
         if (p) state.queue.push(p);
       }
+    } else if (state.mode === 'text') {
+      var pars = (typeof READING_PARAGRAPHS !== 'undefined' && READING_PARAGRAPHS) ? READING_PARAGRAPHS : [];
+      if (!pars.length) return;
+      state.queue = shuffle(pars).slice(0, Math.min(pars.length, state.size));
     } else {
       var pool = buildPool(state.mode);
       if (!pool.length) return;
@@ -468,9 +629,15 @@
     state.transcript = '';
     state.result = null;
     state.selfMarked = false;
+    state.noHear = false;
+    state.readInfo = null;
+    state.startedAt = 0;
     audioUrl = null;
     state.micError = '';
-    if (state.mode === 'pairs') {
+    if (state.mode === 'text') {
+      var para = state.queue[state.idx];
+      if (para) setTimeout(function () { speak(para.text); }, 250);
+    } else if (state.mode === 'pairs') {
       var p = state.queue[state.idx];
       if (!p) return;
       // без распознавания «скажи и проверь» проверить нельзя — не даём тупик
@@ -496,6 +663,29 @@
     if (state.checked) return;
     state.transcript = finalText || state.transcript;
     state.checked = true;
+    var heard = String(state.transcript || '').trim();
+
+    // ничего не разобрали — это не «неверно», это «не расслышал»:
+    // эталон не зачёркиваем, в ошибки и в память не пишем
+    if (!heard) {
+      state.noHear = true;
+      state.session.nohear++;
+      state.result = { statuses: [], acc: 0, correct: false, ok: false, noHear: true };
+      if (state.mode === 'text') {
+        var par = state.queue[state.idx];
+        var secs = state.startedAt ? Math.max(1, Math.round((Date.now() - state.startedAt) / 1000)) : 0;
+        var info0 = scoreReading({
+          words: countWords(par && par.text), seconds: secs, heard: 0,
+          sr: !!SR
+        });
+        info0.wpm = 0; info0.zone = 'none';   // речи не было — темп считать не из чего
+        state.readInfo = info0;
+      }
+      stopAll();
+      render();
+      return;
+    }
+
     if (state.mode === 'pairs') {
       var r = state.round;
       var ok = false;
@@ -514,6 +704,17 @@
       if (ok) { state.session.ok++; } else { state.session.bad++; state.session.miss.push({ en: r.pair.a + ' / ' + r.pair.b, ru: r.pair.hint }); }
       saveRound('pairs', ok, ok ? 100 : 0);
       remember({ en: r.pair.a + ' / ' + r.pair.b, ru: r.pair.hint }, ok);
+    } else if (state.mode === 'text') {
+      var para = state.queue[state.idx];
+      var secs2 = state.startedAt ? Math.max(1, Math.round((Date.now() - state.startedAt) / 1000)) : 0;
+      var heardWords = String(state.transcript || '').split(/\s+/).filter(function (w) { return /[a-z]/i.test(w); }).length;
+      var info = scoreReading({
+        words: countWords(para && para.text), seconds: secs2, heard: heardWords, sr: !!SR
+      });
+      state.readInfo = info;
+      state.result = { statuses: [], acc: info.heardPct / 100, correct: info.good, ok: info.good };
+      if (info.good) state.session.ok++; else state.session.bad++;
+      saveRound('text', info.good, info.heardPct);
     } else {
       var it = state.queue[state.idx];
       var res = compare(it.en, state.transcript);
@@ -546,7 +747,14 @@
         if (!recActive) { clearInterval(tick); return; }
         if (finalText && finalText !== state.transcript) { state.transcript = finalText; if (state.view === 'play') render(); }
       }, 400);
-      autoStopTimer = setTimeout(function () { stopTalk(); }, 6000);
+      state.startedAt = Date.now();
+      // окно записи: слова и фразы — 6 секунд, абзац — по числу слов
+      var ms = 6000;
+      if (state.mode === 'text') {
+        var par = state.queue[state.idx];
+        ms = Math.max(8000, Math.round(countWords(par && par.text) / 90 * 60 * 1000) + 5000);
+      }
+      autoStopTimer = setTimeout(function () { stopTalk(); }, ms);
     });
   }
   function stopTalk() {
@@ -582,6 +790,7 @@
       if ((el = t.closest('[data-sp-mode]'))) { state.mode = el.getAttribute('data-sp-mode'); render(); return; }
       if ((el = t.closest('[data-sp-size]'))) { state.size = parseInt(el.getAttribute('data-sp-size'), 10) || 10; render(); return; }
       if (t.closest('[data-sp-sounds]')) { state.soundsOpen = !state.soundsOpen; render(); return; }
+      if (t.closest('[data-sp-into]')) { state.intoOpen = !state.intoOpen; render(); return; }
       if (t.closest('[data-sp-go]')) { begin(); return; }
       if (t.closest('[data-sp-setup]')) { state.view = 'setup'; render(); return; }
       if (t.closest('[data-sp-quit]')) { stopAll(); state.view = 'setup'; render(); return; }
@@ -591,6 +800,18 @@
         if (recActive) stopTalk(); else startTalk();
         return;
       }
+      if (t.closest('[data-sp-type]')) { state.typing = !state.typing; render(); return; }
+      if (t.closest('[data-sp-type-check]')) {
+        var inp = document.getElementById('spTypeInput');
+        var typed = inp ? String(inp.value || '').trim() : '';
+        if (!typed) { if (inp) inp.focus(); return; }
+        state.transcript = typed;
+        state.noHear = false;
+        state.checked = false;
+        finishRound();
+        return;
+      }
+      if (t.closest('[data-sp-para-ru]')) { state.showRu = !state.showRu; render(); return; }
       if ((el = t.closest('[data-sp-self]'))) {
         var ok = el.getAttribute('data-sp-self') === '1';
         var it2 = state.queue[state.idx];
@@ -633,6 +854,10 @@
       render();
     },
     supported: function () { return { record: rcSupported(), recognition: !!SR }; },
+    // проверяемая отдельно логика темпа (используется тестами и UI)
+    scoreReading: scoreReading,
+    paragraphs: function () { return (typeof READING_PARAGRAPHS !== 'undefined') ? READING_PARAGRAPHS : []; },
+    schemes: function () { return (typeof INTONATION_SCHEMES !== 'undefined') ? INTONATION_SCHEMES : []; },
     stats: stats,
     state: function () { return state; }
   };

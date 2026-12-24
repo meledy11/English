@@ -242,3 +242,67 @@
 .sp-sound-fix { color: #3f6b28; margin-top: 2px; }
 .sp-sound-err span, .sp-sound-fix span { font-weight: 900; }
 @media (max-width: 560px) { .sp-sounds { grid-template-columns: 1fr; } }
+
+/* ═══ клавиатурная подстраховка, «не расслышал», 📖 абзац, 📈 интонация ═══ */
+.sp-type-toggle {
+  display: block; margin: 10px auto 0; background: none; border: 0;
+  color: #8a6a3d; font-size: 13px; text-decoration: underline dotted;
+  cursor: pointer; padding: 4px 6px;
+}
+.sp-typebox { display: flex; gap: 8px; margin: 8px auto 0; max-width: 460px; }
+.sp-type-input {
+  flex: 1 1 auto; min-width: 0; padding: 9px 12px; font-size: 15px;
+  border: 1px solid var(--line, #e2d3bd); border-radius: 10px; background: #fffdf8;
+  font-family: inherit;
+}
+.sp-type-input:focus { outline: 2px solid #d9b184; outline-offset: 1px; }
+.sp-tip {
+  margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+  background: rgba(255, 244, 224, .9); font-size: 13px; line-height: 1.45; color: #6b5432;
+}
+.sp-result.neutral { background: rgba(240, 243, 246, .9); border-color: #d6dbe2; }
+.sp-result.neutral .sp-verdict { color: #4a5563; }
+
+/* 📖 абзац */
+.sp-para-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.sp-para-head b { font-size: 16px; }
+.sp-para-meta { font-size: 12px; color: #8a8a90; white-space: nowrap; }
+.sp-para {
+  font-size: 17px; line-height: 1.65; padding: 12px 14px; border-radius: 12px;
+  background: #fffdf8; border: 1px solid #f0e6d6; margin-bottom: 10px;
+}
+.sp-para-btns { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; }
+.sp-para-ru {
+  padding: 10px 12px; margin-bottom: 10px; font-size: 14px; line-height: 1.5;
+  background: #fbf7ef; border-left: 3px solid #e0c9a6; border-radius: 8px; color: #5f5f66;
+}
+.sp-focus {
+  margin: 10px 0; padding: 10px 14px; border-radius: 12px;
+  background: #f8f6f1; border: 1px solid #ece6db; font-size: 13.5px; line-height: 1.5;
+  text-align: left;
+}
+.sp-focus b { display: block; margin-bottom: 4px; }
+.sp-focus ul { margin: 0; padding-left: 18px; }
+.sp-focus li { margin: 2px 0; color: #55555c; }
+.sp-check { background: #fffaf0; }
+.sp-readgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+.sp-readcell {
+  text-align: center; padding: 8px 6px; border-radius: 10px;
+  background: rgba(255, 255, 255, .75); border: 1px solid #eee6da;
+}
+.sp-readcell b { display: block; font-size: 17px; }
+.sp-readcell span { font-size: 11.5px; color: #7c7c84; line-height: 1.3; display: block; margin-top: 2px; }
+
+/* 📈 интонация */
+.sp-into-pattern {
+  font-size: 15px; font-weight: 600; color: #7a5a30; margin: 2px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.sp-into-ex { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; font-size: 13.5px; margin: 4px 0; }
+.sp-into-ex b { color: #1d1d20; }
+.sp-into-ex span { color: #5f5f66; }
+.sp-into-ex i { color: #8d8d95; font-size: 12px; }
+@media (max-width: 560px) {
+  .sp-readgrid { grid-template-columns: 1fr 1fr; }
+  .sp-para { font-size: 16px; }
+}
