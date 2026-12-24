@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T19:40:40.212Z",
+  "savedAt": "2026-12-24T19:42:19.953Z",
   "summary": {
-    "artifacts": 29,
-    "myCards": 9,
+    "artifacts": 30,
+    "myCards": 10,
     "words": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my1yx6o6jdse",
+      "type": "ai",
+      "title": "Моя карточка · hubs: met",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** get\n**emoji:** 🤝\n\n**items:**\n- **w:** get a job · **Перевод:** устроиться на работу · **ex:** She got a job at a bank.\n- **w:** get married · **Перевод:** жениться, выйти замуж · **ex:** They got married last June.\n- **w:** get ready · **Перевод:** приготовиться, собраться · **ex:** Get ready, we're leaving in ten minutes.\n- **w:** get lost · **Перевод:** заблудиться · **ex:** We got lost in the old town.\n- **w:** get used to · **Перевод:** привыкнуть к · **ex:** I can't get used to the noise.\n- **w:** get in touch · **Перевод:** связаться · **ex:** Get in touch when you arrive.\n**tone:** c-lav",
+      "at": 1798141330951
+    },
     {
       "id": "ai:my1yn3fyqjr3",
       "type": "ai",
@@ -675,7 +684,47 @@
     ],
     "topics": [],
     "aux": [],
-    "hubs": [],
+    "hubs": [
+      {
+        "title_en": "get",
+        "emoji": "🤝",
+        "items": [
+          {
+            "w": "get a job",
+            "ru": "устроиться на работу",
+            "ex": "She got a job at a bank."
+          },
+          {
+            "w": "get married",
+            "ru": "жениться, выйти замуж",
+            "ex": "They got married last June."
+          },
+          {
+            "w": "get ready",
+            "ru": "приготовиться, собраться",
+            "ex": "Get ready, we're leaving in ten minutes."
+          },
+          {
+            "w": "get lost",
+            "ru": "заблудиться",
+            "ex": "We got lost in the old town."
+          },
+          {
+            "w": "get used to",
+            "ru": "привыкнуть к",
+            "ex": "I can't get used to the noise."
+          },
+          {
+            "w": "get in touch",
+            "ru": "связаться",
+            "ex": "Get in touch when you arrive."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my1yx6o5qkt"
+      }
+    ],
     "phrasal": [],
     "life": []
   },
