@@ -164,3 +164,5 @@
   border: 1px solid #f0ccc2; border-radius: 10px; padding: 9px 11px; margin-top: 9px;
 }
 .sv-git-warn code { background: #fff; border: 1px solid #f0ccc2; border-radius: 5px; padding: 0 4px; }
+.sv-btn.git { background: #eef7f1; border-color: #c6e3d3; color: #2f6b4f; }
+.sv-btn.git:hover { background: #e3f2e9; }

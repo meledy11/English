@@ -143,6 +143,8 @@
     h += '<div class="sv-bulk">' +
       '<button type="button" class="sv-btn primary" data-sv="new">➕ Новая запись</button>' +
       '<button type="button" class="sv-btn" data-sv="export">📥 Экспорт в JSON</button>' +
+      '<button type="button" class="sv-btn git" data-sv="git-push" title="Отправить сохранения в архив на GitHub">⬆️ Отправить в git</button>' +
+      '<button type="button" class="sv-btn" data-sv="git-pull" title="Забрать архив из GitHub">⬇️ Забрать</button>' +
       '<button type="button" class="sv-btn" data-sv="check-all">☑️ Выбрать все</button>' +
       '<button type="button" class="sv-btn danger" data-sv="delete-checked"' + (checkedCount ? '' : ' disabled') + '>🗑 Удалить выбранные' + (checkedCount ? ' (' + checkedCount + ')' : '') + '</button>' +
       '<button type="button" class="sv-btn danger ghost" data-sv="delete-all">🧨 Удалить всё</button>' +
@@ -302,6 +304,41 @@
     render();
     toast('Все сохранения удалены');
   }
+  /* ☁️ архив: одна кнопка, без вопросов */
+  function gitPush() {
+    if (!window.GitSync) { state.msg = 'модуль архива не загружен'; render(); return; }
+    if (!GitSync.state().token) {
+      state.msg = 'нужен GitHub-токен — он в разделе 🛠';
+      render();
+      if (window.Guard) Guard.toast('Нужен токен: раздел 🛠 в шапке → «Доступы и архив»');
+      return;
+    }
+    state.msg = '⏳ отправляю в git…';
+    render();
+    GitSync.push({ force: true }).then(function (r) {
+      state.msg = r.ok
+        ? '✅ в git: ' + r.count + ' наработок · ' + r.myCards + ' своих карточек'
+        : '⚠ ' + r.error;
+      render();
+    });
+  }
+
+  function gitPull() {
+    if (!window.GitSync) { state.msg = 'модуль архива не загружен'; render(); return; }
+    if (!GitSync.state().token) {
+      state.msg = 'нужен GitHub-токен — он в разделе 🛠';
+      render();
+      if (window.Guard) Guard.toast('Нужен токен: раздел 🛠 в шапке → «Доступы и архив»');
+      return;
+    }
+    state.msg = '⏳ забираю из git…';
+    render();
+    GitSync.pull().then(function (r) {
+      state.msg = r.ok ? (r.added ? '✅ добавлено из git: ' + r.added : '✅ всё уже на месте') : '⚠ ' + r.error;
+      render();
+    });
+  }
+
   /* ➕ своя запись: пустая карточка, которую можно заполнить руками */
   function newRecord() {
     var item = null;
@@ -356,6 +393,8 @@
       var act = b.getAttribute('data-sv');
       if (act === 'export') exportJson();
       if (act === 'new') newRecord();
+      if (act === 'git-push') gitPush();
+      if (act === 'git-pull') gitPull();
       else if (act === 'check-all') {
         var all = filtered();
         var anyOff = all.some(function (a) { return !state.checked[a.id]; });

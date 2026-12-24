@@ -73,20 +73,6 @@
       '</div>';
   }
 
-  /* ── 🔊 озвучка и шрифт ───────────────────────────────────────── */
-  function speechBlock() {
-    return '<div class="dv-card">' +
-      '<div class="dv-card-head">🔊 Озвучка, переводы, шрифт</div>' +
-      '<div class="dv-note">Это те же настройки, что кнопка «🔊 Озвучка и настройки» наверху страницы — открываются тем же окном.</div>' +
-      '<div class="dv-row">' +
-        '<button type="button" class="dv-btn" data-dv="speech">🔊 Озвучка и настройки</button>' +
-        '<button type="button" class="dv-btn" data-dv="font-up">A+ крупнее</button>' +
-        '<button type="button" class="dv-btn" data-dv="font-down">A− мельче</button>' +
-      '</div>' +
-      '<div class="dv-note" style="margin-top:8px">Голос и скорость озвучки берутся из браузера: если слово звучит странно — выбери другой голос в настройках.</div>' +
-      '</div>';
-  }
-
   /* ── 🐞 журнал ошибок ─────────────────────────────────────────── */
   function errorsBlock() {
     if (!window.Guard) return '';
@@ -231,7 +217,6 @@
         '<div class="dv-sub">Служебный раздел: проверка приложения, ключи и архив, озвучка, журнал ошибок. ' +
         'В обычном меню его нет — вход по кнопке <b>🛠</b> в шапке.</div>' +
       '</div>' +
-      speechBlock() +
       errorsBlock() +
       aboutBlock() +
       '<div class="dv-card dv-card-clean"><div id="diagRoot"></div></div>' +

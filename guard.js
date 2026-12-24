@@ -295,7 +295,6 @@
     var u = usage();
     if (u.pct < 80) return;
     if (!window.GitSync || !GitSync.state().token) return;
-    if (GitSync.state().isPublicRisk) return;                 // в публичный сами не отправляем
     if (spillDone === String(u.kb)) return;                   // уже отправляли на этом объёме
     spillDone = String(u.kb);
     GitSync.push().then(function (r) {
