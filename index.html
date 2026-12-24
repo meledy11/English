@@ -3577,6 +3577,7 @@ function renderDictionary() {
         + `<span class="dr-ru ru">${escHtml(w.ru)}</span>`
         + `<span class="dr-pos">${escHtml(POS_LABELS[w.pos] || w.pos)}</span>`
         + `<span class="dr-actions">${favBtnHtml({ id: 'dict:' + slugify(w.eng), type: 'dictionary', title: w.eng, subtitle: w.tr || '', translation: w.ru, speakText: w.eng, note: w.pos })}`
+        + `<button class="ai-mini" data-ai-need-key="1" data-ai-word="${escHtml(w.eng)}" data-ai-ru="${escHtml(w.ru || '')}" onclick="event.stopPropagation();window.aiWordBtn(this)" title="🤖 Примеры и объяснение слова">🤖</button>`
         + `<button class="t-say-btn" onclick="event.stopPropagation();speakText('${clean}')" title="Прослушать">🔊</button></span>`
         + '</div>';
     });

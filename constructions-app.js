@@ -159,7 +159,11 @@
       '<td class="cs-pat" data-label="Конструкция">' + flow(c.pat) + '</td>' +
       '<td class="cs-mean" data-label="Значение">' + esc(c.mean) + '</td>' +
       '<td class="cs-ex" data-label="Пример"><span class="cs-ex-en">' + esc(c.ex) + '</span>' +
-        '<span class="cs-exbtns">' + sayBtn(c.ex) + favBtn(c, g) + '</span></td>' +
+        '<span class="cs-exbtns">' + sayBtn(c.ex) + favBtn(c, g) +
+          '<button type="button" class="ai-mini" data-ai-need-key="1" data-ai-pat="' + esc(c.pat) +
+            '" data-ai-mean="' + esc(c.mean) + '" data-ai-ex="' + esc(c.ex) + '" data-ai-ru="' + esc(c.ru || '') +
+            '" onclick="event.stopPropagation();window.aiConstBtn(this)" title="🤖 Объяснить конструкцию">🤖</button>' +
+        '</span></td>' +
       '<td class="cs-ru ru" data-label="Перевод">' + esc(c.ru) + '</td>' +
       '</tr>';
   }

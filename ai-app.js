@@ -197,6 +197,30 @@
     ], { maxTokens: 350 });
   }
 
+  function constructionHelp(pat, mean, ex, ru) {
+    var key = 'cs|' + pat + '|' + mean;
+    return cached(key, [
+      { role: 'system', content: SYS_TEACHER },
+      { role: 'user', content:
+        'Конструкция: «' + pat + '» (значение: ' + mean + '). Пример: "' + ex + '"' + (ru ? ' — ' + ru : '') + '.\n' +
+        'Объясни по-русски: 1) как она устроена и в каком порядке идут части, 2) два своих примера с переводом ' +
+        '(разные ситуации), 3) когда так говорят и с чем её часто путают. Максимум 130 слов.' }
+    ], { maxTokens: 420 });
+  }
+
+  function dialogHint(scene, saidEn, saidRu, needRu) {
+    var key = 'dl|' + (saidEn || '') + '|' + (needRu || '');
+    return cached(key, [
+      { role: 'system', content: SYS_TEACHER },
+      { role: 'user', content:
+        'Сцена: ' + (scene || 'бытовой разговор') + '.\n' +
+        (saidEn ? 'Собеседник сказал: "' + saidEn + '"' + (saidRu ? ' (' + saidRu + ')' : '') + '\n' : '') +
+        'Ученику нужно ответить по смыслу: «' + needRu + '».\n' +
+        'Дай 2–3 естественных варианта ответа по-английски (A2–B1) с переводом, отметь, какой самый живой, ' +
+        'и одну фразу-предупреждение, чего в этой ситуации не говорят. Максимум 120 слов.' }
+    ], { maxTokens: 400 });
+  }
+
   function storyTasks(text) {
     var key = 'st|' + text.length + '|' + text.slice(0, 120);
     return cached(key, [
@@ -363,6 +387,7 @@
       '<div class="ai-block-body ai-loading">🤖 Думаю…</div>';
     if (targetEl && targetEl.parentNode) targetEl.parentNode.insertBefore(box, targetEl.nextSibling);
     else document.body.appendChild(box);
+    try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
     box.querySelector('.ai-block-close').addEventListener('click', function () { box.remove(); });
     promise.then(function (txt) {
       var body = box.querySelector('.ai-block-body');
@@ -393,6 +418,40 @@
     renderPanel();
   }
 
+  /* ── кнопки «🤖» из других вкладок (вызываются из атрибута onclick) ── */
+  // блок ответа ставим максимально близко к тому, по чему нажали
+  function anchorFor(btn, cls) {
+    if (!btn || !btn.closest) return null;
+    return (cls ? btn.closest(cls) : null) ||
+      btn.closest('.dict-row') || btn.closest('.ch-word') || btn;
+  }
+
+  window.aiWordBtn = function (btn) {
+    if (!btn) return;
+    if (!requireKey()) return;
+    var w = btn.getAttribute('data-ai-word') || '';
+    var ru = btn.getAttribute('data-ai-ru') || '';
+    showResult('Слово: ' + w, wordExamples(w, ru), anchorFor(btn));
+  };
+
+  window.aiConstBtn = function (btn) {
+    if (!btn) return;
+    if (!requireKey()) return;
+    var pat = btn.getAttribute('data-ai-pat') || '';
+    showResult('Конструкция: ' + pat,
+      constructionHelp(pat, btn.getAttribute('data-ai-mean') || '', btn.getAttribute('data-ai-ex') || '',
+        btn.getAttribute('data-ai-ru') || ''), anchorFor(btn, '.cs-tablewrap'));
+  };
+
+  window.aiDialogBtn = function (btn) {
+    if (!btn) return;
+    if (!requireKey()) return;
+    showResult('Что ответить в диалоге',
+      dialogHint(btn.getAttribute('data-ai-scene') || '', btn.getAttribute('data-ai-said') || '',
+        btn.getAttribute('data-ai-saidru') || '', btn.getAttribute('data-ai-need') || ''),
+      anchorFor(btn, '.dl-line'));
+  };
+
   window.AI = {
     hasKey: hasKey,
     settings: settings,
@@ -406,6 +465,8 @@
     reviewText: reviewText,
     wordExamples: wordExamples,
     storyTasks: storyTasks,
+    constructionHelp: constructionHelp,
+    dialogHint: dialogHint,
     showResult: showResult,
     requireKey: requireKey,
     toggle: toggle,

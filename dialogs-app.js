@@ -231,6 +231,12 @@
         '<div class="dl-role-btns">' +
         (SR ? '<button type="button" class="dl-btn dl-btn-mic" data-dl-mic="' + i + '">🎤 Сказать</button>' : '') +
         '<button type="button" class="dl-btn dl-btn-main" data-dl-check="' + i + '">Проверить</button>' +
+        '<button type="button" class="dl-btn dl-btn-ghost" data-dl-ai="' + i + '" data-ai-need-key="1" ' +
+          'data-ai-scene="' + esc(d.emoji + ' ' + (d.title_en || d.id)) + '" ' +
+          'data-ai-said="' + esc(i > 0 ? d.lines[i - 1].en : '') + '" ' +
+          'data-ai-saidru="' + esc(i > 0 ? d.lines[i - 1].ru : '') + '" ' +
+          'data-ai-need="' + esc(ln.ru) + '" ' +
+          'onclick="event.stopPropagation();window.aiDialogBtn(this)" title="🤖 Подсказать, как ответить">🤖 Подсказка</button>' +
         '<button type="button" class="dl-btn dl-btn-ghost" data-dl-reveal="' + i + '">👁 Показать ответ</button>' +
         '</div>' +
         '<div class="dl-rec-status" id="dl-rec-' + i + '">' + (state.roleIdx === i && state.recError ? esc(state.recError) : '') + '</div>';

@@ -39,9 +39,11 @@
 
 /* блоки «🤖» внутри вкладок */
 .ai-block {
-  margin: 12px 0; border-radius: 14px; border: 1px solid #e6dac6; background: #fffdf8;
-  padding: 12px 14px;
+  margin: 10px 0; border-radius: 14px; border: 1px solid #e6dac6; background: #fffdf8;
+  padding: 12px 14px; box-shadow: 0 6px 18px rgba(120, 92, 50, .08);
 }
+/* внутри строки словаря блок не должен ломать сетку */
+.dict-rows .ai-block, .ch-words .ai-block { grid-column: 1 / -1; flex: 1 1 100%; }
 .ai-block-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .ai-block-close { background: none; border: 0; color: #9a9284; cursor: pointer; font-size: 14px; padding: 2px 4px; }
 .ai-block-body { font-size: 13.5px; line-height: 1.62; color: #2f2b25; }
@@ -69,3 +71,13 @@
   .ai-lbl { width: 100%; }
   .ai-row .ai-btn { flex: 1 1 auto; }
 }
+
+/* компактная кнопка 🤖 в строках словаря, чипах ядра и таблице конструкций */
+.ai-mini {
+  flex: 0 0 auto; width: 24px; height: 24px; padding: 0; border-radius: 8px;
+  border: 1px solid #e6dac6; background: #fffdf8; font-size: 12px; line-height: 1;
+  cursor: pointer;
+}
+.ai-mini:hover { background: #f7eddd; }
+.ai-mini.ai-no-key { opacity: .6; border-style: dotted; }
+.ch-word .ai-mini { width: 22px; height: 22px; font-size: 11px; }

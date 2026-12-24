@@ -603,6 +603,9 @@
       '<b class="ch-word-en">' + esc(w.en) + '</b>' +
       '<span class="ch-word-ru">' + esc(w.ru) + '</span>' +
       (say(w.en) || '') +
+      '<button type="button" class="ai-mini" data-ai-need-key="1" data-ai-word="' + esc(w.en) +
+        '" data-ai-ru="' + esc(w.ru) + '" onclick="event.stopPropagation();window.aiWordBtn(this)" ' +
+        'title="🤖 Примеры и объяснение слова">🤖</button>' +
       '</span>';
   }
 
