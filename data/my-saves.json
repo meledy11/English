@@ -1,11 +1,11 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T18:16:43.094Z",
+  "savedAt": "2026-12-24T18:17:26.406Z",
   "summary": {
     "artifacts": 24,
-    "myCards": 4,
-    "words": 0
+    "myCards": 5,
+    "words": 1
   },
   "artifacts": [
     {
@@ -216,6 +216,68 @@
   "myCards": {
     "families": [
       {
+        "base": "food",
+        "emoji": "🍲",
+        "ru": "еда",
+        "forms": [
+          {
+            "word": "food",
+            "affix": "корень",
+            "ru": "еда",
+            "emoji": "🍲"
+          },
+          {
+            "word": "foods",
+            "affix": "-s",
+            "ru": "виды еды, продукты",
+            "emoji": "🥗"
+          },
+          {
+            "word": "foodie",
+            "affix": "-ie",
+            "ru": "гурман, любитель поесть",
+            "emoji": "😋"
+          },
+          {
+            "word": "seafood",
+            "affix": "sea-",
+            "ru": "морепродукты",
+            "emoji": "🦐"
+          },
+          {
+            "word": "fast food",
+            "affix": "fast-",
+            "ru": "фастфуд",
+            "emoji": "🍔"
+          },
+          {
+            "word": "junk food",
+            "affix": "junk-",
+            "ru": "вредная еда",
+            "emoji": "🍟"
+          },
+          {
+            "word": "food court",
+            "affix": "court",
+            "ru": "фуд-корт",
+            "emoji": "🏬"
+          }
+        ],
+        "examples": [
+          {
+            "en": "I love good food.",
+            "ru": "Я люблю вкусную еду."
+          },
+          {
+            "en": "I would like to go to China and enjoy delicious food.",
+            "ru": "Я хотела бы поехать в Китай и наслаждаться вкусными блюдами."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my1vw0grfhq"
+      },
+      {
         "base": "take",
         "emoji": "✋",
         "ru": "брать; взять",
@@ -416,5 +478,13 @@
     "phrasal": [],
     "life": []
   },
-  "words": []
+  "words": [
+    {
+      "en": "I would like to go to China and learn Chinese. To enjoy delicious food. I love good food.",
+      "ru": "Я хотела бы поехать в Китай и выучить китайский язык. Наслаждаться вкусными блюдами. Я люблю вкусно поесть.",
+      "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
+      "box": 0,
+      "due": "2026-12-24"
+    }
+  ]
 }
