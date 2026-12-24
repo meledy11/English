@@ -608,3 +608,28 @@
 }
 /* подсказка под кнопками «📌 / ➕» в лаборатории слова */
 .lab-hint { font-size: .78rem; color: var(--ink-soft, #7a6a52); line-height: 1.55; margin-top: 8px; }
+
+/* ── поиск по шпаргалкам (включая «Семьи слов») ─────────────────── */
+.ch-searchbar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: #f9eec1; border: 1px solid #e3cf9b; border-radius: 18px;
+  padding: 8px 12px; margin: 10px 0 4px;
+}
+.ch-search-ico { font-size: 1.1rem; }
+.ch-search {
+  flex: 1 1 200px; min-width: 0; font: inherit; font-size: .95rem;
+  padding: 9px 12px; border-radius: 12px; border: 1.5px solid #d8c39a;
+  background: #fffdf6; color: inherit;
+}
+.ch-search:focus { outline: none; border-color: #c49a6c; box-shadow: 0 0 0 3px rgba(196,154,108,.18); }
+.ch-search-clear {
+  border: none; background: #efe0bb; color: #6b5940; width: 30px; height: 30px;
+  border-radius: 50%; font-size: .95rem; cursor: pointer; line-height: 1;
+}
+.ch-search-clear:hover { background: #e6d2a4; }
+.ch-search-info { font-size: .8rem; color: #6b5940; font-weight: 600; }
+.ch-search-info.none { color: #a4522f; }
+.ch-hide { display: none !important; }
+body.night .ch-searchbar { background: #3a3228; border-color: #55493a; }
+body.night .ch-search { background: #2c2620; border-color: #55493a; color: #f3e9d6; }
+body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }

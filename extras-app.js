@@ -159,6 +159,320 @@
       }
     } catch (e) {}
 
+    /* ═══ шпаргалки (📌): семьи слов, синонимы, суффиксы, ложные друзья,
+           лайфхаки, связки, ловушки, предлоги, вспомогательные, фразовые ═══ */
+    try {
+      if (typeof WORD_FAMILIES !== 'undefined' && WORD_FAMILIES) {
+        WORD_FAMILIES.forEach(function (f) {
+          var forms = (f.forms || []).map(function (x) { return x.word; }).join(', ');
+          out.push({ t: 'семья', title: f.base, sub: f.ru + (forms ? ' · ' + forms : ''), tab: 'tab19', q: f.base });
+          (f.forms || []).forEach(function (x) {
+            out.push({ t: 'слово семьи', title: x.word,
+              sub: (x.affix ? x.affix + ' · ' : '') + x.ru + ' · семья «' + f.base + '»', tab: 'tab19', q: x.word });
+          });
+          (f.examples || []).forEach(function (ex) {
+            out.push({ t: 'пример', title: ex.en, sub: (ex.ru || '') + ' · семья «' + f.base + '»', tab: 'tab19', q: f.base });
+          });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof CORE_WORDS !== 'undefined' && CORE_WORDS) {
+        CORE_WORDS.forEach(function (w) {
+          out.push({ t: 'ядро', title: w.en, sub: (w.ru || '') + ' · частотное ядро', tab: 'tab19', q: w.en });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof TOPIC_SETS !== 'undefined' && TOPIC_SETS) {
+        TOPIC_SETS.forEach(function (t2) {
+          out.push({ t: 'тема', title: (t2.emoji ? t2.emoji + ' ' : '') + t2.title,
+            sub: 'тема словаря · ' + (t2.items || []).length + ' слов', tab: 'tab19', q: t2.title });
+          (t2.items || []).forEach(function (w) {
+            out.push({ t: 'слово темы', title: w.en, sub: (w.ru || '') + ' · тема «' + t2.title + '»', tab: 'tab19', q: w.en });
+          });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof SYNONYM_SETS !== 'undefined' && SYNONYM_SETS) {
+        SYNONYM_SETS.forEach(function (x) {
+          out.push({ t: 'синонимы', title: x.base, sub: x.ru + ' · ' + (x.items || []).map(function (i) { return i.w; }).join(', '), tab: 'tab19', q: x.base });
+          (x.items || []).forEach(function (i) {
+            out.push({ t: 'синоним', title: i.w, sub: (i.ru || '') + ' · к «' + x.base + '»', tab: 'tab19', q: i.w });
+          });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof SUFFIX_SETS !== 'undefined' && SUFFIX_SETS) {
+        SUFFIX_SETS.forEach(function (x) {
+          out.push({ t: 'суффикс', title: x.badge, sub: (x.title || '') + ' · ' + (x.ru || ''), tab: 'tab19', q: x.badge.replace(/^-/, '') });
+          (x.pairs || []).forEach(function (p) {
+            out.push({ t: 'словообразование', title: p.to, sub: p.from + ' → ' + p.to + ' · ' + (p.ru || '') + ' (' + x.badge + ')', tab: 'tab19', q: p.to });
+          });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof FALSE_FRIENDS !== 'undefined' && FALSE_FRIENDS) {
+        FALSE_FRIENDS.forEach(function (f) {
+          out.push({ t: 'ложный друг', title: f.w, sub: (f.ru || '') + ' · ' + (f.note || ''), tab: 'tab19', q: f.w });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof LIFEHACKS !== 'undefined' && LIFEHACKS) {
+        LIFEHACKS.forEach(function (h) {
+          out.push({ t: 'лайфхак', title: h.title, sub: (h.tag ? h.tag + ' · ' : '') + String(h.text || '').slice(0, 110), tab: 'tab19', q: h.title });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof LINKERS !== 'undefined' && LINKERS) {
+        LINKERS.forEach(function (g) {
+          (g.items || []).forEach(function (i) {
+            out.push({ t: 'связка', title: i.en, sub: (i.ru || '') + (g.fn ? ' · ' + g.fn : ''), tab: 'tab19', q: i.en });
+          });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof RU_TRAPS !== 'undefined' && RU_TRAPS) {
+        RU_TRAPS.forEach(function (t3) {
+          out.push({ t: 'ловушка', title: t3.right, sub: 'вместо «' + t3.wrong + '» · ' + (t3.ru || ''), tab: 'tab19', q: t3.right });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof ADJ_PREP !== 'undefined' && ADJ_PREP) {
+        ADJ_PREP.forEach(function (g) {
+          (g.items || []).forEach(function (i) {
+            out.push({ t: 'предлог+прил.', title: i.adj, sub: (i.ru || '') + ' · ' + (i.ex || ''), tab: 'tab19', q: i.adj });
+          });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof AUX_CHEATS !== 'undefined' && AUX_CHEATS) {
+        AUX_CHEATS.forEach(function (a) {
+          out.push({ t: 'вспомогательный', title: a.aux, sub: (a.sense || '') + ' · ' + (a.whoRu || ''), tab: 'tab19', q: a.aux });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof PHRASAL_NOTE !== 'undefined' && PHRASAL_NOTE) {
+        PHRASAL_NOTE.forEach(function (g) {
+          (g.items || []).forEach(function (i) {
+            out.push({ t: 'фразовый', title: i.pv, sub: (i.ru || '') + ' · ' + (i.ex || ''), tab: 'tab19', q: i.pv });
+          });
+        });
+      }
+    } catch (e) {}
+
+    // ── мои карточки в шпаргалках ───────────────────────────────────
+    try {
+      if (window.MyCards && MyCards.sections && MyCards.all) {
+        MyCards.sections.forEach(function (sec) {
+          (MyCards.all(sec.id) || []).forEach(function (c) {
+            var title = c.base || c.badge || c.w || c.en || c.adj || c.aux || c.verb || c.title || c.title_en || c.pv || c.wrong || 'моя карточка';
+            var sub = c.ru || c.note || c.mean || '';
+            out.push({ t: 'моя карточка', title: String(title), sub: 'раздел «' + sec.title + '»' + (sub ? ' · ' + sub : ''), tab: 'tab19', q: String(title) });
+          });
+        });
+      }
+    } catch (e) {}
+
+    /* ═══ остальные вкладки: глаголы, времена, приставки, магия,
+           таблицы и постеры, письмо, произношение, план, уроки ═══ */
+    try {
+      if (typeof verbs !== 'undefined' && verbs) {
+        verbs.forEach(function (v) {
+          out.push({ t: 'глагол', title: v.v1, sub: (v.trans || '') + ' · ' + (v.v2 || '') + ' · ' + (v.v3 || ''), tab: 'tab2', q: v.v1 });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof tenses !== 'undefined' && tenses) {
+        tenses.forEach(function (t4) {
+          out.push({ t: 'время', title: t4.name, sub: (t4.emoji ? t4.emoji + ' ' : '') + (t4.formula || '') + ' · ' + String(t4.meaning || '').slice(0, 70), tab: 'tab3', q: String(t4.name || '').split(' ')[0] });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof prefixes !== 'undefined' && prefixes) {
+        prefixes.forEach(function (p) {
+          out.push({ t: p.type === 'root' ? 'корень' : 'приставка', title: p.affix || p.id,
+            sub: (p.meaning || '') + (p.assoc ? ' · ' + p.assoc : ''), tab: 'tab9', q: p.affix || p.id });
+          (p.words || p.examples || []).slice(0, 12).forEach(function (w) {
+            var en = typeof w === 'string' ? w : (w.word || w.en || '');
+            var ru = typeof w === 'string' ? '' : (w.ru || '');
+            if (!en) return;
+            out.push({ t: 'слово с приставкой', title: en, sub: (ru ? ru + ' · ' : '') + (p.affix || '') + ' (' + String(p.meaning || '').slice(0, 40) + ')', tab: 'tab9', q: en });
+          });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof magicWords !== 'undefined' && magicWords) {
+        magicWords.forEach(function (w) {
+          out.push({ t: 'магия слова', title: w.word, sub: (w.ru || '') + ' · ' + String(w.note || '').slice(0, 70), tab: 'tab10', q: w.word });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof survivalPhrases !== 'undefined' && survivalPhrases) {
+        survivalPhrases.forEach(function (p) {
+          out.push({ t: 'фраза выживания', title: p.en, sub: p.ru || '', tab: 'tab10', q: p.en });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof PHRASES50 !== 'undefined' && PHRASES50) {
+        PHRASES50.forEach(function (p) { out.push({ t: 'фраза', title: p.en, sub: p.ru || '', tab: 'tab8', q: p.en }); });
+      }
+      if (typeof NB_PHRASES !== 'undefined' && NB_PHRASES) {
+        NB_PHRASES.forEach(function (p) { out.push({ t: 'фраза', title: p.en, sub: p.ru || '', tab: 'tab8', q: p.en }); });
+      }
+      if (typeof WHO_QA !== 'undefined' && WHO_QA) {
+        WHO_QA.forEach(function (q2) { out.push({ t: 'вопрос-ответ', title: q2.q, sub: q2.a || '', tab: 'tab8', q: '' }); });
+      }
+      if (typeof IDO_BANK !== 'undefined' && IDO_BANK) {
+        IDO_BANK.forEach(function (b) {
+          out.push({ t: 'диалог-образец', title: b.q, sub: b.ru || '', tab: 'tab8', q: '' });
+          (b.items || []).slice(0, 6).forEach(function (it) {
+            if (!it || !it[0]) return;
+            out.push({ t: 'реплика', title: it[0], sub: it[1] || '', tab: 'tab8', q: '' });
+          });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof PREP_BANK !== 'undefined' && PREP_BANK) {
+        PREP_BANK.forEach(function (p) {
+          out.push({ t: 'предлог', title: p.prep, sub: (p.ru || '') + ' · ' + String(p.rule || '').slice(0, 80), tab: 'tab1', q: p.prep });
+        });
+      }
+      if (typeof FIXED_PREPS !== 'undefined' && FIXED_PREPS) {
+        FIXED_PREPS.forEach(function (f) {
+          out.push({ t: 'предлог+слово', title: f.word + ' ' + f.prep, sub: (f.ru || '') + ' · ' + (f.ex || ''), tab: 'tab1', q: f.word });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      var posters = [];
+      if (typeof POSTER_CARDS !== 'undefined' && POSTER_CARDS) posters = posters.concat(POSTER_CARDS);
+      if (typeof CONJ_POSTERS !== 'undefined' && CONJ_POSTERS) posters = posters.concat(CONJ_POSTERS);
+      if (typeof VOCAB_POSTERS !== 'undefined' && VOCAB_POSTERS) posters = posters.concat(VOCAB_POSTERS);
+      if (typeof SYNONYM_POSTERS !== 'undefined' && SYNONYM_POSTERS) posters = posters.concat(SYNONYM_POSTERS);
+      if (typeof AUX_MATRIX_POSTER !== 'undefined' && AUX_MATRIX_POSTER && AUX_MATRIX_POSTER.items) posters.push(AUX_MATRIX_POSTER);
+      posters.forEach(function (p) {
+        out.push({ t: 'таблица', title: p.title_ru || p.title_en || p.id, sub: (p.group || '') + ' · ' + (p.title_en || ''), tab: 'tab18', q: p.title_ru || p.title_en || '' });
+        (p.items || []).forEach(function (i) {
+          if (!i || !i.w) return;
+          out.push({ t: 'сочетание', title: i.w, sub: (i.ru || '') + ' · ' + (p.title_ru || ''), tab: 'tab18', q: i.w });
+        });
+      });
+    } catch (e) {}
+
+    try {
+      if (typeof PHRASAL100 !== 'undefined' && PHRASAL100) {
+        PHRASAL100.forEach(function (p) {
+          out.push({ t: 'фразовый', title: p.pv, sub: (p.ru || '') + ' · ' + (p.ex || ''), tab: 'tab18', q: p.pv });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof DAYS_DATA !== 'undefined' && DAYS_DATA) {
+        DAYS_DATA.forEach(function (d) {
+          out.push({ t: 'день недели', title: d.day, sub: (d.ru || '') + ' · ' + (d.origin || ''), tab: 'tab18', q: d.day });
+        });
+      }
+      if (typeof RESTAURANT_GROUPS !== 'undefined' && RESTAURANT_GROUPS) {
+        RESTAURANT_GROUPS.forEach(function (g1) {
+          (g1.items || []).forEach(function (i) {
+            if (!i || !i[0]) return;
+            out.push({ t: 'в ресторане', title: i[0], sub: (i[1] || '') + ' · ' + (g1.title || ''), tab: 'tab18', q: '' });
+          });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof WRITING_TASKS !== 'undefined' && WRITING_TASKS) {
+        WRITING_TASKS.forEach(function (w) {
+          out.push({ t: 'задание письма', title: w.title, sub: String(w.task || '').slice(0, 110), tab: 'tab28', q: '' });
+        });
+      }
+      if (typeof WRITING_LINKERS !== 'undefined' && WRITING_LINKERS) {
+        WRITING_LINKERS.forEach(function (g2) {
+          (g2.items || []).forEach(function (it) {
+            out.push({ t: 'связка для письма', title: it, sub: 'группа: ' + (g2.group || ''), tab: 'tab28', q: '' });
+          });
+        });
+      }
+      if (typeof WRITING_COMMON_MISTAKES !== 'undefined' && WRITING_COMMON_MISTAKES) {
+        WRITING_COMMON_MISTAKES.forEach(function (m) {
+          out.push({ t: 'ошибка письма', title: m.demo || m.fix || '', sub: (m.why || '') + (m.demoFix ? ' · правильно: ' + m.demoFix : ''), tab: 'tab28', q: '' });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof INTONATION_SCHEMES !== 'undefined' && INTONATION_SCHEMES) {
+        INTONATION_SCHEMES.forEach(function (x) {
+          out.push({ t: 'интонация', title: x.title, sub: (x.glyph ? x.glyph + ' · ' : '') + String(x.pattern || '').slice(0, 90), tab: 'tab25', q: '' });
+        });
+      }
+      if (typeof READING_PARAGRAPHS !== 'undefined' && READING_PARAGRAPHS) {
+        READING_PARAGRAPHS.forEach(function (x) {
+          out.push({ t: 'текст для чтения', title: x.title, sub: String(x.text || '').slice(0, 100), tab: 'tab25', q: '' });
+        });
+      }
+      if (typeof HARD_SOUNDS !== 'undefined' && HARD_SOUNDS) {
+        HARD_SOUNDS.forEach(function (x) {
+          out.push({ t: 'звук', title: x.ipa, sub: x.name + ' · ' + String(x.how || '').slice(0, 80), tab: 'tab25', q: '' });
+        });
+      }
+      if (typeof MINIMAL_PAIRS !== 'undefined' && MINIMAL_PAIRS) {
+        MINIMAL_PAIRS.forEach(function (x) {
+          out.push({ t: 'минимальная пара', title: x.a + ' / ' + x.b, sub: (x.ruA || '') + ' / ' + (x.ruB || ''), tab: 'tab25', q: '' });
+        });
+      }
+    } catch (e) {}
+
+    try {
+      if (typeof COURSE_STEPS !== 'undefined' && COURSE_STEPS) {
+        COURSE_STEPS.forEach(function (st) {
+          out.push({ t: 'шаг плана', title: st.title, sub: String(st.why || '').slice(0, 110), tab: 'tab24', q: '' });
+        });
+      }
+      if (typeof TEACHER_LESSONS !== 'undefined' && TEACHER_LESSONS) {
+        TEACHER_LESSONS.forEach(function (l) {
+          out.push({ t: 'урок', title: l.title, sub: (l.level ? l.level + ' · ' : '') + String(l.goal || '').slice(0, 100), tab: 'tab33', q: '' });
+        });
+      }
+    } catch (e) {}
+
     index = out.map(function (e) {
       e.s = (e.title + ' ' + (e.sub || '')).toLowerCase();
       return e;
@@ -175,11 +489,11 @@
     overlay.innerHTML =
       '<div class="sq-box" role="dialog" aria-label="Поиск по приложению">' +
       '<div class="sq-head"><span class="sq-ico">🔍</span>' +
-      '<input type="text" id="enSearchInput" class="sq-input" placeholder="Ищи слово, фразу, конструкцию, реплику, вкладку…" ' +
+      '<input type="text" id="enSearchInput" class="sq-input" placeholder="Ищи везде: слово, семью слов, суффикс, глагол, время, фразу, урок, вкладку…" ' +
       'autocomplete="off" spellcheck="false">' +
       '<button type="button" class="sq-close" id="enSearchClose" title="Закрыть (Esc)">✕</button></div>' +
       '<div class="sq-list" id="enSearchList"></div>' +
-      '<div class="sq-foot">↑↓ — выбрать · Enter — открыть · Esc — закрыть · ищет по словарю, фразам, конструкциям, диалогам, рассказам и вкладкам</div>' +
+      '<div class="sq-foot">↑↓ — выбрать · Enter — открыть · Esc — закрыть · ищет везде: словарь, шпаргалки и семьи слов, глаголы, времена, приставки, таблицы, письмо, произношение, уроки, вкладки</div>' +
       '</div>';
     document.body.appendChild(overlay);
     input = overlay.querySelector('#enSearchInput');
@@ -228,7 +542,7 @@
           sc += pos === 0 ? 3 : (pos < 12 ? 2 : 1);
         }
         if (ok) scored.push({ e: e, sc: sc + (e.t === 'слово' ? 1 : (e.t === 'наработка' ? 2 : 0)) });
-        if (scored.length > 4000) break;
+        if (scored.length > 20000) break;
       }
       scored.sort(function (a, b) { return b.sc - a.sc; });
       list = scored.slice(0, 100).map(function (x) { return x.e; });
@@ -236,11 +550,16 @@
     results = list;
     sel = 0;
     if (!list.length) {
-      listBox.innerHTML = '<div class="sq-empty">Ничего не нашлось. Попробуй короче: «used to», «предлог», «кофейня».</div>';
+      listBox.innerHTML = '<div class="sq-empty">Ничего не нашлось. Попробуй короче: «used to», «семья», «-ness», «магазин».</div>';
       return;
     }
     // группируем по типу
-    var order = ['раздел', 'наработка', 'слово', 'выражение', 'фраза', 'конструкция', 'реплика', 'диалог', 'пример', 'рассказ'];
+    var order = ['раздел', 'наработка', 'слово', 'слово семьи', 'семья', 'синоним', 'синонимы', 'словообразование', 'суффикс',
+      'ядро', 'слово темы', 'тема', 'ложный друг', 'ловушка', 'связка', 'связка для письма', 'предлог+прил.', 'предлог+слово', 'предлог',
+      'вспомогательный', 'фразовый', 'моя карточка', 'глагол', 'время', 'приставка', 'корень', 'слово с приставкой', 'магия слова',
+      'выражение', 'фраза', 'фраза выживания', 'вопрос-ответ', 'диалог-образец', 'реплика', 'диалог', 'конструкция',
+      'таблица', 'сочетание', 'день недели', 'в ресторане', 'задание письма', 'ошибка письма', 'интонация', 'текст для чтения',
+      'звук', 'минимальная пара', 'шаг плана', 'урок', 'пример', 'рассказ', 'лайфхак'];
     var groups = {};
     list.forEach(function (e) { (groups[e.t] = groups[e.t] || []).push(e); });
     var html = '';
@@ -376,11 +695,24 @@
     }
     input.addEventListener('input', filter);
     input.addEventListener('keydown', function (e) {
+      function found4() {
+        var n = 0;
+        document.querySelectorAll('.tab-btn').forEach(function (b) { if (b.style.display !== 'none') n++; });
+        return n > 0;
+      }
+      function input2() { return document.getElementById('enSearchInput'); }
       if (e.key === 'Escape') { input.value = ''; filter(); input.blur(); }
       if (e.key === 'Enter') {
         var first = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'))
           .filter(function (b) { return b.style.display !== 'none'; })[0];
-        if (first) { window.switchTab(first.getAttribute('data-tab')); input.value = ''; filter(); }
+        if (first && found4()) { window.switchTab(first.getAttribute('data-tab')); input.value = ''; filter(); }
+        else if (String(input.value || '').trim()) {
+          // вкладки не нашлось — ищем по всему приложению, запрос не теряем
+          var q0 = input.value;
+          openSearch();
+          input.value = ''; filter();
+          if (input2()) { input2().value = q0; input2().dispatchEvent(new Event('input', { bubbles: true })); }
+        }
       }
     });
   }

@@ -9,7 +9,7 @@
   'use strict';
 
   var root = null;
-  var state = { section: 'all', view: 'list' };
+  var state = { section: 'all', view: 'list' , q: '' };
   var opened = {};
 
   function esc(s) {
@@ -1450,7 +1450,7 @@
         '<div class="ch-grid">' + sufAll.map(suffixCard).join('') + '</div>';
     }
     if (id === 'lab') {
-      return labHtml();
+      return '<div class="ch-lab-wrap">' + labHtml() + '</div>';
     }
     if (id === 'synonyms') {
       var synAll = SYNONYM_SETS.concat(myAll('synonyms'));
@@ -1545,6 +1545,17 @@
       });
       html += '</div>';
     }
+    if (state.view !== 'train') {
+      html += '<div class="ch-searchbar">' +
+        '<span class="ch-search-ico" aria-hidden="true">🔍</span>' +
+        '<input type="text" id="chSearch" class="ch-search" autocomplete="off" spellcheck="false" ' +
+          'placeholder="Найти по шпаргалкам: press, давление, -ness, magazine, worry about…" ' +
+          'aria-label="Поиск по шпаргалкам" value="' + esc(state.q || '') + '">' +
+        '<button type="button" class="ch-search-clear" data-ch-qclear="1" title="Очистить" aria-label="Очистить поиск"' +
+          (state.q ? '' : ' hidden') + '>✕</button>' +
+        '<span class="ch-search-info" id="chSearchInfo"></span>' +
+        '</div>';
+    }
     html += '<div class="ch-viewbar">';
     if (state.view === 'train') {
       html += '<button type="button" class="tool-btn ghost" data-ch-act="list">📋 К шпаргалкам</button>';
@@ -1587,10 +1598,130 @@
         window.scrollTo({ top: Math.max(t, 0), behavior: 'smooth' });
       });
     });
+    var qEl = root.querySelector('#chSearch');
+    if (qEl) {
+      qEl.addEventListener('input', function () {
+        state.q = qEl.value;
+        if (String(state.q || '').trim() && state.section !== 'all') {
+          state.section = 'all';       // ищем по всем разделам сразу
+          render();
+          var again = root.querySelector('#chSearch');
+          if (again) { again.value = state.q; again.focus(); try { again.setSelectionRange(again.value.length, again.value.length); } catch (e) {} }
+          return;
+        }
+        applyCheatsFilter();
+      });
+      qEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { qEl.value = ''; state.q = ''; applyCheatsFilter(); qEl.blur(); }
+      });
+    }
+    var qClear = root.querySelector('[data-ch-qclear]');
+    if (qClear) qClear.addEventListener('click', function () {
+      state.q = '';
+      var el = root.querySelector('#chSearch');
+      if (el) { el.value = ''; el.focus(); }
+      applyCheatsFilter();
+    });
+    applyCheatsFilter();
     bindActions();
     myCardWire();
     if (state.section === 'lab' || state.section === 'all') {
       if (state.section === 'lab') labWire();
+    }
+  }
+
+  /* ── поиск по шпаргалкам: прячем всё, что не совпало ──────────── */
+  function applyCheatsFilter() {
+    if (!root) return;
+    var q = String(state.q || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var info = root.querySelector('#chSearchInfo');
+    var clearBtn = root.querySelector('[data-ch-qclear]');
+    if (clearBtn) clearBtn.hidden = !q;
+    root.querySelectorAll('.ch-hide').forEach(function (el) { el.classList.remove('ch-hide'); });
+    if (!q) {
+      if (info) { info.textContent = ''; info.classList.remove('none'); }
+      return;
+    }
+    var words = q.split(' ');
+    function match(el) {
+      var t = el.getAttribute('data-ch-text');
+      if (t === null) {
+        t = String(el.textContent || '').replace(/\s+/g, ' ').toLowerCase();
+        el.setAttribute('data-ch-text', t);
+      }
+      for (var i = 0; i < words.length; i++) { if (t.indexOf(words[i]) === -1) return false; }
+      return true;
+    }
+    var found = 0;
+    function shown(el) { return !el.closest('.ch-hide'); }   // учитываем и скрытых родителей
+
+    // длинные пояснения и панельки «➕ своя карточка» при поиске прячем — они мешают
+    root.querySelectorAll('.t-note, .my-add, .ch-lab-wrap').forEach(function (n) { n.classList.add('ch-hide'); });
+
+    // карточки и темы: показываем совпавшие, внутри прячем несовпавшие слова
+    root.querySelectorAll('.ch-card, .ch-topic').forEach(function (card) {
+      var chips = card.querySelectorAll('.ch-word');
+      var chipHits = 0;
+      chips.forEach(function (c) { if (match(c)) chipHits++; });
+      var selfOk = match(card);
+      var show = selfOk || chipHits > 0;
+      card.classList.toggle('ch-hide', !show);
+      if (show) {
+        if (chipHits) chips.forEach(function (c) { c.classList.toggle('ch-hide', !match(c)); });
+        else chips.forEach(function (c) { c.classList.remove('ch-hide'); });
+        found++;
+      }
+    });
+
+    // частотное ядро: группы-«шторки»
+    root.querySelectorAll('.ch-core-band').forEach(function (det) {
+      var chips = det.querySelectorAll('.ch-word');
+      var hits = 0;
+      chips.forEach(function (c) {
+        var ok = match(c);
+        c.classList.toggle('ch-hide', !ok);
+        if (ok) hits++;
+      });
+      var titleOk = match(det.querySelector('summary') || det);
+      if (titleOk && !hits) { chips.forEach(function (c) { c.classList.remove('ch-hide'); }); hits = chips.length; }
+      det.classList.toggle('ch-hide', hits === 0);
+      if (hits) { det.open = true; found += hits; }
+    });
+
+    // контейнеры без видимых карточек прячем целиком (чтобы не было пустых дыр)
+    root.querySelectorAll('.ch-grid, .ch-words, .ch-life-group').forEach(function (box) {
+      var items = box.querySelectorAll('.ch-card, .ch-topic, .ch-word');
+      var any = false;
+      items.forEach(function (i2) { if (shown(i2)) any = true; });
+      if (!any) box.classList.add('ch-hide');
+    });
+
+    // заголовки разделов: скрываем, если под ними ничего видимого не осталось
+    function hasVisible(el) {
+      if (!el || el.classList.contains('ch-hide')) return false;
+      if (!String(el.textContent || '').trim()) return false;
+      var items = el.querySelectorAll('.ch-card, .ch-topic, .ch-word, .ch-core-band');
+      if (items.length) {
+        for (var i3 = 0; i3 < items.length; i3++) {
+          if (shown(items[i3])) return true;
+        }
+        return false;
+      }
+      return true;
+    }
+    root.querySelectorAll('h3.t-group-title').forEach(function (h) {
+      var n = h.nextElementSibling, any = false;
+      while (n && n.tagName !== 'H3') {
+        if (hasVisible(n)) any = true;
+        n = n.nextElementSibling;
+      }
+      h.classList.toggle('ch-hide', !any);
+    });
+
+
+    if (info) {
+      info.textContent = found ? 'найдено: ' + found : 'ничего не нашлось';
+      info.classList.toggle('none', !found);
     }
   }
 
@@ -1605,7 +1736,7 @@
     root.querySelectorAll('[data-ch-act]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var act = btn.getAttribute('data-ch-act');
-        if (act === 'train') { state.view = 'train'; startSession(); render(); }
+        if (act === 'train') { state.view = 'train'; state.q = ''; startSession(); render(); }
         else if (act === 'list') { state.view = 'list'; stopAll(); render(); }
         else if (act === 'again') { startSession(); render(); }
         else if (act === 'retry') { startSession(sess.mistakes, 'retry'); render(); }
