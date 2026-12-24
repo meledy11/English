@@ -22,11 +22,24 @@
     { id: 'job', emoji: '💼', title: 'Собеседование', role: 'HR-менеджер', goal: 'Расскажи о себе, опыте и почему хочешь эту работу' },
     { id: 'hotel', emoji: '🏨', title: 'Стойка отеля', role: 'администратор отеля', goal: 'Заселись: бронь, номер, завтрак, поздний выезд' },
     { id: 'smalltalk', emoji: '🤝', title: 'Small talk с коллегой', role: 'коллега', goal: 'Поболтай о выходных, погоде и планах' },
-    { id: 'airport', emoji: '✈️', title: 'В аэропорту', role: 'сотрудник стойки регистрации', goal: 'Зарегистрируйся, сдай багаж, спроси про гейт' }
+    { id: 'airport', emoji: '✈️', title: 'В аэропорту', role: 'сотрудник стойки регистрации', goal: 'Зарегистрируйся, сдай багаж, спроси про гейт' },
+    { id: 'free', emoji: '💬', title: 'Свободный диалог', role: 'друг-собеседник', goal: 'О чём угодно: впиши свою тему (или выбери подсказку) — ИИ подстроится и будет говорить с тобой именно об этом' }
   ];
 
-  var state = { scene: null, level: 'A2', msgs: [], busy: false, review: null, err: '', listening: false };
+  // подсказки тем для свободного диалога
+  var FREE_TOPICS = [
+    'мои выходные', 'путешествия и страны', 'кино и сериалы', 'работа и карьера',
+    'еда и готовка', 'спорт и тренировки', 'музыка', 'мечты и планы на год',
+    'гаджеты и техника', 'семья и друзья', 'учёба и английский', 'погода и времена года'
+  ];
 
+  var state = { scene: null, level: 'A2', topic: '', msgs: [], busy: false, review: null, err: '', listening: false };
+
+  function escD(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -43,8 +56,9 @@
   }
   function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ scene: state.scene, level: state.level, msgs: state.msgs.slice(-40), review: state.review }));
+      localStorage.setItem(KEY, JSON.stringify({ scene: state.scene, level: state.level, topic: state.topic, msgs: state.msgs.slice(-40), review: state.review }));
     } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
   }
   function load() {
     var s = null;
@@ -52,6 +66,7 @@
     if (!s || typeof s !== 'object') return;
     state.scene = s.scene || null;
     state.level = s.level || 'A2';
+    state.topic = s.topic || '';
     state.msgs = Array.isArray(s.msgs) ? s.msgs : [];
     state.review = s.review || null;
   }
@@ -62,8 +77,9 @@
     var h = '<div class="tk-head"><div class="tk-head-ico">🗣</div><div>' +
       '<h2>ИИ-собеседник — говори по-английски</h2>' +
       '<p>Выбери ситуацию — ИИ сыграет вторую роль: будет отвечать по-английски, задавать вопросы ' +
-      'и мягко править твои реплики. Можно печатать или говорить 🎤. В конце — разбор диалога, ' +
-      'а ошибки одной кнопкой уходят в повторение (SRS).</p></div></div>';
+      'и мягко править твои реплики. Или включи <b>свободный диалог</b> и говори на любую тему: ' +
+      'моя работа, сериалы, планы на лето — ИИ подстроится. Можно печатать или говорить 🎤. ' +
+      'В конце — разбор диалога, а ошибки одной кнопкой уходят в повторение (SRS).</p></div></div>';
     h += '<div class="tk-scenes">';
     SCENES.forEach(function (s) {
       h += '<button type="button" class="tk-scene" data-scene="' + s.id + '">' +
@@ -72,6 +88,14 @@
         '<span class="tk-scene-goal">' + esc(s.goal) + '</span></button>';
     });
     h += '</div>';
+    h += '<div class="tk-freetopic"><div class="tk-freetopic-h">💬 Свободный диалог — о чём поговорим?</div>' +
+      '<div class="tk-freetopic-row"><input type="text" id="tkTopic" class="tk-topic-input" autocomplete="off" ' +
+      'placeholder="любая тема: «моя работа», «сериалы», «планы на лето»…" value="' + escD(state.topic) + '">' +
+      '<button type="button" class="tk-btn primary" data-free-start="1">Начать диалог →</button></div>' +
+      '<div class="tk-topic-chips">' + FREE_TOPICS.map(function (t) {
+        return '<button type="button" class="tk-topic-chip" data-topic="' + escD(t) + '">' + escD(t) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="tk-freetopic-hint">ИИ будет говорить с тобой по-английски на эту тему, поправлять реплики и задавать вопросы. Без темы — просто начнёт с вопроса о тебе.</div></div>';
     h += '<div class="tk-levels"><span>Уровень: </span>';
     ['A1', 'A2', 'B1', 'B2'].forEach(function (l) {
       h += '<button type="button" class="tk-lvl' + (state.level === l ? ' on' : '') + '" data-lvl="' + l + '">' + l + '</button>';
@@ -88,7 +112,9 @@
     var sc = sceneById(state.scene) || { emoji: '🗣', title: 'Диалог', role: 'собеседник' };
     var h = '<div class="tk-bar">' +
       '<button type="button" class="tk-back" id="tkBack" title="Выбрать другую ситуацию">⬅</button>' +
-      '<div class="tk-bar-title">' + sc.emoji + ' ' + esc(sc.title) + ' <span class="tk-bar-role">· я ' + esc(sc.role) + '</span></div>' +
+      '<div class="tk-bar-title">' + sc.emoji + ' ' + esc(sc.title) +
+      ' <span class="tk-bar-role">· я ' + esc(sc.role) + '</span>' +
+      (sc.id === 'free' && state.topic ? ' <span class="tk-bar-topic">· тема: ' + esc(state.topic) + '</span>' : '') + '</div>' +
       '<button type="button" class="tk-btn ghost" id="tkReset">🔄 Заново</button>' +
       '<button type="button" class="tk-btn primary" id="tkReview"' + (state.msgs.length < 2 ? ' disabled' : '') + '>📊 Разбор диалога</button>' +
       '</div>';
@@ -171,11 +197,25 @@
   }
 
   /* ── действия ──────────────────────────────────────────────────── */
-  function start(sceneId) {
+  // описание роли для ИИ: в свободном диалоге — тема ученика
+  function sceneContext(sc) {
+    if (!sc) return 'собеседник';
+    if (sc.id === 'free') {
+      var t = String(state.topic || '').trim();
+      return 'дружелюбный собеседник для свободного разговора на любую тему' +
+        (t ? '. Тема, выбранная учеником: «' + t + '» — держись её, задавай открытые вопросы по теме'
+           : '. Тему пусть ученик предложит сам: начни с простого вопроса о нём и подхвати его тему');
+    }
+    return sc.role + ' — ' + sc.title + ' (цель ученика: ' + sc.goal + ')';
+  }
+
+  function start(sceneId, topic) {
+    if (typeof topic === 'string') state.topic = topic;
     state.scene = sceneId;
     state.msgs = [];
     state.review = null;
     state.err = '';
+    if (sceneId !== 'free') state.topic = state.topic || '';
     render();
     if (!hasKey()) {
       state.msgs = [];
@@ -187,7 +227,7 @@
     }
     state.busy = true; render(); save();
     var sc = sceneById(sceneId);
-    AI.talkStart(sc.role + ' — ' + sc.title + ' (цель ученика: ' + sc.goal + ')', state.level).then(function (d) {
+    AI.talkStart(sceneContext(sc), state.level).then(function (d) {
       var data = (d && d.data) || d || {};
       state.busy = false;
       if (data.raw) { state.msgs.push({ who: 'ai', en: String(data.raw).trim(), ru: '' }); }
@@ -208,7 +248,7 @@
     state.busy = true; render();
     var sc = sceneById(state.scene) || { role: 'собеседник' };
     var hist = state.msgs.slice(0, -1);
-    AI.talkReply(hist, text, sc.role + ' — ' + sc.title, state.level).then(function (d) {
+    AI.talkReply(hist, text, sceneContext(sc), state.level).then(function (d) {
       var data = (d && d.data) || d || {};
       state.busy = false;
       var last = state.msgs[state.msgs.length - 1];
@@ -278,6 +318,28 @@
     root.querySelectorAll('[data-scene]').forEach(function (b) {
       b.addEventListener('click', function () { start(b.getAttribute('data-scene')); });
     });
+    var ti = root.querySelector('#tkTopic');
+    if (ti) {
+      ti.addEventListener('input', function () { state.topic = ti.value; });
+      ti.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); start('free', ti.value); }
+      });
+    }
+    root.querySelectorAll('[data-free-start]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var inp = root.querySelector('#tkTopic');
+        start('free', inp ? inp.value : state.topic);
+      });
+    });
+    root.querySelectorAll('[data-topic]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-topic') || '';
+        state.topic = t;
+        var inp = root.querySelector('#tkTopic');
+        if (inp) inp.value = t;
+        start('free', t);
+      });
+    });
     root.querySelectorAll('[data-lvl]').forEach(function (b) {
       b.addEventListener('click', function () { state.level = b.getAttribute('data-lvl'); save(); render(); });
     });
@@ -322,7 +384,9 @@
 
   window.Talk = {
     render: function () { if (!root) root = document.getElementById('talkRoot'); render(); },
-    state: function () { return { scene: state.scene, msgs: state.msgs.length, busy: state.busy }; }
+    state: function () { return { scene: state.scene, topic: state.topic, msgs: state.msgs.length, busy: state.busy }; },
+    topics: FREE_TOPICS,
+    startFree: function (topic) { start('free', topic || ''); }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

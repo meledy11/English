@@ -444,6 +444,27 @@
     ], { maxTokens: 700, temperature: 0.3 });
   }
 
+  /* ── 🧩 разбор устойчивого выражения ───────────────────────────── */
+  function idiomBreakdown(it) {
+    var en = (it && it.en) || '';
+    var ru = (it && it.ru) || '';
+    var lit = (it && it.literal) || '';
+    var key = 'idm|' + en + '|' + ru;
+    return cached(key, [
+      { role: 'system', content: TEACHER_SYS },
+      { role: 'user', content:
+        'Английское выражение: «' + en + '». Живой перевод: «' + ru + '». Дословно: «' + lit + '».\n' +
+        'Разбери его для русскоязычного ученика СТРУКТУРНО, только markdown, без воды:\n' +
+        '1) одна строка: почему дословный перевод не работает;\n' +
+        '2) таблица ровно в таком виде: || Часть | Что значит | Зачем она тут || на 2–4 строки по кускам оборота;\n' +
+        '3) строка «**Когда так говорят:**» — ситуация, тон (дружеский/деловой), формально или нет;\n' +
+        '4) «**Примеры:**» — 3 строки формата `English — русский перевод`, короткие и из жизни;\n' +
+        '5) «**Похожее:**» — 2 близких оборота (английских или русских) с переводом;\n' +
+        '6) «**Лайфхак:**» — одна мнемоника, до 15 слов, чтобы запомнить образ.\n' +
+        'Всего до 180 слов, по-русски (примеры — по-английски с переводом).' }
+    ], { maxTokens: 700, temperature: 0.4 });
+  }
+
   function storyTasks(text) {
     var key = 'st|' + text.length + '|' + text.slice(0, 120);
     return cached(key, [
@@ -918,6 +939,13 @@
     ], { maxTokens: 600, temperature: 0.4 });
   }
 
+  window.aiIdiomBtn = function (btn, item) {
+    if (!btn) return;
+    if (!requireKey()) return;
+    var it = item || {};
+    showResult('Выражение: ' + (it.en || ''), idiomBreakdown(it), btn.closest('.idi-card') || btn);
+  };
+
   window.aiFamilyBtn = function (btn) {
     if (!btn) return;
     if (!requireKey()) return;
@@ -997,6 +1025,7 @@
     affixDeep: affixDeep,
     wordLabCheck: wordLabCheck,
     wordTransforms: wordTransforms,
+    idiomBreakdown: idiomBreakdown,
     teacherSimple: teacherSimple,
     teacherExamples: teacherExamples,
     teacherGenDrills: teacherGenDrills,

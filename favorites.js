@@ -69,6 +69,10 @@
     updateCount();
   }
 
+  function fireProgress() {
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+  }
+
   function toggle(item) {
     if (!item || !item.id) return false;
     var now = isFav(item.id);
@@ -92,6 +96,7 @@
     syncButtons();
     var tab = document.getElementById('tab15');
     if (tab && tab.classList.contains('active') && window.renderFavorites) window.renderFavorites();
+    fireProgress();
     return !now;
   }
 

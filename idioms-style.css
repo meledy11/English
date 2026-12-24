@@ -1,0 +1,150 @@
+/* ═══════════════════════════════════════════════════════════════════
+   idioms-style.css — вкладка «🧩 Устойчивые выражения» (idioms-app.js)
+   и блок свободного диалога в ИИ-собеседнике (talk-app.js)
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── шапка ───────────────────────────────────────────────────────── */
+.idi-head {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: linear-gradient(180deg, #f4f1fb, #ece7f7);
+  border: 1px solid #d9d2ec; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+}
+.idi-head-ico { font-size: 2.2rem; line-height: 1; }
+.idi-head h2 { margin: 0 0 6px; font-size: 1.28rem; color: #3f3559; }
+.idi-head p { margin: 0; font-size: .92rem; line-height: 1.55; color: #5a5175; }
+.idi-head b { color: #3f3559; }
+
+.idi-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.idi-stat {
+  background: #fbfaff; border: 1px solid #ded8ef; border-radius: 12px;
+  padding: 7px 12px; font-size: .82rem; color: #5a5175;
+}
+.idi-stat b { color: #3f3559; font-size: .95rem; }
+
+/* ── поиск и группы ──────────────────────────────────────────────── */
+.idi-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.idi-search {
+  flex: 1 1 260px; min-width: 0; padding: 10px 13px; border: 1px solid #ded8ef; border-radius: 12px;
+  background: #fffefb; font-family: inherit; font-size: .9rem; color: #3f2f1e;
+}
+.idi-search:focus { outline: none; border-color: #9a8cc4; box-shadow: 0 0 0 3px rgba(154,140,196,.18); }
+
+.idi-groups { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.idi-chip {
+  border: 1px solid #ded8ef; background: #fbfaff; color: #5a5175; border-radius: 10px;
+  padding: 6px 10px; font-size: .78rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.idi-chip:hover { background: #f1ecfb; }
+.idi-chip.on { background: #6f5ba8; border-color: #6f5ba8; color: #fff; }
+
+/* ── заголовок группы ───────────────────────────────────────────── */
+.idi-sec {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap;
+  margin: 16px 0 8px; padding-bottom: 5px; border-bottom: 1px solid #e6e0f2;
+}
+.idi-sec span { font-weight: 800; color: #4b3f6b; font-size: .95rem; }
+.idi-sec i { font-style: normal; font-size: .78rem; color: #918aa8; }
+
+/* ── карточка выражения ─────────────────────────────────────────── */
+.idi-card {
+  background: #fffdf8; border: 1px solid #e6dac6; border-radius: 15px;
+  padding: 13px 15px; margin-bottom: 10px;
+}
+.idi-card.learn { background: #f8fbf4; border-color: #d8e3cd; }
+.idi-card-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.idi-card-group { font-size: .74rem; font-weight: 800; color: #7a6aa8; background: #f1ecfb; border-radius: 7px; padding: 2px 7px; }
+.idi-lvl { font-size: .72rem; font-weight: 800; color: #8b5e34; background: #f3e9d8; border-radius: 7px; padding: 2px 6px; }
+.idi-card-btns { margin-left: auto; }
+
+.idi-en { display: flex; align-items: center; gap: 6px; font-size: 1.08rem; color: #33281a; line-height: 1.35; }
+.idi-ru { font-size: 1rem; font-weight: 800; color: #2f6b45; margin-top: 4px; }
+.idi-literal { font-size: .82rem; color: #8a7255; margin-top: 3px; }
+.idi-literal i { color: #a08a6c; }
+.idi-note { font-size: .87rem; color: #5c4a33; line-height: 1.5; margin-top: 6px; }
+
+.idi-ex {
+  margin-top: 9px; padding: 8px 10px; background: #fdfaf3; border: 1px dashed #e6dac6; border-radius: 10px;
+  display: flex; gap: 7px; align-items: flex-start; flex-wrap: wrap;
+}
+.idi-ex-en { font-size: .6rem; }
+.idi-ex-en, .idi-ex-ru { flex: 1 1 100%; }
+.idi-ex-en { flex: 1 1 auto; font-size: .89rem; color: #3f2f1e; font-weight: 600; }
+.idi-ex-ru { font-size: .83rem; color: #7a6450; }
+
+.idi-say {
+  flex: 0 0 auto; border: 1px solid #e6dac6; background: #fff; border-radius: 8px;
+  width: 26px; height: 26px; padding: 0; font-size: 12px; line-height: 1; cursor: pointer;
+}
+.idi-say:hover { background: #f7eddd; }
+
+.idi-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.idi-btn {
+  border: 1px solid #d9c6a8; background: #fffdf8; color: #5c4126; border-radius: 10px;
+  padding: 7px 11px; font-size: .82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.idi-btn:hover { background: #f7eddd; }
+.idi-btn.primary { background: #6f5ba8; border-color: #6f5ba8; color: #fff; }
+.idi-btn.primary:hover { background: #5f4d94; }
+.idi-btn.ai { background: #f3effc; border-color: #cfc4ec; color: #54458c; }
+.idi-btn.ghost { background: transparent; }
+.idi-btn[disabled] { opacity: .75; cursor: default; }
+.idi-card .fav-btn, .idi-card .idi-fav {
+  width: 30px; height: 30px; min-width: 30px; font-size: 15px; line-height: 1;
+  padding: 0; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+}
+
+.idi-empty { padding: 18px; text-align: center; color: #8a7255; font-size: .9rem; }
+
+/* ── мини-тест ───────────────────────────────────────────────────── */
+.idi-quiz {
+  background: #fbf8ff; border: 1px solid #ded8ef; border-radius: 15px;
+  padding: 13px 15px; margin-bottom: 14px;
+}
+.idi-quiz-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.idi-quiz-head b { color: #4b3f6b; }
+.idi-quiz-head span { font-size: .8rem; color: #7a6aa8; }
+.idi-quiz-head .idi-btn { margin-left: auto; }
+.idi-quiz-q { font-size: 1rem; color: #33281a; margin-bottom: 9px; }
+.idi-quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+.idi-opt {
+  text-align: left; border: 1px solid #ded8ef; background: #fffefb; border-radius: 11px;
+  padding: 9px 12px; font-family: inherit; font-size: .89rem; color: #3f2f1e; cursor: pointer;
+}
+.idi-opt:hover:not([disabled]) { background: #f4f0fc; }
+.idi-opt.right { background: #eaf2e4; border-color: #b9d3a8; }
+.idi-opt.wrong { background: #fdf1ee; border-color: #eec3b4; }
+.idi-opt[disabled] { cursor: default; }
+.idi-quiz-next { margin-top: 10px; }
+.idi-quiz-done { text-align: center; }
+.idi-quiz-pct { font-size: 2rem; font-weight: 800; color: #6f5ba8; }
+.idi-quiz-btns { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+
+/* ── свободный диалог в ИИ-собеседнике ───────────────────────────── */
+.tk-freetopic {
+  background: #f3f7fb; border: 1px solid #d3e0ee; border-radius: 14px;
+  padding: 12px 14px; margin: 12px 0;
+}
+.tk-freetopic-h { font-weight: 800; color: #2f4a63; font-size: .95rem; margin-bottom: 8px; }
+.tk-freetopic-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.tk-topic-input {
+  flex: 1 1 240px; min-width: 0; padding: 9px 12px; border: 1px solid #cddcea; border-radius: 11px;
+  background: #fff; font-family: inherit; font-size: .9rem; color: #23384a;
+}
+.tk-topic-input:focus { outline: none; border-color: #7fa6c8; box-shadow: 0 0 0 3px rgba(127,166,200,.18); }
+.tk-topic-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.tk-topic-chip {
+  border: 1px solid #cddcea; background: #fff; color: #34566f; border-radius: 9px;
+  padding: 5px 9px; font-size: .76rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.tk-topic-chip:hover { background: #e8f1f9; }
+.tk-freetopic-hint { font-size: .76rem; color: #6d8399; margin-top: 8px; line-height: 1.45; }
+.tk-bar-topic { font-size: .78rem; font-weight: 700; color: #2f6b45; background: #eef6e9; border-radius: 7px; padding: 2px 7px; }
+
+@media (max-width: 620px) {
+  .idi-head { flex-direction: column; gap: 8px; padding: 14px; }
+  .idi-head h2 { font-size: 1.1rem; }
+  .idi-en { font-size: 1rem; }
+  .idi-btn { padding: 7px 9px; font-size: .78rem; }
+  .idi-quiz-head .idi-btn { margin-left: 0; }
+  .tk-freetopic-row .tk-btn { width: 100%; }
+}

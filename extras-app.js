@@ -127,6 +127,15 @@
       }
     } catch (e) {}
 
+    // устойчивые выражения: выражение + живой перевод
+    try {
+      if (window.IDIOMS) {
+        window.IDIOMS.forEach(function (x) {
+          out.push({ t: 'выражение', title: x.en, sub: x.ru + (x.literal ? ' · дословно: ' + x.literal : ''), tab: 'tab34', q: x.en });
+        });
+      }
+    } catch (e) {}
+
     // наработки ИИ: ответы, разборы, уроки — их можно найти и удалить
     try {
       if (window.AI && AI.artifacts) {
@@ -230,7 +239,7 @@
       return;
     }
     // группируем по типу
-    var order = ['раздел', 'наработка', 'слово', 'фраза', 'конструкция', 'реплика', 'диалог', 'пример', 'рассказ'];
+    var order = ['раздел', 'наработка', 'слово', 'выражение', 'фраза', 'конструкция', 'реплика', 'диалог', 'пример', 'рассказ'];
     var groups = {};
     list.forEach(function (e) { (groups[e.t] = groups[e.t] || []).push(e); });
     var html = '';

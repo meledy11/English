@@ -35,7 +35,15 @@
   }
 
   function summary(data) {
-    var out = { steps: 0, stepsTotal: 0, favorites: 0, artifacts: 0, lessons: 0, keys: Object.keys(data).length };
+    var out = { steps: 0, stepsTotal: 0, favorites: 0, artifacts: 0, lessons: 0, idioms: 0, talkMsgs: 0, keys: Object.keys(data).length };
+    try {
+      var idm = JSON.parse(data['enIdioms:v1'] || '{}');
+      out.idioms = idm && idm.done ? Object.keys(idm.done).length : 0;
+    } catch (e) {}
+    try {
+      var tk = JSON.parse(data['enTalk:v1'] || '{}');
+      out.talkMsgs = tk && Array.isArray(tk.msgs) ? tk.msgs.length : 0;
+    } catch (e) {}
     try {
       var art = JSON.parse(data['enAI:saved:v1'] || '[]');
       out.artifacts = Array.isArray(art) ? art.length : 0;
@@ -258,13 +266,16 @@
     var html = '<div class="pg-card">' +
       '<div class="pg-head"><span class="pg-ico">💾</span><div>' +
       '<b>Мой прогресс</b>' +
-      '<span>Отметки пути, избранное, наработки ИИ, уроки учителя, статистика тестов и настроек — всё в одном JSON. ' +
+      '<span>Отметки пути, избранное, <b>все наработки ИИ</b>, уроки учителя, диалоги с собеседником, ' +
+      'разобранные выражения, статистика тестов и настроек — всё в одном JSON. ' +
       'Файл можно отдать в чат: в репозитории хранятся <b>3 последних снимка</b>.</span></div></div>' +
       '<div class="pg-stats">' +
       '<span class="pg-stat"><b>' + s.steps + '/' + (s.stepsTotal || '—') + '</b> шагов пути</span>' +
       '<span class="pg-stat"><b>' + s.favorites + '</b> в избранном</span>' +
       '<span class="pg-stat"><b>' + s.artifacts + '</b> наработок ИИ</span>' +
       '<span class="pg-stat"><b>' + s.lessons + '/12</b> уроков учителя</span>' +
+      '<span class="pg-stat"><b>' + s.idioms + '</b> выражений разобрано</span>' +
+      (s.talkMsgs ? '<span class="pg-stat"><b>' + s.talkMsgs + '</b> реплик в диалогах</span>' : '') +
       '<span class="pg-stat"><b>' + s.keys + '</b> записей в браузере</span>' +
       '</div>' +
       '<div class="pg-actions">' +
@@ -273,7 +284,7 @@
       '<button type="button" class="t-pill" id="pgRestore">☁️ Из последнего снимка</button>' +
       '</div>' +
       '<div class="pg-git">' +
-      '<div class="pg-git-head">☁️ <b>Отправить снимок прямо в гит</b>' +
+      '<div class="pg-git-head">☁️ <b>Отправить снимок прямо в гит</b> <span class="pg-git-inc">в снимок входят наработки ИИ, уроки, диалоги и выражения</span>' +
       '<span>Нужен токен GitHub с правом <b>Contents: write</b> только на этот репозиторий. ' +
       'Токен хранится лишь в этом браузере и никогда не попадает в файл прогресса.</span></div>' +
       '<div class="pg-git-row">' +
