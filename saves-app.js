@@ -136,6 +136,7 @@
         '<input type="password" id="svGitToken" class="sv-git-token" placeholder="github_pat_… (тот же, что в «Мой прогресс»)" ' +
           'autocomplete="off" spellcheck="false" value="' + (st.token ? '••••••••' : '') + '">' +
         '<button type="button" class="sv-btn" data-sv-git="token">🔑 Сохранить токен</button>' +
+        (st.token ? '<button type="button" class="sv-btn" data-sv-git="forget">🚪 Забыть токен</button>' : '') +
       '</div>' +
       '<div class="sv-git-actions">' +
         '<button type="button" class="sv-btn primary" data-sv-git="push">⬆️ Отправить в git</button>' +
@@ -168,6 +169,13 @@
       GitSync.setToken(val);
       if (inp) inp.value = '••••••••';
       gitStatus('✅ токен сохранён в этом браузере');
+      render();
+      return;
+    }
+    if (what === 'forget') {
+      GitSync.setToken('');
+      var i2 = document.getElementById('svGitToken'); if (i2) i2.value = '';
+      gitStatus('🚪 токен удалён из этого браузера');
       render();
       return;
     }
@@ -372,6 +380,7 @@
     toast('Все сохранения удалены');
   }
   function exportJson() {
+    try { localStorage.setItem('enBackup:v1', JSON.stringify({ exportedAt: new Date().toISOString(), count: list().length })); } catch (e) {}
     var data = { app: 'english-cards', kind: 'ai-saves', savedAt: new Date().toISOString(), count: list().length, items: list() };
     var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
     var a = document.createElement('a');

@@ -233,11 +233,39 @@
 
   function setAuto(v) { writeState({ auto: !!v }); return !!v; }
 
+  /* ── авто-приём при открытии (новое устройство / после чистки) ───── */
+  var PULL_KEY = 'enGitSync:pullAt';
+  function autoPull() {
+    var token = getToken();
+    if (!token) return;
+    var s = readState();
+    var localCount = 0;
+    try { localCount = (window.AI && AI.artifacts) ? AI.artifacts().length : 0; } catch (e) {}
+    // тянем, если включено авто ИЛИ локально пусто (значит, устройство новое)
+    if (!s.auto && localCount > 0) return;
+    // не чаще раза в 6 часов за сессию
+    var last = 0;
+    try { last = Number(sessionStorage.getItem(PULL_KEY) || 0); } catch (e) {}
+    if (Date.now() - last < 6 * 3600 * 1000) return;
+    try { sessionStorage.setItem(PULL_KEY, String(Date.now())); } catch (e) {}
+    pull().then(function (r) {
+      if (!r.ok || !r.added) return;
+      if (window.Guard && Guard.toast) {
+        Guard.toast('☁️ Из архива git добавлено: ' + r.added, { action: 'Открыть сохранения',
+          onAction: function () { try { switchTab('tab35'); } catch (e) {} } });
+      } else {
+        try { document.dispatchEvent(new CustomEvent('en-git-pulled', { detail: r })); } catch (e) {}
+      }
+    });
+  }
+  window.addEventListener('load', function () { setTimeout(autoPull, 3500); });
+
   window.GitSync = {
     state: state,
     push: push,
     pull: pull,
     setAuto: setAuto,
+    autoPull: autoPull,
     setToken: setToken,
     getToken: getToken,
     merge: merge,
