@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T20:49:06.240Z",
+  "savedAt": "2026-12-24T21:08:16.754Z",
   "summary": {
     "artifacts": 37,
-    "myCards": 11,
+    "myCards": 12,
     "words": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my21d13lt7si",
+      "type": "ai",
+      "title": "Разбор ошибки",
+      "kind": "other",
+      "tab": "tab22",
+      "body": "1) Пропущен артистль **a** перед профессией в единственном числе. В диктанте на слух «a» легко сливается с «see» и теряется.\n\n2) Правильно: *I need to see **a** dentist.* Артикль нужен, потому что речь о любом одном стоматологе, а не о конкретном; исчисляемое существительное в ед. числе не может стоять без артикля или другого определителя.\n\n3) Подсказка: после *see a / go to a / call a* + профессия всегда ставь **a** — *see a doctor, call a plumber*.",
+      "at": 1798145429457
+    },
     {
       "id": "ai:my21a8rbk4vt",
       "type": "ai",
@@ -320,18 +329,72 @@
       "tab": "tab34",
       "body": "Дословно «мне не так жарко» не работает: hot здесь — не про температуру, а про самочувствие.\n\n|| Часть | Что значит | Зачем она тут ||\n|| I don't feel | я не чувствую себя | основа: глагол feel + состояние ||\n|| so | так, настолько | смягчает, «не особенно» ||\n|| hot | хорошо, в форме (разг.) | переносное значение, не «жарко» ||\n\n**Когда так говорят:** о лёгком недомогании — устал, знобит, голова тяжелая. Тон дружеский, разговорный; в деловой переписке лучше «I'm not feeling well».\n\n**Примеры:**\nI don't feel so hot today. — Что-то мне сегодня неважно.\nYou don't look so hot. — Ты неважно выглядишь.\nI didn't feel so hot after lunch. — После обеда мне стало нехорошо.\n\n**Похожее:**\nI'm feeling under the weather — я неважно себя чувствую.\nI'm not feeling myself — я сам не свой.\n\n**Лайфхак:** hot = «в форме»; не hot — значит «подвыключило».",
       "at": 1798122093703
-    },
-    {
-      "id": "ai:my1ndd903j8c",
-      "type": "lesson",
-      "title": "Урок: Я есть! Местоимения и am / is / are",
-      "tab": "tab33",
-      "body": "# 👋 Я есть! Местоимения и am / is / are · A1\n**Цель:** Здороваться, представляться и строить первые фразы: I am…, You are…, He is…\n**Якорь:** 🪝 Якорь: глагол be (быть) — как хамелеон: для каждого героя надевает свою маску: I → am, he/she/it → is, you/we/they → are. Русский «есть» мы чаще пропускаем («Я студент»), а англичанин без этой связки фразу не построит.\n## Шаг 1. Герои предложения — местоимения\nЧтобы сказать «я, ты, он…», нужны личные местоимения: I [ай] — я · you [ю] — ты/вы · he [хи] — он · she [ши] — она · it [ит] — оно (предмет/животное) · we [ви] — мы · they [зей] — они.\n## Шаг 2. Три маски глагола be\nУ be в настоящем времени всего три формы: am / is / are. Запомни пару герой → маска — и предложения собираются как конструктор.\n## Шаг 3. Как это звучит в жизни\nВ быстрой речи формы сливаются и сокращаются: I am = I’m [айм], you are = you’re [юа], he is = he’s [хиз]. Эти сокращения — норма в разговоре и письме друзьям.\n## Таблица: местоимение + be + пример\n| Кто | be | Сокращение | Пример | Перевод |\n| --- | --- | --- | --- | --- |\n| I | am | I’m | I am Alex. | Я Алекс. |\n| you | are | you’re | You are my friend. | Ты мой друг. |\n| he | is | he’s | He is a doctor. | Он врач. |\n| she | is | she’s | She is happy. | Она счастлива. |\n| it | is | it’s | It is a cat. | Это кот. |\n| we | are | we’re | We are students. | Мы студенты. |\n| they | are | they’re | They are at home. | Они дома. |\n## Правила\n- Порядок железный: Кто → be → что/кто: She is a teacher. (Нельзя «Is she a teacher» в обычном утверждении — это уже вопрос.)\n- Отрицание: добавь not: I am not tired. He isn’t here. We aren’t late.\n- Вопрос: be выезжает вперёд: Are you ready? — Yes, I am. / No, I’m not.\n- Короткий ответ повторяет be: Yes, she is. (Нельзя: Yes, she does — это будет из другого времени.)\n## Ловушки\n- Русское «я студент» без глагола → по-английски обязательно I am a student (артикль a тоже нужен про профессию).\n- it — не только «оно»: так говорят про погоду и время: It is cold. It is 5 o’clock.\n- you переводится и «ты», и «вы» — форма be от этого не меняется: you are.\n## Слова\n- hello — привет\n- name — имя\n- friend — друг\n- student — студент\n- teacher — учитель\n- today — сегодня\n## Фразы вслух\n- Hello! My name is Alex. — Привет! Меня зовут Алекс.\n- I am from Russia. — Я из России.\n- Nice to meet you. — Приятно познакомиться.\n- How are you today? — Как ты сегодня?\n## Диктант\n- I am a student.\n- She is my friend.\n- We are at home.\n- It is a big cat.\n- They are happy today.",
-      "at": 1798121930580
     }
   ],
   "myCards": {
     "families": [
+      {
+        "base": "voice",
+        "emoji": "🗣️",
+        "ru": "голос",
+        "forms": [
+          {
+            "word": "voice",
+            "affix": "корень",
+            "ru": "голос",
+            "emoji": "🗣️"
+          },
+          {
+            "word": "voiced",
+            "affix": "-d",
+            "ru": "озвученный; звонкий (о звуке)",
+            "emoji": "🔊"
+          },
+          {
+            "word": "voiceless",
+            "affix": "-less",
+            "ru": "безголосый; глухой (о звуке)",
+            "emoji": "🔇"
+          },
+          {
+            "word": "voicing",
+            "affix": "-ing",
+            "ru": "озвучивание; озвучка",
+            "emoji": "🎙️"
+          },
+          {
+            "word": "voiceover",
+            "affix": "over",
+            "ru": "закадровый голос",
+            "emoji": "🎬"
+          },
+          {
+            "word": "voicemail",
+            "affix": "mail",
+            "ru": "голосовая почта",
+            "emoji": "📩"
+          },
+          {
+            "word": "voice actor",
+            "affix": "actor",
+            "ru": "актёр озвучивания",
+            "emoji": "🎭"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She has a soft voice.",
+            "ru": "У неё мягкий голос."
+          },
+          {
+            "en": "The film was voiced in Russian.",
+            "ru": "Фильм озвучили на русском."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my21h5ydock"
+      },
       {
         "base": "pay",
         "emoji": "💸",
@@ -392,7 +455,7 @@
         ],
         "tone": "c-lav",
         "mine": true,
-        "id": "my:families:my21afo20e2"
+        "id": "my:families:my21gs4x62a"
       },
       {
         "base": "voice",
