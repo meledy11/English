@@ -21,14 +21,28 @@
   }
 
   /* ── собрать всё из localStorage ─────────────────────────────────── */
-  var SECRET_KEYS = ['ghProgressToken:v1'];   // никогда не выгружаем в файл
+  // 🔐 ключи и токены никогда не выгружаются: ни в файл, ни в git
+  var SECRET_KEYS = ['ghProgressToken:v1', 'enKeysCheck:v1'];
+  var AI_SETTINGS = 'enAI:v1';
+  var SECRET_RX = /\bsk-[A-Za-z0-9_\-]{20,}|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}/g;
+
+  // настройки ИИ выгружаем без самого ключа; любые ключи в текстах вырезаем
+  function clean(k, v) {
+    if (k === AI_SETTINGS) {
+      try { var s = JSON.parse(v) || {}; delete s.key; v = JSON.stringify(s); }
+      catch (e) { return null; }
+    }
+    return String(v).replace(SECRET_RX, '[ключ удалён]');
+  }
 
   function collect() {
     var data = {};
     try {
       for (var i = 0; i < localStorage.length; i++) {
         var k = localStorage.key(i);
-        if (k && SECRET_KEYS.indexOf(k) === -1) data[k] = localStorage.getItem(k);
+        if (!k || SECRET_KEYS.indexOf(k) !== -1) continue;
+        var v = clean(k, localStorage.getItem(k));
+        if (v !== null) data[k] = v;
       }
     } catch (e) {}
     return data;
@@ -102,7 +116,17 @@
     }
     var n = 0;
     Object.keys(payload.data).forEach(function (k) {
-      try { localStorage.setItem(k, payload.data[k]); n++; } catch (e) {}
+      if (SECRET_KEYS.indexOf(k) !== -1) return;          // ключи из файлов не принимаем
+      var v = payload.data[k];
+      if (k === AI_SETTINGS) {                            // ключ на этом устройстве не трогаем
+        try {
+          var inc = JSON.parse(v) || {};
+          var cur = JSON.parse(localStorage.getItem(k) || '{}') || {};
+          if (cur.key) inc.key = cur.key; else delete inc.key;
+          v = JSON.stringify(inc);
+        } catch (e) { return; }
+      }
+      try { localStorage.setItem(k, v); n++; } catch (e) {}
     });
     toast('✅ Восстановлено ' + n + ' записей. Обновляю страницу…');
     setTimeout(function () { location.reload(); }, 900);

@@ -147,7 +147,9 @@
     if (busy && !opts.force) return Promise.resolve({ ok: false, error: 'уже идёт отправка' });
     busy = true;
     var data = payload();
-    var text = JSON.stringify(data, null, 2);
+    // если ключ случайно попал в текст вопроса или ответа — в git он не уедет
+    var text = JSON.stringify(data, null, 2)
+      .replace(/\bsk-[A-Za-z0-9_\-]{20,}|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}/g, '[ключ удалён]');
     return ghGet(PATH, token)
       .then(function (file) {
         return ghPut(PATH, text,
