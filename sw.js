@@ -4,7 +4,7 @@
 // кэш — офлайн-фолбэк и обновление в фоне.
 // ═══════════════════════════════════════════════════════════
 
-const CACHE_VERSION = 'english-cards-v50';
+const CACHE_VERSION = 'english-cards-v51';
 const CACHE_NAME = `${CACHE_VERSION}-cache`;
 
 // Файлы для предзагрузки (важно: одного 404 не должно быть —
@@ -62,6 +62,9 @@ const PRECACHE_ASSETS = [
   './course-style.css',
   './speech-data.js',
   './intonation-data.js',
+  './writing-data.js',
+  './writing-app.js',
+  './writing-style.css',
   './speech-app.js',
   './prod-app.js',
   './prod-style.css',

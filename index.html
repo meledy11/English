@@ -543,6 +543,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <link rel="stylesheet" href="prod-style.css">
 <link rel="stylesheet" href="stories-quiz.css">
 <link rel="stylesheet" href="dialogs-style.css">
+<link rel="stylesheet" href="writing-style.css">
 </head>
 <body>
 <div class="app-container">
@@ -605,6 +606,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   <button class="tab-btn" data-tab="tab24" title="План: 6 этапов и 24 шага — что учить за чем, с прогрессом">🚀 План</button>
   <button class="tab-btn" data-tab="tab25" title="Произношение: микрофон, распознавание речи, минимальные пары, абзац и интонация">🗣 Произношение</button>
   <button class="tab-btn" data-tab="tab26" title="Перевод: русская фраза → напиши по-английски, мягкая проверка">✍️ Перевод</button>
+  <button class="tab-btn" data-tab="tab28" title="Письмо: письма, эссе, деловая переписка — с проверкой структуры и ловушек">📝 Письмо</button>
 </div>
 
 <!-- ГЛАВНАЯ: карта приложения -->
@@ -658,6 +660,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <button type="button" class="section-card" data-goto="tab16"><span class="sc-ico">🎓</span><span class="sc-title">Проверка знаний</span><span class="sc-desc">Перевод скрыт: вспомни сам, открой ответ и отметь «знаю / учу / повторить».</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab17"><span class="sc-ico">🔀</span><span class="sc-title">Спряжение времён</span><span class="sc-desc">Выбирай форму глагола во всех 12 временах: правильные и неправильные, с любым местоимением.</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab22"><span class="sc-ico">🎧</span><span class="sc-title">Диктант — услышь и напиши</span><span class="sc-desc">Приложение произносит слово, фразу или предложение — ты печатаешь. Мягкая проверка: опечатка не считается ошибкой.</span><span class="sc-go">Открыть →</span></button>
+<button type="button" class="section-card" data-goto="tab28"><span class="sc-ico">📝</span><span class="sc-title">Письмо — связный текст</span><span class="sc-desc">12 заданий: письма другу, эссе, деловая переписка и рассказы — план, шаблон, проверка структуры и 26 русских ловушек</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab7"><span class="sc-ico">🎲</span><span class="sc-title">Пример с любым глаголом</span><span class="sc-desc">Выбери глагол — получи предложения во всех временах</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab12"><span class="sc-ico">🏗️</span><span class="sc-title">Конструктор предложений</span><span class="sc-desc">Собери предложение, построй вопрос, пройди диалог</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab14"><span class="sc-ico">🎯</span><span class="sc-title">Задания из словаря</span><span class="sc-desc">Предложения, вопросы и карточки собираются сами</span><span class="sc-go">Открыть →</span></button>
@@ -1238,6 +1241,13 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   </div>
 </div>
 
+<!-- ВКЛАДКА 28 — ПИСЬМО: связный текст (письма, эссе, деловая переписка) -->
+<div id="tab28" class="tab-content">
+  <div class="t-sheet">
+    <div id="writingRoot"></div>
+  </div>
+</div>
+
 <!-- ВКЛАДКА 21 — КОНСТРУКЦИИ (120 моделей: № · Группа · Конструкция · Значение · Пример · Перевод) -->
 <div id="tab21" class="tab-content">
   <div class="t-sheet">
@@ -1314,6 +1324,8 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="course-app.js"></script>
 <script src="speech-data.js"></script>
 <script src="intonation-data.js"></script>
+<script src="writing-data.js"></script>
+<script src="writing-app.js"></script>
 <script src="speech-app.js"></script>
 <script src="prod-app.js"></script>
 <script src="today-app.js"></script>
@@ -1489,6 +1501,7 @@ function switchTab(tabId, opts) {
   if (tabId === 'tab25' && window.Speech) Speech.render();
   if (tabId === 'tab26' && window.Prod) Prod.render();
   if (tabId === 'tab27' && window.Dialogs) Dialogs.render();
+  if (tabId === 'tab28' && window.Writing) Writing.render();
   document.body.classList.toggle('on-tables-tab', tabId === 'tab18');
   document.body.classList.toggle('on-constructions-tab', tabId === 'tab21');
   openFirstCard(target);
