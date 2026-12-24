@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T20:09:28.537Z",
+  "savedAt": "2026-12-24T20:10:06.630Z",
   "summary": {
-    "artifacts": 34,
+    "artifacts": 35,
     "myCards": 10,
     "words": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my1zwworvm7c",
+      "type": "ai",
+      "title": "Выражение: Don't beat around the bush",
+      "kind": "cheats",
+      "tab": "tab34",
+      "body": "Дословный перевод не работает: «бить вокруг куста» по-русски ничего не значит — образ теряется, нужен готовый эквивалент.\n\n| Часть | Что значит | Зачем она тут |\n|---|---|---|\n| Don't | не делай | запрет, команда |\n| beat around | ходить кругами, бить вокруг | образ лишних движений |\n| the bush | куст | препятствие, которое обходят |\n\n**Когда так говорят:** когда собеседник тянет, уходит от сути; тон дружеский или деловой, но неформально-разговорный.\n\n**Примеры:**\nJust tell me the price — don't beat around the bush. — Просто скажи цену — не ходи вокруг да около.\nStop beating around the bush and say what you want. — Хватит ходить вокруг да около, скажи, чего ты хочешь.\nHe beat around the bush for ten minutes. — Он десять минут ходил вокруг да около.\n\n**Похожее:** get to the point — перейти к делу; cut to the chase — сразу к сути.\n\n**Лайфхак:** «Не бей вокруг куста — иди прямо к сути».",
+      "at": 1798142997627
+    },
     {
       "id": "ai:my1zw3an00fh",
       "type": "ai",
