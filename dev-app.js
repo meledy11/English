@@ -118,40 +118,63 @@
 
   /* ── 📊 расход ИИ ─────────────────────────────────────────────── */
   function aiBlock() {
-    var u = (window.AI && AI.usage) ? AI.usage() : { calls: 0, tokens: 0, prompt: 0, out: 0, hit: 0, log: [] };
-    var st = (window.AI && AI.settings) ? AI.settings() : { eco: false, model: '' };
+    var u = (window.AI && AI.usage) ? AI.usage()
+      : { calls: 0, tokens: 0, prompt: 0, out: 0, hit: 0, reused: 0, log: [], byTag: {} };
+    var st = (window.AI && AI.settings) ? AI.settings() : { eco: true, model: '' };
+    var bud = (window.AI && AI.budget) ? AI.budget() : { used: 0, limit: 0 };
+    var ci = (window.AI && AI.cacheInfo) ? AI.cacheInfo() : { entries: 0, kb: 0, max: 0 };
     var cny = (window.AI && AI.costCny) ? AI.costCny(u) : 0;
     var avg = u.calls ? Math.round(u.tokens / u.calls) : 0;
-    var log = (u.log || []).slice(0, 6);
+    var log = (u.log || []).slice(0, 5);
+    var tags = Object.keys(u.byTag || {}).map(function (k) {
+      return { name: k, d: u.byTag[k] };
+    }).sort(function (a, b) { return (b.d.tokens || 0) - (a.d.tokens || 0); }).slice(0, 6);
+    var num = function (n) { return (n || 0).toLocaleString('ru-RU'); };
     return '<div class="dv-card">' +
       '<div class="dv-card-head">📊 Расход ИИ' +
         '<span class="dv-badge' + (st.eco ? ' on' : '') + '">' + (st.eco ? 'экономный режим' : 'обычный режим') + '</span>' +
       '</div>' +
       '<div class="dv-info">' +
-        '<div><span>запросов с этого браузера</span><b>' + u.calls + '</b></div>' +
-        '<div><span>токенов всего</span><b>' + (u.tokens || 0).toLocaleString('ru-RU') + '</b></div>' +
-        '<div><span>из них промпт / ответ</span><b>' + (u.prompt || 0).toLocaleString('ru-RU') + ' / ' + (u.out || 0).toLocaleString('ru-RU') + '</b></div>' +
-        '<div><span>в среднем на запрос</span><b>' + avg.toLocaleString('ru-RU') + ' токенов</b></div>' +
+        '<div><span>запросов оплачено</span><b>' + num(u.calls) + '</b></div>' +
+        '<div><span>взято из сохранённого — бесплатно</span><b>' + num(u.reused) + '</b></div>' +
+        '<div><span>токенов всего</span><b>' + num(u.tokens) + '</b></div>' +
+        '<div><span>из них промпт / ответ</span><b>' + num(u.prompt) + ' / ' + num(u.out) + '</b></div>' +
+        '<div><span>в среднем на запрос</span><b>' + num(avg) + ' токенов</b></div>' +
         '<div><span>≈ стоимость</span><b>¥' + cny.toFixed(2) + '</b></div>' +
+        '<div><span>сегодня запросов</span><b>' + num(bud.used) + (bud.limit ? ' из ' + num(bud.limit) : ' · без лимита') + '</b></div>' +
+        '<div><span>сохранённых ответов в кэше</span><b>' + num(ci.entries) + ' · ' + num(ci.kb) + ' КБ</b></div>' +
       '</div>' +
+      (tags.length
+        ? '<div class="dv-card-head" style="margin-top:10px;font-size:13px">Куда уходят токены</div>' +
+          '<div class="dv-info">' + tags.map(function (t) {
+            return '<div><span>' + esc(t.name) + '</span><b>' + num(t.d.calls) + ' запр. · ' + num(t.d.tokens) + ' т' +
+              (t.d.reused ? ' · ' + num(t.d.reused) + ' из кэша' : '') + '</b></div>';
+          }).join('') + '</div>'
+        : '') +
       (log.length
         ? '<div class="dv-log">' + log.map(function (r) {
             var t = new Date(r.at);
             var hh = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
             return '<div class="dv-log-row"><span class="dv-log-time">' + hh + '</span>' +
               '<span class="dv-log-head">' + esc(r.head || '') + '</span>' +
-              '<span class="dv-log-num">' + (r.tokens || 0).toLocaleString('ru-RU') + ' т</span></div>';
+              '<span class="dv-log-num">' + num(r.tokens) + ' т</span></div>';
           }).join('') + '</div>'
         : '<div class="dv-note">Запросов ещё не было — здесь появится журнал: время, начало запроса и сколько токенов он съел.</div>') +
-      '<div class="dv-note" style="margin-top:8px"><b>Если на platform.deepseek.com больше, чем здесь</b> — этим ключом пользуется ' +
-        'что-то ещё (другой браузер, другой сайт) или там другой период. Ключ живёт в одном браузере: ' +
-        '«🗑 Забыть ключ ИИ» → выпустить новый.</div>' +
       '<div class="dv-row">' +
         '<button type="button" class="dv-btn" data-dv="eco">' + (st.eco ? '🪙 Выключить экономный режим' : '🪙 Включить экономный режим') + '</button>' +
+        '<button type="button" class="dv-btn" data-dv="budget">🎚 Лимит запросов в день</button>' +
+        '<button type="button" class="dv-btn ghost" data-dv="cache-clear">🧹 Очистить кэш ответов</button>' +
         '<button type="button" class="dv-btn ghost" data-dv="stats-clear">🧹 Очистить статистику</button>' +
       '</div>' +
-      '<div class="dv-note" style="margin-top:6px">Экономный режим: всегда <b>deepseek-chat</b> (не reasoner) и ответы до 600 токенов — ' +
-        'на разборах и переводах разницы почти не видно, а стоят такие запросы в разы меньше.</div>' +
+      '<div class="dv-note" style="margin-top:6px"><b>Почему теперь дешевле:</b> приложение сначала ищет ответ в сохранённом ' +
+        '(кэш на 600 ответов, ключ по всему тексту, а не по огрызку) и только потом идёт в сеть; одинаковые запросы, ' +
+        'запущенные дважды, оплачиваются один раз; температура 0 — ответы повторяемы и попадают в кэш DeepSeek; ' +
+        'тексты ученика режутся до 4000 символов; собеседник получает 8 последних реплик, а не весь диалог.</div>' +
+      '<div class="dv-note" style="margin-top:6px"><b>Если на platform.deepseek.com больше, чем здесь</b> — этим ключом пользуется ' +
+        'что-то ещё (другой браузер, другой сайт) или там другой период. Ключ живёт в одном браузере: ' +
+        '«🗑 Забыть ключ ИИ» → выпустить новый.</div>' +
+      '<div class="dv-note" style="margin-top:6px">Экономный режим: всегда <b>deepseek-chat</b> (не reasoner), ответы до 1600 токенов. ' +
+        'Ключ уходит только на api.deepseek.com по https — адрес с http приложение не примет.</div>' +
       '</div>';
   }
 
@@ -341,8 +364,26 @@
       if (!window.AI) return;
       var cur = AI.settings().eco;
       AI.save({ eco: !cur });
-      toast(!cur ? '🪙 Экономный режим включён: deepseek-chat, ответы до 600 токенов' : 'Экономный режим выключен');
+      toast(!cur ? '🪙 Экономный режим включён: deepseek-chat, ответы до 1600 токенов' : 'Экономный режим выключен');
       render();
+      return;
+    }
+    if (what === 'budget') {
+      if (!window.AI) return;
+      var cur = AI.budget ? AI.budget().limit : 0;
+      var v = window.prompt('Сколько запросов к ИИ разрешить за день?\n0 — без лимита (не советую: счёт никто не остановит)', String(cur));
+      if (v === null) return;
+      var b = AI.budgetSet(v);
+      toast(b.limit ? '🎚 Лимит: ' + b.limit + ' запросов в день' : '🎚 Лимита нет — следи за расходом сам');
+      render();
+      return;
+    }
+    if (what === 'cache-clear') {
+      if (window.AI && AI.cacheClear) {
+        AI.cacheClear();
+        toast('🧹 Кэш ответов ИИ очищен — сохранённые наработки остались');
+        render();
+      }
       return;
     }
     if (what === 'stats-clear') {

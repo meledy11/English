@@ -19,7 +19,27 @@
   var CACHE = 'enAI:cache:v1';
   var STATS = 'enAI:stats:v1';
   var DEFAULTS = { key: '', model: 'deepseek-chat', base: 'https://api.deepseek.com' };
-  var CACHE_MAX = 240;
+  var CACHE_MAX = 600;
+  var BUDGET = 'enAI:budget:v1';
+
+  /* ── ключи не уходят никуда: ни в кэш, ни в журнал, ни в промпт ── */
+  var SECRET_RX = /(sk-[A-Za-z0-9_\-]{16,}|sk-ant-[A-Za-z0-9_\-]{16,}|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,})/;
+  function scrub(t) { return String(t == null ? '' : t).replace(SECRET_RX, '[ключ удалён]'); }
+  function norm(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function hash(s) {                      // короткий ключ кэша вместо километрового текста
+    var str = String(s), h = 5381, i;
+    for (i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+    return (h >>> 0).toString(36) + 'x' + str.length.toString(36);
+  }
+  var inflight = Object.create(null);     // такой запрос уже в пути — второй раз не платим
+  var TAG = {
+    ex: 'разбор ошибки', wr: 'проверка письма', w: 'примеры слова', st: 'задания по тексту',
+    an: 'ИИ-разбор текста', tx: 'упражнения из текста', fam: 'семья слов', syn: 'синонимы',
+    aff: 'аффикс', lab: 'лаборатория слова', card: 'карточка в шпаргалки', tr: 'перевод',
+    wc: 'карточка слова', tf: 'превращения слова', id: 'идиома', ls: 'урок', lsn: 'урок-тема',
+    ask: 'быстрый вопрос', cons: 'конструкция', dl: 'диалог', talk: 'собеседник',
+    json: 'ИИ-ответ', chk: 'проверка ключа', misc: 'другое'
+  };
 
   var root = null, panel = null;
   var state = { busy: false, answer: '', error: '', status: '', showKey: false };
@@ -36,7 +56,7 @@
       key: String(s.key || ''),
       model: String(s.model || DEFAULTS.model),
       base: String(s.base || DEFAULTS.base).replace(/\/+$/, ''),
-      eco: !!s.eco
+      eco: s.eco === undefined ? true : !!s.eco
     };
   }
   function save(patch) {
@@ -63,31 +83,73 @@
     var c = null;
     try { c = JSON.parse(localStorage.getItem(CACHE) || 'null'); } catch (e) {}
     if (!c || typeof c !== 'object') c = {};
-    c[k] = v;
+    c[k] = scrub(v);
     var keys = Object.keys(c);
     if (keys.length > CACHE_MAX) {
       keys.slice(0, keys.length - CACHE_MAX).forEach(function (x) { delete c[x]; });
     }
-    try { localStorage.setItem(CACHE, JSON.stringify(c)); } catch (e) {}
+    var tries = 0;
+    while (tries < 4) {
+      try { localStorage.setItem(CACHE, JSON.stringify(c)); return; }
+      catch (e) {                                   // мало места — выбрасываем половину и пробуем снова
+        var ks = Object.keys(c);
+        if (ks.length <= 2) return;
+        ks.slice(0, Math.ceil(ks.length / 2)).forEach(function (x) { delete c[x]; });
+        tries++;
+      }
+    }
   }
 
   /* ── счётчик запросов ──────────────────────────────────────────── */
   function usage(patch) {
     var u = null;
     try { u = JSON.parse(localStorage.getItem(STATS) || 'null'); } catch (e) {}
-    if (!u || typeof u !== 'object') u = { calls: 0, tokens: 0, prompt: 0, out: 0, hit: 0, log: [] };
+    if (!u || typeof u !== 'object') u = {};
+    ['calls', 'tokens', 'prompt', 'out', 'hit', 'reused'].forEach(function (k) { if (typeof u[k] !== 'number') u[k] = 0; });
     if (!Array.isArray(u.log)) u.log = [];
-    ['prompt', 'out', 'hit'].forEach(function (k) { if (typeof u[k] !== 'number') u[k] = 0; });
+    if (!u.byTag || typeof u.byTag !== 'object') u.byTag = {};
     if (patch) {
       u.calls += patch.calls || 0;
       u.tokens += patch.tokens || 0;
       u.prompt += patch.prompt || 0;
       u.out += patch.out || 0;
       u.hit += patch.hit || 0;
+      u.reused += patch.reused || 0;
+      var tagName = (patch.tag && (TAG[patch.tag] || patch.tag)) || 'другое';
+      if (!u.byTag[tagName]) u.byTag[tagName] = { calls: 0, tokens: 0, reused: 0 };
+      u.byTag[tagName].calls += patch.calls || 0;
+      u.byTag[tagName].tokens += patch.tokens || 0;
+      u.byTag[tagName].reused += patch.reused || 0;
       if (patch.log) { u.log.unshift(patch.log); u.log = u.log.slice(0, 25); }
       try { localStorage.setItem(STATS, JSON.stringify(u)); } catch (e) {}
     }
     return u;
+  }
+
+  /** ответ взяли из сохранённого — денег не потратили */
+  function bumpReuse(tag) { usage({ reused: 1, tag: tag || 'misc' }); }
+
+  /* ── дневной лимит запросов: страховка от «сайт накрутил счёт» ──── */
+  function budgetState() {
+    var b = null, today = new Date().toISOString().slice(0, 10);
+    try { b = JSON.parse(localStorage.getItem(BUDGET) || 'null'); } catch (e) {}
+    if (!b || typeof b !== 'object' || b.day !== today) {
+      b = { day: today, used: 0, limit: (b && typeof b.limit === 'number') ? b.limit : 80 };
+      try { localStorage.setItem(BUDGET, JSON.stringify(b)); } catch (e) {}
+    }
+    if (typeof b.limit !== 'number') b.limit = 80;
+    return b;
+  }
+  function budgetBump() {
+    var b = budgetState();
+    b.used += 1;
+    try { localStorage.setItem(BUDGET, JSON.stringify(b)); } catch (e) {}
+  }
+  function budgetSet(limit) {
+    var b = budgetState();
+    b.limit = Math.max(0, Math.round(Number(limit) || 0));
+    try { localStorage.setItem(BUDGET, JSON.stringify(b)); } catch (e) {}
+    return b;
   }
 
   function clearUsage() {
@@ -114,9 +176,21 @@
     opts = opts || {};
     var s = settings();
     if (!s.key) return Promise.reject(new Error('Нет API-ключа. Открой «🤖 ИИ» в верхней строке и вставь ключ DeepSeek.'));
+    var url = s.base + '/chat/completions';
+    if (!/^https:\/\//i.test(url)) {
+      return Promise.reject(new Error('Адрес API должен начинаться с https:// — по открытому каналу ключ отправлять нельзя.'));
+    }
+    var bud = budgetState();
+    if (bud.limit && bud.used >= bud.limit) {
+      return Promise.reject(new Error('На сегодня лимит запросов исчерпан (' + bud.used + ' из ' + bud.limit +
+        '). Это защита от больших счетов — увеличь лимит в 🛠 → «📊 Расход ИИ».'));
+    }
+    // ключей в текстах быть не должно, даже если их вставили руками
+    messages = (messages || []).map(function (m) {
+      return { role: (m && m.role) || 'user', content: scrub(m && m.content) };
+    });
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, opts.timeout || 45000);
-    var url = s.base + '/chat/completions';
     return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.key },
@@ -124,8 +198,8 @@
       body: JSON.stringify({
         model: s.eco ? 'deepseek-chat' : (opts.model || s.model),
         messages: messages,
-        temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.3,
-        max_tokens: s.eco ? Math.min(opts.maxTokens || 800, 600) : (opts.maxTokens || 800),
+        temperature: typeof opts.temperature === 'number' ? opts.temperature : 0,
+        max_tokens: s.eco ? Math.min(opts.maxTokens || 800, 1600) : (opts.maxTokens || 800),
         stream: false
       })
     }).then(function (r) {
@@ -143,8 +217,10 @@
         }
         var chars = 0;
         messages.forEach(function (m) { chars += String((m && m.content) || '').length; });
+        budgetBump();
         usage({
           calls: 1,
+          tag: opts.tag || 'misc',
           tokens: us.total_tokens || 0,
           prompt: us.prompt_tokens || 0,
           out: us.completion_tokens || 0,
@@ -152,7 +228,7 @@
           log: { at: new Date().toISOString(),
             model: s.eco ? 'deepseek-chat (эконом)' : (opts.model || s.model),
             chars: chars, tokens: us.total_tokens || 0,
-            hit: us.prompt_cache_hit_tokens || 0, head: head }
+            hit: us.prompt_cache_hit_tokens || 0, head: head, tag: TAG[opts.tag] || opts.tag || '' }
         });
         return content.trim();
       });
@@ -163,16 +239,49 @@
     }).finally(function () { clearTimeout(timer); });
   }
 
-  function cached(cacheKey, messages, opts) {
-    var hit = cacheGet(cacheKey);
-    if (hit) return Promise.resolve(hit);
-    return call(messages, opts).then(function (txt) {
-      cacheSet(cacheKey, txt);
+  /** сначала смотрим в сохранённое, и только потом идём в сеть */
+  function memoRaw(tag, keyParts, messages, opts) {
+    opts = opts || {};
+    tag = tag || 'misc';
+    if (!opts.tag) opts.tag = tag;
+    var k = tag + '|' + hash(norm(keyParts));
+    var hit = cacheGet(k);
+    if (hit) { bumpReuse(tag); return Promise.resolve(hit); }
+    if (inflight[k]) { bumpReuse(tag); return inflight[k]; }   // такой же запрос уже летит
+    var p = call(messages, opts).then(function (txt) {
+      cacheSet(k, txt);
+      delete inflight[k];
       return txt;
-    });
+    }, function (err) { delete inflight[k]; throw err; });
+    inflight[k] = p;
+    return p;
+  }
+
+  /** старые ключи вида 'fam|слово' — тоже через общий вход */
+  function cached(cacheKey, messages, opts) {
+    var parts = String(cacheKey).split('|');
+    return memoRaw(parts[0], parts.slice(1).join('|'), messages, opts);
   }
 
   function askJson(messages, opts) {
+    opts = opts || {};
+    if (!opts.fresh) {
+      var tg = opts.tag || 'json';
+      var k = tg + '|' + hash(norm((messages || []).map(function (m) {
+        return (m && m.role) + ':' + (m && m.content);
+      }).join('\n') + '|t' + (typeof opts.temperature === 'number' ? opts.temperature : 0) +
+        '|m' + (opts.maxTokens || 0)));
+      var hitj = cacheGet(k);
+      if (hitj) { bumpReuse(tg); return Promise.resolve(parseJsonLoose(hitj)); }
+      if (inflight[k]) { bumpReuse(tg); return inflight[k].then(parseJsonLoose); }
+      var pj = call(messages, opts).then(function (txt) {
+        cacheSet(k, txt);
+        delete inflight[k];
+        return txt;
+      }, function (err) { delete inflight[k]; throw err; });
+      inflight[k] = pj;
+      return pj.then(parseJsonLoose);
+    }
     return call(messages, opts).then(function (txt) {
       var raw = txt.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
       var m = raw.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
@@ -185,7 +294,7 @@
     return call([
       { role: 'system', content: 'Ты проверяешь соединение. Ответь одним словом: ok' },
       { role: 'user', content: 'ping' }
-    ], { maxTokens: 10, timeout: 20000 }).then(function (t) {
+    ], { maxTokens: 10, timeout: 20000, tag: 'chk', fresh: true }).then(function (t) {
       return { ok: true, text: t };
     }).catch(function (e) {
       return { ok: false, text: e.message };
@@ -193,7 +302,7 @@
   }
 
   /* ── защита от космических счетов: длинный текст режем ─────────── */
-  var TEXT_MAX = 6000;                 // ~1500 токенов на текст ученика
+  var TEXT_MAX = 4000;                 // ~1000 токенов на текст ученика — дешевле и хватает
   function cut(text) {
     var t = String(text == null ? '' : text);
     if (t.length <= TEXT_MAX) return t;
@@ -214,11 +323,11 @@
         (context ? 'Задание: ' + context + '\n' : '') +
         'Разбери ошибку: 1) что именно не так, 2) как правильно и почему, 3) одно короткое правило или подсказка на будущее. ' +
         'Максимум 120 слов, без списков длиннее трёх пунктов.' }
-    ], { maxTokens: 350 });
+    ], { maxTokens: 350, tag: 'ex' });
   }
 
   function reviewText(text, task, minWords) {
-    var key = 'wr|' + (task || '') + '|' + text.length + '|' + text.slice(0, 120);
+    var key = 'wr|' + (task || '') + '|' + hash(norm(text));
     return cached(key, [
       { role: 'system', content: SYS_TEACHER + ' Сейчас ты проверяешь письменную работу.' },
       { role: 'user', content:
@@ -228,7 +337,7 @@
         '2) Ошибки: не больше 6 самых важных, формат «было → стало — почему» (по-русски).\n' +
         '3) Что улучшить в содержании и связках (2 пункта).\n' +
         '4) Исправленный вариант текста целиком (по-английски, сохрани стиль и длину).' }
-    ], { maxTokens: 1200 });
+    ], { maxTokens: 1200, tag: 'wr' });
   }
 
   function wordExamples(word, ru, hint) {
@@ -239,7 +348,7 @@
         'Слово: "' + word + '"' + (ru ? ' (перевод: ' + ru + ')' : '') + (hint ? ' — ' + hint : '') + '\n' +
         'Дай: 3 коротких живых примера с этим словом (английский + перевод), 1 типичную ошибку русскоязычных с ним и 1 синоним. ' +
         'Максимум 110 слов.' }
-    ], { maxTokens: 350 });
+    ], { maxTokens: 350, tag: 'w' });
   }
 
   function constructionHelp(pat, mean, ex, ru) {
@@ -250,7 +359,7 @@
         'Конструкция: «' + pat + '» (значение: ' + mean + '). Пример: "' + ex + '"' + (ru ? ' — ' + ru : '') + '.\n' +
         'Объясни по-русски: 1) как она устроена и в каком порядке идут части, 2) два своих примера с переводом ' +
         '(разные ситуации), 3) когда так говорят и с чем её часто путают. Максимум 130 слов.' }
-    ], { maxTokens: 420 });
+    ], { maxTokens: 420, tag: 'cons' });
   }
 
   function dialogHint(scene, saidEn, saidRu, needRu) {
@@ -263,7 +372,7 @@
         'Ученику нужно ответить по смыслу: «' + needRu + '».\n' +
         'Дай 2–3 естественных варианта ответа по-английски (A2–B1) с переводом, отметь, какой самый живой, ' +
         'и одну фразу-предупреждение, чего в этой ситуации не говорят. Максимум 120 слов.' }
-    ], { maxTokens: 400 });
+    ], { maxTokens: 400, tag: 'dl' });
   }
 
   // ── полный разбор произвольного текста (вкладка «🤖 ИИ-разбор») ──
@@ -277,9 +386,9 @@
 
   function analyzeText(text) {
     var clean = String(text || '').replace(/\s+/g, ' ').trim();
-    var key = 'an|' + clean.slice(0, 400);
+    var key = 'an|' + hash(norm(clean));
     var hit = cacheGet(key);
-    if (hit) return Promise.resolve({ data: parseJsonLoose(hit), cached: true });
+    if (hit) { bumpReuse('an'); return Promise.resolve({ data: parseJsonLoose(hit), cached: true }); }
     var prompt = 'Текст ученика:\n"""\n' + String(text || '').trim() + '\n"""\n\n' +
       'Разбери этот текст по полочкам и ответь ТОЛЬКО валидным JSON без пояснений и без markdown:\n' +
       '{"summary":"1–2 предложения по-русски: о чём текст и главная проблема",' +
@@ -297,7 +406,7 @@
     return call([
       { role: 'system', content: SYS_TEACHER + ' Сейчас ты разбираешь текст ученика по полочкам и отвечаешь строго в JSON.' },
       { role: 'user', content: prompt }
-    ], { maxTokens: 1500, temperature: 0.2 }).then(function (txt) {
+    ], { maxTokens: 1500, temperature: 0, tag: 'an' }).then(function (txt) {
       cacheSet(key, txt);
       return { data: parseJsonLoose(txt), cached: false };
     });
@@ -311,12 +420,12 @@
         'Сцена: ' + scene + '. Ты начинаешь разговор в этой роли. Ученик — уровень ' + (level || 'A2') + '.\n' +
         'Ответь ТОЛЬКО JSON: {"en":"первая реплика по-английски, 1–2 коротких предложения, с вопросом ученику",' +
         '"ru":"перевод реплики по-русски","task":"что ученику нужно сделать в ответ, по-русски, до 10 слов"}' }
-    ], { maxTokens: 300, temperature: 0.7 });
+    ], { maxTokens: 300, temperature: 0.7, tag: 'talk' });
   }
 
   function talkReply(history, userText, scene, level) {
-    var tail = (history || []).slice(-12).map(function (m) {
-      return (m.who === 'me' ? 'УЧЕНИК: ' : 'ТЫ: ') + m.en;
+    var tail = (history || []).slice(-8).map(function (m) {
+      return (m.who === 'me' ? 'УЧЕНИК: ' : 'ТЫ: ') + String(m.en || '').slice(0, 180);
     }).join('\n');
     return askJson([
       { role: 'system', content: SYS_TEACHER + ' Сейчас ты ведёшь живой диалог и отвечаешь строго в JSON.' },
@@ -327,13 +436,14 @@
         '"reply_ru":"перевод","fix":{"was":"как сказал ученик","should":"как правильно","why":"почему, по-русски, 1 фраза"},"tip":"подсказка на будущее или пустая строка"}\n' +
         'Правила: fix — только если в реплике ученика есть настоящая ошибка (грамматика, порядок слов, не то слово); ' +
         'если всё нормально — "fix":null. Не хвали. Не выходи из роли.' }
-    ], { maxTokens: 500, temperature: 0.7 });
+    ], { maxTokens: 500, temperature: 0.7, tag: 'talk' });
   }
 
   function talkReview(history, scene) {
     var all = (history || []).map(function (m) {
-      return (m.who === 'me' ? 'УЧЕНИК: ' : 'СОБЕСЕДНИК: ') + m.en;
+      return (m.who === 'me' ? 'УЧЕНИК: ' : 'СОБЕСЕДНИК: ') + String(m.en || '').slice(0, 200);
     }).join('\n');
+    if (all.length > 6000) all = all.slice(-6000);   // не отправляем километровый диалог
     return askJson([
       { role: 'system', content: SYS_TEACHER + ' Сейчас ты разбираешь диалог ученика и отвечаешь строго в JSON.' },
       { role: 'user', content:
@@ -344,15 +454,15 @@
         '"useful":[{"en":"фраза из диалога, которая пригодится","ru":"перевод"}],' +
         '"advice":["1–3 коротких совета, что тренировать"]}\n' +
         'Ошибки — только реальные из реплик ученика; если их нет — пустой массив.' }
-    ], { maxTokens: 700, temperature: 0.3 });
+    ], { maxTokens: 700, temperature: 0, tag: 'talk' });
   }
 
   // ── упражнения из своего текста (вкладка «🤖 ИИ-разбор») ────────
   function textExercises(text) {
     var clean = String(text || '').replace(/\s+/g, ' ').trim();
-    var key = 'ex|' + clean.slice(0, 400);
+    var key = 'tx|' + hash(norm(clean));
     var hit = cacheGet(key);
-    if (hit) return Promise.resolve({ data: parseJsonLoose(hit), cached: true });
+    if (hit) { bumpReuse('tx'); return Promise.resolve({ data: parseJsonLoose(hit), cached: true }); }
     return call([
       { role: 'system', content: SYS_TEACHER + ' Сейчас ты делаешь упражнения из текста ученика и отвечаешь строго в JSON.' },
       { role: 'user', content:
@@ -363,7 +473,7 @@
         '"words":[{"en":"полезное слово или выражение из текста","ru":"перевод"}]}\n' +
         'Требования: 5 пропусков (ответ — одно слово), 4 вопроса (correct — индекс 0–3), 5 слов. ' +
         'Использовать только то, что реально есть в тексте. По-английски — примеры, по-русски — объяснения.' }
-    ], { maxTokens: 1200, temperature: 0.3 }).then(function (txt) {
+    ], { maxTokens: 1200, temperature: 0, tag: 'tx' }).then(function (txt) {
       cacheSet(key, txt);
       return { data: parseJsonLoose(txt), cached: false };
     });
@@ -424,7 +534,7 @@
         '"close":[{"word":"похожее реальное слово","ru":"перевод"}] — до 3 штук, если слово не существует или есть лучший вариант;' +
         '"note":"подсказка на будущее, до 12 слов"}'
       }
-    ], { maxTokens: 600, temperature: 0.2 });
+    ], { maxTokens: 600, temperature: 0, tag: 'lab' });
   }
 
   /* ── своя карточка в шпаргалки: ИИ собирает её в форме встроенной ── */
@@ -468,7 +578,7 @@
         'Раздел шпаргалок: «' + section + '». Материал: «' + word + '»' + (hint ? ' (' + hint + ')' : '') + '.\n' +
         'Сделай одну карточку, как будто она уже была в приложении. Ответь ТОЛЬКО JSON: ' + spec + '\n' +
         'Только реальный английский: никаких выдуманных слов и форм. Всё по-русски, коротко, без воды.' }
-    ], { maxTokens: 900, temperature: 0.25 });
+    ], { maxTokens: 900, temperature: 0, tag: 'card' });
   }
 
   /* ── письмо и эссе: глубокий разбор и анализ ───────────────────── */
@@ -489,7 +599,7 @@
         '"phrases":["полезная фраза для такого письма или эссе"] — 3 штуки,' +
         '"next":"что сделать в следующий раз, 1 фраза"}'
       }
-    ], { maxTokens: 1600, temperature: 0.2 });
+    ], { maxTokens: 1600, temperature: 0, tag: 'wr' });
   }
 
   function analyzeWriting(text, ctx) {
@@ -510,7 +620,7 @@
         '"plan":["что добавить или убрать по шагам"] — 3 пункта,' +
         '"next":"одно упражнение на неделю"}'
       }
-    ], { maxTokens: 1200, temperature: 0.2 });
+    ], { maxTokens: 1200, temperature: 0, tag: 'wr' });
   }
 
   /* ── переводчик: перевод, транскрипция, разбор, примеры ─────────── */
@@ -533,7 +643,7 @@
         '"examples":[{"en":"живой пример","ru":"перевод"}] — 3 штуки,' +
         '"trap":"типичная ошибка русскоязычного с этим словом, 1 предложение"}'
       }
-    ], { maxTokens: 1100, temperature: 0.2 });
+    ], { maxTokens: 1100, temperature: 0, tag: 'tr' });
   }
 
   // карточка нового слова для повторения: перевод, транскрипция, пример, родня
@@ -547,7 +657,36 @@
         '"example":"короткий живой пример по-английски","example_ru":"перевод примера",' +
         '"note":"одна подсказка: предлог, форма или ловушка, до 12 слов",' +
         '"family":[{"word":"родственное слово","ru":"перевод"}] — до 3 штук}' }
-    ], { maxTokens: 420, temperature: 0.2 });
+    ], { maxTokens: 420, temperature: 0, tag: 'wc' });
+  }
+
+  // сразу несколько слов одной карточкой: один запрос вместо пяти
+  function wordCards(words, ru) {
+    var list = (words || []).map(function (w) { return String(w == null ? '' : w).trim(); }).filter(Boolean);
+    if (!list.length) return Promise.resolve([]);
+    if (list.length === 1) {
+      return wordCard(list[0], ru).then(function (d) { return [d && d.data ? d.data : d]; });
+    }
+    return memoRaw('wc', 'batch|' + list.join('|') + '|' + (ru || ''), [
+      { role: 'system', content: SYS_TEACHER + ' Сейчас ты делаешь карточки слов для повторения и отвечаешь строго в JSON.' },
+      { role: 'user', content:
+        'Слова: ' + list.join(', ') + (ru ? ' (мой перевод первого: ' + ru + ')' : '') + '.\n' +
+        'Сделай карточку для каждого слова и ответь ТОЛЬКО JSON-массивом, по одному объекту на слово, в том же порядке:\n' +
+        '[{"en":"как правильно пишется","ru":"перевод по-русски, до 4 слов","pos":"часть речи",' +
+        '"ipa":"транскрипция в квадратных скобках","example":"короткий живой пример по-английски",' +
+        '"example_ru":"перевод примера","note":"одна подсказка, до 12 слов",' +
+        '"family":[{"word":"родственное слово","ru":"перевод"}] — до 3 штук}]\n' +
+        'Кроме массива — ничего.' }
+    ], { maxTokens: Math.min(2600, 260 + 240 * list.length), temperature: 0, tag: 'wc' }).then(function (txt) {
+      var t = String(txt || '').replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+      var arr = null;
+      try { arr = JSON.parse(t); } catch (e) {
+        var m = t.match(/\[[\s\S]*\]/);
+        if (m) { try { arr = JSON.parse(m[0]); } catch (e2) { arr = null; } }
+      }
+      if (!Array.isArray(arr)) throw new Error('ИИ ответил не списком — попробую по одному слову.');
+      return arr;
+    });
   }
 
   // все превращения слова: корень → существительное / прилагательное / глагол / наречие
@@ -562,7 +701,7 @@
         '"rule":"как работает эта цепочка: что прибавляется, чтобы получить существительное, прилагательное, глагол, наречие — 1–2 фразы по-русски",' +
         '"trap":"одна ловушка или исключение"}'
       }
-    ], { maxTokens: 700, temperature: 0.2 });
+    ], { maxTokens: 700, temperature: 0, tag: 'tf' });
   }
 
   // ── 👨‍🏫 Учитель ИИ: урок по схеме (суть → таблица → примеры → диктант →
@@ -591,7 +730,7 @@
         'Требования: idea/table/lifehack — по-русски и коротко; examples 4 штуки; dictation 3 фразы уровня ' + level + '; ' +
         'speak 2 фразы; quiz 4 вопроса, correct — индекс 0–3; таблицы — только markdown-таблицы с |. ' +
         'Никакой воды и похвалы.' }
-    ], { maxTokens: 2300, temperature: 0.4 }).then(function (txt) {
+    ], { maxTokens: 2300, temperature: 0, tag: 'ls' }).then(function (txt) {
       return parseJsonLoose(txt);
     });
   }
@@ -606,7 +745,7 @@
         '"example":"один пример по-английски с переводом через —",' +
         '"tip":"короткая подсказка-мнемоника или правило, до 15 слов"}\n' +
         'Кратко, структурно, без похвалы. Если вопрос не про английский — мягко верни к теме.' }
-    ], { maxTokens: 700, temperature: 0.3 });
+    ], { maxTokens: 700, temperature: 0, tag: 'ls' });
   }
 
   /* ── 🧩 разбор устойчивого выражения ───────────────────────────── */
@@ -627,7 +766,7 @@
         '5) «**Похожее:**» — 2 близких оборота (английских или русских) с переводом;\n' +
         '6) «**Лайфхак:**» — одна мнемоника, до 15 слов, чтобы запомнить образ.\n' +
         'Всего до 180 слов, по-русски (примеры — по-английски с переводом).' }
-    ], { maxTokens: 700, temperature: 0.4 });
+    ], { maxTokens: 700, temperature: 0, tag: 'id' });
   }
 
   function storyTasks(text) {
@@ -638,7 +777,7 @@
         'Текст: """\n' + cut(text) + '\n"""\n\n' +
         'Сделай три вещи, коротко и по-русски: 1) пересказ в 2 предложениях по-английски (уровень A2), ' +
         '2) три вопроса по тексту по-английски с переводом, 3) два полезных слова или выражения из текста с переводом.' }
-    ], { maxTokens: 600 });
+    ], { maxTokens: 600, tag: 'st' });
   }
 
   /* ── панель «🤖 ИИ» ───────────────────────────────────────────── */
@@ -925,7 +1064,7 @@
     cached('ask|' + q.toLowerCase(), [
       { role: 'system', content: SYS_TEACHER },
       { role: 'user', content: q + '\n\nОтветь по-русски, коротко (до 120 слов). Если это английская фраза — сначала исправь её, потом объясни.' }
-    ], { maxTokens: 500 }).then(function (txt) {
+    ], { maxTokens: 500, tag: 'ask' }).then(function (txt) {
       state.busy = false; state.answer = txt; renderPanel();
     }).catch(function (e) {
       state.busy = false; state.error = e.message; renderPanel();
@@ -1400,7 +1539,7 @@
         teacherBrief(lesson) + '\nОбъясни тему ЕЩЁ ПРОЩЕ для новичка: 1) начни с короткой запоминающейся аналогии или смешного образа (1–2 предложения); ' +
         '2) правило на пальцах без терминов; 3) три примера «английский — русский»; 4) один лайфхак, который помогает не ошибаться. ' +
         'Формат: простой текст с абзацами, без markdown-таблиц, до 220 слов по-русски.' }
-    ], { maxTokens: 650, temperature: 0.5 });
+    ], { maxTokens: 650, temperature: 0, tag: 'ls' });
   }
 
   // Ступень 1: живые примеры к уроку
@@ -1412,7 +1551,7 @@
         teacherBrief(lesson) + '\nДай 6 свежих примеров на тему урока, от самых простых к чуть сложнее. ' +
         'Каждый пример — строка формата: English sentence — русский перевод. Предложения короткие, из жизни (знакомство, работа, кафе, учёба, семья). ' +
         'Без нумерации и без лишних пояснений, только 6 строк.' }
-    ], { maxTokens: 550, temperature: 0.6 });
+    ], { maxTokens: 550, temperature: 0, tag: 'ls' });
   }
 
   // Ступень 4/3: свежие задания и диктант по теме урока (строгий JSON, свой JSON-кэш)
@@ -1431,7 +1570,7 @@
         ' затем 2 задания "choose", 2 задания "fill" (поля q с пропуском ___, a — правильный ответ строкой, alts — массив допустимых альтернатив, why), ' +
         '1 задание "ruen" (ru — русская фраза, a — английский ответ, alts — альтернативы, why)]}. ' +
         'Всего 5 drills. Уровень строго ' + lesson.level + ', без слов сложнее темы урока.' }
-    ], { maxTokens: 1100, temperature: 0.5 }).then(function (obj) {
+    ], { maxTokens: 1100, temperature: 0, tag: 'ls' }).then(function (obj) {
       try { cacheSet(key, JSON.stringify(obj)); } catch (e) {}
       return obj;
     });
@@ -1446,7 +1585,7 @@
         'Напиши короткий итог: 1) что получилось хорошо (конкретно); 2) две темы, которые стоит повторить, и как именно (упражнение/приём); ' +
         '3) домашнее задание на 5 минут (конкретные слова или фразы); 4) одна подбадривающая фраза без лести. ' +
         'Простой текст с абзацами, до 200 слов.' }
-    ], { maxTokens: 600, temperature: 0.4 });
+    ], { maxTokens: 600, temperature: 0, tag: 'ls' });
   }
 
   window.aiIdiomBtn = function (btn, item) {
@@ -1516,6 +1655,18 @@
     save: save,
     call: call,
     cached: cached,
+    memo: memoRaw,
+    scrub: scrub,
+    budget: budgetState,
+    budgetSet: budgetSet,
+    cacheInfo: function () {
+      var c = null;
+      try { c = JSON.parse(localStorage.getItem(CACHE) || 'null'); } catch (e) {}
+      var n = c && typeof c === 'object' ? Object.keys(c).length : 0;
+      var kb = 0;
+      try { kb = Math.round((localStorage.getItem(CACHE) || '').length / 1024); } catch (e) {}
+      return { entries: n, kb: kb, max: CACHE_MAX };
+    },
     askJson: askJson,
     checkKey: checkKey,
     usage: usage,
@@ -1537,6 +1688,7 @@
     affixDeep: affixDeep,
     wordLabCheck: wordLabCheck,
     wordCard: wordCard,
+    wordCards: wordCards,
     customCard: customCard,
     translate: translate,
     reviewWriting: reviewWriting,

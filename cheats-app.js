@@ -415,6 +415,20 @@
     var btn = document.getElementById('addWordGo');
     if (btn) { btn.disabled = true; btn.textContent = '⏳ Разбираю…'; }
     var i = 0, made = [];
+    function cardFrom(data, w, idx) {
+      var card = {
+        en: (data && data.en) || w,
+        ru: (data && data.ru) || '',
+        pos: (data && data.pos) || '',
+        ipa: (data && data.ipa) || '',
+        example: (data && data.example) || '',
+        example_ru: (data && data.example_ru) || '',
+        note: (data && data.note) || '',
+        family: (data && data.family) || []
+      };
+      if (data && data.raw) { card.ru = idx === 0 ? ru : ''; card.note = 'ИИ не ответил — добавлено как есть'; }
+      return card;
+    }
     function finish() {
       addw.busy = false;
       var b2 = document.getElementById('addWordGo');
@@ -433,17 +447,7 @@
       var w = words[i++];
       AI.wordCard(w, idx === 0 ? ru : '').then(function (d) {
         var data = d && d.data ? d.data : d;
-        var card = {
-          en: (data && data.en) || w,
-          ru: (data && data.ru) || '',
-          pos: (data && data.pos) || '',
-          ipa: (data && data.ipa) || '',
-          example: (data && data.example) || '',
-          example_ru: (data && data.example_ru) || '',
-          note: (data && data.note) || '',
-          family: (data && data.family) || []
-        };
-        if (data && data.raw) { card.ru = idx === 0 ? ru : ''; card.note = 'ИИ не ответил — добавлено как есть'; }
+        var card = cardFrom(data, w, idx);
         addWordRecord(card);
         made.push(card);
         addw.items = made.slice();
@@ -456,6 +460,17 @@
         if (b3) { b3.disabled = false; b3.textContent = '🤖 Разобрать с ИИ и добавить'; }
         addRenderOnly();
       });
+    }
+    // несколько слов — одним запросом (дешевле и быстрее), по одному — как раньше
+    if (words.length > 1 && AI.wordCards) {
+      AI.wordCards(words, ru).then(function (arr) {
+        made = arr.map(function (data, idx) { return cardFrom(data, words[idx] || '', idx); });
+        made.forEach(addWordRecord);
+        finish();
+      }).catch(function () {
+        next();          // не получилось списком — идём по одному слову
+      });
+      return;
     }
     next();
   }

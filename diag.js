@@ -250,6 +250,27 @@
     return { ok: true, text: n + ' сохранённых ответов, экономят запросы' };
   });
 
+  add('ai', 'secure', 'Ключи не уезжают в сеть и не лежат в кэше', function () {
+    if (!has('AI')) return { text: 'модуль AI не загрузился' };
+    var st = AI.settings();
+    var out = [];
+    if (st.base && !/^https:\/\//i.test(st.base)) out.push('адрес API без https');
+    var rx = /(sk-[A-Za-z0-9_\-]{16,}|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,})/;
+    var cache = lsGet('enAI:cache:v1') || '';
+    if (rx.test(cache)) out.push('в кэше ответов есть что-то похожее на ключ');
+    var saves = lsGet('enAI:saved:v1') || '';
+    if (rx.test(saves)) out.push('в сохранённых наработках есть что-то похожее на ключ');
+    if (out.length) return { warn: true, text: out.join('; ') + ' — ключ лучше перевыпустить' };
+    return { ok: true, text: 'адрес только https, в кэше и наработках ключей нет' };
+  });
+
+  add('ai', 'budget', 'Дневной лимит запросов', function () {
+    if (!has('AI') || !AI.budget) return { text: 'счётчик лимита не загрузился' };
+    var b = AI.budget();
+    if (!b.limit) return { warn: true, text: 'лимита нет — поставь в 🛠 → «📊 Расход ИИ»' };
+    return { ok: true, text: 'сегодня ' + b.used + ' из ' + b.limit };
+  });
+
   add('ai', 'kinds', 'Виды наработок', function () {
     var need = ['razbor', 'writing', 'dialog', 'lab', 'trans', 'words', 'cards', 'lesson', 'cheats', 'other'];
     var have = {};
