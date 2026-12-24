@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T19:43:22.154Z",
+  "savedAt": "2026-12-24T19:43:44.837Z",
   "summary": {
-    "artifacts": 30,
-    "myCards": 9,
+    "artifacts": 31,
+    "myCards": 10,
     "words": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my1yz0634pak",
+      "type": "ai",
+      "title": "Моя карточка · hubs: Нравиться",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** like\n**emoji:** 👍\n\n**items:**\n- **w:** like doing sth · **Перевод:** нравиться делать что-то (постоянно) · **ex:** I like reading before bed.\n- **w:** like to do sth · **Перевод:** нравиться делать что-то (в конкретном случае) · **ex:** I like to read before bed.\n- **w:** would like to do sth · **Перевод:** хотелось бы сделать что-то · **ex:** I would like to see the menu.\n- **w:** would like sth · **Перевод:** хотелось бы что-то · **ex:** I would like a coffee, please.\n- **w:** feel like doing sth · **Перевод:** хотеться / быть в настроении сделать что-то · **ex:** I feel like going for a walk.\n- **w:** be like · **Перевод:** быть похожим на кого-то / что-то · **ex:** She is like her mother.\n**tone:** c-lav",
+      "at": 1798141415835
+    },
     {
       "id": "ai:my1yx6o6jdse",
       "type": "ai",
@@ -684,7 +693,47 @@
     ],
     "topics": [],
     "aux": [],
-    "hubs": [],
+    "hubs": [
+      {
+        "title_en": "like",
+        "emoji": "👍",
+        "items": [
+          {
+            "w": "like doing sth",
+            "ru": "нравиться делать что-то (постоянно)",
+            "ex": "I like reading before bed."
+          },
+          {
+            "w": "like to do sth",
+            "ru": "нравиться делать что-то (в конкретном случае)",
+            "ex": "I like to read before bed."
+          },
+          {
+            "w": "would like to do sth",
+            "ru": "хотелось бы сделать что-то",
+            "ex": "I would like to see the menu."
+          },
+          {
+            "w": "would like sth",
+            "ru": "хотелось бы что-то",
+            "ex": "I would like a coffee, please."
+          },
+          {
+            "w": "feel like doing sth",
+            "ru": "хотеться / быть в настроении сделать что-то",
+            "ex": "I feel like going for a walk."
+          },
+          {
+            "w": "be like",
+            "ru": "быть похожим на кого-то / что-то",
+            "ex": "She is like her mother."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my1yz062q8r"
+      }
+    ],
     "phrasal": [],
     "life": []
   },
