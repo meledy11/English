@@ -68,7 +68,8 @@
       else if (/ing$/.test(w)) w = w.slice(0, -3);
       else if (/ed$/.test(w)) w = w.slice(0, -2);
       else if (/ly$/.test(w)) w = w.slice(0, -2);
-      else if (/s$/.test(w)) w = w.slice(0, -1);
+      else if (/sses$/.test(w)) w = w.slice(0, -2);
+      else if (/s$/.test(w) && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
       w = w.replace(/([bdfglmnprt])\1$/, '$1');
     }
     return w;
