@@ -114,7 +114,7 @@
       '<span class="sv-stat">📚 видов: <b>' + kindCounts().order.length + '</b></span>' +
       '<span class="sv-stat">📦 лимита нет: хранится всё, что ты сохранила</span>' +
       '<span class="sv-stat' + (kb > 3000 ? ' warn' : '') + '">💽 занято: <b>' + kbLabel + '</b> из ~5 МБ браузера</span>' +
-      '<span class="sv-stat">💡 это только твои тексты — сама программа (~4 МБ офлайн-кэша) считается отдельно</span>' +
+      '<span class="sv-stat" data-sv-est>💡 это только твои тексты; потолок ~5 МБ ≈ 20 000 записей</span>' +
       '</div>' +
       (kb > 3500 ? '<div class="sv-warn">⚠ Место в браузере почти закончилось. Выгрузи JSON (📥 Экспорт) и удали то, что уже не нужно — иначе новые сохранения могут не влезть.</div>' : '');
   }
@@ -230,6 +230,15 @@
     if (!root) return;
     var body = state.view === 'view' ? viewHtml() : (state.view === 'edit' ? editHtml() : listHtml());
     root.innerHTML = headHtml() + toolsHtml() + body;
+    if (window.Guard && Guard.estimate) {
+      Guard.estimate().then(function (e) {
+        var el = root.querySelector('[data-sv-est]');
+        if (!el) return;
+        el.textContent = e
+          ? '💡 браузер: занято ' + e.mb + ' МБ, свободно ' + e.freeMb + ' МБ — запас огромный'
+          : '💡 это только твои тексты; потолок ~5 МБ ≈ 20 000 записей';
+      });
+    }
     if (state.view === 'edit') {
       var t = root.querySelector('#svEditTitle');
       var b = root.querySelector('#svEditBody');

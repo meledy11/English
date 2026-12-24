@@ -107,11 +107,17 @@
     return '<div class="dv-card">' +
       '<div class="dv-card-head">ℹ️ О системе</div>' +
       '<div class="dv-info">' +
-        '<div><span>данные в браузере</span><b>' + u.kb + ' КБ (' + u.pct + '%)</b></div>' +
+        '<div><span>мои записи (localStorage)</span><b>' + u.kb + ' КБ · потолок ~5 МБ</b></div>' +
+        '<div><span>всего занято браузером</span><b data-dv-est>проверяю…</b></div>' +
         '<div><span>офлайн-кэш</span><b data-dv-cache>проверяю…</b></div>' +
+        '<div><span>защита от автоочистки</span><b data-dv-persist>проверяю…</b></div>' +
         '<div><span>браузер</span><b>' + esc((navigator.userAgent.match(/(Chrome|Firefox|Safari|Edg)\/[\d.]+/) || ['—'])[0]) + '</b></div>' +
       '</div>' +
+      '<div class="dv-note" style="margin-top:8px"><b>Как это работает.</b> Записи лежат в localStorage — это ~5 МБ на сайт, ' +
+        'примерно <b>20 000 записей</b>. Само хранилище не чистится, но браузер может вытеснить данные, если сайт давно не открывали ' +
+        '(Safari — через 7 дней) или на устройстве мало места. Кнопка ниже просит браузер этого не делать, а архив в git — страховка.</div>' +
       '<div class="dv-row">' +
+        '<button type="button" class="dv-btn" data-dv="protect">🔒 Защитить данные от автоочистки</button>' +
         '<button type="button" class="dv-btn" data-dv="reload">🔄 Обновить приложение</button>' +
         '<button type="button" class="dv-btn ghost" data-dv="clear-cache">🧹 Пересоздать кэш</button>' +
       '</div></div>';
@@ -198,6 +204,14 @@
     }
     if (what === 'errs') { if (window.Guard) Guard.showErrors(); return; }
     if (what === 'errc') { if (window.Guard) { Guard.clearErrors(); toast('🧹 Журнал ошибок очищен'); render(); } return; }
+    if (what === 'protect') {
+      if (!window.Guard || !Guard.persist) { toast('браузер не умеет', true); return; }
+      Guard.persist().then(function (ok) {
+        toast(ok ? '🔒 Готово: браузер не будет вытеснять данные' : '⚠ Браузер отказал — добавь приложение на главный экран', !ok);
+        render();
+      });
+      return;
+    }
     if (what === 'reload') { location.reload(); return; }
     if (what === 'clear-cache') {
       if (!('caches' in window)) { toast('Кэш не поддерживается', true); return; }
@@ -223,6 +237,17 @@
       '<div class="dv-card dv-card-clean"><div id="diagRoot"></div></div>' +
       gitBlock();
 
+    if (window.Guard && Guard.estimate) {
+      Guard.estimate().then(function (e) {
+        var el = root.querySelector('[data-dv-est]');
+        if (el && e) el.textContent = e.mb + ' МБ занято · ' + e.freeMb + ' МБ свободно';
+        else if (el) el.textContent = 'браузер не сообщает';
+      });
+      Guard.persist().then(function (ok) {
+        var el = root.querySelector('[data-dv-persist]');
+        if (el) el.textContent = ok ? 'да — браузер не вытеснит' : 'нет — включи кнопкой ниже';
+      });
+    }
     // кэш: какое имя
     if ('caches' in window) {
       caches.keys().then(function (keys) {

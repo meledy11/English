@@ -204,6 +204,31 @@
     };
   } catch (e) {}
 
+  /* ── 🔒 постоянное хранилище: просим браузер не вытеснять данные ── */
+  var persisted = null;
+  function isPersisted() { return persisted; }
+  function persist() {
+    if (!navigator.storage || !navigator.storage.persist) return Promise.resolve(false);
+    if (navigator.storage.persisted) {
+      return navigator.storage.persisted().then(function (already) {
+        if (already) { persisted = true; return true; }
+        return navigator.storage.persist().then(function (ok) { persisted = !!ok; return persisted; });
+      }).catch(function () { return false; });
+    }
+    return navigator.storage.persist().then(function (ok) { persisted = !!ok; return persisted; }).catch(function () { return false; });
+  }
+
+  /** реальные цифры квоты браузера: {usage, quota, mb, freeMb, pct} или null */
+  function estimate() {
+    if (!navigator.storage || !navigator.storage.estimate) return Promise.resolve(null);
+    return navigator.storage.estimate().then(function (e) {
+      var usage = e.usage || 0, quota = e.quota || 0;
+      return { usage: usage, quota: quota, free: Math.max(0, quota - usage),
+        mb: Math.round(usage / 1048576 * 10) / 10, freeMb: Math.round((quota - usage) / 1048576 * 10) / 10,
+        pct: quota ? Math.min(100, Math.round(usage / quota * 100)) : 0 };
+    }).catch(function () { return null; });
+  }
+
   /* ── напоминание об архиве ─────────────────────────────────────── */
   var REMIND_KEY = 'enBackupRemind:v1';
 
@@ -264,9 +289,32 @@
     });
   }
 
+  /* ── место кончается: тихо обновляем архив в git ──────────────── */
+  var spillTimer = null, spillDone = '';
+  function guardSpace() {
+    var u = usage();
+    if (u.pct < 80) return;
+    if (!window.GitSync || !GitSync.state().token) return;
+    if (GitSync.state().isPublicRisk) return;                 // в публичный сами не отправляем
+    if (spillDone === String(u.kb)) return;                   // уже отправляли на этом объёме
+    spillDone = String(u.kb);
+    GitSync.push().then(function (r) {
+      if (!r.ok) return;
+      toast('☁️ Место в браузере на ' + u.pct + '% — архив обновлён в git (' + r.count + ' наработок)', { ms: 9000 });
+    });
+  }
+  document.addEventListener('en-progress-refresh', function () {
+    clearTimeout(spillTimer);
+    spillTimer = setTimeout(guardSpace, 6000);
+  });
+
   /* ── запуск ────────────────────────────────────────────────────── */
   function start() {
+    persist().then(function (ok) {
+      try { localStorage.setItem('enPersist:v1', ok ? 'yes' : 'no'); } catch (e) {}
+    });
     setTimeout(function () { remind(false); }, 12000);       // не мешаем загрузке
+    setTimeout(function () { guardSpace(); }, 20000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
@@ -278,6 +326,9 @@
     clearErrors: clearErrors,
     showErrors: showErrorPanel,
     usage: usage,
+    estimate: estimate,
+    persist: persist,
+    isPersisted: isPersisted,
     remind: remind,
     logError: logError
   };
