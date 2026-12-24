@@ -780,6 +780,15 @@
     else document.body.appendChild(box);
     try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
     box.querySelector('.ai-block-close').addEventListener('click', function () { box.remove(); });
+    box.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-ai-saves]') : null;
+      if (!t) return;
+      e.preventDefault();
+      try {
+        window.switchTab('tab35');
+        if (window.Saves && Saves.edit) setTimeout(function () { Saves.edit(t.getAttribute('data-ai-saves')); }, 60);
+      } catch (err) {}
+    });
     promise.then(function (txt) {
       var body = box.querySelector('.ai-block-body');
       body.classList.remove('ai-loading');
@@ -795,7 +804,7 @@
           translation: plain.slice(0, 140), speakText: '', note: 'ИИ · ' + new Date().toLocaleDateString('ru-RU')
         };
         var favHtml = window.favButtonHtml ? window.favButtonHtml(favItem, 'ai-fav') : '';
-        tools.innerHTML = favHtml + (art ? '<span class="ai-saved-note" title="Ответ сохранён в наработки: его можно найти поиском (Ctrl+K)">💾 сохранено</span>' : '');
+        tools.innerHTML = favHtml + (art ? '<button type="button" class="ai-saved-note" data-ai-saves="' + esc(art.id) + '" title="Открыть «Мои сохранения»: там можно отредактировать или удалить">💾 сохранено</button>' : '');
       }
     }).catch(function (e) {
       var body = box.querySelector('.ai-block-body');
@@ -943,6 +952,44 @@
     setTimeout(notifyProgress, 0);
     try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) {}
     return list;
+  }
+
+  // правка наработки: заголовок и текст (можно поправить руками)
+  function updateArtifact(id, patch) {
+    var list = artifacts();
+    var found = null;
+    list = list.map(function (x) {
+      if (x.id !== id) return x;
+      found = {
+        id: x.id,
+        type: (patch && patch.type) || x.type,
+        title: String((patch && patch.title != null ? patch.title : x.title) || '').slice(0, 160),
+        tab: x.tab,
+        body: String((patch && patch.body != null ? patch.body : x.body) || '').slice(0, 4000),
+        at: x.at,
+        editedAt: Date.now()
+      };
+      return found;
+    });
+    if (!found) return null;
+    try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) {}
+    setTimeout(notifyProgress, 0);
+    return found;
+  }
+
+  // массовые операции: удалить всё / только выбранные / очистить старые
+  function removeArtifacts(ids) {
+    var kill = {};
+    (ids || []).forEach(function (i) { kill[i] = 1; });
+    var list = artifacts().filter(function (x) { return !kill[x.id]; });
+    try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) {}
+    setTimeout(notifyProgress, 0);
+    return list;
+  }
+  function clearArtifacts() {
+    try { localStorage.removeItem(SAVED); } catch (e) {}
+    setTimeout(notifyProgress, 0);
+    return [];
   }
 
   function requireKey() {
@@ -1131,6 +1178,9 @@
     lessonAsk: lessonAsk,
     artifacts: artifacts,
     saveArtifact: saveArtifact,
+    updateArtifact: updateArtifact,
+    removeArtifacts: removeArtifacts,
+    clearArtifacts: clearArtifacts,
     saveArt: saveArt,
     objToText: objToText,
     removeArtifact: removeArtifact,

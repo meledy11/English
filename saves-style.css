@@ -1,0 +1,109 @@
+/* ═══════════════════════════════════════════════════════════════════
+   saves-style.css — вкладка «💾 Мои сохранения» (saves-app.js)
+   ═══════════════════════════════════════════════════════════════════ */
+
+.sv-head {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: linear-gradient(180deg, #eef5f1, #e3efe8);
+  border: 1px solid #cfe0d6; border-radius: 16px; padding: 16px 18px; margin-bottom: 12px;
+}
+.sv-head-ico { font-size: 2.2rem; line-height: 1; }
+.sv-head h2 { margin: 0 0 6px; font-size: 1.26rem; color: #29453a; }
+.sv-head p { margin: 0; font-size: .92rem; line-height: 1.55; color: #47685a; }
+
+.sv-stats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.sv-stat {
+  background: #f8fbf9; border: 1px solid #d7e5dd; border-radius: 12px;
+  padding: 7px 12px; font-size: .82rem; color: #47685a;
+}
+.sv-stat b { color: #29453a; font-size: .95rem; }
+
+/* ── инструменты ─────────────────────────────────────────────────── */
+.sv-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.sv-search {
+  flex: 1 1 280px; min-width: 0; padding: 10px 13px; border: 1px solid #d7e5dd; border-radius: 12px;
+  background: #fffefb; font-family: inherit; font-size: .9rem; color: #23382f;
+}
+.sv-search:focus { outline: none; border-color: #7fb39a; box-shadow: 0 0 0 3px rgba(127,179,154,.18); }
+
+.sv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sv-chip {
+  border: 1px solid #d7e5dd; background: #f8fbf9; color: #47685a; border-radius: 10px;
+  padding: 7px 11px; font-size: .78rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.sv-chip:hover { background: #eef6f1; }
+.sv-chip.on { background: #2f6b45; border-color: #2f6b45; color: #fff; }
+
+.sv-bulk { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 12px; }
+.sv-msg { font-size: .8rem; font-weight: 800; color: #2f6b45; }
+
+/* ── кнопки ──────────────────────────────────────────────────────── */
+.sv-btn {
+  border: 1px solid #cfe0d6; background: #fffefb; color: #2f4a3d; border-radius: 10px;
+  padding: 7px 11px; font-size: .82rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.sv-btn:hover { background: #eef6f1; }
+.sv-btn.primary { background: #2f6b45; border-color: #2f6b45; color: #fff; }
+.sv-btn.primary:hover { background: #275a3a; }
+.sv-btn.danger { border-color: #eec3b4; background: #fdf4f0; color: #a4442c; }
+.sv-btn.danger:hover { background: #f8e2d9; }
+.sv-btn.ghost { background: transparent; }
+.sv-btn[disabled] { opacity: .55; cursor: default; }
+
+/* ── список ──────────────────────────────────────────────────────── */
+.sv-list { display: flex; flex-direction: column; gap: 8px; }
+.sv-row {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: #fffdf8; border: 1px solid #e6dac6; border-radius: 14px; padding: 11px 13px;
+}
+.sv-row.on { border-color: #9dc6b1; background: #f7fbf8; }
+.sv-check { flex: 0 0 auto; padding-top: 3px; }
+.sv-check input { width: 16px; height: 16px; cursor: pointer; accent-color: #2f6b45; }
+.sv-row-body { flex: 1 1 auto; min-width: 0; }
+.sv-row-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sv-row-title { color: #33281a; font-size: .95rem; }
+.sv-row-type {
+  font-size: .72rem; font-weight: 800; color: #7a6aa8; background: #f1ecfb;
+  border-radius: 7px; padding: 2px 7px;
+}
+.sv-row-date { font-size: .74rem; color: #a08a6c; }
+.sv-row-prev { font-size: .84rem; color: #7a6450; margin-top: 4px; line-height: 1.45; }
+.sv-row-btns { display: flex; gap: 5px; flex-wrap: wrap; flex: 0 0 auto; }
+.sv-row-btns .sv-btn { padding: 6px 9px; font-size: .85rem; }
+
+.sv-empty {
+  padding: 22px 18px; text-align: center; color: #7a8a80; font-size: .9rem; line-height: 1.6;
+  background: #f8fbf9; border: 1px dashed #d7e5dd; border-radius: 14px;
+}
+
+/* ── панель просмотра и правки ───────────────────────────────────── */
+.sv-panel {
+  background: #fffdf8; border: 1px solid #e6dac6; border-radius: 15px; padding: 13px 15px;
+}
+.sv-panel-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.sv-panel-head b { color: #33281a; font-size: .98rem; }
+.sv-panel-tools { margin-left: auto; display: flex; gap: 6px; }
+.sv-panel-body { font-size: .92rem; line-height: 1.62; color: #4a3823; }
+.sv-panel-body code { background: #f3e9d8; border-radius: 5px; padding: 1px 5px; }
+.sv-label {
+  display: block; font-size: .78rem; font-weight: 800; color: #6b563c; margin-bottom: 10px;
+}
+.sv-input, .sv-textarea {
+  display: block; width: 100%; margin-top: 5px; padding: 9px 12px;
+  border: 1px solid #e0d2ba; border-radius: 11px; background: #fffefb;
+  font-family: inherit; font-size: .9rem; color: #33281a;
+}
+.sv-textarea { resize: vertical; line-height: 1.55; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .85rem; }
+.sv-input:focus, .sv-textarea:focus {
+  outline: none; border-color: #7fb39a; box-shadow: 0 0 0 3px rgba(127,179,154,.18);
+}
+.sv-panel-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 620px) {
+  .sv-head { flex-direction: column; gap: 8px; padding: 14px; }
+  .sv-head h2 { font-size: 1.08rem; }
+  .sv-row { flex-wrap: wrap; }
+  .sv-row-btns { width: 100%; justify-content: flex-end; }
+  .sv-row-btns .sv-btn { padding: 7px 11px; }
+  .sv-panel-tools { margin-left: 0; width: 100%; }
+}

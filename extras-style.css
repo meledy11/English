@@ -480,3 +480,15 @@
   max-width: min(520px, 92vw); text-align: center;
 }
 #aiSavedToast.on { opacity: .97; transform: translate(-50%, 0); }
+
+.ar-foot-btns { display: inline-flex; gap: 6px; margin-left: 10px; }
+.ar-more {
+  border: 1px solid #cfdcc4; background: #f5f8f2; color: #2f6b45; border-radius: 8px;
+  padding: 3px 8px; font-size: .74rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.ar-more:hover { background: #e8f0e0; }
+button.ai-saved-note {
+  border: 1px solid #cfdcc4; background: #f5f8f2; color: #4a7a5c; cursor: pointer;
+  border-radius: 8px; padding: 2px 7px; font-family: inherit;
+}
+button.ai-saved-note:hover { background: #e8f0e0; }

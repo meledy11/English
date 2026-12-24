@@ -317,10 +317,26 @@
     box.innerHTML = '<div class="ar-card"><div class="ar-head"><b>💾 ' + esc(a.title) + '</b>' +
       '<button type="button" class="ar-close" aria-label="Закрыть">✕</button></div>' +
       '<div class="ar-body">' + body + '</div>' +
-      '<div class="ar-foot">Наработка ИИ · ' + new Date(a.at || Date.now()).toLocaleString('ru-RU') +
-      ' · её можно удалить 🗑 в поиске (Ctrl/⌘ + K)</div></div>';
+      '<div class="ar-foot">Наработка ИИ · ' + new Date((a.editedAt || a.at) || Date.now()).toLocaleString('ru-RU') +
+      '<span class="ar-foot-btns">' +
+      '<button type="button" class="ar-more" data-ar-edit="' + esc(a.id) + '">✏️ Править</button>' +
+      '<button type="button" class="ar-more" data-ar-all="1">💾 Все сохранения</button>' +
+      '</span></div></div>';
     document.body.appendChild(box);
     box.querySelector('.ar-close').addEventListener('click', function () { box.remove(); });
+    var editBtn = box.querySelector('[data-ar-edit]');
+    if (editBtn) editBtn.addEventListener('click', function () {
+      box.remove();
+      try {
+        window.switchTab('tab35');
+        if (window.Saves && Saves.edit) setTimeout(function () { Saves.edit(editBtn.getAttribute('data-ar-edit')); }, 60);
+      } catch (e) {}
+    });
+    var allBtn = box.querySelector('[data-ar-all]');
+    if (allBtn) allBtn.addEventListener('click', function () {
+      box.remove();
+      try { window.switchTab('tab35'); if (window.Saves) setTimeout(function () { Saves.render(); }, 60); } catch (e) {}
+    });
     box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
     document.addEventListener('keydown', function esc2(e) {
       if (e.key === 'Escape') { box.remove(); document.removeEventListener('keydown', esc2); }
