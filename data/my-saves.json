@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T18:13:05.024Z",
+  "savedAt": "2026-12-24T18:13:16.350Z",
   "summary": {
-    "artifacts": 22,
+    "artifacts": 23,
     "myCards": 4,
     "words": 0
   },
   "artifacts": [
+    {
+      "id": "ai:my1vqnipb2k6",
+      "type": "ai",
+      "title": "Разбор диалога: Свободный диалог",
+      "kind": "dialog",
+      "tab": "tab30",
+      "body": "**Уровень:** A1\n**Кратко:** Ученик понял вопрос и ответил, что хочет поехать в Китай, но фраза построена с ошибками в глаголе и предлоге. Собеседник продолжил разговор и задал уточняющий вопрос о городе.\n\n**Ошибки:**\n- **Было:** I’m visit at China · **Нужно:** I want to visit China · **Почему:** После I’m нужен глагол с -ing (I’m visiting) или другой смысл; здесь по смыслу «хочу посетить» — I want to visit. С названиями стран предлог at не используется: visit China. · **Тип:** время\n- **Было:** I’m visit at China · **Нужно:** I want to visit China · **Почему:** Слово visit — глагол, его нельзя ставить после am без -ing. Нужна конструкция want to + глагол. · **Тип:** порядок слов\n- **Было:** I’m visit at China · **Нужно:** I want to visit China · **Почему:** Перед названием страны предлог не нужен: visit China, а не visit at China. · **Тип:** предлог\n\n**Полезное:**\n- **Английский:** I love travelling. · **Перевод:** Я люблю путешествовать.\n- **Английский:** What country do you want to visit? · **Перевод:** Какую страну ты хочешь посетить?\n- **Английский:** China is a great choice! · **Перевод:** Китай — отличный выбор!\n- **Английский:** Which city do you want to see? · **Перевод:** Какой город ты хочешь увидеть?\n\n**Что улучшить:**\n- Тренируй конструкцию want to + глагол: I want to visit, I want to see.\n- Запомни: с названиями стран и городов после visit предлог не нужен.\n- Повтори Present Continuous (I’m visiting) и не ставь глагол в начальной форме после am/is/are.\n\n**Диалог:**\nAI: Hi! I love travelling. What country do you want to visit?\n— I’m visit at China\nAI: China is a great choice! Which city do you want to see: Beijing or Shanghai?",
+      "at": 1798135987345
+    },
     {
       "id": "ai:my1vmbv32428",
       "type": "ai",
