@@ -256,10 +256,20 @@
       .then(function (file) {
         if (!file || !file.text) throw new Error('в репозитории ещё нет архива — сначала отправь');
         var remote = JSON.parse(file.text);
-        var added = merge(remote);
+        return { ok: true, added: merge(remote) };
+      })
+      // заодно прогресс (стрик, шаги курса, избранное): «⬇️ Забрать» = одно нажатие на новом устройстве
+      .then(function (res) {
+        if (!(window.Progress && window.Progress.restoreFromGit)) { res.progress = 0; return res; }
+        return window.Progress.restoreFromGit(token).then(function (p) {
+          res.progress = (p && p.applied) || 0;
+          return res;
+        }, function () { res.progress = 0; return res; });
+      })
+      .then(function (res) {
         busy = false;
         writeState({ lastPull: new Date().toISOString() });
-        return { ok: true, added: added };
+        return res;
       })
       .catch(function (e) {
         busy = false;

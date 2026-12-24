@@ -156,6 +156,63 @@
       .catch(function () { toast('😔 Снимка в репозитории пока нет — сначала сохрани файл'); });
   }
 
+  /* ── безопасное восстановление снимка из ветки с архивом ─────────── */
+  // Кнопка «⬇️ Забрать» зовёт это, чтобы на новом устройстве подтянулся и прогресс
+  // (стрик, шаги курса, избранное, идиомы). Правило простое: ничего не удаляем —
+  // только добавляем то, чего в браузере нет, у чисел берём большее, у объектов объединяем ключи.
+  function mergeAny(l, r) {
+    if (l === undefined || l === null) return r;
+    if (r === undefined || r === null) return l;
+    if (Array.isArray(l) && Array.isArray(r)) {
+      var out = l.slice(), seen = {};
+      out.forEach(function (x) { seen[typeof x === 'object' ? JSON.stringify(x) : String(x)] = 1; });
+      r.forEach(function (x) {
+        var k = (x && typeof x === 'object') ? JSON.stringify(x) : String(x);
+        if (!seen[k]) { seen[k] = 1; out.push(x); }
+      });
+      return out;
+    }
+    if (l && r && typeof l === 'object' && typeof r === 'object') {
+      var o = {};
+      Object.keys(l).forEach(function (k) { o[k] = l[k]; });
+      Object.keys(r).forEach(function (k) { o[k] = (k in o) ? mergeAny(o[k], r[k]) : r[k]; });
+      return o;
+    }
+    if (typeof l === 'number' && typeof r === 'number') return Math.max(l, r);
+    if (typeof l === 'boolean' || typeof r === 'boolean') return !!l || !!r;
+    return l;                                   // строки — местные главнее
+  }
+  function mergeVal(localRaw, remoteRaw) {
+    if (localRaw == null || localRaw === '') return remoteRaw;
+    var l, r;
+    try { l = JSON.parse(localRaw); } catch (e) { return localRaw; }
+    try { r = JSON.parse(remoteRaw); } catch (e) { return localRaw; }
+    try { return JSON.stringify(mergeAny(l, r)); } catch (e) { return localRaw; }
+  }
+  /** вернуть прогресс из progress/latest.json (ветка saves, фолбэк main) */
+  function restoreFromGit(token) {
+    var t = token || getToken();
+    if (!t) return Promise.resolve({ ok: false, error: 'нет токена', applied: 0 });
+    return ghGet(SNAPSHOT_URL, t, BRANCH)
+      .then(function (f) { return f || ghGet(SNAPSHOT_URL, t, BRANCH_FALLBACK); })
+      .then(function (f) {
+        if (!f || !f.text) return { ok: false, error: 'снимка в git ещё нет', applied: 0 };
+        var payload = JSON.parse(f.text);
+        if (!payload || payload.app !== APP || !payload.data) return { ok: false, error: 'это не снимок прогресса', applied: 0 };
+        var n = 0;
+        Object.keys(payload.data).forEach(function (k) {
+          if (SECRET_KEYS.indexOf(k) !== -1 || k === AI_SETTINGS) return;   // ключи и токены не трогаем
+          var cur = null;
+          try { cur = localStorage.getItem(k); } catch (e) { return; }
+          var merged = mergeVal(cur, payload.data[k]);
+          if (merged === cur) return;
+          try { localStorage.setItem(k, merged); n++; } catch (e) {}
+        });
+        return { ok: true, applied: n };
+      })
+      .catch(function (e) { return { ok: false, error: (e && e.message) || 'не получилось', applied: 0 }; });
+  }
+
   function toast(msg) {
     var host = document.getElementById('homeProgressToast');
     if (!host) { console.log(msg); return; }
@@ -446,6 +503,7 @@
     apply: apply,
     saveToFile: saveToFile,
     pushToGit: pushToGit,
+    restoreFromGit: restoreFromGit,
     getToken: getToken,
     setToken: setToken
   };

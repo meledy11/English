@@ -336,7 +336,14 @@
     if (what === 'pull') {
       status('⏳ забираю…');
       GitSync.pull().then(function (r) {
-        if (r.ok) { status(r.added ? '✅ добавлено из git: ' + r.added : '✅ всё уже на месте'); render(); }
+        if (r.ok) {
+          var bits = [];
+          if (r.added) bits.push('наработок: ' + r.added);
+          if (r.progress) bits.push('прогресс: ' + r.progress);
+          status(bits.length ? '✅ вернул из git — ' + bits.join(', ') : '✅ всё уже на месте');
+          render();
+          if (r.progress) setTimeout(function () { location.reload(); }, 1300);
+        }
         else { status('⚠ ' + r.error, true); }
       });
       return;

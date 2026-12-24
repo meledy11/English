@@ -334,8 +334,14 @@
     state.msg = '⏳ забираю из git…';
     render();
     GitSync.pull().then(function (r) {
-      state.msg = r.ok ? (r.added ? '✅ добавлено из git: ' + r.added : '✅ всё уже на месте') : '⚠ ' + r.error;
+      if (!r.ok) { state.msg = '⚠ ' + r.error; render(); return; }
+      var parts = [];
+      if (r.added) parts.push('наработок и карточек: ' + r.added);
+      if (r.progress) parts.push('прогресс: ' + r.progress);
+      state.msg = parts.length ? '✅ вернул из git — ' + parts.join(', ') : '✅ всё уже на месте';
       render();
+      // прогресс живёт в других вкладках — без перезагрузки его не увидеть
+      if (r.progress) setTimeout(function () { location.reload(); }, 1300);
     });
   }
 
