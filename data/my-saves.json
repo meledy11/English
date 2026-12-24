@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T20:39:24.479Z",
+  "savedAt": "2026-12-24T20:49:06.240Z",
   "summary": {
-    "artifacts": 36,
-    "myCards": 10,
+    "artifacts": 37,
+    "myCards": 11,
     "words": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my21a8rbk4vt",
+      "type": "ai",
+      "title": "Перевод: pay",
+      "kind": "trans",
+      "tab": "tab36",
+      "body": "**pay** [peɪ] — платить\nЧасть речи: глагол\nРазбор: Основное значение — отдавать деньги за товар или услугу. Также употребляется шире: pay attention (обращать внимание), pay a visit (нанести визит) — то есть «отдавать» что-то нематериальное.\nКогда говорят: Говорят о деньгах, счетах, зарплате, штрафах. Не говорят «pay the bill to someone» — предлог to с pay в значении «платить кому-то» не ставится: pay him, pay the waiter.\nФормы: paid — paid — paying\nСочетания: pay the bill — оплатить счёт; pay attention — обращать внимание; pay in cash — платить наличными; pay off a debt — погасить долг\nСинонимы: settle — оплатить счёт (формальнее, о долгах и счетах); cover — покрыть расходы (разговорно); fork out — раскошелиться (разговорно, с неохотой)\nПримеры:\n- I paid for dinner. — Я заплатил за ужин.\n- She pays rent every month. — Она платит за квартиру каждый месяц.\n- He paid me back the next day. — Он вернул мне деньги на следующий день.\nЛовушка: Нельзя сказать «pay for the bill» — for нужен только с предметом покупки (pay for dinner), а с самим счётом: pay the bill.",
+      "at": 1798145299415
+    },
     {
       "id": "ai:my1zx8jhfbxx",
       "type": "ai",
@@ -323,6 +332,68 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "pay",
+        "emoji": "💸",
+        "ru": "платить",
+        "forms": [
+          {
+            "word": "payment",
+            "affix": "-ment",
+            "ru": "платёж",
+            "emoji": "🧾"
+          },
+          {
+            "word": "payable",
+            "affix": "-able",
+            "ru": "подлежащий оплате",
+            "emoji": "📅"
+          },
+          {
+            "word": "payer",
+            "affix": "-er",
+            "ru": "плательщик",
+            "emoji": "👤"
+          },
+          {
+            "word": "payee",
+            "affix": "-ee",
+            "ru": "получатель платежа",
+            "emoji": "🏦"
+          },
+          {
+            "word": "payback",
+            "affix": "back",
+            "ru": "возврат денег",
+            "emoji": "↩️"
+          },
+          {
+            "word": "overpay",
+            "affix": "over-",
+            "ru": "переплатить",
+            "emoji": "⬆️"
+          },
+          {
+            "word": "underpay",
+            "affix": "under-",
+            "ru": "недоплатить",
+            "emoji": "⬇️"
+          }
+        ],
+        "examples": [
+          {
+            "en": "You can pay by card or in cash.",
+            "ru": "Можно заплатить картой или наличными."
+          },
+          {
+            "en": "The payment is due on Friday.",
+            "ru": "Платёж нужно внести в пятницу."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my21afo20e2"
+      },
       {
         "base": "voice",
         "emoji": "🗣️",
