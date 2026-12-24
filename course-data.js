@@ -40,7 +40,8 @@ const COURSE_STEPS = [
     tasks:[
       { label:'Конструкции: базовые (A)', action:'constructions', group:'A' },
       { label:'Диктант: предложения', action:'dictation', preset:{ bank:'constructions', size:10 } },
-      { label:'Конструктор предложений', action:'goto', goto:'tab12' }
+      { label:'Конструктор предложений', action:'goto', goto:'tab12' },
+      { label:'Перевод: скажи по-английски', action:'translate', preset:{ mode:'phrases', size:5 } }
     ]},
   { id:'s3', stage:1, title:'am · is · are и do · does', min:8,
     why:'Это два «двигателя» английского: связка be и вспомогательный do. Без них не будет ни вопросов, ни отрицаний.',
@@ -69,7 +70,8 @@ const COURSE_STEPS = [
     tasks:[
       { label:'Глаголы V1 → V2 → V3', action:'goto', goto:'tab2' },
       { label:'Карточки: глаголы', action:'study', preset:{ source:'verbs', view:'trainer', direction:'enru', count:'20' } },
-      { label:'Диктант: предложения', action:'dictation', preset:{ bank:'sentences', size:10 } }
+      { label:'Диктант: предложения', action:'dictation', preset:{ bank:'sentences', size:10 } },
+      { label:'Перевод: предложения', action:'translate', preset:{ mode:'sentences', size:5 } }
     ]},
   { id:'s7', stage:2, title:'Вопрос и отрицание', min:8,
     why:'Уметь спросить — половина общения. Схема: вспомогательный → подлежащее → глагол.',
@@ -92,7 +94,8 @@ const COURSE_STEPS = [
     tasks:[
       { label:'Фразы', action:'goto', goto:'tab8' },
       { label:'Карточки: фразы', action:'study', preset:{ source:'phrases', view:'trainer', direction:'enru', count:'20' } },
-      { label:'Диктант: фразы', action:'dictation', preset:{ bank:'phrases', size:10 } }
+      { label:'Диктант: фразы', action:'dictation', preset:{ bank:'phrases', size:10 } },
+      { label:'Перевод: фразы про быт', action:'translate', preset:{ mode:'phrases', size:5 } }
     ]},
   { id:'s10', stage:3, title:'Числа, время, даты', min:7,
     why:'Цены, телефоны, время встречи — числа нужны каждый день и звучат не так, как пишутся.',
@@ -120,7 +123,8 @@ const COURSE_STEPS = [
     tasks:[
       { label:'Конструкции: can have (B)', action:'constructions', group:'B' },
       { label:'Карточки: глаголы', action:'study', preset:{ source:'verbs', view:'trainer', count:'15' } },
-      { label:'Произношение: фразы', action:'speech', preset:{ mode:'phrases' } }
+      { label:'Произношение: фразы', action:'speech', preset:{ mode:'phrases' } },
+      { label:'Перевод: свои варианты', action:'translate', preset:{ mode:'sentences', size:5 } }
     ]},
   { id:'s14', stage:4, title:'Догадки о прошлом: could / must / should have', min:9,
     why:'«Мог бы», «должно быть», «не может быть» — то, что делает речь живой, а не учебной.',
@@ -159,7 +163,8 @@ const COURSE_STEPS = [
     why:'if + present / past / past perfect — три степени нереальности, которые нужны в любом разговоре.',
     tasks:[
       { label:'Конструкции: условные (H)', action:'constructions', group:'H' },
-      { label:'Карточки: предложения', action:'study', preset:{ source:'sentences', view:'trainer', count:'20' } }
+      { label:'Карточки: предложения', action:'study', preset:{ source:'sentences', view:'trainer', count:'20' } },
+      { label:'Перевод: условные по-русски', action:'translate', preset:{ mode:'stories', size:5 } }
     ]},
   { id:'s20', stage:5, title:'Косвенная речь', min:8,
     why:'Пересказать чужой вопрос или просьбу — навык, который сразу заметен в речи.',
@@ -194,6 +199,7 @@ const COURSE_STEPS = [
     tasks:[
       { label:'Рассказы A1–B2', action:'goto', goto:'tab4' },
       { label:'Повторить по SRS', action:'today', n:20 },
-      { label:'Тест', action:'quiz' }
+      { label:'Тест', action:'quiz' },
+      { label:'Перевод: микс на прощание', action:'translate', preset:{ mode:'mixed', size:10 } }
     ]}
 ];

@@ -15,6 +15,8 @@
   var KEY = 'enCourse:v1';
   var rootEl = null;
   var db = load();
+  // входной тест живёт в этой же вкладке: plan | test | testResult
+  var quiz = { on: false, idx: 0, answers: [], picked: -1 };
 
   function load() {
     var s = null;
@@ -67,17 +69,18 @@
   function doneCount() {
     return COURSE_STEPS.filter(stepDone).length;
   }
-  function currentStep() {
-    var s = stepById(db.current);
-    if (s && !stepDone(s)) return s;
+  function firstUndone() {
     for (var i = 0; i < COURSE_STEPS.length; i++) {
-      if (!stepDone(COURSE_STEPS[i])) {
-        db.current = COURSE_STEPS[i].id;
-        save();
-        return COURSE_STEPS[i];
-      }
+      if (!stepDone(COURSE_STEPS[i])) return COURSE_STEPS[i];
     }
     return COURSE_STEPS[COURSE_STEPS.length - 1];
+  }
+  function currentStep() {
+    var s = stepById(db.current);
+    if (s && (db.pinned || !stepDone(s))) return s;
+    var next = firstUndone();
+    if (next && db.current !== next.id) { db.current = next.id; save(); }
+    return next;
   }
   function nextUndoneStep(fromId) {
     var start = stepIndex(fromId) + 1;
@@ -104,6 +107,10 @@
         case 'speech':
           switchTab('tab25');
           if (window.Speech && Speech.preset) Speech.preset(task.preset || {});
+          break;
+        case 'translate':
+          switchTab('tab26');
+          if (window.Prod && Prod.preset) Prod.preset(task.preset || {});
           break;
         case 'constructions':
           switchTab('tab21');
@@ -137,6 +144,108 @@
     if (tasksDoneCount(step) >= step.tasks.length) db.done[step.id] = db.done[step.id] || Date.now();
     save();
     render();
+  }
+
+  /* ── входной тест (placement) ──────────────────────────────────── */
+  function qList() {
+    return (typeof PLACEMENT !== 'undefined' && PLACEMENT) ? PLACEMENT : [];
+  }
+  function startTest() {
+    quiz = { on: true, idx: 0, answers: [], picked: -1 };
+    render();
+  }
+  function testScore() {
+    var qs = qList(), byLevel = {}, score = 0;
+    qs.forEach(function (q, i) {
+      var ok = quiz.answers[i] === q.a;
+      if (ok) score++;
+      byLevel[q.level] = byLevel[q.level] || { ok: 0, total: 0 };
+      byLevel[q.level].total++;
+      if (ok) byLevel[q.level].ok++;
+    });
+    var level = 'A1';
+    if ((byLevel.A1 ? byLevel.A1.ok : 0) >= 3) level = 'A2';
+    if (level === 'A2' && (byLevel.A2 ? byLevel.A2.ok : 0) >= 3) level = 'B1';
+    if (level === 'B1' && (byLevel.B1 ? byLevel.B1.ok : 0) >= 3) level = 'B2';
+    return { score: score, total: qs.length, byLevel: byLevel, level: level };
+  }
+
+  function testHtml() {
+    var qs = qList();
+    var q = qs[quiz.idx];
+    if (!q) return '';
+    var pct = Math.round(quiz.idx / qs.length * 100);
+    var answered = quiz.picked > -1;
+    var html = '<div class="cr-bar"><div class="cr-bar-fill" style="width:' + pct + '%"></div></div>';
+    html += '<div class="cr-test-top">' +
+      '<span class="cr-test-cap">🎓 Входной тест · ' + (quiz.idx + 1) + ' / ' + qs.length + '</span>' +
+      '<button type="button" class="cr-ghost cr-test-quit" data-cr-t-quit="1">Выйти</button>' +
+      '</div>';
+    html += '<div class="cr-card cr-test-card">' +
+      '<div class="cr-test-lvl">' + q.level + '</div>' +
+      '<div class="cr-test-q">' + esc(q.q) + '</div>' +
+      '<div class="cr-test-opts">';
+    q.opts.forEach(function (o, i) {
+      var cls = 'cr-opt';
+      if (answered) {
+        if (i === q.a) cls += ' is-ok';
+        else if (i === quiz.picked) cls += ' is-bad';
+      }
+      html += '<button type="button" class="' + cls + '" data-cr-t-pick="' + i + '">' + esc(o) + '</button>';
+    });
+    html += '</div>';
+    if (answered) {
+      html += '<div class="cr-test-why ' + (quiz.picked === q.a ? 'ok' : 'bad') + '">' +
+        (quiz.picked === q.a ? '✅ Верно. ' : '❌ Правильно: «' + esc(q.opts[q.a]) + '». ') + esc(q.why) + '</div>' +
+        '<div class="cr-card-actions"><button type="button" class="cr-primary" data-cr-t-next="1">' +
+        (quiz.idx + 1 >= qs.length ? 'Показать результат →' : 'Дальше →') + '</button></div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function testResultHtml() {
+    var r = testScore();
+    var st = (typeof PLACEMENT_START !== 'undefined' && PLACEMENT_START[r.level]) || null;
+    var step = st ? stepById(st.step) : null;
+    var pct = Math.round(r.score / r.total * 100);
+    var html = '<div class="cr-result">' +
+      '<div class="cr-ring cr-ring-lg" style="--p:' + pct + '"><b>' + r.level + '</b><span>уровень</span></div>' +
+      '<div class="cr-result-txt">' +
+        '<h2>Правильно ' + r.score + ' из ' + r.total + ' (' + pct + '%)</h2>' +
+        '<p>' + (st ? esc(st.text) : '') + '</p>' +
+        (step ? '<p class="cr-result-rec">Рекомендованный старт: <b>шаг ' + (stepIndex(step.id) + 1) + ' — ' + esc(step.title) + '</b></p>' : '') +
+      '</div>' +
+    '</div>';
+    html += '<div class="cr-levelbars">';
+    ['A1', 'A2', 'B1', 'B2'].forEach(function (lv) {
+      var b = r.byLevel[lv] || { ok: 0, total: 0 };
+      var w = b.total ? Math.round(b.ok / b.total * 100) : 0;
+      html += '<div class="cr-levelbar"><span class="cr-lv">' + lv + '</span>' +
+        '<span class="cr-lv-bar"><i style="width:' + w + '%"></i></span>' +
+        '<span class="cr-lv-num">' + b.ok + '/' + b.total + '</span></div>';
+    });
+    html += '</div>';
+    html += '<div class="cr-card-actions">' +
+      (step ? '<button type="button" class="cr-primary" data-cr-t-apply="' + step.id + '|' + r.level + '|' + r.score + '">▶ Начать с шага ' + (stepIndex(step.id) + 1) + '</button>' : '') +
+      '<button type="button" class="cr-ghost" data-cr-t-restart="1">Пройти заново</button>' +
+      '<button type="button" class="cr-ghost" data-cr-t-quit="1">К плану</button>' +
+    '</div>';
+    html += '<div class="cr-note" style="margin-top:10px">Тест ничего не блокирует: шаги можно проходить в любом порядке, а прогресс курса останется прежним.</div>';
+    return html;
+  }
+
+  function testBannerHtml() {
+    if (quiz.on) return '';
+    var has = db.level;
+    return '<div class="cr-testbanner">' +
+      '<div class="cr-testbanner-txt"><b>🎓 Не знаешь, с чего начать?</b>' +
+      '<span>' + (has
+        ? 'Уровень по тесту: <b>' + esc(db.level) + '</b>' + (db.placement ? ' · ' + db.placement.score + ' из ' + (qList().length || 16) + ' верно' : '')
+        : 'Входной тест: 16 вопросов, ~4 минуты — поставит курс на нужный шаг.') +
+      '</span></div>' +
+      '<button type="button" class="cr-ghost" data-cr-t-start="1">' + (has ? 'Пройти заново' : 'Пройти тест') + '</button>' +
+      '</div>';
   }
 
   /* ── разметка ───────────────────────────────────────────────────── */
@@ -212,7 +321,7 @@
   function renderHomeStrip() {
     var box = document.getElementById('homeCourseStrip');
     if (!box || typeof COURSE_STEPS === 'undefined') return;
-    var step = currentStep();
+    var step = firstUndone();
     var done = doneCount(), total = COURSE_STEPS.length;
     var stage = stageOf(step.stage);
     box.innerHTML = '<div class="cr-home">' +
@@ -233,8 +342,12 @@
       rootEl.innerHTML = '<div class="cr-note">Не загрузились данные курса (course-data.js).</div>';
       return;
     }
+    if (quiz.on) {
+      rootEl.innerHTML = quiz.idx >= qList().length ? testResultHtml() : testHtml();
+      return;
+    }
     var step = currentStep();
-    var html = heroHtml(step) + stepCardHtml(step) + mapHtml();
+    var html = heroHtml(step) + testBannerHtml() + stepCardHtml(step) + mapHtml();
     html += '<div class="cr-footer">' +
       '<button type="button" class="cr-ghost" data-cr-reset="1">Сбросить прогресс курса</button>' +
       '<span class="cr-note">Курс выстраивает порядок и ведёт от шага к шагу; чек-лист по уровням A1–B2 на Главной — это отдельный список «что уже умею». Задания открываются в своих вкладках, ответы идут в общую память и в «Слабые места».</span>' +
@@ -248,6 +361,32 @@
       var t = e.target;
       if (!t.closest) return;
       var el;
+      // входной тест
+      if (t.closest('[data-cr-t-start]')) { startTest(); return; }
+      if (t.closest('[data-cr-t-quit]')) { quiz.on = false; render(); return; }
+      if (t.closest('[data-cr-t-restart]')) { startTest(); return; }
+      if ((el = t.closest('[data-cr-t-pick]'))) {
+        if (quiz.picked > -1) return;
+        quiz.picked = parseInt(el.getAttribute('data-cr-t-pick'), 10);
+        quiz.answers[quiz.idx] = quiz.picked;
+        render();
+        return;
+      }
+      if (t.closest('[data-cr-t-next]')) {
+        quiz.idx++;
+        quiz.picked = -1;
+        render();
+        return;
+      }
+      if ((el = t.closest('[data-cr-t-apply]'))) {
+        var parts = el.getAttribute('data-cr-t-apply').split('|');
+        db.current = parts[0];
+        db.level = parts[1];
+        db.placement = { score: parseInt(parts[2], 10), at: Date.now() };
+        quiz.on = false;
+        save(); render();
+        return;
+      }
       if ((el = t.closest('[data-cr-run]'))) {
         var parts = el.getAttribute('data-cr-run').split('|');
         var st = stepById(parts[0]);
@@ -279,6 +418,7 @@
         var cur = currentStep();
         db.done[cur.id] = Date.now();
         cur.tasks.forEach(function (tt, k) { db.taskDone[taskKey(cur, k)] = 1; });
+        db.pinned = false;
         var nx = nextUndoneStep(cur.id);
         if (nx) db.current = nx.id;
         save(); render();
@@ -287,17 +427,20 @@
       if (t.closest('[data-cr-next]')) {
         var nx2 = nextUndoneStep(currentStep().id) || currentStep();
         db.current = nx2.id;
+        db.pinned = false;
         save(); render();
         return;
       }
       if ((el = t.closest('[data-cr-step]'))) {
         db.current = el.getAttribute('data-cr-step');
+        db.pinned = true;
         save(); render();
         return;
       }
       if (t.closest('[data-cr-reset]')) {
         if (confirm('Сбросить прогресс курса? Тренажёры, память и слабые места не тронем.')) {
-          db = { done: {}, taskDone: {}, current: COURSE_STEPS[0].id };
+          db = { done: {}, taskDone: {}, current: COURSE_STEPS[0].id, level: null, placement: null };
+          quiz.on = false;
           save(); render();
         }
       }
@@ -310,7 +453,9 @@
       if (!t.closest) return;
       if (t.closest('[data-cr-home]')) {
         switchTab('tab24');
-        var step = currentStep();
+        var step = firstUndone();
+        db.current = step.id;
+        db.pinned = false;
         for (var i = 0; i < step.tasks.length; i++) {
           if (!db.taskDone[taskKey(step, i)]) { run(step.tasks[i], step, i); return; }
         }
@@ -328,7 +473,7 @@
 
   window.Course = {
     render: render,
-    go: function (id) { if (stepById(id)) { db.current = id; save(); render(); } },
+    go: function (id) { if (stepById(id)) { db.current = id; db.pinned = true; save(); render(); } },
     next: function () {
       var nx = nextUndoneStep(currentStep().id);
       if (nx) { db.current = nx.id; save(); render(); }

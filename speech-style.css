@@ -144,6 +144,7 @@
 .sp-w-ok { background: #e4f2dd; color: #3f6b28; }
 .sp-w-typo { background: #fdf3d0; color: #7a5f14; }
 .sp-w-wrong { background: #fce0dc; color: #a3341f; }
+.sp-w-sub { background: #fce0dc; color: #a3341f; }
 .sp-w-missing { background: #fff; color: #a3341f; border: 1.5px dashed #e0a89c; text-decoration: line-through; }
 .sp-mine {
   display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
