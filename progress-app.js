@@ -280,11 +280,16 @@
       '<div id="aiSettingsHost"></div>';   // 🔑 ключ и настройки ИИ — рядом с JSON
     host.innerHTML = html;
 
-    // монтируем карточку ИИ (если модуль ещё не готов — пробуем через мгновение)
+    // карточка ИИ появляется здесь только когда её открыли (кнопка «🤖 ИИ» или подсказка)
     var aiHost = document.getElementById('aiSettingsHost');
     if (aiHost) {
-      if (window.AI && AI.mountSettings) AI.mountSettings(aiHost);
-      else setTimeout(function () { if (window.AI && AI.mountSettings) AI.mountSettings(aiHost); }, 60);
+      var openAI = function () {
+        if (!window.AI || !AI.mountSettings) return;
+        if (AI.settingsOpen) { if (AI.settingsOpen()) { aiHost.hidden = false; AI.mountSettings(aiHost); } else { aiHost.innerHTML = ''; aiHost.hidden = true; } }
+        else { aiHost.innerHTML = ''; aiHost.hidden = true; }
+      };
+      openAI();
+      setTimeout(openAI, 60);
     }
 
     document.getElementById('pgSave').addEventListener('click', saveToFile);

@@ -86,7 +86,13 @@
 .ai-foot-link:hover { color: #6d4c2f; }
 
 /* ── карточка настроек внутри «Мой прогресс» (а не поверх страницы) ── */
-.ai-settings-card { margin-top: 12px; }
+.ai-settings-card { margin-top: 12px; position: relative; }
+.ai-settings-hide {
+  position: absolute; top: 8px; right: 10px;
+  border: 0; background: transparent; color: #a08a6c; font-size: .95rem;
+  cursor: pointer; padding: 4px 6px; border-radius: 8px; font-family: inherit;
+}
+.ai-settings-hide:hover { background: #f3e9d8; color: #6d5334; }
 .ai-settings-toggle {
   display: flex; align-items: center; gap: 10px; width: 100%;
   border: 0; background: transparent; padding: 4px 2px; cursor: pointer;

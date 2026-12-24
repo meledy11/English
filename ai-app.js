@@ -411,6 +411,7 @@
         '<span class="ai-settings-state' + (s.key ? ' on' : '') + '">' + esc(status) + '</span>' +
         '<span class="ai-settings-arrow">' + (uiOpen ? '▾' : '▸') + '</span>' +
       '</button>' +
+      '<button type="button" class="ai-settings-hide" data-ai-hide="1" title="Скрыть настройки — на странице ничего не останется">✕</button>' +
       '<div class="ai-settings-body ai-panel ai-embed" id="aiPanel"' + (uiOpen ? '' : ' hidden') + '>' +
         panelHtml() +
       '</div>' +
@@ -450,7 +451,7 @@
     try { if (window.switchTab) window.switchTab('tab0'); } catch (e) {}
     setTimeout(function () {
       var host = document.getElementById('aiSettingsHost');
-      if (host) mountSettings(host);
+      if (host) { host.hidden = false; mountSettings(host); }
       if (!settingsHost) {
         // на всякий случай: если карточки ещё нет, ставим её в блок прогресса
         var home = document.getElementById('homeProgress');
@@ -473,8 +474,19 @@
   function toggle(force) {
     var want = typeof force === 'boolean' ? force : !uiOpen;
     if (want) openSettings();
-    else { uiOpen = false; try { localStorage.setItem(UI_KEY, '0'); } catch (e) {} renderPanel(); openSettingsClosed(); }
+    else closeSettings();
   }
+  // полностью убрать карточку со страницы — остаётся только кнопка 🤖 ИИ в шапке
+  function closeSettings() {
+    uiOpen = false;
+    try { localStorage.removeItem(UI_KEY); } catch (e) {}
+    if (settingsHost) {
+      settingsHost.innerHTML = '';
+      settingsHost.hidden = true;
+    }
+    syncHeaderDot();
+  }
+
   function openSettingsClosed() {
     if (!settingsHost) return;
     settingsHost.innerHTML = settingsCardHtml();
@@ -515,15 +527,13 @@
   function bind() {
     var btn = document.getElementById('aiToggleBtn');
     if (btn) btn.addEventListener('click', function () { openSettings(); });
-    // если карточка настроек уже нарисована (прогресс отрендерился раньше) — цепляемся к ней
-    var host = document.getElementById('aiSettingsHost');
-    if (host && !settingsHost) mountSettings(host);
     syncHeaderDot();
   }
 
   function handleClick(e) {
     var t = e.target;
     if (!t.closest) return;
+    if (t.closest('[data-ai-hide]')) { closeSettings(); return; }
     if (t.closest('[data-ai-open]')) {
       uiOpen = !uiOpen;
       try { localStorage.setItem(UI_KEY, uiOpen ? '1' : '0'); } catch (err) {}
@@ -618,7 +628,10 @@
 
   function init() {
     root = document.getElementById('aiWrap');
-    try { uiOpen = localStorage.getItem(UI_KEY) === '1'; } catch (e) {}
+    uiOpen = false;
+    try { localStorage.removeItem(UI_KEY); } catch (e) {}
+    var host0 = document.getElementById('aiSettingsHost');
+    if (host0) { host0.innerHTML = ''; host0.hidden = true; }
     bind();
     syncAiButtons();
     renderPanel();
@@ -682,7 +695,9 @@
     requireKey: requireKey,
     toggle: toggle,
     openSettings: openSettings,
+    closeSettings: closeSettings,
     mountSettings: mountSettings,
+    settingsOpen: function () { return !!uiOpen; },
     syncButtons: syncAiButtons,
     cacheClear: function () { try { localStorage.removeItem(CACHE); } catch (e) {} },
     mask: mask
