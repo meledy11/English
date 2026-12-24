@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T18:15:40.488Z",
+  "savedAt": "2026-12-24T18:16:43.094Z",
   "summary": {
-    "artifacts": 23,
+    "artifacts": 24,
     "myCards": 4,
     "words": 0
   },
   "artifacts": [
+    {
+      "id": "ai:my1vv31onpgt",
+      "type": "ai",
+      "title": "Перевод: I would like to go to China and learn Chinese. To enjoy deli",
+      "kind": "trans",
+      "tab": "tab36",
+      "body": "**I would like to go to China and learn Chinese. To enjoy delicious food. I love good food.** [aɪ wʊd laɪk tə ɡoʊ tə ˈtʃaɪnə ənd lɜːrn ˌtʃaɪˈniːz | tə ɪnˈdʒɔɪ dɪˈlɪʃəs fuːd | aɪ lʌv ɡʊd fuːd] — Я хотела бы поехать в Китай и выучить китайский язык. Наслаждаться вкусными блюдами. Я люблю вкусно поесть.\nЧасть речи: предложения (модальная конструкция + инфинитивные фразы)\nРазбор: Три отдельных высказывания: желание поехать в Китай и выучить язык, намерение наслаждаться едой и признание в любви к хорошей еде. Второе «предложение» — неполное (без подлежащего и глагола-сказуемого), в естественном английском его обычно присоединяют к первому через and или переделывают в «I want to enjoy delicious food».\nКогда говорят: «I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» звучит естественно и нейтрально; «I love to eat well» тоже возможно, но чуть книжнее.\nФормы: would like — модальная конструкция, не изменяется по лицам; love — loved, loving; enjoy — enjoyed, enjoying\nСочетания: would like to go — хотел бы поехать; learn Chinese — учить китайский язык; enjoy delicious food — наслаждаться вкусной едой; love good food — любить хорошую еду\nСинонимы: I'd love to go — более эмоционально, разговорно; I want to go — прямее и менее вежливо; I'm hoping to go — с оттенком планов и надежды\nПримеры:\n- I would like to go to China and learn Chinese. — Я хотела бы поехать в Китай и выучить китайский язык.\n- I want to enjoy delicious food there. — Я хочу там наслаждаться вкусной едой.\n- I love good food, so I'm really looking forward to the trip. — Я люблю вкусно поесть, так что очень жду поездки.\nЛовушка: Не переводите «выучить китайский язык» как «learn the Chinese language» — звучит тяжеловесно; правильно просто «learn Chinese». И не оставляйте второе предложение без подлежащего: по-английски «To enjoy delicious food.» как отдельная фраза неестественно.",
+      "at": 1798136194092
+    },
     {
       "id": "ai:my1vqnipb2k6",
       "type": "ai",
