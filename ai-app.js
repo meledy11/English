@@ -718,6 +718,71 @@
       btn.closest('.dict-row') || btn.closest('.ch-word') || btn;
   }
 
+  /* ── 🎓 ИИ-Учитель: функции урока ─────────────────────────────── */
+  function teacherBrief(lesson) {
+    return 'Тема урока: «' + lesson.title + '» (уровень ' + lesson.level + '). ' +
+      'Ученик должен научиться: ' + lesson.goal + ' ' +
+      'Ключевые слова: ' + (lesson.words || []).map(function (w) { return w.en; }).join(', ') + '.';
+  }
+
+  // Ступень 1: объяснить ещё проще, с ярким образным якорем
+  function teacherSimple(lesson) {
+    var key = 'tsim|' + lesson.id;
+    return cached(key, [
+      { role: 'system', content: SYS_TEACHER + ' Ты ведёшь урок по методике «Лесенка»: сначала образ-якорь, потом правило на пальцах, потом примеры.' },
+      { role: 'user', content:
+        teacherBrief(lesson) + '\nОбъясни тему ЕЩЁ ПРОЩЕ для новичка: 1) начни с короткой запоминающейся аналогии или смешного образа (1–2 предложения); ' +
+        '2) правило на пальцах без терминов; 3) три примера «английский — русский»; 4) один лайфхак, который помогает не ошибаться. ' +
+        'Формат: простой текст с абзацами, без markdown-таблиц, до 220 слов по-русски.' }
+    ], { maxTokens: 650, temperature: 0.5 });
+  }
+
+  // Ступень 1: живые примеры к уроку
+  function teacherExamples(lesson) {
+    var key = 'tex|' + lesson.id;
+    return cached(key, [
+      { role: 'system', content: SYS_TEACHER },
+      { role: 'user', content:
+        teacherBrief(lesson) + '\nДай 6 свежих примеров на тему урока, от самых простых к чуть сложнее. ' +
+        'Каждый пример — строка формата: English sentence — русский перевод. Предложения короткие, из жизни (знакомство, работа, кафе, учёба, семья). ' +
+        'Без нумерации и без лишних пояснений, только 6 строк.' }
+    ], { maxTokens: 550, temperature: 0.6 });
+  }
+
+  // Ступень 4/3: свежие задания и диктант по теме урока (строгий JSON, свой JSON-кэш)
+  function teacherGenDrills(lesson) {
+    var key = 'tgenj|' + lesson.id;
+    var hit = cacheGet(key);
+    if (hit) {
+      try { return Promise.resolve(JSON.parse(hit)); } catch (e) {}
+    }
+    return askJson([
+      { role: 'system', content: SYS_TEACHER + ' Ты генерируешь задания урока и отвечаешь строго в JSON.' },
+      { role: 'user', content:
+        teacherBrief(lesson) + '\nСгенерируй материал для практики. Ответь ТОЛЬКО JSON: ' +
+        '{"dictation":["4 коротких предложения для диктанта по теме, 4–7 слов, только английский"],' +
+        '"drills":[{"k":"choose","q":"вопрос или предложение с пропуском ___","opts":["4 варианта ответа"],"a":0,"why":"почему это правильно, коротко по-русски"},' +
+        ' затем 2 задания "choose", 2 задания "fill" (поля q с пропуском ___, a — правильный ответ строкой, alts — массив допустимых альтернатив, why), ' +
+        '1 задание "ruen" (ru — русская фраза, a — английский ответ, alts — альтернативы, why)]}. ' +
+        'Всего 5 drills. Уровень строго ' + lesson.level + ', без слов сложнее темы урока.' }
+    ], { maxTokens: 1100, temperature: 0.5 }).then(function (obj) {
+      try { cacheSet(key, JSON.stringify(obj)); } catch (e) {}
+      return obj;
+    });
+  }
+
+  // Ступень 6: итоговый разбор урока по результатам
+  function teacherReview(lesson, summary) {
+    return call([
+      { role: 'system', content: SYS_TEACHER + ' Ты подводишь итог урока по методике «Лесенка» и ведёшь ученика дальше.' },
+      { role: 'user', content:
+        teacherBrief(lesson) + '\nРезультаты ученика по ступенькам урока (JSON): ' + JSON.stringify(summary) + '\n' +
+        'Напиши короткий итог: 1) что получилось хорошо (конкретно); 2) две темы, которые стоит повторить, и как именно (упражнение/приём); ' +
+        '3) домашнее задание на 5 минут (конкретные слова или фразы); 4) одна подбадривающая фраза без лести. ' +
+        'Простой текст с абзацами, до 200 слов.' }
+    ], { maxTokens: 600, temperature: 0.4 });
+  }
+
   window.aiFamilyBtn = function (btn) {
     if (!btn) return;
     if (!requireKey()) return;
@@ -797,6 +862,10 @@
     affixDeep: affixDeep,
     wordLabCheck: wordLabCheck,
     wordTransforms: wordTransforms,
+    teacherSimple: teacherSimple,
+    teacherExamples: teacherExamples,
+    teacherGenDrills: teacherGenDrills,
+    teacherReview: teacherReview,
     showResult: showResult,
     requireKey: requireKey,
     toggle: toggle,

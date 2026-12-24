@@ -547,6 +547,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <link rel="stylesheet" href="analyze-style.css">
 <link rel="stylesheet" href="extras-style.css">
 <link rel="stylesheet" href="ai-style.css">
+<link rel="stylesheet" href="teacher-style.css">
 </head>
 <body>
 <div class="app-container">
@@ -618,6 +619,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   <button class="tab-btn" data-tab="tab30" title="ИИ-собеседник: ИИ играет роль (кофейня, врач, HR, отель), ты говоришь или пишешь — он правит и ведёт разговор">🗣 ИИ-собеседник</button>
   <button class="tab-btn" data-tab="tab31" title="Аудирование: приложение говорит без текста — ты выбираешь, что понял на слух">👂 Аудирование</button>
   <button class="tab-btn" data-tab="tab32" title="Микс на 5 минут: 10 разных заданий подряд — слово, фраза, перевод, диктант, реплика">🎯 Микс</button>
+  <button class="tab-btn" data-tab="tab33" title="ИИ-Учитель: уроки по методике «Лесенка» — объяснение, таблицы, микрофон, диктант, практика и личный разбор">🎓 ИИ-Учитель</button>
 </div>
 
 <!-- ГЛАВНАЯ: карта приложения -->
@@ -666,6 +668,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
       </div>
       <h3 class="group-title">🎲 Практика и проверка</h3>
       <div class="section-grid">
+<button type="button" class="section-card" data-goto="tab33" style="background:linear-gradient(135deg,#e9f7f5,#fdf3dd);border-color:#9fd4cd;"><span class="sc-ico">🎓</span><span class="sc-title">ИИ-Учитель — уроки по «Лесенке»</span><span class="sc-desc">12 уроков от нуля до B1: яркое объяснение с таблицами и лайфхаками → озвучка и проверка микрофоном → диктант → практика с ИИ → личный разбор и слова в повтор.</span><span class="sc-go">Начать урок →</span></button>
 <button type="button" class="section-card" data-goto="tab23"><span class="sc-ico">🔥</span><span class="sc-title">Сегодня · серия и слабые места</span><span class="sc-desc">Дневная цель, календарь 5 недель, повторение по SRS и банк ошибок из всех тренажёров — тренируй только то, что забывается.</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab15"><span class="sc-ico">⭐</span><span class="sc-title">Избранное</span><span class="sc-desc">Слова, глаголы и фразы со звёздочкой ☆ — всё в одном месте, с поиском и сортировкой.<span id="favHomeCount"></span></span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab16"><span class="sc-ico">🎓</span><span class="sc-title">Проверка знаний</span><span class="sc-desc">Перевод скрыт: вспомни сам, открой ответ и отметь «знаю / учу / повторить».</span><span class="sc-go">Открыть →</span></button>
@@ -1292,6 +1295,13 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   </div>
 </div>
 
+<!-- ВКЛАДКА 33 — 🎓 ИИ-УЧИТЕЛЬ: методика «Лесенка», 12 уроков A1→B1 -->
+<div id="tab33" class="tab-content">
+  <div class="t-sheet">
+    <div id="teacherRoot"></div>
+  </div>
+</div>
+
 <!-- ВКЛАДКА 21 — КОНСТРУКЦИИ (120 моделей: № · Группа · Конструкция · Значение · Пример · Перевод) -->
 <div id="tab21" class="tab-content">
   <div class="t-sheet">
@@ -1376,6 +1386,8 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="mix-app.js"></script>
 <script src="extras-app.js"></script>
 <script src="ai-app.js"></script>
+<script src="teacher-data.js"></script>
+<script src="teacher-app.js"></script>
 <script src="speech-app.js"></script>
 <script src="prod-app.js"></script>
 <script src="today-app.js"></script>
@@ -1556,6 +1568,7 @@ function switchTab(tabId, opts) {
   if (tabId === 'tab30' && window.Talk) Talk.render();
   if (tabId === 'tab31' && window.Listen) Listen.render();
   if (tabId === 'tab32' && window.Mix) Mix.render();
+  if (tabId === 'tab33' && window.Teacher) Teacher.render();
   document.body.classList.toggle('on-tables-tab', tabId === 'tab18');
   document.body.classList.toggle('on-constructions-tab', tabId === 'tab21');
   openFirstCard(target);
