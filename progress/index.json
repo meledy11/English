@@ -1,0 +1,20 @@
+{
+  "updatedAt": "2026-12-24T19:40:57.117Z",
+  "keep": 3,
+  "snapshots": [
+    {
+      "file": "progress-2026-12-24-2240.json",
+      "savedAt": "2026-12-24T19:40:53.017Z",
+      "summary": {
+        "steps": 0,
+        "stepsTotal": 29,
+        "favorites": 17,
+        "artifacts": 29,
+        "lessons": 1,
+        "idioms": 0,
+        "talkMsgs": 3,
+        "keys": 31
+      }
+    }
+  ]
+}
