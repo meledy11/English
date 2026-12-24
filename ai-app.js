@@ -400,6 +400,50 @@
     ], { maxTokens: 700, temperature: 0.2 });
   }
 
+  // ── 👨‍🏫 Учитель ИИ: урок по схеме (суть → таблица → примеры → диктант →
+  //    микрофон → проверка → лайфхак) и ответы на вопросы таблицей ──────
+  var TEACHER_SYS = SYS_TEACHER + ' Сейчас ты ведёшь урок как методист: объясняешь от простого к сложному, ' +
+    'любую структуру показываешь таблицей, каждое правило сразу применяешь. Отвечаешь строго в JSON.';
+
+  function lesson(topicId, title, level, focus) {
+    return cached('lsn|' + topicId + '|' + level, [
+      { role: 'system', content: TEACHER_SYS },
+      { role: 'user', content:
+        'Сделай урок по теме «' + title + '» для русскоязычного ученика. Уровень: ' + level + '. ' +
+        (focus ? 'Особый упор: ' + focus + '. ' : '') +
+        '\nОтветь ТОЛЬКО JSON без markdown-обёрток:\n' +
+        '{"title":"' + title + '","level":"A1|A2|B1","goal":"одна фраза: что ученик будет уметь после урока",' +
+        '"steps":[' +
+        '{"kind":"idea","title":"Суть за минуту","body":"3–4 коротких абзаца по-русски, максимально просто, можно с одной таблицей-markdown"},' +
+        '{"kind":"table","title":"Таблица","body":"markdown-таблица: шапка + 3–5 строк (форма/когда/пример)"},' +
+        '{"kind":"examples","title":"Примеры","items":[{"en":"пример","ru":"перевод","note":"что за форма"}]},' +
+        '{"kind":"dictation","title":"Диктант","items":["фраза 1","фраза 2","фраза 3"]},' +
+        '{"kind":"speak","title":"Скажи вслух","items":[{"en":"фраза","ru":"перевод","tip":"на что смотреть в произношении"}]},' +
+        '{"kind":"quiz","title":"Проверка","items":[{"q":"вопрос","options":["a","b","c","d"],"correct":0,"why":"почему"}]},' +
+        '{"kind":"lifehack","title":"Лайфхак","body":"мнемоника или правило, которое экономит месяцы"}],' +
+        '"homework":["2 задания на дом, коротко"],' +
+        '"cheats":"какая секция шпаргалок подходит: core|aux|phrasal|families|suffix|synonyms|traps|linkers|adjprep"}\n' +
+        'Требования: idea/table/lifehack — по-русски и коротко; examples 4 штуки; dictation 3 фразы уровня ' + level + '; ' +
+        'speak 2 фразы; quiz 4 вопроса, correct — индекс 0–3; таблицы — только markdown-таблицы с |. ' +
+        'Никакой воды и похвалы.' }
+    ], { maxTokens: 2300, temperature: 0.4 }).then(function (txt) {
+      return parseJsonLoose(txt);
+    });
+  }
+
+  function lessonAsk(question, context) {
+    return askJson([
+      { role: 'system', content: TEACHER_SYS },
+      { role: 'user', content:
+        'Ученик на уроке' + (context ? ' (тема: ' + context + ')' : '') + ' спрашивает: «' + question + '»\n' +
+        'Ответь ТОЛЬКО JSON: {"short":"ответ в 1–2 фразах по-русски, понятно",' +
+        '"table":{"head":["левая колонка","правая колонка"],"rows":[["…","…"]]} — таблица 2–3 колонки и 2–5 строк, если это уместно (иначе пустые массивы),' +
+        '"example":"один пример по-английски с переводом через —",' +
+        '"tip":"короткая подсказка-мнемоника или правило, до 15 слов"}\n' +
+        'Кратко, структурно, без похвалы. Если вопрос не про английский — мягко верни к теме.' }
+    ], { maxTokens: 700, temperature: 0.3 });
+  }
+
   function storyTasks(text) {
     var key = 'st|' + text.length + '|' + text.slice(0, 120);
     return cached(key, [
@@ -460,11 +504,46 @@
     });
   }
   // очень простой рендер: переносы строк + **жирный** + `код`
-  function renderText(t) {
+  // строчный рендер: **жирный** и `код`
+  function inline(t) {
     return esc(t)
       .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
-      .replace(/`([^`]+)`/g, '<code>$1</code>')
-      .replace(/\n/g, '<br>');
+      .replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+  // таблица из строк вида | a | b |
+  function tableHtml(rows) {
+    var body = rows.filter(function (r) {
+      return !/^[\s|:\-]+$/.test(r);            // выкидываем |---|---|
+    }).map(function (r) {
+      return r.replace(/^\s*\||\|\s*$/g, '').split('|').map(function (c) { return c.trim(); });
+    });
+    if (!body.length) return '';
+    var head = body.shift();
+    var h = '<table class="ai-tbl"><thead><tr>' +
+      head.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    body.forEach(function (cells) {
+      h += '<tr>' + cells.map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>';
+    });
+    return h + '</tbody></table>';
+  }
+  // рендер ответа: переносы + таблицы (модель просят отвечать структурно)
+  function renderText(t) {
+    var lines = String(t == null ? '' : t).split('\n');
+    var out = [], tbl = [];
+    function flush() {
+      if (!tbl.length) return;
+      out.push(tableHtml(tbl));
+      tbl = [];
+    }
+    lines.forEach(function (ln) {
+      if (/^\s*\|.*\|\s*$/.test(ln)) { tbl.push(ln); return; }
+      flush();
+      out.push(inline(ln));
+    });
+    flush();
+    return out.join('<br>')
+      .replace(/(<br>\s*)+(<table)/g, '$2')
+      .replace(/(<\/table>)(\s*<br>)+/g, '$1');
   }
 
   // панель живёт не в шапке, а карточкой в «Мой прогресс» (рядом с JSON)
@@ -673,6 +752,7 @@
     var box = document.createElement('div');
     box.className = 'ai-block';
     box.innerHTML = '<div class="ai-block-head"><b>🤖 ' + esc(title) + '</b>' +
+      '<span class="ai-block-tools"></span>' +
       '<button type="button" class="ai-block-close" aria-label="Закрыть">✕</button></div>' +
       '<div class="ai-block-body ai-loading">🤖 Думаю…</div>';
     if (targetEl && targetEl.parentNode) targetEl.parentNode.insertBefore(box, targetEl.nextSibling);
@@ -683,6 +763,19 @@
       var body = box.querySelector('.ai-block-body');
       body.classList.remove('ai-loading');
       body.innerHTML = renderText(txt);
+      // всё, что сделал ИИ, попадает в наработки (поиск + JSON) и в избранное
+      var art = saveArtifact({ type: 'ai', title: title, body: txt, tab: (document.querySelector('.tab-content.active') || {}).id || '' });
+      var tools = box.querySelector('.ai-block-tools');
+      if (tools) {
+        var plain = String(txt).replace(/[#*`>|]/g, ' ').replace(/\s+/g, ' ').trim();
+        var favItem = {
+          id: 'ai:' + title.toLowerCase().replace(/[^a-zа-яё0-9]+/g, '-').slice(0, 60),
+          type: 'other', title: title, subtitle: 'Ответ ИИ',
+          translation: plain.slice(0, 140), speakText: '', note: 'ИИ · ' + new Date().toLocaleDateString('ru-RU')
+        };
+        var favHtml = window.favButtonHtml ? window.favButtonHtml(favItem, 'ai-fav') : '';
+        tools.innerHTML = favHtml + (art ? '<span class="ai-saved-note" title="Ответ сохранён в наработки: его можно найти поиском (Ctrl+K)">💾 сохранено</span>' : '');
+      }
     }).catch(function (e) {
       var body = box.querySelector('.ai-block-body');
       body.classList.remove('ai-loading');
@@ -690,6 +783,48 @@
       body.innerHTML = '⚠ ' + esc(e.message);
     });
     return box;
+  }
+
+  /* ── наработки ИИ: всё, что ответил ИИ, можно найти поиском и удалить ── */
+  var SAVED = 'enAI:saved:v1';
+  var SAVED_MAX = 150;
+
+  function artifacts() {
+    var a = null;
+    try { a = JSON.parse(localStorage.getItem(SAVED) || 'null'); } catch (e) {}
+    return Array.isArray(a) ? a : [];
+  }
+  function notifyProgress() {
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+  }
+
+  function saveArtifact(a) {
+    if (!a || !a.title) return null;
+    var list = artifacts();
+    var body = String(a.body || '').slice(0, 4000);
+    // не дублируем один и тот же ответ
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].title === a.title && String(list[i].body || '').slice(0, 200) === body.slice(0, 200)) return list[i];
+    }
+    var item = {
+      id: 'ai:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      type: a.type || 'ai',
+      title: String(a.title).slice(0, 160),
+      tab: a.tab || '',
+      body: body,
+      at: Date.now()
+    };
+    list.unshift(item);
+    if (list.length > SAVED_MAX) list = list.slice(0, SAVED_MAX);
+    try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) {}
+    notifyProgress();
+    return item;
+  }
+  function removeArtifact(id) {
+    var list = artifacts().filter(function (x) { return x.id !== id; });
+    setTimeout(notifyProgress, 0);
+    try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) {}
+    return list;
   }
 
   function requireKey() {
@@ -866,6 +1001,12 @@
     teacherExamples: teacherExamples,
     teacherGenDrills: teacherGenDrills,
     teacherReview: teacherReview,
+    lesson: lesson,
+    lessonAsk: lessonAsk,
+    artifacts: artifacts,
+    saveArtifact: saveArtifact,
+    removeArtifact: removeArtifact,
+    renderText: renderText,
     showResult: showResult,
     requireKey: requireKey,
     toggle: toggle,

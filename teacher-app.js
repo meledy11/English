@@ -39,7 +39,8 @@
       dict: { idx: 0, val: '', checked: false, correct: false, revealed: false, results: [], items: null, aiUsed: false, busy: false, msg: '' },
       drill: { idx: 0, val: '', picked: null, checked: false, correct: false, revealed: false, results: [], extra: [], aiBusy: false, msg: '' },
       ai: { simple: '', examples: '', busy: '', err: '' },
-      final: { text: '', busy: false, asked: false, savedWords: false }
+      ask: { q: '', busy: false, answer: null },
+      final: { text: '', busy: false, asked: false, savedWords: false, saved: false }
     };
   }
   var S = fresh();
@@ -113,6 +114,15 @@
   function memory(en, ru, grade) {
     try { if (window.Memory && Memory.record) Memory.record({ en: en, ru: ru || '', type: 'sentence' }, grade); } catch (e) {}
   }
+  // всё, что делает ИИ на этой вкладке, попадает в наработки (enAI:saved:v1)
+  function saveArt(type, title, body) {
+    try {
+      if (window.AI && AI.saveArtifact && body) {
+        AI.saveArtifact({ type: type || 'ai', title: title, body: String(body), tab: 'tab33' });
+      }
+    } catch (e) {}
+  }
+
   function hasAI() { return !!(window.AI && AI.hasKey && AI.hasKey()); }
   function aiNeed() {
     if (window.AI && AI.requireKey) AI.requireKey();
@@ -271,7 +281,123 @@
         return '<div class="tc-ex-line"><button type="button" class="tc-say" data-tc="say" data-text="' + esc(en) + '" title="Прослушать">🔊</button><span>' + md(line.replace(/^[\d\.\)\-\s]+/, '')) + '</span></div>';
       }).join('') + '</div></div>';
 
+    h += askBlockHtml();
     return h;
+  }
+
+  /* ── ❓ ВОПРОС УЧИТЕЛЮ: структурный ответ (кратко + таблица + пример + подсказка) ── */
+  function askTableHtml(t) {
+    if (!t || !t.head || !t.head.length || !t.rows || !t.rows.length) return '';
+    return '<table class="ai-tbl"><thead><tr>' +
+      t.head.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + t.rows.map(function (row) {
+        return '<tr>' + (row || []).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table>';
+  }
+
+  function askBlockHtml() {
+    var a = S.ask, l = lesson();
+    var h = '<div class="tc-ai-panel tc-ask"><div class="tc-ai-panel-h">❓ Спросить учителя</div>' +
+      '<div class="tc-ask-row"><input type="text" id="tcAskInput" class="tc-ask-input" autocomplete="off" ' +
+      'placeholder="что непонятно? спроси: «зачем нужен артикль a»" value="' + esc(a.q) + '">' +
+      '<button type="button" class="tc-btn tc-btn-ai' + (a.busy ? ' is-busy' : '') + '" data-tc="ask">' +
+      (a.busy ? '⏳ Думаю…' : 'Спросить →') + '</button></div>' +
+      (a.savedMsg ? '<div class="tc-ask-saved">' + esc(a.savedMsg) + '</div>' : '') +
+      '<div class="tc-ask-hint">Отвечу коротко, по-русски и таблицей — с примером и подсказкой' +
+      (!hasAI() ? ' · нужен ключ DeepSeek «💾 Мой прогресс»' : '') + '</div>';
+
+    if (a.answer) {
+      var r = a.answer;
+      if (r.raw) {
+        h += '<div class="tc-ask-answer"><div class="tc-ask-short">' +
+          (window.AI && AI.renderText ? AI.renderText(r.raw) : md(r.raw)) + '</div></div>';
+      } else {
+        h += '<div class="tc-ask-answer">';
+        if (r.short) h += '<div class="tc-ask-short">' + esc(r.short) + '</div>';
+        h += askTableHtml(r.table);
+        if (r.example) h += '<div class="tc-ask-ex">📝 ' + esc(r.example) + '</div>';
+        if (r.tip) h += '<div class="tc-ask-tip">💡 ' + esc(r.tip) + '</div>';
+        h += '<div class="tc-ask-tools">' +
+          (window.favButtonHtml ? favButtonHtml({
+            id: 'thq:' + norm(a.q).slice(0, 40), type: 'other', title: a.q,
+            subtitle: 'Вопрос учителю ИИ', translation: (r.short || '').slice(0, 200), speakText: '', note: l.id
+          }) : '') +
+          '<button type="button" class="tc-btn tc-btn-ghost" data-tc="ask-save">💾 В наработки</button></div>';
+        h += '</div>';
+      }
+    }
+    return h + '</div>';
+  }
+
+  function askTeacher() {
+    var inp = document.getElementById('tcAskInput');
+    var q = inp ? String(inp.value || '').trim() : S.ask.q;
+    S.ask.q = q;
+    if (!q) return;
+    if (!hasAI()) { aiNeed(); return; }
+    S.ask.busy = true; S.ask.answer = null;
+    render();
+    AI.lessonAsk(q, lesson().title).then(function (d) {
+      S.ask.busy = false;
+      S.ask.answer = (d && d.data) ? d.data : d;
+      var r = S.ask.answer || {};
+      var body = (r.short || r.raw || '');
+      if (r.table && r.table.head && r.table.rows) {
+        body += '\n\n| ' + r.table.head.join(' | ') + ' |\n|' + r.table.head.map(function () { return '---'; }).join('|') + '|';
+        r.table.rows.forEach(function (row) { body += '\n| ' + (row || []).join(' | ') + ' |'; });
+      }
+      if (r.example) body += '\n\n📝 ' + r.example;
+      if (r.tip) body += '\n\n💡 ' + r.tip;
+      saveArt('ai', 'Вопрос учителю: ' + q, body);
+      render();
+    }).catch(function (e) {
+      S.ask.busy = false;
+      S.ask.answer = { raw: '⚠ ' + e.message };
+      render();
+    });
+  }
+
+  /* ── 💾 сохранить весь урок в наработки + ⭐ в избранное ───────── */
+  function plain(s) {
+    return String(s == null ? '' : s).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '')
+      .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function lessonBody(l) {
+    var p = [];
+    p.push('# ' + l.emoji + ' ' + l.title + ' · ' + l.level);
+    if (l.goal) p.push('**Цель:** ' + l.goal);
+    if (l.anchor) p.push('**Якорь:** ' + plain(l.anchor));
+    (l.blocks || []).forEach(function (b) { p.push('## ' + plain(b.h)); p.push(plain(b.p)); });
+    if (l.table) {
+      p.push('## ' + plain(l.table.cap || 'Таблица'));
+      p.push('| ' + l.table.head.join(' | ') + ' |');
+      p.push('| ' + l.table.head.map(function () { return '---'; }).join(' | ') + ' |');
+      l.table.rows.forEach(function (r) { p.push('| ' + r.map(plain).join(' | ') + ' |'); });
+    }
+    if (l.rules && l.rules.length) { p.push('## Правила'); l.rules.forEach(function (r) { p.push('- ' + plain(r)); }); }
+    if (l.traps && l.traps.length) { p.push('## Ловушки'); l.traps.forEach(function (r) { p.push('- ' + plain(r)); }); }
+    if (l.words && l.words.length) { p.push('## Слова'); l.words.forEach(function (w) { p.push('- ' + w.en + ' — ' + w.ru); }); }
+    if (l.speak && l.speak.length) { p.push('## Фразы вслух'); l.speak.forEach(function (w) { p.push('- ' + w.en + ' — ' + w.ru); }); }
+    if (l.dictation && l.dictation.length) { p.push('## Диктант'); l.dictation.forEach(function (x) { p.push('- ' + x); }); }
+    if (S.final.text) p.push('## Разбор от ИИ\n' + S.final.text);
+    return p.join('\n');
+  }
+  function saveLessonArt() {
+    var l = lesson();
+    saveArt('lesson', 'Урок: ' + l.title, lessonBody(l));
+    try {
+      if (window.Favorites) {
+        var item = {
+          id: 'tc-lesson:' + l.id, type: 'other', title: 'Урок: ' + l.title,
+          subtitle: 'ИИ-Учитель · Лесенка', translation: (l.goal || '').slice(0, 200),
+          speakText: '', note: l.level || ''
+        };
+        if (!Favorites.isFavorite || !Favorites.isFavorite(item.id)) Favorites.toggle(item);
+      }
+    } catch (e) {}
+    S.final.saved = true;
+    render();
   }
 
   /* ── СТУПЕНЬ 2: ОЗВУЧКА + МИКРОФОН ──────────────────────────── */
@@ -513,6 +639,8 @@
       (S.final.busy ? '⏳ Учитель пишет разбор…' : (S.final.text ? '🔄 Обновить разбор от ИИ' : '🤖 Получить личный разбор учителя')) + '</button>' +
       '<button type="button" class="tc-btn tc-btn-primary" data-tc="final-srs"' + (S.final.savedWords ? ' disabled' : '') + '>' +
       (S.final.savedWords ? '✅ Слова добавлены в повтор' : '📌 Забрать все слова урока в повтор') + '</button>' +
+      '<button type="button" class="tc-btn tc-btn-ghost" data-tc="final-save">' +
+      (S.final.saved ? '✅ Урок в наработках и в избранном' : '💾 Сохранить урок в наработки и ⭐') + '</button>' +
       '<button type="button" class="tc-btn tc-btn-ghost" data-tc="final-retry">🔁 Пройти урок ещё раз</button>' +
       (nextLesson ? '<button type="button" class="tc-btn tc-btn-amber" data-tc="open" data-id="' + nextLesson.id + '">➡️ Следующий урок: ' + esc(nextLesson.emoji) + '</button>' : '') +
       '<button type="button" class="tc-btn tc-btn-ghost" data-tc="home">📚 К списку уроков</button>' +
@@ -554,7 +682,9 @@
     if (!hasAI()) { aiNeed(); return; }
     S.ai.busy = 'simple'; S.ai.err = ''; render();
     AI.teacherSimple(lesson()).then(function (txt) {
-      S.ai.busy = ''; S.ai.simple = txt || 'Пустой ответ.'; render();
+      S.ai.busy = ''; S.ai.simple = txt || 'Пустой ответ.';
+      saveArt('ai', 'Проще: ' + lesson().title, txt);
+      render();
     }).catch(function (e) {
       S.ai.busy = ''; S.ai.err = e.message; render();
     });
@@ -563,7 +693,9 @@
     if (!hasAI()) { aiNeed(); return; }
     S.ai.busy = 'examples'; S.ai.err = ''; render();
     AI.teacherExamples(lesson()).then(function (txt) {
-      S.ai.busy = ''; S.ai.examples = txt || 'Пустой ответ.'; render();
+      S.ai.busy = ''; S.ai.examples = txt || 'Пустой ответ.';
+      saveArt('ai', 'Примеры: ' + lesson().title, txt);
+      render();
     }).catch(function (e) {
       S.ai.busy = ''; S.ai.err = e.message; render();
     });
@@ -580,6 +712,7 @@
       d.items = arr.slice(0, 6).map(function (x) { return String(x); });
       d.results = new Array(d.items.length).fill(null);
       d.idx = 0; d.val = ''; d.checked = false; d.correct = false; d.revealed = false; d.aiUsed = true;
+      saveArt('ai', 'Диктант ИИ: ' + lesson().title, d.items.map(function (x) { return '- ' + x; }).join('\n'));
       render();
       setTimeout(function () { say(d.items[0]); }, 250);
     }).catch(function (e) { d.busy = false; d.msg = e.message; render(); });
@@ -601,6 +734,9 @@
       d.extra = (d.extra || []).concat(valid.slice(0, 5));
       d.results = d.results.concat(new Array(valid.length).fill(null));
       d.msg = '';
+      saveArt('ai', 'Задания ИИ: ' + lesson().title, valid.map(function (q, i) {
+        return (i + 1) + '. ' + (q.q || q.ru) + ' → ' + (q.k === 'choose' ? (q.opts || [])[q.a] : (Array.isArray(q.a) ? q.a[0] : q.a)) + (q.why ? ' — ' + q.why : '');
+      }).join('\n'));
       render();
     }).catch(function (e) { d.aiBusy = false; d.msg = e.message; render(); });
   }
@@ -609,7 +745,9 @@
     var f = S.final;
     f.busy = true; f.text = ''; render();
     AI.teacherReview(lesson(), computeSummary(lesson())).then(function (txt) {
-      f.busy = false; f.text = txt || 'Пустой ответ.'; render();
+      f.busy = false; f.text = txt || 'Пустой ответ.';
+      saveArt('ai', 'Разбор урока: ' + lesson().title, txt);
+      render();
     }).catch(function (e) { f.busy = false; f.text = '⚠️ ' + e.message; render(); });
   }
   function finalSrs() {
@@ -754,6 +892,13 @@
       });
       try { di.focus(); } catch (e) {}
     }
+    var ai2 = document.getElementById('tcAskInput');
+    if (ai2) {
+      ai2.addEventListener('input', function () { S.ask.q = ai2.value; });
+      ai2.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); askTeacher(); }
+      });
+    }
     var qi = document.getElementById('tcDrillInput');
     if (qi) {
       qi.addEventListener('input', function () { S.drill.val = qi.value; });
@@ -793,6 +938,16 @@
       case 'final-ai': finalAi(); break;
       case 'final-srs': finalSrs(); break;
       case 'final-retry': openLesson(S.lessonId); break;
+      case 'final-save': saveLessonArt(); break;
+      case 'ask': askTeacher(); break;
+      case 'ask-save': {
+        var an = S.ask.answer || {};
+        var body2 = (an.short || an.raw || '') + (an.tip ? '\n\n💡 ' + an.tip : '');
+        saveArt('ai', 'Вопрос учителю: ' + (S.ask.q || 'вопрос'), body2 || S.ask.q);
+        S.ask.savedMsg = '💾 Ответ в наработках — найдёшь поиском (Ctrl/⌘ + K), оттуда можно удалить 🗑';
+        render();
+        break;
+      }
 
       case 'mic-pick':
         S.micIdx = parseInt(el.getAttribute('data-i'), 10) || 0;

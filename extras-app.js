@@ -127,6 +127,19 @@
       }
     } catch (e) {}
 
+    // наработки ИИ: ответы, разборы, уроки — их можно найти и удалить
+    try {
+      if (window.AI && AI.artifacts) {
+        AI.artifacts().forEach(function (a) {
+          var plain = String(a.body || '').replace(/[#*`>|]/g, ' ').replace(/\s+/g, ' ').trim();
+          out.push({
+            t: 'наработка', title: a.title, sub: plain.slice(0, 110),
+            tab: a.tab || '', q: '', artId: a.id
+          });
+        });
+      }
+    } catch (e) {}
+
     // примеры и вопросы из «Пояснений»
     try {
       if (typeof LESSON_DATA !== 'undefined') {
@@ -217,7 +230,7 @@
       return;
     }
     // группируем по типу
-    var order = ['раздел', 'слово', 'фраза', 'конструкция', 'реплика', 'диалог', 'пример', 'рассказ'];
+    var order = ['раздел', 'наработка', 'слово', 'фраза', 'конструкция', 'реплика', 'диалог', 'пример', 'рассказ'];
     var groups = {};
     list.forEach(function (e) { (groups[e.t] = groups[e.t] || []).push(e); });
     var html = '';
@@ -226,15 +239,27 @@
       html += '<div class="sq-group">' + esc(t) + ' · ' + groups[t].length + '</div>';
       groups[t].slice(0, 14).forEach(function (e) {
         var idx = list.indexOf(e);
-        html += '<button type="button" class="sq-item' + (idx === sel ? ' sel' : '') + '" data-sq-i="' + idx + '">' +
+        html += '<div class="sq-wrap' + (idx === sel ? ' sel' : '') + '">' +
+          '<button type="button" class="sq-item" data-sq-i="' + idx + '">' +
           '<span class="sq-title">' + esc(e.title) + '</span>' +
           '<span class="sq-sub">' + esc(e.sub || '') + '</span>' +
-          '<span class="sq-go">' + esc((tabLabel(e.tab) || 'открыть').slice(0, 22)) + ' →</span></button>';
+          '<span class="sq-go">' + esc((tabLabel(e.tab) || 'открыть').slice(0, 22)) + ' →</span></button>' +
+          (e.artId ? '<button type="button" class="sq-del" data-sq-del="' + esc(e.artId) + '" title="Удалить наработку">🗑</button>' : '') +
+          '</div>';
       });
     });
     listBox.innerHTML = html;
     listBox.querySelectorAll('[data-sq-i]').forEach(function (b) {
       b.addEventListener('click', function () { pick(results[Number(b.getAttribute('data-sq-i'))]); });
+    });
+    listBox.querySelectorAll('[data-sq-del]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        var id = b.getAttribute('data-sq-del');
+        try { if (window.AI && AI.removeArtifact) AI.removeArtifact(id); } catch (e) {}
+        index = null;          // пересобрать индекс без удалённой записи
+        renderResults(input ? input.value : '');
+      });
     });
   }
 
@@ -249,6 +274,14 @@
   function pick(e) {
     if (!e) return;
     closeSearch();
+    if (e.artId) {
+      var art = null;
+      try {
+        (window.AI.artifacts() || []).forEach(function (a) { if (a.id === e.artId) art = a; });
+      } catch (err) {}
+      if (art) showArtifact(art);
+      return;
+    }
     try {
       window.switchTab(e.tab);
     } catch (err) {}
@@ -263,6 +296,67 @@
         try { field.focus(); } catch (err) {}
       }
     }, 260);
+  }
+
+  // показать наработку ИИ (найденную поиском)
+  function showArtifact(a) {
+    var old = document.getElementById('enArtifactBox');
+    if (old) old.remove();
+    var box = document.createElement('div');
+    box.id = 'enArtifactBox';
+    var body = (window.AI && AI.renderText) ? AI.renderText(a.body || '') : String(a.body || '');
+    box.innerHTML = '<div class="ar-card"><div class="ar-head"><b>💾 ' + esc(a.title) + '</b>' +
+      '<button type="button" class="ar-close" aria-label="Закрыть">✕</button></div>' +
+      '<div class="ar-body">' + body + '</div>' +
+      '<div class="ar-foot">Наработка ИИ · ' + new Date(a.at || Date.now()).toLocaleString('ru-RU') +
+      ' · её можно удалить 🗑 в поиске (Ctrl/⌘ + K)</div></div>';
+    document.body.appendChild(box);
+    box.querySelector('.ar-close').addEventListener('click', function () { box.remove(); });
+    box.addEventListener('click', function (e) { if (e.target === box) box.remove(); });
+    document.addEventListener('keydown', function esc2(e) {
+      if (e.key === 'Escape') { box.remove(); document.removeEventListener('keydown', esc2); }
+    });
+  }
+
+  /* ── поиск по вкладкам: поле в полосе вкладок ──────────────────── */
+  function tabSearch() {
+    var strip = document.querySelector('.tabs');
+    if (!strip || document.getElementById('tabSearch')) return;
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.id = 'tabSearch';
+    input.className = 'tab-search';
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('placeholder', '🔍 найти вкладку…');
+    input.setAttribute('aria-label', 'Поиск по вкладкам');
+    strip.parentNode.insertBefore(input, strip);
+    function filter() {
+      var q = String(input.value || '').trim().toLowerCase();
+      var found = 0;
+      document.querySelectorAll('.tab-btn').forEach(function (b) {
+        var txt = (b.textContent + ' ' + (b.getAttribute('title') || '')).toLowerCase();
+        var show = !q || txt.indexOf(q) !== -1;
+        b.style.display = show ? '' : 'none';
+        if (show) found++;
+      });
+      strip.classList.toggle('filtering', !!q);
+      if (q && found === 0) {
+        input.classList.add('none');
+        input.setAttribute('placeholder', 'ничего не нашлось — Esc, чтобы сбросить');
+      } else {
+        input.classList.remove('none');
+        input.setAttribute('placeholder', '🔍 найти вкладку…');
+      }
+    }
+    input.addEventListener('input', filter);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { input.value = ''; filter(); input.blur(); }
+      if (e.key === 'Enter') {
+        var first = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'))
+          .filter(function (b) { return b.style.display !== 'none'; })[0];
+        if (first) { window.switchTab(first.getAttribute('data-tab')); input.value = ''; filter(); }
+      }
+    });
   }
 
   /* ── плашка «доступно обновление» ──────────────────────────────── */
@@ -316,6 +410,8 @@
 
   window.UIExtras = {
     search: openSearch,
+    showArtifact: showArtifact,
+    artifactsCount: function () { try { return (window.AI && AI.artifacts ? AI.artifacts().length : 0); } catch (e) { return 0; } },
     night: toggleNight,
     font: bumpFont,
     state: function () { return { night: st.night, fs: st.fs }; },
@@ -326,6 +422,7 @@
     load();
     applyUI();
     wire();
+    tabSearch();
     watchSW();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

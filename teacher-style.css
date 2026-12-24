@@ -318,3 +318,19 @@
   .tc-nav .tc-btn { padding: 10px 13px; font-size: .84rem; }
   .tc-mic-score-ring { width: 54px; height: 54px; flex-basis: 54px; font-size: 1.4rem; }
 }
+
+/* ── ❓ вопрос учителю и 💾 сохранение урока ─────────────────────── */
+.tc-ask { margin-top: 12px; }
+.tc-ask-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tc-ask-input {
+  flex: 1 1 220px; min-width: 0; padding: 9px 12px; border: 1px solid #e0d2ba; border-radius: 11px;
+  background: #fffefb; font-family: inherit; font-size: .9rem; color: #3f2f1e;
+}
+.tc-ask-input:focus { outline: none; border-color: #b08a5e; box-shadow: 0 0 0 3px rgba(176,138,94,.16); }
+.tc-ask-hint { font-size: .76rem; color: #a08a6c; margin-top: 6px; }
+.tc-ask-saved { font-size: .78rem; color: #2f6b45; font-weight: 700; margin-top: 6px; }
+.tc-ask-answer { margin-top: 10px; background: #fffdf8; border: 1px solid #efe3cf; border-radius: 12px; padding: 10px 12px; }
+.tc-ask-short { font-size: .92rem; line-height: 1.55; color: #3f2f1e; }
+.tc-ask-ex { font-size: .87rem; color: #4a3823; margin-top: 6px; }
+.tc-ask-tip { font-size: .85rem; color: #6b563c; margin-top: 6px; }
+.tc-ask-tools { display: flex; gap: 8px; align-items: center; margin-top: 8px; }

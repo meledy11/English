@@ -35,7 +35,15 @@
   }
 
   function summary(data) {
-    var out = { steps: 0, stepsTotal: 0, favorites: 0, keys: Object.keys(data).length };
+    var out = { steps: 0, stepsTotal: 0, favorites: 0, artifacts: 0, lessons: 0, keys: Object.keys(data).length };
+    try {
+      var art = JSON.parse(data['enAI:saved:v1'] || '[]');
+      out.artifacts = Array.isArray(art) ? art.length : 0;
+    } catch (e) {}
+    try {
+      var th = JSON.parse(data['enTeacher:v1'] || '{}');
+      out.lessons = th && th.done ? Object.keys(th.done).length : 0;
+    } catch (e) {}
     try {
       var lp = JSON.parse(data['levelProgress:v1'] || '{}');
       out.steps = Object.keys(lp).length;
@@ -250,11 +258,13 @@
     var html = '<div class="pg-card">' +
       '<div class="pg-head"><span class="pg-ico">💾</span><div>' +
       '<b>Мой прогресс</b>' +
-      '<span>Отметки учебного пути, избранное, статистика тестов и настроек — всё в одном JSON. ' +
+      '<span>Отметки пути, избранное, наработки ИИ, уроки учителя, статистика тестов и настроек — всё в одном JSON. ' +
       'Файл можно отдать в чат: в репозитории хранятся <b>3 последних снимка</b>.</span></div></div>' +
       '<div class="pg-stats">' +
       '<span class="pg-stat"><b>' + s.steps + '/' + (s.stepsTotal || '—') + '</b> шагов пути</span>' +
       '<span class="pg-stat"><b>' + s.favorites + '</b> в избранном</span>' +
+      '<span class="pg-stat"><b>' + s.artifacts + '</b> наработок ИИ</span>' +
+      '<span class="pg-stat"><b>' + s.lessons + '/12</b> уроков учителя</span>' +
       '<span class="pg-stat"><b>' + s.keys + '</b> записей в браузере</span>' +
       '</div>' +
       '<div class="pg-actions">' +
@@ -353,6 +363,9 @@
       }).join('');
       el.innerHTML = '🗂 Последние снимки в гит (хранится 3):<ul class="pg-list">' + list + '</ul>';
   }
+
+  // счётчики на Главной должны оживать, когда наработки/уроки поменялись
+  document.addEventListener('en-progress-refresh', function () { try { render(); } catch (e) {} });
 
   window.Progress = {
     render: render,

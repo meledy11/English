@@ -1161,6 +1161,16 @@
 
   window.Cheats = {
     render: render,
+    openSection: function (sec) {
+      var exists = SECTIONS.some(function (x) { return x.id === sec; });
+      state.section = exists ? sec : 'core';
+      state.view = 'list';
+      render();
+      try {
+        var el = document.getElementById('cheatsRoot');
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'smooth' });
+      } catch (e) {}
+    },
     sections: SECTIONS,
     questionStats: function () {
       var all = buildQuestions();
