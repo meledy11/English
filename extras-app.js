@@ -60,6 +60,20 @@
     return b ? b.textContent.trim() : '';
   }
 
+  /* грубый стеммер: «worry» находит «worried», «study» — «studies» */
+  function stem(w) {
+    w = String(w == null ? '' : w).toLowerCase();
+    if (w.length > 4) {
+      if (/(ied|ies)$/.test(w)) w = w.slice(0, -3) + 'y';
+      else if (/ing$/.test(w)) w = w.slice(0, -3);
+      else if (/ed$/.test(w)) w = w.slice(0, -2);
+      else if (/ly$/.test(w)) w = w.slice(0, -2);
+      else if (/s$/.test(w)) w = w.slice(0, -1);
+      w = w.replace(/([bdfglmnprt])\1$/, '$1');
+    }
+    return w;
+  }
+
   function buildIndex() {
     if (index) return index;
     var out = [];
@@ -475,6 +489,7 @@
 
     index = out.map(function (e) {
       e.s = (e.title + ' ' + (e.sub || '')).toLowerCase();
+      e.st = e.s.split(/[^a-zа-яё]+/).filter(function (w) { return w.length > 3; }).slice(0, 20).map(stem);
       return e;
     });
     return index;
@@ -538,7 +553,11 @@
         var e = pool[i], ok = true, sc = 0;
         for (var w = 0; w < words.length; w++) {
           var pos = e.s.indexOf(words[w]);
-          if (pos < 0) { ok = false; break; }
+          if (pos < 0) {
+            var qs = stem(words[w]);
+            if (qs.length > 3 && e.st && e.st.indexOf(qs) !== -1) { sc += 0.5; continue; }
+            ok = false; break;
+          }
           sc += pos === 0 ? 3 : (pos < 12 ? 2 : 1);
         }
         if (ok) scored.push({ e: e, sc: sc + (e.t === 'слово' ? 1 : (e.t === 'наработка' ? 2 : 0)) });
