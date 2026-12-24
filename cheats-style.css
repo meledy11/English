@@ -543,3 +543,36 @@
   margin-bottom: 10px;
 }
 .q-trainbar-note { font-size: .76rem; color: #a08a6c; }
+
+/* ── ➕ новое слово в повторение ─────────────────────────────────── */
+.lab-add { margin-bottom: 14px; }
+.lab-addrow { display: flex; gap: 10px; flex-wrap: wrap; }
+.lab-addrow .lab-lbl { flex: 1 1 220px; }
+.lab-addhint { font-size: .76rem; color: #a08a6c; margin-top: 8px; line-height: 1.5; }
+.lab-addresult:empty { display: none; }
+.lab-saved-msg {
+  background: #f1f8ee; border: 1px solid #cfe3c9; color: #3f6b34;
+  border-radius: 10px; padding: 8px 12px; font-size: .84rem; margin-top: 10px;
+}
+.addw-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.addw-card {
+  border: 1px solid #eadfc9; background: #fffdf8; border-radius: 12px; padding: 10px 12px;
+}
+.addw-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: .98rem; }
+.addw-ipa { color: #8a7255; font-size: .82rem; }
+.addw-ru { color: #5c4126; font-size: .86rem; margin-top: 2px; }
+.addw-ex { font-size: .84rem; color: #6b5a45; margin-top: 5px; }
+.addw-note { font-size: .8rem; color: #7d6a52; margin-top: 4px; }
+.addw-fam { font-size: .8rem; color: #7d6a52; margin-top: 4px; }
+.addw-btns { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.addw-ok { font-size: .76rem; color: #3f6b34; background: #f1f8ee; border: 1px solid #cfe3c9; border-radius: 8px; padding: 2px 8px; }
+.addw-list { margin-top: 12px; border: 1px dashed #ded0b6; border-radius: 12px; padding: 10px 12px; }
+.addw-list-cap { font-size: .82rem; color: #8a7255; margin-bottom: 6px; }
+.addw-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid #f2e9da; font-size: .86rem; }
+.addw-row:last-child { border-bottom: 0; }
+.addw-row-en { font-weight: 700; color: #4a3623; }
+.addw-row-ru { color: #7d6a52; flex: 1; }
+.addw-row-box { font-size: .72rem; color: #a08a6c; }
+.addw-del { border: 1px solid #e6d2c5; background: #fff; border-radius: 8px; cursor: pointer; padding: 2px 7px; font-size: .78rem; }
+.addw-del:hover { background: #fdf1ec; }
+.addw-empty { font-size: .82rem; color: #a08a6c; }

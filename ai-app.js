@@ -385,6 +385,20 @@
     ], { maxTokens: 600, temperature: 0.2 });
   }
 
+  // карточка нового слова для повторения: перевод, транскрипция, пример, родня
+  function wordCard(word, ru) {
+    return askJson([
+      { role: 'system', content: SYS_TEACHER + ' Сейчас ты делаешь карточку слова для повторения и отвечаешь строго в JSON.' },
+      { role: 'user', content:
+        'Слово или фраза: «' + word + '»' + (ru ? ' (мой перевод: ' + ru + ')' : '') + '.\n' +
+        'Ответь ТОЛЬКО JSON: {"en":"как правильно пишется","ru":"перевод по-русски, до 4 слов",' +
+        '"pos":"часть речи","ipa":"транскрипция в квадратных скобках",' +
+        '"example":"короткий живой пример по-английски","example_ru":"перевод примера",' +
+        '"note":"одна подсказка: предлог, форма или ловушка, до 12 слов",' +
+        '"family":[{"word":"родственное слово","ru":"перевод"}] — до 3 штук}' }
+    ], { maxTokens: 420, temperature: 0.2 });
+  }
+
   // все превращения слова: корень → существительное / прилагательное / глагол / наречие
   function wordTransforms(word) {
     return askJson([
@@ -1290,6 +1304,7 @@
     synonymNuance: synonymNuance,
     affixDeep: affixDeep,
     wordLabCheck: wordLabCheck,
+    wordCard: wordCard,
     wordTransforms: wordTransforms,
     idiomBreakdown: idiomBreakdown,
     teacherSimple: teacherSimple,

@@ -291,6 +291,187 @@
     return '<button type="button" class="lab-say" data-lab-say="' + esc(String(t || '').replace(/"/g, '')) + '" title="Прослушать">🔊</button>';
   }
 
+  /* ── ➕ новое слово: с ИИ или вручную → в повторение ───────────── */
+  var addw = { busy: false, err: '', items: [], list: false, msg: '' };
+
+  function myWords() {
+    if (!window.Memory || !Memory.allCards) return [];
+    return Memory.allCards().filter(function (c) { return c && (c.type === 'word' || c.type === 'new'); });
+  }
+
+  function addWordHtml() {
+    var n = myWords().length;
+    var hasKey = !!(window.AI && AI.hasKey && AI.hasKey());
+    var h = '<div class="lab-card lab-add">' +
+      '<div class="lab-card-title">➕ Новое слово в повторение</div>' +
+      '<div class="t-note">➕ <b>Своё слово — тоже в повторение.</b> Напиши слово или фразу' +
+      (hasKey ? ' и нажми «🤖 Разобрать с ИИ»: перевод, транскрипция, пример и родственные слова появятся сами.' :
+        ' и перевод — можно и без ключа, кнопкой «📌 Добавить без ИИ».') +
+      ' Можно несколько сразу — через запятую или с новой строки.</div>' +
+      '<div class="lab-addrow">' +
+        '<label class="lab-lbl">Слово или фраза<input type="text" id="addWordEn" class="lab-input" autocomplete="off" spellcheck="false" placeholder="commute, take a nap, apply for"></label>' +
+        '<label class="lab-lbl">Перевод (можно пусто)<input type="text" id="addWordRu" class="lab-input" autocomplete="off" placeholder="ездить на работу"></label>' +
+      '</div>' +
+      '<div class="lab-btns">' +
+        '<button type="button" class="lab-btn primary" id="addWordGo"' + (addw.busy ? ' disabled' : '') + '>' +
+          (addw.busy ? '⏳ Добавляю…' : '🤖 Разобрать с ИИ и добавить') + '</button>' +
+        '<button type="button" class="lab-btn" id="addWordManual">📌 Добавить без ИИ</button>' +
+        '<button type="button" class="lab-btn ghost" id="addWordList">📚 Мои слова: ' + n + '</button>' +
+      '</div>' +
+      '<div class="lab-addhint">Слово попадает в «🧠 повторение» (SRS: сегодня → завтра → через 3 дня…) и в бэкап прогресса. ' +
+      'Найти и удалить — в списке «📚 Мои слова».</div>' +
+      '<div class="lab-addresult">' + addResultHtml() + '</div>' +
+      '</div>';
+    return h;
+  }
+
+  function addResultHtml() {
+    var h = '';
+    if (addw.msg) h += '<div class="lab-saved-msg">✅ ' + esc(addw.msg) + '</div>';
+    if (addw.err) h += '<div class="lab-err">⚠ ' + esc(addw.err) + '</div>';
+    if (addw.items.length) {
+      h += '<div class="addw-cards">' + addw.items.map(function (w) {
+        return '<div class="addw-card">' +
+          '<div class="addw-top"><b>' + esc(w.en) + '</b>' +
+          (w.ipa ? ' <span class="addw-ipa">' + esc(w.ipa) + '</span>' : '') +
+          (w.pos ? ' <span class="lab-pos">' + esc(w.pos) + '</span>' : '') + '</div>' +
+          '<div class="addw-ru ru">' + esc(w.ru || '') + '</div>' +
+          (w.example ? '<div class="addw-ex">' + esc(w.example) + (w.example_ru ? ' — ' + esc(w.example_ru) : '') + '</div>' : '') +
+          (w.note ? '<div class="addw-note">💡 ' + esc(w.note) + '</div>' : '') +
+          ((w.family && w.family.length) ? '<div class="addw-fam">Родня: ' + w.family.filter(function (x) { return x && x.word; })
+            .map(function (x) { return '<b>' + esc(x.word) + '</b>' + (x.ru ? ' — ' + esc(x.ru) : ''); }).join(' · ') + '</div>' : '') +
+          '<div class="addw-btns">' + sayText(w.en) +
+            '<span class="addw-ok">📌 в повторении</span></div>' +
+          '</div>';
+      }).join('') + '</div>';
+    }
+    if (addw.list) {
+      var arr = myWords();
+      h += '<div class="addw-list"><div class="addw-list-cap">📚 Мои слова в повторении · ' + arr.length + '</div>' +
+        (arr.length ? arr.map(function (w) {
+          return '<div class="addw-row">' + sayText(w.en) +
+            '<span class="addw-row-en">' + esc(w.en) + '</span>' +
+            '<span class="addw-row-ru ru">' + esc(w.ru || '') + '</span>' +
+            '<span class="addw-row-box" title="Бокс повторения: чем больше, тем крепче знание">' + (w.box != null ? 'b' + w.box : '') + '</span>' +
+            '<button type="button" class="addw-del" data-addw-del="' + esc(w.id) + '" title="Убрать из повторения">🗑</button>' +
+            '</div>';
+        }).join('') : '<div class="addw-empty">Пока пусто — добавь первое слово выше.</div>') +
+        '</div>';
+    }
+    return h;
+  }
+
+  function addRenderOnly() {
+    var box = document.querySelector('.lab-addresult');
+    if (box) box.innerHTML = addResultHtml();
+    var cnt = document.getElementById('addWordList');
+    if (cnt) cnt.textContent = '📚 Мои слова: ' + myWords().length;
+  }
+
+  function normList(raw) {
+    return String(raw || '').split(/[,\n;]+/).map(function (x) { return x.trim(); })
+      .filter(Boolean).slice(0, 20);
+  }
+
+  function addWordRecord(w) {
+    if (!window.Memory || !Memory.record) return null;
+    Memory.record({ en: w.en, ru: w.ru || '', note: w.note || w.example || '', type: 'word' }, 'new');
+    return w;
+  }
+
+  // слова всегда попадают и в наработки — их найдёт поиск, они уедут в JSON
+  function saveWordsArtifact(made) {
+    if (!made || !made.length || !(window.AI && AI.saveArt)) return;
+    AI.saveArt('ai', 'Новые слова: ' + made.map(function (x) { return x.en; }).join(', ').slice(0, 60),
+      made.map(function (x) {
+        return '**' + x.en + '**' + (x.ipa ? ' ' + x.ipa : '') + ' — ' + (x.ru || '') +
+          (x.pos ? ' · ' + x.pos : '') +
+          (x.example ? '\n- ' + x.example + (x.example_ru ? ' — ' + x.example_ru : '') : '') +
+          (x.note ? '\n- 💡 ' + x.note : '') +
+          ((x.family && x.family.length) ? '\n- Родня: ' + x.family.map(function (f) { return f.word + (f.ru ? ' (' + f.ru + ')' : ''); }).join(', ') : '');
+      }).join('\n\n'), 'tab19');
+  }
+
+  function addWordsWithAI() {
+    if (addw.busy) return;
+    var enEl = document.getElementById('addWordEn'), ruEl = document.getElementById('addWordRu');
+    var words = normList(enEl && enEl.value);
+    var ru = (ruEl && ruEl.value || '').trim();
+    addw.err = ''; addw.msg = '';
+    if (!words.length) { addw.err = 'Напиши слово или фразу — можно несколько через запятую.'; addRenderOnly(); return; }
+    if (!(window.AI && AI.hasKey && AI.hasKey())) {
+      addw.err = 'Без ключа ИИ не разберёт слово — нажми «📌 Добавить без ИИ» и впиши перевод, или вставь ключ в «🤖 ИИ».';
+      addRenderOnly();
+      try { if (AI.askKey) AI.askKey(); } catch (e) {}
+      return;
+    }
+    addw.busy = true; addw.items = []; addRenderOnly();
+    var btn = document.getElementById('addWordGo');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Разбираю…'; }
+    var i = 0, made = [];
+    function finish() {
+      addw.busy = false;
+      var b2 = document.getElementById('addWordGo');
+      if (b2) { b2.disabled = false; b2.textContent = '🤖 Разобрать с ИИ и добавить'; }
+      addw.items = made;
+      addw.msg = made.length === 1 ? 'Слово добавлено в повторение.' :
+        'Добавлено слов: ' + made.length + '. Каждое уже в «🧠 повторении».';
+      saveWordsArtifact(made);
+      if (enEl) enEl.value = '';
+      if (ruEl) ruEl.value = '';
+      addRenderOnly();
+    }
+    function next() {
+      if (i >= words.length) { finish(); return; }
+      var idx = i;
+      var w = words[i++];
+      AI.wordCard(w, idx === 0 ? ru : '').then(function (d) {
+        var data = d && d.data ? d.data : d;
+        var card = {
+          en: (data && data.en) || w,
+          ru: (data && data.ru) || '',
+          pos: (data && data.pos) || '',
+          ipa: (data && data.ipa) || '',
+          example: (data && data.example) || '',
+          example_ru: (data && data.example_ru) || '',
+          note: (data && data.note) || '',
+          family: (data && data.family) || []
+        };
+        if (data && data.raw) { card.ru = idx === 0 ? ru : ''; card.note = 'ИИ не ответил — добавлено как есть'; }
+        addWordRecord(card);
+        made.push(card);
+        addw.items = made.slice();
+        addRenderOnly();
+        next();
+      }).catch(function (e) {
+        addw.err = (e && e.message) || 'ИИ не ответил — добавь слово кнопкой «📌 Добавить без ИИ».';
+        addw.busy = false;
+        var b3 = document.getElementById('addWordGo');
+        if (b3) { b3.disabled = false; b3.textContent = '🤖 Разобрать с ИИ и добавить'; }
+        addRenderOnly();
+      });
+    }
+    next();
+  }
+
+  function addWordsManual() {
+    var enEl = document.getElementById('addWordEn'), ruEl = document.getElementById('addWordRu');
+    var words = normList(enEl && enEl.value);
+    var ru = (ruEl && ruEl.value || '').trim();
+    addw.err = ''; addw.msg = '';
+    if (!words.length) { addw.err = 'Напиши слово или фразу.'; addRenderOnly(); return; }
+    addw.items = words.map(function (w) {
+      var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [] };
+      addWordRecord(card);
+      return card;
+    });
+    addw.msg = addw.items.length === 1 ? 'Слово добавлено в повторение.' : 'Добавлено слов: ' + addw.items.length + '.';
+    saveWordsArtifact(addw.items);
+    if (enEl) enEl.value = '';
+    if (ruEl) ruEl.value = '';
+    addRenderOnly();
+  }
+
   function labHtml() {
     var prev = labPreview();
     var hasKey = !!(window.AI && AI.hasKey && AI.hasKey());
@@ -319,6 +500,8 @@
       (hasKey ? '' : '<span class="lab-hint">🔑 проверка и цепочки — через ИИ, нужен ключ (он в «Мой прогресс»)</span>') +
       '</div>' +
       '</div>';
+
+    h += addWordHtml();
 
     h += '<div class="lab-result" id="labResult">' + labResultHtml() + '</div>';
 
@@ -433,6 +616,24 @@
         });
       });
     });
+    var awGo = document.getElementById('addWordGo');
+    if (awGo) awGo.addEventListener('click', addWordsWithAI);
+    var awMan = document.getElementById('addWordManual');
+    if (awMan) awMan.addEventListener('click', addWordsManual);
+    var awList = document.getElementById('addWordList');
+    if (awList) awList.addEventListener('click', function () { addw.list = !addw.list; addRenderOnly(); });
+    var awEn = document.getElementById('addWordEn');
+    if (awEn) awEn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); addWordsWithAI(); }
+    });
+    var awBox = document.querySelector('.lab-addresult');
+    if (awBox && awBox.getAttribute('data-bound') !== '1') {
+      awBox.setAttribute('data-bound', '1');
+      awBox.addEventListener('click', function (e) {
+        var del = e.target.closest ? e.target.closest('[data-addw-del]') : null;
+        if (del && window.Memory) { Memory.forget(del.getAttribute('data-addw-del')); addw.msg = 'Слово убрано из повторения.'; addRenderOnly(); }
+      });
+    }
     var chk = document.getElementById('labCheck');
     if (chk) chk.addEventListener('click', labCheck);
     var ch = document.getElementById('labChain');
@@ -1226,6 +1427,9 @@
 
   window.Cheats = {
     render: render,
+    addWordsWithAI: addWordsWithAI,
+    addWordsManual: addWordsManual,
+    myWords: myWords,
     back: function () { state.view = 'list'; try { stopAll(); } catch (e) {} render(); },
     view: function () { return state.view; },
     openSection: function (sec) {

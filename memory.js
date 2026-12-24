@@ -112,6 +112,10 @@
       card.ok = (card.ok || 0) + 1;
     } else if (grade === 'hard') {
       card.b = Math.max(1, card.b || 0);
+    } else if (grade === 'new') {
+      // новое слово, добавленное вручную или через ИИ: сегодня же в повторение, но это не ошибка
+      card.b = 0;
+      card.fresh = true;
     } else {
       card.b = 0;
     }
