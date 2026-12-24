@@ -33,7 +33,11 @@
     noHear: false,      // микрофон ничего не разобрал — это не ошибка
     typing: false,      // клавиатурная подстраховка, если распознавание молчит
     startedAt: 0,       // время старта записи (для темпа чтения)
-    readInfo: null      // { words, seconds, wpm, heard, heardPct, zone }
+    readInfo: null,     // { words, seconds, wpm, heard, heardPct, zone }
+    sub: 'all',         // тема фраз (категория из phrases.js)
+    scene: 'all',       // сцена диалогов
+    textSource: 'paragraphs', // paragraphs | stories
+    level: 'all'        // уровень рассказов A1/A2/B1/B2
   };
 
   // микрофон
@@ -101,11 +105,16 @@
   /* ── банки заданий ──────────────────────────────────────────────── */
   function buildPool(mode) {
     var out = [];
-    function push(en, ru) {
+    function push(en, ru, hint) {
       en = String(en || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
       if (!en || !/[a-z]/i.test(en)) return;
-      if (en.length > 80) return;
-      out.push({ en: en, ru: String(ru || '').replace(/<[^>]*>/g, ' ').trim(), ipa: ipaOf(en) });
+      if (en.length > 120) return;
+      out.push({
+        en: en,
+        ru: String(ru || '').replace(/<[^>]*>/g, ' ').trim(),
+        hint: String(hint || '').trim(),
+        ipa: ipaOf(en)
+      });
     }
     try {
       if (mode === 'words' && typeof dictionary !== 'undefined' && dictionary) {
@@ -115,7 +124,23 @@
           push(en, w.ru);
         });
       } else if (mode === 'phrases' && typeof commonPhrases !== 'undefined' && commonPhrases) {
-        commonPhrases.forEach(function (p) { push(p.eng || p.en, p.ru); });
+        commonPhrases.forEach(function (p) {
+          if (state.sub !== 'all' && p.category !== state.sub) return;
+          push(p.eng || p.en, p.ru);
+        });
+      } else if (mode === 'phrasal' && typeof PHRASAL_NOTE !== 'undefined' && PHRASAL_NOTE) {
+        PHRASAL_NOTE.forEach(function (g) {
+          (g.items || []).forEach(function (it) {
+            if (it && it.ex) push(it.ex, it.exru, it.pv + ' — ' + (it.ru || ''));
+          });
+        });
+      } else if (mode === 'dialogues' && typeof DIALOGUES !== 'undefined' && DIALOGUES) {
+        DIALOGUES.forEach(function (d) {
+          if (state.scene !== 'all' && d.id !== state.scene) return;
+          (d.lines || []).forEach(function (l) {
+            if (l && l.en) push(l.en, l.ru, (d.emoji || '🎭') + ' ' + (d.title_en || d.place || d.id));
+          });
+        });
       } else if (mode === 'sentences') {
         if (typeof CONSTRUCTIONS !== 'undefined' && CONSTRUCTIONS) {
           CONSTRUCTIONS.forEach(function (c) { push(c.ex, c.ru); });
@@ -127,6 +152,46 @@
     } catch (e) {}
     return out;
   }
+  /* ── тексты для чтения вслух ───────────────────────────────────── */
+  function plainStory(en) { return String(en || '').replace(/\[\[(\w):([^\]]+)\]\]/g, '$2'); }
+  var READ_FOCUS_STORY = ['читай по предложениям, пауза на точке',
+    'ударные слова — громче и чётче', 'не глотай окончания (-s, -ed, -ing)'];
+
+  function readTexts() {
+    if (state.textSource === 'dialogues') {
+      if (typeof DIALOGUES === 'undefined' || !DIALOGUES) return [];
+      return DIALOGUES.map(function (d) {
+        var en = (d.lines || []).map(function (l) { return plainStory(l.en); }).join(' ');
+        var ru = (d.lines || []).map(function (l) { return l.ru; }).join(' ');
+        return {
+          id: 'dl-' + d.id, emoji: d.emoji || '🎭',
+          title: (d.title_en || d.id) + ' · диалог целиком',
+          text: en, ru: ru,
+          focus: ['две роли одного разговора', 'вопросы — голос вверх', 'пауза между репликами']
+        };
+      }).filter(function (x) { return x.text; });
+    }
+    if (state.textSource === 'stories') {
+      if (typeof STORIES300 === 'undefined' || !STORIES300) return [];
+      return STORIES300.filter(function (st) {
+        return state.level === 'all' || st.level === state.level;
+      }).map(function (st) {
+        var en = st.sents.map(function (x) { return plainStory(x.en); }).join(' ').replace(/\s+/g, ' ').trim();
+        var ru = st.sents.map(function (x) { return x.ru; }).join(' ');
+        return {
+          id: st.id, emoji: '📚',
+          title: st.title_en + ' · ' + st.level,
+          text: en, ru: st.title_ru + '. ' + ru,
+          focus: READ_FOCUS_STORY
+        };
+      }).filter(function (x) { return x.text; });
+    }
+    var pars = (typeof READING_PARAGRAPHS !== 'undefined' && READING_PARAGRAPHS) ? READING_PARAGRAPHS : [];
+    return pars.map(function (p) {
+      return { id: p.id, emoji: p.emoji, title: p.title, text: p.text, ru: p.ru, focus: p.focus };
+    });
+  }
+
   function countWords(text) {
     return String(text || '').replace(/[^A-Za-z' ]/g, ' ').split(/\s+/).filter(Boolean).length;
   }
@@ -262,10 +327,12 @@
   /* ── разметка: настройки ───────────────────────────────────────── */
   var MODES = {
     words:     { label:'Слова', emoji:'🔤', hint:'одно слово: чистые звуки' },
-    phrases:   { label:'Фразы', emoji:'💬', hint:'бытовые фразы целиком' },
+    phrases:   { label:'Фразы по темам', emoji:'💬', hint:'бытовые фразы целиком, 7 тем' },
+    phrasal:   { label:'Фразовые', emoji:'🔧', hint:'предложения с фразовыми глаголами' },
+    dialogues: { label:'Реплики', emoji:'🎭', hint:'живые реплики из 14 сцен диалогов' },
     sentences: { label:'Предложения', emoji:'📖', hint:'примеры конструкций' },
     pairs:     { label:'Минимальные пары', emoji:'👂', hint:'ship / sheep — услышь и скажи' },
-    text:      { label:'Абзац', emoji:'📜', hint:'связная речь: темп, паузы, интонация' }
+    text:      { label:'Чтение', emoji:'📜', hint:'целые тексты: темп, паузы, интонация' }
   };
 
   function setupHtml() {
@@ -276,7 +343,8 @@
         '<div class="sp-hero-txt"><h2>Произношение: скажи и проверь</h2>' +
         '<p>Микрофон записывает твой голос, распознавание показывает, что услышалось, и сравнивает с эталоном по словам. ' +
         'Хочешь чистые звуки — начни с минимальных пар: <b>ship / sheep</b>, <b>thin / tin</b>. ' +
-        'Хочешь связную речь — режим <b>📜 Абзац</b>: темп, паузы и интонация.</p></div>' +
+        'Есть фразы по темам, фразовые глаголы, живые реплики из диалогов и <b>целые тексты</b> — ' +
+        'свои абзацы и 300 рассказов из базы: темп, паузы, интонация.</p></div>' +
       '</div>';
     html += '<div class="sp-statline">' + (s.rounds
       ? 'Попыток: <b>' + s.rounds + '</b> · удачных: <b>' + s.ok + '</b> (' + acc + '%) · лучший результат: <b>' + s.best + '%</b>'
@@ -289,6 +357,46 @@
     });
     html += '</div></div>';
 
+    // тема фраз: категории из phrases.js
+    if (state.mode === 'phrases' && typeof commonPhrases !== 'undefined') {
+      var cats = [];
+      commonPhrases.forEach(function (p) { if (p.category && cats.indexOf(p.category) === -1) cats.push(p.category); });
+      var catEmoji = { 'Приветствие': '👋', 'Повседневные': '🏠', 'Работа': '💼', 'Путешествия': '✈️', 'Покупки': '🛍️', 'Эмоции': '😊', 'Еда': '🍽️' };
+      html += '<div class="sp-group"><div class="sp-group-cap">Тема фраз</div><div class="sp-pills">' +
+        '<button type="button" class="t-pill sp-pill' + (state.sub === 'all' ? ' on' : '') + '" data-sp-sub="all">📚 Все темы</button>' +
+        cats.map(function (c) {
+          return '<button type="button" class="t-pill sp-pill' + (state.sub === c ? ' on' : '') + '" data-sp-sub="' + esc(c) + '">' +
+            (catEmoji[c] || '📌') + ' ' + esc(c) + '</button>';
+        }).join('') + '</div></div>';
+    }
+
+    // сцена диалогов
+    if (state.mode === 'dialogues' && typeof DIALOGUES !== 'undefined') {
+      html += '<div class="sp-group"><div class="sp-group-cap">Сцена</div><div class="sp-pills">' +
+        '<button type="button" class="t-pill sp-pill' + (state.scene === 'all' ? ' on' : '') + '" data-sp-scene="all">🎭 Все сцены</button>' +
+        DIALOGUES.map(function (d) {
+          return '<button type="button" class="t-pill sp-pill' + (state.scene === d.id ? ' on' : '') + '" data-sp-scene="' + esc(d.id) + '">' +
+            (d.emoji || '🎭') + ' ' + esc(d.title || d.id) + '</button>';
+        }).join('') + '</div></div>';
+    }
+
+    // источник текстов для чтения
+    if (state.mode === 'text') {
+      var srcs = [['paragraphs', '✍️ Абзацы (8)'], ['stories', '📚 Рассказы из базы (300)'],
+        ['dialogues', '🎭 Диалоги целиком (14)']];
+      html += '<div class="sp-group"><div class="sp-group-cap">Что читаем</div><div class="sp-pills">' +
+        srcs.map(function (x) {
+          return '<button type="button" class="t-pill sp-pill' + (state.textSource === x[0] ? ' on' : '') +
+            '" data-sp-src="' + x[0] + '">' + x[1] + '</button>';
+        }).join('') + '</div></div>';
+      if (state.textSource === 'stories') {
+        html += '<div class="sp-group"><div class="sp-group-cap">Уровень рассказа</div><div class="sp-pills">' +
+          [['all', 'Все'], ['A1', 'A1'], ['A2', 'A2'], ['B1', 'B1'], ['B2', 'B2']].map(function (x) {
+            return '<button type="button" class="t-pill sp-pill' + (state.level === x[0] ? ' on' : '') + '" data-sp-level="' + x[0] + '">' + x[1] + '</button>';
+          }).join('') + '</div></div>';
+      }
+    }
+
     if (state.mode !== 'pairs') {
       html += '<div class="sp-group"><div class="sp-group-cap">Сколько за сессию</div><div class="sp-pills">' +
         [5, 10, 20].map(function (n) {
@@ -300,18 +408,20 @@
       html += '<div class="sp-start-note">Распознавания речи нет — пары пойдут в режиме «услышь и выбери» (выбор из двух слов).</div>';
     }
     var n = state.mode === 'pairs' ? ((typeof MINIMAL_PAIRS !== 'undefined') ? MINIMAL_PAIRS.length : 0)
-      : state.mode === 'text' ? ((typeof READING_PARAGRAPHS !== 'undefined') ? READING_PARAGRAPHS.length : 0)
+      : state.mode === 'text' ? readTexts().length
       : buildPool(state.mode).length;
     var willDo = state.mode === 'pairs' ? 10 : Math.min(state.size, n || state.size);
     html += '<button type="button" class="sp-start" data-sp-go="1"' + (n ? '' : ' disabled') + '>▶ Начать</button>';
     html += '<div class="sp-start-note">' + (n
-      ? 'Доступно <b>' + n + '</b> ' + (state.mode === 'text' ? plural(n, 'абзац', 'абзаца', 'абзацев') : plural(n, 'запись', 'записи', 'записей')) +
+      ? 'Доступно <b>' + n + '</b> ' + (state.mode === 'text' ? plural(n, 'текст', 'текста', 'текстов') : plural(n, 'запись', 'записи', 'записей')) +
         ' · будет ' + willDo
       : 'Для этого режима нет данных') + '</div>';
 
     if (state.mode === 'text') {
-      html += '<div class="sp-start-note">📜 Читаешь абзац вслух: приложение замеряет время и темп (слов в минуту), ' +
-        'показывает, что разобрало распознавание, и даёт чек-лист интонации. Оценки мелодии нет — её слышишь ты сам.</div>';
+      html += '<div class="sp-start-note">📜 Читаешь текст вслух: приложение замеряет время и темп (слов в минуту), ' +
+        'показывает, что разобрало распознавание, и даёт чек-лист интонации. Оценки мелодии нет — её слышишь ты сам. ' +
+        'Источники: <b>8 авторских абзацев</b>, <b>300 рассказов из базы</b> (30–68 слов, A1–B2 — это наборы ' +
+        'предложений уровня, как во вкладке «Рассказы») и <b>14 диалогов целиком</b> — связный разговор двух людей.</div>';
     }
 
     // справочник трудных звуков
@@ -402,7 +512,7 @@
     html += '<div class="sp-topline">' +
       '<button type="button" class="sp-back" data-sp-quit="1">← Выйти</button>' +
       '<span class="sp-progress">' + (state.idx + 1) + ' / ' + total + '</span>' +
-      '<span class="sp-tag">📜 Абзац</span></div>';
+      '<span class="sp-tag">📜 Чтение</span></div>';
 
     html += '<div class="sp-card">' +
       '<div class="sp-para-head"><b>' + p.emoji + ' ' + esc(p.title) + '</b>' +
@@ -417,10 +527,11 @@
       (state.showRu ? '<div class="sp-para-ru ru">' + esc(p.ru) + '</div>' : '');
 
     if (!state.checked) {
+      var focusList = p.focus || READ_FOCUS_STORY;
       html += '<div class="sp-focus"><b>На что смотреть:</b><ul>' +
-        p.focus.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
+        focusList.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></div>';
       html += micBlockHtml();
-      html += '<div class="sp-help">Прочитай абзац целиком: 120–150 слов в минуту — нормальный учебный темп. ' +
+      html += '<div class="sp-help">Прочитай текст целиком: 120–150 слов в минуту — нормальный учебный темп. ' +
         'Запись проверит время и то, что разобрало распознавание; мелодию проверяешь ты сам по чек-листу.</div>';
     } else {
       var noHear = !!(state.result && state.result.noHear);
@@ -443,7 +554,7 @@
         '</div>';
       // чек-лист самопроверки по интонации — честная замена «оценки мелодии»
       html += '<div class="sp-focus sp-check"><b>Прослушай себя и отметь:</b><ul>' +
-        p.focus.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') +
+        (p.focus || READ_FOCUS_STORY).map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') +
         '<li>вопросы (если есть) — голос вверх, утверждения — вниз</li></ul></div>';
       if (audioUrl) html += '<div class="sp-mine"><b>Мой голос:</b> <audio controls src="' + esc(audioUrl) + '"></audio></div>';
       html += '<div class="sp-actions">' +
@@ -481,7 +592,8 @@
       '</div>' +
       '<div class="sp-target">' + esc(it.en) + '</div>' +
       (it.ipa ? '<div class="sp-ipa">[' + esc(it.ipa) + ']</div>' : '') +
-      (it.ru ? '<div class="sp-ru ru">' + esc(it.ru) + '</div>' : '');
+      (it.ru ? '<div class="sp-ru ru">' + esc(it.ru) + '</div>' : '') +
+      (it.hint ? '<div class="sp-ctx">' + esc(it.hint) + '</div>' : '');
 
     if (!state.checked) {
       html += micBlockHtml();
@@ -611,9 +723,9 @@
         if (p) state.queue.push(p);
       }
     } else if (state.mode === 'text') {
-      var pars = (typeof READING_PARAGRAPHS !== 'undefined' && READING_PARAGRAPHS) ? READING_PARAGRAPHS : [];
-      if (!pars.length) return;
-      state.queue = shuffle(pars).slice(0, Math.min(pars.length, state.size));
+      var texts = readTexts();
+      if (!texts.length) return;
+      state.queue = shuffle(texts).slice(0, Math.min(texts.length, state.size));
     } else {
       var pool = buildPool(state.mode);
       if (!pool.length) return;
@@ -789,6 +901,10 @@
       var el;
       if ((el = t.closest('[data-sp-mode]'))) { state.mode = el.getAttribute('data-sp-mode'); render(); return; }
       if ((el = t.closest('[data-sp-size]'))) { state.size = parseInt(el.getAttribute('data-sp-size'), 10) || 10; render(); return; }
+      if ((el = t.closest('[data-sp-sub]'))) { state.sub = el.getAttribute('data-sp-sub'); render(); return; }
+      if ((el = t.closest('[data-sp-scene]'))) { state.scene = el.getAttribute('data-sp-scene'); render(); return; }
+      if ((el = t.closest('[data-sp-src]'))) { state.textSource = el.getAttribute('data-sp-src'); render(); return; }
+      if ((el = t.closest('[data-sp-level]'))) { state.level = el.getAttribute('data-sp-level'); render(); return; }
       if (t.closest('[data-sp-sounds]')) { state.soundsOpen = !state.soundsOpen; render(); return; }
       if (t.closest('[data-sp-into]')) { state.intoOpen = !state.intoOpen; render(); return; }
       if (t.closest('[data-sp-go]')) { begin(); return; }
@@ -857,6 +973,15 @@
     // проверяемая отдельно логика темпа (используется тестами и UI)
     scoreReading: scoreReading,
     paragraphs: function () { return (typeof READING_PARAGRAPHS !== 'undefined') ? READING_PARAGRAPHS : []; },
+    readTexts: readTexts,
+    poolSize: function (mode, opts) {
+      var keep = { sub: state.sub, scene: state.scene, textSource: state.textSource, level: state.level };
+      if (opts) { if (opts.sub) state.sub = opts.sub; if (opts.scene) state.scene = opts.scene;
+        if (opts.textSource) state.textSource = opts.textSource; if (opts.level) state.level = opts.level; }
+      var n = (mode === 'text') ? readTexts().length : buildPool(mode).length;
+      state.sub = keep.sub; state.scene = keep.scene; state.textSource = keep.textSource; state.level = keep.level;
+      return n;
+    },
     schemes: function () { return (typeof INTONATION_SCHEMES !== 'undefined') ? INTONATION_SCHEMES : []; },
     stats: stats,
     state: function () { return state; }

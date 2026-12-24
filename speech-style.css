@@ -306,3 +306,10 @@
   .sp-readgrid { grid-template-columns: 1fr 1fr; }
   .sp-para { font-size: 16px; }
 }
+
+/* контекст задания: какой фразовый глагол / из какой сцены */
+.sp-ctx {
+  margin-top: 6px; font-size: 12.5px; color: #8a7a63;
+  background: #f7f2e8; border: 1px solid #efe5d3; border-radius: 999px;
+  padding: 3px 12px; display: inline-block;
+}
