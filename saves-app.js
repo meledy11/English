@@ -15,6 +15,7 @@
   var state = {
     q: '',
     type: 'all',
+    kind: 'all',
     sort: 'new',
     view: 'list',     // list | edit | view
     editId: null,
@@ -39,8 +40,11 @@
     for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i];
     return null;
   }
-  function typeLabel(t) {
-    return t === 'lesson' ? '🎓 Урок' : (t === 'ai' ? '🤖 Ответ ИИ' : '💾 Сохранение');
+  function kindOf(a) { return (window.AI && AI.kindOf) ? AI.kindOf(a) : 'other'; }
+  function kindLabel(k) { return (window.AI && AI.kindLabel) ? AI.kindLabel(k) : '🤖 Другое'; }
+  function typeLabel(a) {
+    if (!a) return '';
+    return kindLabel(kindOf(a));
   }
   function when(ts) {
     if (!ts) return '';
@@ -53,15 +57,40 @@
   function filtered() {
     var q = state.q.toLowerCase().trim();
     var arr = list().filter(function (a) {
+      if (state.kind !== 'all' && kindOf(a) !== state.kind) return false;
       if (state.type !== 'all' && (a.type || 'ai') !== state.type) return false;
       if (!q) return true;
       return ((a.title || '') + ' ' + (a.body || '')).toLowerCase().indexOf(q) !== -1;
     });
+    var order = (window.AI && AI.kindOrder) || ['other'];
     arr.sort(function (x, y) {
       var dx = (x.editedAt || x.at || 0), dy = (y.editedAt || y.at || 0);
-      return state.sort === 'old' ? dx - dy : dy - dx;
+      if (state.sort === 'old') return dx - dy;
+      if (state.sort === 'az') return String(x.title || '').localeCompare(String(y.title || ''), 'ru');
+      if (state.sort === 'kind') {
+        var kx = order.indexOf(kindOf(x)), ky = order.indexOf(kindOf(y));
+        if (kx !== ky) return kx - ky;
+        return dy - dx;
+      }
+      return dy - dx;
     });
     return arr;
+  }
+
+  // какие виды вообще есть в сохранениях и сколько их
+  function kindCounts() {
+    var all = list(), m = {}, order = [];
+    all.forEach(function (a) {
+      var k = kindOf(a);
+      if (!m[k]) { m[k] = 0; order.push(k); }
+      m[k]++;
+    });
+    var base = (window.AI && AI.kindOrder) || [];
+    order.sort(function (x, y) {
+      var ix = base.indexOf(x), iy = base.indexOf(y);
+      return (ix < 0 ? 99 : ix) - (iy < 0 ? 99 : iy);
+    });
+    return { map: m, order: order, total: all.length };
   }
 
   /* ── шапка со счётчиками ───────────────────────────────────────── */
@@ -80,7 +109,7 @@
       '<div class="sv-stats">' +
       '<span class="sv-stat">💾 всего: <b>' + all.length + '</b></span>' +
       '<span class="sv-stat">🤖 ответов ИИ: <b>' + ai + '</b></span>' +
-      '<span class="sv-stat">🎓 уроков: <b>' + lessons + '</b></span>' +
+      '<span class="sv-stat">📚 видов: <b>' + kindCounts().order.length + '</b></span>' +
       '<span class="sv-stat">📦 лимита нет: хранится всё, что ты сохранила</span>' +
       '<span class="sv-stat' + (kb > 3000 ? ' warn' : '') + '">💽 занято: <b>' + kbLabel + '</b> из ~5 МБ браузера</span>' +
       '</div>' +
@@ -89,16 +118,22 @@
 
   /* ── панель инструментов ───────────────────────────────────────── */
   function toolsHtml() {
+    var kc = kindCounts();
     var h = '<div class="sv-tools">' +
       '<input type="text" id="svSearch" class="sv-search" autocomplete="off" ' +
       'placeholder="🔍 найти сохранение: слово, тема, часть текста…" value="' + esc(state.q) + '">' +
       '<div class="sv-chips">' +
-      ['all', 'ai', 'lesson'].map(function (t) {
-        var lbl = t === 'all' ? 'Все' : (t === 'lesson' ? '🎓 Уроки' : '🤖 Ответы ИИ');
-        return '<button type="button" class="sv-chip' + (state.type === t ? ' on' : '') + '" data-sv-type="' + t + '">' + lbl + '</button>';
+      '<button type="button" class="sv-chip' + (state.kind === 'all' ? ' on' : '') + '" data-sv-kind="all">Все · ' + kc.total + '</button>' +
+      kc.order.map(function (k) {
+        return '<button type="button" class="sv-chip' + (state.kind === k ? ' on' : '') + '" data-sv-kind="' + esc(k) + '">' +
+          kindLabel(k) + ' · ' + kc.map[k] + '</button>';
       }).join('') +
-      '<button type="button" class="sv-chip' + (state.sort === 'new' ? ' on' : '') + '" data-sv-sort="new">↓ новые</button>' +
-      '<button type="button" class="sv-chip' + (state.sort === 'old' ? ' on' : '') + '" data-sv-sort="old">↑ старые</button>' +
+      '</div>' +
+      '<div class="sv-sortrow">' +
+      '<span class="sv-sortcap">Сортировка:</span>' +
+      [['new', '↓ новые'], ['old', '↑ старые'], ['az', 'А→Я'], ['kind', 'по видам']].map(function (pr) {
+        return '<button type="button" class="sv-chip' + (state.sort === pr[0] ? ' on' : '') + '" data-sv-sort="' + pr[0] + '">' + pr[1] + '</button>';
+      }).join('') +
       '</div></div>';
 
     var checkedCount = Object.keys(state.checked).filter(function (k) { return state.checked[k]; }).length;
@@ -119,7 +154,7 @@
       '<label class="sv-check"><input type="checkbox" data-sv-check="' + esc(a.id) + '"' + (on ? ' checked' : '') + ' aria-label="Выбрать"></label>' +
       '<div class="sv-row-body">' +
       '<div class="sv-row-top"><b class="sv-row-title">' + esc(a.title) + '</b>' +
-      '<span class="sv-row-type">' + typeLabel(a.type) + '</span>' +
+      '<span class="sv-row-type kind-' + esc(kindOf(a)) + '">' + typeLabel(a) + '</span>' +
       '<span class="sv-row-date">' + esc(when(a.editedAt || a.at)) + (a.editedAt ? ' · правка' : '') + '</span></div>' +
       '<div class="sv-row-prev">' + esc(plain(a.body).slice(0, 160)) + (plain(a.body).length > 160 ? '…' : '') + '</div>' +
       '</div>' +
@@ -155,7 +190,7 @@
     var body = (window.AI && AI.renderText) ? AI.renderText(a.body || '') : esc(a.body || '');
     return '<div class="sv-panel">' +
       '<div class="sv-panel-head"><b>👁 ' + esc(a.title) + '</b>' +
-      '<span class="sv-row-type">' + typeLabel(a.type) + '</span>' +
+      '<span class="sv-row-type kind-' + esc(kindOf(a)) + '">' + typeLabel(a) + '</span>' +
       '<span class="sv-row-date">' + esc(when(a.editedAt || a.at)) + '</span>' +
       '<span class="sv-panel-tools">' +
       '<button type="button" class="sv-btn" data-sv-fav="' + esc(a.id) + '" title="В избранное">⭐</button>' +
@@ -172,7 +207,7 @@
     if (!a) { state.view = 'list'; return listHtml(); }
     return '<div class="sv-panel">' +
       '<div class="sv-panel-head"><b>✏️ Редактирование</b>' +
-      '<span class="sv-row-type">' + typeLabel(a.type) + '</span>' +
+      '<span class="sv-row-type kind-' + esc(kindOf(a)) + '">' + typeLabel(a) + '</span>' +
       '<span class="sv-row-date">' + esc(when(a.at)) + '</span></div>' +
       '<label class="sv-label">Заголовок' +
       '<input type="text" id="svEditTitle" class="sv-input" value="' + esc(state.editTitle) + '" maxlength="160"></label>' +
@@ -319,8 +354,10 @@
     if (srs) { toSrs(srs.getAttribute('data-sv-srs')); return; }
     var ty = t.closest('[data-sv-type]');
     if (ty) { state.type = ty.getAttribute('data-sv-type'); state.limit = 50; render(); return; }
+    var kd = t.closest('[data-sv-kind]');
+    if (kd) { state.kind = kd.getAttribute('data-sv-kind'); state.limit = 50; render(); return; }
     var so = t.closest('[data-sv-sort]');
-    if (so) { state.sort = so.getAttribute('data-sv-sort'); render(); return; }
+    if (so) { state.sort = so.getAttribute('data-sv-sort'); state.limit = 50; render(); return; }
   }
 
   function onChange(e) {

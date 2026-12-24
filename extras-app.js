@@ -141,9 +141,10 @@
       if (window.AI && AI.artifacts) {
         AI.artifacts().forEach(function (a) {
           var plain = String(a.body || '').replace(/[#*`>|]/g, ' ').replace(/\s+/g, ' ').trim();
+          var kl = (AI.kindLabel && AI.kindOf) ? AI.kindLabel(AI.kindOf(a)) : '';
           out.push({
-            t: 'наработка', title: a.title, sub: plain.slice(0, 110),
-            tab: a.tab || '', q: '', artId: a.id
+            t: 'наработка', title: a.title, sub: (kl ? kl + ' · ' : '') + plain.slice(0, 110),
+            tab: a.tab || '', q: '', artId: a.id, kind: (AI.kindOf ? AI.kindOf(a) : 'other')
           });
         });
       }

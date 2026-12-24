@@ -1028,6 +1028,38 @@
     try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
   }
 
+  /* ── вид наработки: по нему работает сортировка и фильтр ────────── */
+  var KIND_LABEL = {
+    razbor: '📖 Разбор',
+    dialog: '🗣 Диалог',
+    lab: '🧪 Лаборатория',
+    trans: '🔤 Перевод',
+    words: '➕ Мои слова',
+    cards: '✨ Карточка',
+    lesson: '🎓 Урок',
+    cheats: '🌱 Шпаргалки',
+    other: '🤖 Другое'
+  };
+  var KIND_ORDER = ['razbor', 'dialog', 'lab', 'trans', 'words', 'cards', 'lesson', 'cheats', 'other'];
+
+  function inferKind(title) {
+    var t = String(title || '');
+    if (/^Перевод: /.test(t)) return 'trans';
+    if (/^Новые слова: /.test(t)) return 'words';
+    if (/^Моя карточка · /.test(t)) return 'cards';
+    if (/^(Урок|Диктант ИИ|Задания ИИ|Разбор урока|Проще|Примеры|Вопрос учителю): /.test(t)) return 'lesson';
+    if (/^(Диалог|Разбор диалога): /.test(t)) return 'dialog';
+    if (/^(Лаборатория слова|Все превращения слова): /.test(t)) return 'lab';
+    if (/^(Разбор текста|Упражнения по моему тексту): /.test(t)) return 'razbor';
+    if (/^(Семья слова|Словообразование|Синонимы|Аффикс|Слово|Конструкция|Выражение|Что ответить)/.test(t)) return 'cheats';
+    return 'other';
+  }
+  function kindOf(a) {
+    if (!a) return 'other';
+    return a.kind && KIND_LABEL[a.kind] ? a.kind : inferKind(a.title);
+  }
+  function kindLabel(k) { return KIND_LABEL[k] || KIND_LABEL.other; }
+
   function saveArtifact(a) {
     if (!a || !a.title) return null;
     var list = artifacts();
@@ -1040,6 +1072,7 @@
       id: 'ai:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       type: a.type || 'ai',
       title: String(a.title).slice(0, 160),
+      kind: a.kind || inferKind(a.title),
       tab: a.tab || '',
       body: body,
       at: Date.now()
@@ -1370,6 +1403,9 @@
     lesson: lesson,
     lessonAsk: lessonAsk,
     artifacts: artifacts,
+    kindOf: kindOf,
+    kindLabel: kindLabel,
+    kindOrder: KIND_ORDER,
     savedBytes: savedBytes,
     vaultSave: vaultSave,
     vaultText: vaultText,
