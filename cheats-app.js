@@ -157,12 +157,323 @@
     return html;
   }
 
+  /* ── 🧪 Лаборатория слова ─────────────────────────────────────── */
+  var LAB_PREFIXES = [
+    { a: 'un-', hi: 'не / обратное действие', ex: 'happy → unhappy' },
+    { a: 're-', hi: 'снова, заново', ex: 'do → redo' },
+    { a: 'dis-', hi: 'раз-/отрицание', ex: 'agree → disagree' },
+    { a: 'mis-', hi: 'неправильно', ex: 'understand → misunderstand' },
+    { a: 'over-', hi: 'слишком, сверх', ex: 'work → overwork' },
+    { a: 'under-', hi: 'недо-, под-', ex: 'estimate → underestimate' },
+    { a: 'pre-', hi: 'до, заранее', ex: 'view → preview' },
+    { a: 'post-', hi: 'после', ex: 'war → postwar' },
+    { a: 'in-/im-', hi: 'не (in- перед согласной, im- перед m/p/b)', ex: 'possible → impossible' },
+    { a: 'non-', hi: 'не-, без-', ex: 'stop → non-stop' },
+    { a: 'de-', hi: 'снять, убрать', ex: 'value → devalue' },
+    { a: 'co-', hi: 'вместе', ex: 'worker → co-worker' }
+  ];
+  var LAB_SUFFIXES = [
+    { a: '-er', hi: 'тот, кто делает · сущ.', ex: 'teach → teacher' },
+    { a: '-or', hi: 'деятель · сущ.', ex: 'act → actor' },
+    { a: '-ist', hi: 'специалист · сущ.', ex: 'art → artist' },
+    { a: '-ness', hi: 'качество · сущ.', ex: 'happy → happiness' },
+    { a: '-ity', hi: 'качество · сущ.', ex: 'real → reality' },
+    { a: '-tion', hi: 'процесс · сущ.', ex: 'create → creation' },
+    { a: '-ment', hi: 'результат · сущ.', ex: 'move → movement' },
+    { a: '-ance', hi: 'состояние · сущ.', ex: 'important → importance' },
+    { a: '-ship', hi: 'связь, статус · сущ.', ex: 'friend → friendship' },
+    { a: '-able', hi: 'который можно · прил.', ex: 'read → readable' },
+    { a: '-ful', hi: 'полный чего-то · прил.', ex: 'use → useful' },
+    { a: '-less', hi: 'без чего-то · прил.', ex: 'home → homeless' },
+    { a: '-ous', hi: 'обладающий · прил.', ex: 'danger → dangerous' },
+    { a: '-ish', hi: 'слегка, похожий · прил.', ex: 'child → childish' },
+    { a: '-ly', hi: 'как? · наречие', ex: 'quick → quickly' },
+    { a: '-ing', hi: 'процесс / причастие', ex: 'read → reading' },
+    { a: '-ed', hi: 'сделанный / прошедшее', ex: 'close → closed' },
+    { a: '-en', hi: 'сделать (глагол)', ex: 'wide → widen' },
+    { a: '-al', hi: 'относящийся к · прил.', ex: 'nation → national' },
+    { a: '-ize', hi: 'делать таким · глагол', ex: 'modern → modernize' }
+  ];
+
+  var lab = { base: '', prefix: '', suffix: '', res: null, chain: null, busy: false, err: '' };
+
+  // черновое склеивание (ИИ всё равно проверит написание)
+  function joinWord(base, prefix, suffix) {
+    var b = String(base || '').trim().toLowerCase().replace(/[^a-z-]/g, '');
+    if (!b) return '';
+    var p = String(prefix || '').replace(/-+$/, '');
+    var s = String(suffix || '').replace(/^-+/, '');
+    var Y_TO_I = ['ness', 'ly', 'ful', 'ous', 'ity', 'er', 'est', 'ment'];
+    if (b.charAt(b.length - 1) === 'y' && 'aeiou'.indexOf(b.charAt(b.length - 2)) === -1 &&
+      Y_TO_I.indexOf(s) !== -1) b = b.slice(0, -1) + 'i';
+    var DROP_E = ['ing', 'able', 'ous', 'ity', 'er', 'ance', 'ence', 'ive', 'ize'];
+    if (b.charAt(b.length - 1) === 'e' && b.charAt(b.length - 2) !== 'e' && DROP_E.indexOf(s) !== -1) b = b.slice(0, -1);
+    return p + b + s;
+  }
+
+  function labPreview() {
+    var w = joinWord(lab.base, lab.prefix, lab.suffix);
+    return w;
+  }
+
+  function chipRow(list, kind) {
+    return list.map(function (x) {
+      var sel = (kind === 'p' ? lab.prefix : lab.suffix) === x.a;
+      return '<button type="button" class="lab-chip' + (sel ? ' on' : '') + '" data-lab-' + kind + '="' + esc(x.a) + '" ' +
+        'title="' + esc(x.hi + ' · ' + x.ex) + '">' + esc(x.a) + '</button>';
+    }).join('');
+  }
+
+  function labResultHtml() {
+    if (lab.err) return '<div class="lab-err">⚠ ' + esc(lab.err) + '</div>';
+    var out = '';
+    if (lab.res) {
+      var r = lab.res;
+      if (r.raw) {
+        out += '<div class="lab-card"><div class="lab-card-title">🤖 Проверка слова</div>' +
+          '<div class="lab-raw">' + esc(r.raw).replace(/\n/g, '<br>') + '</div></div>';
+      } else {
+        var ok = r.real !== false;
+        out += '<div class="lab-card ' + (ok ? 'lab-ok' : 'lab-no') + '">' +
+          '<div class="lab-verdict">' + (ok ? '✅ Слово существует' : '⚠️ Такого слова в английском нет') + '</div>' +
+          '<div class="lab-wordline">' + sayText(r.correct || labPreview()) + ' <b>' + esc(r.correct || labPreview()) + '</b>' +
+          (r.pos ? ' <span class="lab-pos">' + esc(r.pos) + '</span>' : '') + '</div>' +
+          (r.meaning ? '<div class="lab-meaning">' + esc(r.meaning) + '</div>' : '') +
+          (r.example ? '<div class="lab-ex">' + esc(r.example) + '</div>' : '') +
+          (r.why ? '<div class="lab-why">💡 ' + esc(r.why) + '</div>' : '') +
+          '<div class="lab-actions">' +
+          (r.correct ? '<button type="button" class="lab-btn" data-lab-srs="' + esc(r.correct) + '" data-lab-srs-ru="' + esc(r.meaning || '') + '">📌 В повтор</button>' : '') +
+          '</div>' +
+          (r.close && r.close.length ? '<div class="lab-close"><div class="lab-sub">Похожие настоящие слова</div>' +
+            r.close.filter(function (c) { return c && c.word; }).map(function (c) {
+              return '<button type="button" class="lab-close-item" data-lab-srs="' + esc(c.word) + '" data-lab-srs-ru="' + esc(c.ru || '') + '">' +
+                sayText(c.word) + '<b>' + esc(c.word) + '</b>' + (c.ru ? ' — ' + esc(c.ru) : '') + ' <span class="lab-plus">📌</span></button>';
+            }).join('') + '</div>' : '') +
+          (r.note ? '<div class="lab-note">📝 ' + esc(r.note) + '</div>' : '') +
+          '</div>';
+      }
+    }
+    if (lab.chain) {
+      var c = lab.chain;
+      if (c.raw) {
+        out += '<div class="lab-card"><div class="lab-card-title">🔗 Превращения слова</div>' +
+          '<div class="lab-raw">' + esc(c.raw).replace(/\n/g, '<br>') + '</div></div>';
+      } else {
+        out += '<div class="lab-card lab-chain">' +
+          '<div class="lab-card-title">🔗 Превращения слова «' + esc(c.root || lab.base) + '»' +
+          (c.pos ? ' <span class="lab-pos">' + esc(c.pos) + '</span>' : '') + '</div>' +
+          (c.meaning ? '<div class="lab-meaning">' + esc(c.meaning) + '</div>' : '') +
+          '<div class="lab-chain-list">' +
+          (c.family || []).filter(function (f) { return f && f.word; }).map(function (f) {
+            return '<div class="lab-chain-row">' +
+              '<span class="lab-chain-pos">' + esc(f.pos || '') + '</span>' +
+              '<span class="lab-chain-word">' + sayText(f.word) + '<b>' + esc(f.word) + '</b></span>' +
+              '<span class="lab-chain-ru">' + esc(f.ru || '') + '</span>' +
+              (f.affix ? '<span class="lab-chain-affix">' + esc(f.affix) + '</span>' : '') +
+              '<button type="button" class="lab-btn tiny" data-lab-srs="' + esc(f.word) + '" data-lab-srs-ru="' + esc(f.ru || '') + '">📌</button>' +
+              '</div>';
+          }).join('') + '</div>' +
+          (c.rule ? '<div class="lab-why">💡 ' + esc(c.rule) + '</div>' : '') +
+          (c.trap ? '<div class="lab-note">⚠️ ' + esc(c.trap) + '</div>' : '') +
+          '</div>';
+      }
+    }
+    return out;
+  }
+
+  function sayText(t) {
+    return '<button type="button" class="lab-say" data-lab-say="' + esc(String(t || '').replace(/"/g, '')) + '" title="Прослушать">🔊</button>';
+  }
+
+  function labHtml() {
+    var prev = labPreview();
+    var hasKey = !!(window.AI && AI.hasKey && AI.hasKey());
+    var h = sectionHead('🧪', 'Лаборатория слова', LAB_PREFIXES.length + LAB_SUFFIXES.length) +
+      '<div class="t-note">🧪 <b>Собери слово сам и проверь его.</b> Впиши любое английское слово, добавь приставку и/или суффикс — ' +
+      'ИИ скажет, существует ли такое слово, что оно значит, как пишется правильно и какие есть похожие настоящие слова. ' +
+      'А «🔗 Все превращения» покажет всю цепочку: глагол → существительное → прилагательное → наречие — и что именно прибавляется на каждом шаге.</div>';
+
+    h += '<div class="lab-card lab-builder">' +
+      '<div class="lab-row">' +
+      '<label class="lab-lbl">Слово<input type="text" id="labBase" class="lab-input" autocomplete="off" spellcheck="false" ' +
+      'placeholder="например: create, happy, use, read" value="' + esc(lab.base) + '"></label>' +
+      '<div class="lab-preview"><span class="lab-preview-lbl">получится</span>' +
+      '<span class="lab-preview-word' + (prev ? '' : ' empty') + '">' + (prev ? esc(prev) : '—') + '</span>' +
+      (prev ? sayText(prev) : '') + '</div>' +
+      '</div>' +
+      '<div class="lab-chips-block"><div class="lab-chips-cap">Приставки <span>смысл приставки — в подсказке при наведении</span></div>' +
+      '<div class="lab-chips">' + chipRow(LAB_PREFIXES, 'p') + '</div></div>' +
+      '<div class="lab-chips-block"><div class="lab-chips-cap">Суффиксы <span>сразу видно, какая получится часть речи</span></div>' +
+      '<div class="lab-chips">' + chipRow(LAB_SUFFIXES, 's') + '</div></div>' +
+      '<div class="lab-btns">' +
+      '<button type="button" class="lab-btn primary" id="labCheck"' + (lab.busy ? ' disabled' : '') + '>' +
+      (lab.busy ? '⏳ Проверяю…' : '🤖 Проверить слово') + '</button>' +
+      '<button type="button" class="lab-btn" id="labChain">🔗 Все превращения слова</button>' +
+      '<button type="button" class="lab-btn ghost" id="labReset">🧹 Сброс</button>' +
+      (hasKey ? '' : '<span class="lab-hint">🔑 проверка и цепочки — через ИИ, нужен ключ (он в «Мой прогресс»)</span>') +
+      '</div>' +
+      '</div>';
+
+    h += '<div class="lab-result" id="labResult">' + labResultHtml() + '</div>';
+
+    // офлайн-шпаргалка: что делает каждый суффикс — работает без ключа
+    h += '<details class="lab-cheat"><summary>📖 Что делает каждый суффикс (работает без ключа)</summary>' +
+      '<div class="lab-cheat-grid">' +
+      LAB_SUFFIXES.map(function (x) {
+        return '<div class="lab-cheat-row"><b>' + esc(x.a) + '</b><span>' + esc(x.hi) + '</span><i> ' + esc(x.ex) + '</i></div>';
+      }).join('') +
+      '</div><div class="lab-cheat-grid">' +
+      LAB_PREFIXES.map(function (x) {
+        return '<div class="lab-cheat-row"><b>' + esc(x.a) + '</b><span>' + esc(x.hi) + '</span><i> ' + esc(x.ex) + '</i></div>';
+      }).join('') +
+      '</div></details>';
+    return h;
+  }
+
+  function labRenderResult() {
+    var box = document.getElementById('labResult');
+    if (box) box.innerHTML = labResultHtml();
+    var prev = document.querySelector('.lab-preview-word');
+    var w = labPreview();
+    if (prev) { prev.textContent = w || '—'; prev.classList.toggle('empty', !w); }
+    var prevSay = document.querySelector('.lab-preview [data-lab-say]');
+    if (prevSay) {
+      if (w) prevSay.setAttribute('data-lab-say', w);
+      prevSay.style.display = w ? '' : 'none';
+    }
+  }
+
+  function labCheck() {
+    var w = labPreview();
+    if (!w || w.length < 2) { lab.err = 'Сначала впиши слово и выбери приставку или суффикс.'; labRenderResult(); return; }
+    if (!(window.AI && AI.hasKey && AI.hasKey())) {
+      lab.err = 'Проверка слова делает ИИ — нужен ключ DeepSeek (он в «Мой прогресс» → «Ключ и настройки ИИ»).';
+      labRenderResult();
+      try { AI.requireKey(); } catch (e) {}
+      return;
+    }
+    lab.busy = true; lab.err = ''; lab.res = null;
+    labRenderResult();
+    var btn = document.getElementById('labCheck');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Проверяю…'; }
+    AI.wordLabCheck(w, lab.base, lab.prefix, lab.suffix).then(function (d) {
+      lab.busy = false;
+      var payload = d && d.data ? d.data : d;
+      lab.res = (payload && typeof payload === 'object') ? payload : { raw: 'Пустой ответ модели.' };
+      labRenderResult();
+      if (btn) { btn.disabled = false; btn.textContent = '🤖 Проверить слово'; }
+    }).catch(function (e) {
+      lab.busy = false; lab.err = e.message; labRenderResult();
+      if (btn) { btn.disabled = false; btn.textContent = '🤖 Проверить слово'; }
+    });
+  }
+
+  function labChain() {
+    var base = String(lab.base || '').trim() || labPreview();
+    if (!base || base.length < 2) { lab.err = 'Впиши слово — покажу все его превращения.'; labRenderResult(); return; }
+    if (!(window.AI && AI.hasKey && AI.hasKey())) {
+      lab.err = 'Цепочку превращений строит ИИ — нужен ключ DeepSeek (он в «Мой прогресс» → «Ключ и настройки ИИ»).';
+      labRenderResult();
+      try { AI.requireKey(); } catch (e) {}
+      return;
+    }
+    lab.err = ''; lab.chain = null;
+    var btn = document.getElementById('labChain');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Строю цепочку…'; }
+    AI.wordTransforms(base).then(function (d) {
+      var payload2 = d && d.data ? d.data : d;
+      lab.chain = (payload2 && typeof payload2 === 'object') ? payload2 : { raw: 'Пустой ответ модели.' };
+      labRenderResult();
+      if (btn) { btn.disabled = false; btn.textContent = '🔗 Все превращения слова'; }
+    }).catch(function (e) {
+      lab.err = e.message; labRenderResult();
+      if (btn) { btn.disabled = false; btn.textContent = '🔗 Все превращения слова'; }
+    });
+  }
+
+  function labWire() {
+    var inp = document.getElementById('labBase');
+    if (inp) {
+      inp.addEventListener('input', function () { lab.base = inp.value; labRenderResult(); });
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); labCheck(); }
+      });
+    }
+    document.querySelectorAll('[data-lab-p]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var a = b.getAttribute('data-lab-p');
+        lab.prefix = lab.prefix === a ? '' : a;
+        labRenderResult();
+        document.querySelectorAll('[data-lab-p]').forEach(function (x) {
+          x.classList.toggle('on', x.getAttribute('data-lab-p') === lab.prefix);
+        });
+      });
+    });
+    document.querySelectorAll('[data-lab-s]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var a = b.getAttribute('data-lab-s');
+        lab.suffix = lab.suffix === a ? '' : a;
+        labRenderResult();
+        document.querySelectorAll('[data-lab-s]').forEach(function (x) {
+          x.classList.toggle('on', x.getAttribute('data-lab-s') === lab.suffix);
+        });
+      });
+    });
+    var chk = document.getElementById('labCheck');
+    if (chk) chk.addEventListener('click', labCheck);
+    var ch = document.getElementById('labChain');
+    if (ch) ch.addEventListener('click', labChain);
+    var rs = document.getElementById('labReset');
+    if (rs) rs.addEventListener('click', function () {
+      lab = { base: '', prefix: '', suffix: '', res: null, chain: null, busy: false, err: '' };
+      Cheats.render();
+    });
+    // результат перерисовывается — поэтому слушаем клики на контейнере
+    var resBox = document.getElementById('labResult');
+    if (resBox && resBox.getAttribute('data-lab-bound') !== '1') {
+      resBox.setAttribute('data-lab-bound', '1');
+      resBox.addEventListener('click', function (e) {
+        var sayBtn = e.target.closest ? e.target.closest('[data-lab-say]') : null;
+        if (sayBtn) {
+          e.preventDefault();
+          var t = sayBtn.getAttribute('data-lab-say');
+          if (t && window.speakText) speakText(t);
+          return;
+        }
+        var srsBtn = e.target.closest ? e.target.closest('[data-lab-srs]') : null;
+        if (srsBtn) {
+          var en = srsBtn.getAttribute('data-lab-srs');
+          if (!en || !window.Memory) return;
+          Memory.record({ en: en, ru: srsBtn.getAttribute('data-lab-srs-ru') || '', type: 'word' }, 'bad');
+          srsBtn.textContent = '✅ В повторении';
+          srsBtn.disabled = true;
+        }
+      });
+    }
+    var prevBox = document.querySelector('.lab-preview');
+    if (prevBox && prevBox.getAttribute('data-lab-bound') !== '1') {
+      prevBox.setAttribute('data-lab-bound', '1');
+      prevBox.addEventListener('click', function (e) {
+        var sayBtn = e.target.closest ? e.target.closest('[data-lab-say]') : null;
+        if (sayBtn) {
+          e.preventDefault();
+          var t = sayBtn.getAttribute('data-lab-say');
+          if (t && window.speakText) speakText(t);
+        }
+      });
+    }
+  }
+
   function familyCard(f) {
     var html = '<article class="ch-card ch-fam">';
     html += '<div class="ch-head">' + sticker(f.emoji, f.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(f.base) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(f.ru) + '</span></div></div>' +
-      '<div class="ch-headbtns"><span class="ch-badge">' + f.forms.length + '</span>' + say(f.base) + '</div></div>';
+      '<div class="ch-headbtns"><span class="ch-badge">' + f.forms.length + '</span>' +
+        '<button type="button" class="ai-mini" data-ai-family data-base="' + esc(f.base) + '" data-ru="' + esc(f.ru) + '" ' +
+        'data-forms="' + esc(f.forms.map(function (x) { return x.word + ' (' + x.affix + ')'; }).join(', ')) + '" ' +
+        'title="ИИ: как из корня собирается вся семья" onclick="event.stopPropagation();window.aiFamilyBtn(this)">🤖</button>' +
+        say(f.base) + '</div></div>';
     html += '<div class="ch-fam-grid">';
     f.forms.forEach(function (x) {
       var w = String(x.word).replace(/'/g, "\\'");
@@ -190,7 +501,11 @@
     html += '<div class="ch-head">' + sticker(set.emoji, set.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(set.badge) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(set.title) + ' · ' + esc(set.ru) + '</span></div></div>' +
-      '<div class="ch-headbtns"><span class="ch-badge">' + set.pairs.length + '</span></div></div>';
+      '<div class="ch-headbtns"><span class="ch-badge">' + set.pairs.length + '</span>' +
+        '<button type="button" class="ai-mini" data-ai-suff data-badge="' + esc(set.badge) + '" data-title="' + esc(set.title) + '" ' +
+        'data-ru="' + esc(set.ru) + '" data-pairs="' + esc(set.pairs.slice(0, 6).map(function (p) { return p.from + '→' + p.to; }).join(', ')) + '" ' +
+        'title="ИИ: правило аффикса и когда его не используют" onclick="event.stopPropagation();window.aiSuffBtn(this)">🤖</button>' +
+        '</div></div>';
     html += '<div class="ch-list">';
     set.pairs.forEach(function (p) {
       var w = String(p.to).replace(/'/g, "\\'");
@@ -209,7 +524,11 @@
     html += '<div class="ch-head">' + sticker(s.emoji, s.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(s.base) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(s.ru) + '</span></div></div>' +
-      '<div class="ch-headbtns">' + fav({ id: 'cheat:syn:' + slug(s.base), type: 'other', title: s.base, subtitle: 'Синонимы', translation: s.ru, speakText: s.base, note: 'Синонимы' }) + say(s.base) + '</div></div>';
+      '<div class="ch-headbtns">' +
+        '<button type="button" class="ai-mini" data-ai-syn data-base="' + esc(s.base) + '" data-ru="' + esc(s.ru) + '" ' +
+        'data-items="' + esc(s.items.map(function (x) { return x.w + ' (' + x.ru + ')'; }).join(', ')) + '" ' +
+        'title="ИИ: оттенки смысла — когда какое слово" onclick="event.stopPropagation();window.aiSynBtn(this)">🤖</button>' +
+        fav({ id: 'cheat:syn:' + slug(s.base), type: 'other', title: s.base, subtitle: 'Синонимы', translation: s.ru, speakText: s.base, note: 'Синонимы' }) + say(s.base) + '</div></div>';
     html += '<div class="ch-syn-list">';
     s.items.forEach(function (it) {
       var w = String(it.w).replace(/'/g, "\\'");
@@ -675,6 +994,9 @@
         '<div class="t-note">🏷️ <b>Один суффикс — другая часть речи:</b> -ness и -ity дают существительное от прилагательного, -tion и -ment — от глагола. Внутри карточки видно, из чего выросло слово.</div>' +
         '<div class="ch-grid">' + SUFFIX_SETS.map(suffixCard).join('') + '</div>';
     }
+    if (id === 'lab') {
+      return labHtml();
+    }
     if (id === 'synonyms') {
       var totalSyn = SYNONYM_SETS.reduce(function (n, x) { return n + x.items.length; }, 0);
       return sectionHead('🔁', 'Синонимы', totalSyn) +
@@ -730,6 +1052,7 @@
     { id: 'phrasal', emoji: '📓', title: 'Фразовые' },
     { id: 'families', emoji: '🌱', title: 'Семьи слов' },
     { id: 'suffix', emoji: '🏷️', title: 'Словообразование' },
+    { id: 'lab', emoji: '🧪', title: 'Лаборатория слова' },
     { id: 'synonyms', emoji: '🔁', title: 'Синонимы' },
     { id: 'false', emoji: '⚠️', title: 'Ложные друзья' },
     { id: 'life', emoji: '🧠', title: 'Лайфхаки' },
@@ -793,6 +1116,9 @@
       });
     });
     bindActions();
+    if (state.section === 'lab' || state.section === 'all') {
+      if (state.section === 'lab') labWire();
+    }
   }
 
   function bindActions() {

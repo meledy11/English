@@ -327,6 +327,79 @@
     });
   }
 
+  // ── словообразование: семьи слов, синонимы, суффиксы, лаборатория ──
+  function familyMap(base, ru, forms) {
+    return cached('fam|' + base, [
+      { role: 'system', content: SYS_TEACHER },
+      { role: 'user', content:
+        'Английское слово «' + base + '» (' + (ru || '') + '), в базе такие родственные формы: ' + (forms || '—') + '.\n' +
+        'Объясни по-русски, до 160 слов:\n' +
+        '1) из чего собирается семья — какие приставки/суффиксы и что именно они добавляют (часть речи + смысл);\n' +
+        '2) как по приставке угадать смысл незнакомого слова с этим корнем (2–3 правила);\n' +
+        '3) два слова с этим же корнем, которых нет в списке, с переводом;\n' +
+        '4) одна ловушка или исключение. Держи короткие строки, без воды.' }
+    ], { maxTokens: 520 });
+  }
+
+  function synonymNuance(base, ru, items) {
+    return cached('syn|' + base + '|' + (items || ''), [
+      { role: 'system', content: SYS_TEACHER },
+      { role: 'user', content:
+        'Русское «' + ru + '» — это английские ' + (items || base) + ' (ядро: ' + base + ').\n' +
+        'Разбери разницу по-русски, до 170 слов:\n' +
+        '1) по каждому слову одной строкой: оттенок смысла, сила (слабее/сильнее), когда так говорят + очень короткий пример;\n' +
+        '2) какое слово выбрать в нейтральной речи и какое — в письме;\n' +
+        '3) одна типичная ошибка русскоязычного с этой группой. Без похвалы и воды.' }
+    ], { maxTokens: 520 });
+  }
+
+  function affixDeep(badge, title, ru, pairs) {
+    return cached('aff|' + badge + '|' + title, [
+      { role: 'system', content: SYS_TEACHER },
+      { role: 'user', content:
+        'Аффикс «' + badge + '» (' + title + ', значение: ' + ru + '). Примеры из базы: ' + (pairs || '—') + '.\n' +
+        'Объясни по-русски, до 150 слов:\n' +
+        '1) что делает аффикс и какая часть речи получается;\n' +
+        '2) правило написания/присоединения (удвоение, выпадение e, y→i) с 2 примерами;\n' +
+        '3) когда этот аффикс НЕ используют — что берут вместо него;\n' +
+        '4) три своих примера с переводом.' }
+    ], { maxTokens: 520 });
+  }
+
+  // лаборатория слова: проверка слова, которое собрал пользователь
+  function wordLabCheck(word, base, prefix, suffix) {
+    return askJson([
+      { role: 'system', content: SYS_TEACHER + ' Сейчас ты проверяешь слово, собранное учеником, и отвечаешь строго в JSON.' },
+      { role: 'user', content:
+        'Ученик собрал слово: «' + word + '» (основа: ' + (base || '—') + ', приставка: ' + (prefix || 'нет') +
+        ', суффикс: ' + (suffix || 'нет') + ').\n' +
+        'Ответь ТОЛЬКО JSON: {"real":true|false — существует ли такое английское слово,' +
+        '"correct":"как пишется правильно (если ученик ошибся в написании, иначе то же слово)",' +
+        '"pos":"часть речи",' +
+        '"meaning":"значение по-русски",' +
+        '"example":"короткий пример по-английски с переводом через —",' +
+        '"why":"почему так: что сделала приставка/суффикс, 1–2 фразы по-русски",' +
+        '"close":[{"word":"похожее реальное слово","ru":"перевод"}] — до 3 штук, если слово не существует или есть лучший вариант;' +
+        '"note":"подсказка на будущее, до 12 слов"}'
+      }
+    ], { maxTokens: 600, temperature: 0.2 });
+  }
+
+  // все превращения слова: корень → существительное / прилагательное / глагол / наречие
+  function wordTransforms(word) {
+    return askJson([
+      { role: 'system', content: SYS_TEACHER + ' Сейчас ты показываешь превращения слова и отвечаешь строго в JSON.' },
+      { role: 'user', content:
+        'Слово: «' + word + '».\n' +
+        'Ответь ТОЛЬКО JSON: {"root":"корень или база","pos":"часть речи исходного слова",' +
+        '"meaning":"значение по-русски",' +
+        '"family":[{"word":"родственное слово","pos":"сущ|прил|глаг|нареч","ru":"перевод","affix":"приставка/суффикс, который это сделал"}] — 5–8 самых полезных,' +
+        '"rule":"как работает эта цепочка: что прибавляется, чтобы получить существительное, прилагательное, глагол, наречие — 1–2 фразы по-русски",' +
+        '"trap":"одна ловушка или исключение"}'
+      }
+    ], { maxTokens: 700, temperature: 0.2 });
+  }
+
   function storyTasks(text) {
     var key = 'st|' + text.length + '|' + text.slice(0, 120);
     return cached(key, [
@@ -645,6 +718,34 @@
       btn.closest('.dict-row') || btn.closest('.ch-word') || btn;
   }
 
+  window.aiFamilyBtn = function (btn) {
+    if (!btn) return;
+    if (!requireKey()) return;
+    var base = btn.getAttribute('data-base') || '';
+    var ru = btn.getAttribute('data-ru') || '';
+    var forms = btn.getAttribute('data-forms') || '';
+    showResult('Семья слова «' + base + '»', familyMap(base, ru, forms), anchorFor(btn, '.ch-card'));
+  };
+
+  window.aiSynBtn = function (btn) {
+    if (!btn) return;
+    if (!requireKey()) return;
+    var base = btn.getAttribute('data-base') || '';
+    var ru = btn.getAttribute('data-ru') || '';
+    var items = btn.getAttribute('data-items') || '';
+    showResult('Синонимы «' + base + '»: в чём разница', synonymNuance(base, ru, items), anchorFor(btn, '.ch-card'));
+  };
+
+  window.aiSuffBtn = function (btn) {
+    if (!btn) return;
+    if (!requireKey()) return;
+    var badge = btn.getAttribute('data-badge') || '';
+    var title = btn.getAttribute('data-title') || '';
+    var ru = btn.getAttribute('data-ru') || '';
+    var pairs = btn.getAttribute('data-pairs') || '';
+    showResult('Аффикс ' + badge, affixDeep(badge, title, ru, pairs), anchorFor(btn, '.ch-card'));
+  };
+
   window.aiWordBtn = function (btn) {
     if (!btn) return;
     if (!requireKey()) return;
@@ -691,6 +792,11 @@
     talkReply: talkReply,
     talkReview: talkReview,
     textExercises: textExercises,
+    familyMap: familyMap,
+    synonymNuance: synonymNuance,
+    affixDeep: affixDeep,
+    wordLabCheck: wordLabCheck,
+    wordTransforms: wordTransforms,
     showResult: showResult,
     requireKey: requireKey,
     toggle: toggle,
