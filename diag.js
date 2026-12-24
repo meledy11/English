@@ -298,8 +298,10 @@
     if (!has('GitSync')) return { warn: true, text: 'модуль архива не загрузился' };
     try {
       var p = JSON.stringify(GitSync.payload());
-      if (/ghp_|github_pat_|Bearer /.test(p)) return { text: 'в архив попадает токен — надо убрать' };
-      return { ok: true, text: 'в архиве только наработки, карточки и слова' };
+      if (/ghp_|github_pat_|Bearer |sk-[A-Za-z0-9_-]{20,}/.test(p)) {
+        return { warn: true, text: 'в тексте сохранения есть что-то похожее на ключ — в архив он не уедет (вырезается автоматически), но лучше стереть его из самого текста' };
+      }
+      return { ok: true, text: 'в архиве только наработки, карточки и слова — ни ключей, ни токенов' };
     } catch (e) { return { warn: true, text: 'не удалось проверить: ' + (e.message || e) }; }
   });
 
