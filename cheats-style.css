@@ -304,3 +304,52 @@
   .ch-syn-head { font-size: .82rem; }
   .ch-syn-ex { font-size: .74rem; }
 }
+
+/* ── 🔗 Связки ─────────────────────────────────────────────── */
+.ch-linker-note {
+  color: #6b4a25;
+  font-size: .88rem;
+  line-height: 1.45;
+  background: #f7f0dd;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 8px 0;
+}
+.ch-linker .ch-word { font-size: 1.12rem; }
+
+/* ── 🇷🇺 Русские ловушки ───────────────────────────────────── */
+.ch-trap-wrong,
+.ch-trap-right {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: .95rem;
+  line-height: 1.45;
+  margin-top: 8px;
+}
+.ch-trap-wrong {
+  background: #fdeeea;
+  border: 1px solid #f0c4ba;
+  color: #a13b2c;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.ch-trap-right {
+  background: #f1f7e4;
+  border: 1px solid #cfdcae;
+  color: #3d5b12;
+  font-weight: 700;
+}
+.ch-trap-mark { text-decoration: none; flex: 0 0 auto; font-weight: 800; }
+.ch-trap-why {
+  margin-top: 8px;
+  color: #7a5a35;
+  font-size: .86rem;
+  line-height: 1.5;
+}
+@media (max-width: 560px) {
+  .ch-trap-wrong, .ch-trap-right { font-size: .9rem; }
+  .ch-linker-note { font-size: .84rem; }
+}

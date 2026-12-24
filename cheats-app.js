@@ -253,6 +253,37 @@
     return html;
   }
 
+  function linkerCard(l, fn, emoji) {
+    var html = '<article class="ch-card ch-linker">';
+    html += '<div class="ch-head">' + sticker(emoji || '🔗', 'c-mint') +
+      '<div class="ch-headtxt"><h3 class="ch-word">' + esc(l.en) + '</h3>' +
+      '<div class="ch-sub"><span class="ch-ru ru">' + esc(l.ru) + '</span>' +
+      (fn ? ' <span class="ch-tag">' + esc(fn) + '</span>' : '') + '</div></div>' +
+      '<div class="ch-headbtns">' +
+      fav({ id: 'cheat:linker:' + slug(l.en), type: 'other', title: l.en, subtitle: 'Связка · ' + l.ru, translation: l.ru, speakText: l.en, note: 'Связки' }) +
+      say(l.en) + '</div></div>';
+    if (l.note) html += '<div class="ch-linker-note">📌 ' + esc(l.note) + '</div>';
+    html += '<div class="ch-ex"><div class="ch-ex-main"><span class="ch-en">' + esc(l.ex) + '</span>' +
+      '<span class="ch-ex-ru ru">' + esc(l.exru) + '</span></div>' + say(l.ex) + '</div>';
+    html += '</article>';
+    return html;
+  }
+
+  function trapCard(t) {
+    var html = '<article class="ch-card ch-trap">';
+    html += '<div class="ch-head">' + sticker(t.emoji || '🇷🇺', 'c-peach') +
+      '<div class="ch-headtxt"><h3 class="ch-word">' + esc(t.ru) + '</h3>' +
+      '<div class="ch-sub"><span class="ch-tag">русская ловушка</span></div></div>' +
+      '<div class="ch-headbtns">' +
+      fav({ id: 'cheat:trap:' + slug(t.right), type: 'other', title: t.right, subtitle: 'Русская ловушка', translation: t.wrong, speakText: t.right, note: 'Русские ловушки' }) +
+      say(t.right) + '</div></div>';
+    html += '<div class="ch-trap-wrong"><span class="ch-trap-mark">✖</span>' + esc(t.wrong) + '</div>';
+    html += '<div class="ch-trap-right"><span class="ch-trap-mark">✔</span>' + esc(t.right) + '</div>';
+    html += '<div class="ch-trap-why">💡 ' + esc(t.why) + '</div>';
+    html += '</article>';
+    return html;
+  }
+
   /* ── тренировка по шпаргалкам ──────────────────────────────────── */
   var STATS_KEY = 'cheatsStats:v1';
   var overall = { answered: 0, correct: 0 };
@@ -354,6 +385,33 @@
         var q = makeQuestion('Что значит «' + x.w + '»?', shuffle(ffPool).slice(0, 4), x.ru,
           x.note + ' · ' + x.ex);
         if (q) { q.speak = x.w; q.ru = x.ru; q.prompt = 'ложный друг'; out.push(q); }
+      });
+    }
+
+    /* 8. связки: вставь пропущенную связку */
+    if (typeof LINKERS !== 'undefined') {
+      var allLinkers = [];
+      LINKERS.forEach(function (g) { g.items.forEach(function (it) { allLinkers.push({ it: it, g: g }); }); });
+      allLinkers.forEach(function (pair) {
+        var it = pair.it;
+        var blank = it.ex.replace(new RegExp(it.en.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'), '___');
+        if (blank.indexOf('___') === -1) return;
+        var others = allLinkers.filter(function (p2) { return p2.g.fn !== pair.g.fn; })
+          .map(function (p2) { return p2.it.en; });
+        var q = makeQuestion('Вставь связку: ' + blank, shuffle(others).slice(0, 3), it.en,
+          it.en + ' — ' + it.ru + ' · ' + (it.note || pair.g.fn));
+        if (q) { q.ru = it.exru; q.speak = it.ex; q.prompt = 'связка'; out.push(q); }
+      });
+    }
+
+    /* 9. русские ловушки: как сказать правильно */
+    if (typeof RU_TRAPS !== 'undefined' && RU_TRAPS.length) {
+      RU_TRAPS.forEach(function (t) {
+        var wrongPool = RU_TRAPS.filter(function (x) { return x.right !== t.right; }).map(function (x) { return x.wrong; });
+        var q = makeQuestion('«' + t.ru + '» — как правильно по-английски?',
+          uniq([t.wrong].concat(shuffle(wrongPool).slice(0, 3))), t.right,
+          'не «' + t.wrong + '», а «' + t.right + '» — ' + t.why);
+        if (q) { q.ru = t.ru; q.speak = t.right; q.prompt = 'русская ловушка'; out.push(q); }
       });
     }
 
@@ -514,6 +572,21 @@
       });
       return html;
     }
+    if (id === 'linkers' && typeof LINKERS !== 'undefined') {
+      var totalL = LINKERS.reduce(function (n, g) { return n + g.items.length; }, 0);
+      var htmlL = sectionHead('🔗', 'Связки для письма и речи', totalL) +
+        '<div class="t-note">🔗 <b>Одна мысль — разные связки.</b> Для эссе: moreover, therefore, whereas. Для разговора: also, so, but. Внутри каждой группы — когда какую брать, с примером и 🔊.</div>';
+      LINKERS.forEach(function (g) {
+        htmlL += '<div class="ch-life-group"><div class="ch-life-cap">' + g.emoji + ' ' + esc(g.fn) + ' · ' + g.items.length + '</div>' +
+          '<div class="ch-grid">' + g.items.map(function (l) { return linkerCard(l, g.fn, g.emoji); }).join('') + '</div></div>';
+      });
+      return htmlL;
+    }
+    if (id === 'traps' && typeof RU_TRAPS !== 'undefined') {
+      return sectionHead('🇷🇺', 'Русские ловушки', RU_TRAPS.length) +
+        '<div class="t-note">🇷🇺 <b>Так говорят по-русски, но не по-английски.</b> Слева — как получается «с русского», справа — как правильно, снизу — почему. Именно эти фразы слышны сразу.</div>' +
+        '<div class="ch-grid">' + RU_TRAPS.map(trapCard).join('') + '</div>';
+    }
     return '';
   }
 
@@ -525,7 +598,9 @@
     { id: 'suffix', emoji: '🏷️', title: 'Словообразование' },
     { id: 'synonyms', emoji: '🔁', title: 'Синонимы' },
     { id: 'false', emoji: '⚠️', title: 'Ложные друзья' },
-    { id: 'life', emoji: '🧠', title: 'Лайфхаки' }
+    { id: 'life', emoji: '🧠', title: 'Лайфхаки' },
+    { id: 'linkers', emoji: '🔗', title: 'Связки' },
+    { id: 'traps', emoji: '🇷🇺', title: 'Русские ловушки' }
   ];
 
   function toolbar() {
@@ -626,6 +701,13 @@
   window.Cheats = {
     render: render,
     sections: SECTIONS,
+    questionStats: function () {
+      var all = buildQuestions();
+      var by = {};
+      all.forEach(function (q) { var k = q.prompt || 'обычный'; by[k] = (by[k] || 0) + 1; });
+      by.total = all.length;
+      return by;
+    },
     state: function () { return state; },
     session: function () { return sess; },
     stats: function () { return overall; }

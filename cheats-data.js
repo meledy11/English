@@ -909,3 +909,96 @@ const LIFEHACKS = [
   { id: 'p4', emoji: '📝', tone: 'c-peach', tag: 'память', title: 'Тренируй только ошибки', text: 'Не повторяй всё подряд: «🎯 Мои слабые места» собирает именно твои ошибки, а повторение по SRS — только то, что пора вспомнить.', ex: 'Слабые места · Повторить N' },
   { id: 'p5', emoji: '🗣', tone: 'c-yellow', tag: 'память', title: 'Сначала скажи, потом проверь', text: 'Сначала произнеси фразу сам, только потом слушай эталон: иначе мозг узнаёт, а не вспоминает.', ex: 'скажи → проверь' }
 ];
+
+/* ═══════════════════════════════════════════════════════════════
+   🔗 СВЯЗКИ ДЛЯ ПИСЬМА И РЕЧИ — 8 функций, 30 связок
+   Одно и то же «и», «но», «поэтому» по-английски звучит по-разному:
+   для письма формально (moreover, therefore, whereas), для речи просто
+   (also, so, but). Внутри каждой группы — когда какую брать.
+   ═══════════════════════════════════════════════════════════════ */
+const LINKERS = [
+  { fn: 'Добавить мысль', emoji: '➕', tone: 'c-mint', items: [
+    { en: 'in addition', ru: 'кроме того', note: 'ставится в начале предложения, после него — запятая', ex: 'In addition, the app works offline.', exru: 'Кроме того, приложение работает офлайн.' },
+    { en: 'moreover', ru: 'более того', note: 'сильнее, чем in addition — для важного аргумента', ex: 'Moreover, it is completely free.', exru: 'Более того, оно полностью бесплатное.' },
+    { en: 'what is more', ru: 'и что важнее', note: 'разговорнее, хорошо для устной части', ex: 'What is more, you can study on the bus.', exru: 'И что важнее, можно учиться в автобусе.' },
+    { en: 'also', ru: 'также', note: 'внутри предложения, не в начале', ex: 'It is also available on the phone.', exru: 'Оно также доступно на телефоне.' }
+  ] },
+  { fn: 'Контраст', emoji: '↔️', tone: 'c-peach', items: [
+    { en: 'however', ru: 'однако', note: 'в начале предложения или после точки с запятой', ex: 'However, the price is quite high.', exru: 'Однако цена довольно высокая.' },
+    { en: 'on the other hand', ru: 'с другой стороны', note: 'когда сравниваешь два варианта', ex: 'On the other hand, it saves a lot of time.', exru: 'С другой стороны, это экономит много времени.' },
+    { en: 'although', ru: 'хотя', note: 'перед целым предложением: although it was late', ex: 'Although it was late, she kept working.', exru: 'Хотя было поздно, она продолжала работать.' },
+    { en: 'whereas', ru: 'тогда как', note: 'сравнение двух фактов в одном предложении', ex: 'I like tea, whereas my brother prefers coffee.', exru: 'Я люблю чай, тогда как мой брат предпочитает кофе.' },
+    { en: 'in spite of', ru: 'несмотря на', note: 'перед существительным: in spite of the rain', ex: 'In spite of the rain, we went out.', exru: 'Несмотря на дождь, мы вышли.' }
+  ] },
+  { fn: 'Причина', emoji: '🎯', tone: 'c-blue', items: [
+    { en: 'because', ru: 'потому что', note: 'самое обычное, между частями предложения', ex: 'I stayed at home because I was ill.', exru: 'Я остался дома, потому что заболел.' },
+    { en: 'since', ru: 'поскольку', note: 'причина уже известна читателю', ex: 'Since you are here, let us start.', exru: 'Поскольку ты здесь, давай начнём.' },
+    { en: 'due to', ru: 'из-за', note: 'перед существительным: due to bad weather', ex: 'The flight was cancelled due to bad weather.', exru: 'Рейс отменили из-за плохой погоды.' },
+    { en: 'that is why', ru: 'поэтому', note: 'следствие сразу после причины', ex: 'That is why I always check my work.', exru: 'Поэтому я всегда проверяю свою работу.' }
+  ] },
+  { fn: 'Следствие', emoji: '➡️', tone: 'c-yellow', items: [
+    { en: 'therefore', ru: 'следовательно', note: 'формально, для письма и экзаменов', ex: 'Therefore, we need a new plan.', exru: 'Следовательно, нам нужен новый план.' },
+    { en: 'as a result', ru: 'в результате', note: 'история: что случилось в итоге', ex: 'As a result, sales grew by ten per cent.', exru: 'В результате продажи выросли на десять процентов.' },
+    { en: 'so', ru: 'так что', note: 'разговорный вариант, между частями', ex: 'It was raining, so we stayed inside.', exru: 'Шёл дождь, так что мы остались внутри.' },
+    { en: 'consequently', ru: 'вследствие этого', note: 'очень формально, для эссе', ex: 'Consequently, the project was delayed.', exru: 'Вследствие этого проект задержали.' }
+  ] },
+  { fn: 'Пример', emoji: '🧾', tone: 'c-lav', items: [
+    { en: 'for example', ru: 'например', note: 'начало предложения или после запятой', ex: 'For example, take the verb «get».', exru: 'Например, возьми глагол «get».' },
+    { en: 'for instance', ru: 'к примеру', note: 'то же, но чуть формальнее', ex: 'For instance, English is spoken everywhere.', exru: 'К примеру, на английском говорят везде.' },
+    { en: 'such as', ru: 'такие как', note: 'перед перечислением, не перед целым предложением', ex: 'I read authors such as Orwell and Hemingway.', exru: 'Я читаю таких авторов, как Оруэлл.' }
+  ] },
+  { fn: 'Порядок', emoji: '1️⃣', tone: 'c-mint', items: [
+    { en: 'first of all', ru: 'прежде всего', note: 'первый пункт списка', ex: 'First of all, let us check the facts.', exru: 'Прежде всего, давай проверим факты.' },
+    { en: 'then', ru: 'затем', note: 'следующий шаг', ex: 'Then we can discuss the price.', exru: 'Затем мы можем обсудить цену.' },
+    { en: 'after that', ru: 'после этого', note: 'то же, но подчёркивает последовательность', ex: 'After that, we went home.', exru: 'После этого мы пошли домой.' },
+    { en: 'finally', ru: 'наконец', note: 'последний пункт', ex: 'Finally, I would like to thank you.', exru: 'Наконец, я хотел бы поблагодарить вас.' }
+  ] },
+  { fn: 'Вывод', emoji: '🏁', tone: 'c-peach', items: [
+    { en: 'in conclusion', ru: 'в заключение', note: 'начало последнего абзаца эссе', ex: 'In conclusion, the plan works well.', exru: 'В заключение, план хорошо работает.' },
+    { en: 'to sum up', ru: 'подводя итог', note: 'короткое резюме сказанного', ex: 'To sum up, we need more time.', exru: 'Подводя итог, нам нужно больше времени.' },
+    { en: 'all in all', ru: 'в целом', note: 'разговорно и мягко', ex: 'All in all, it was a good day.', exru: 'В целом это был хороший день.' }
+  ] },
+  { fn: 'Мнение', emoji: '💬', tone: 'c-blue', items: [
+    { en: 'in my opinion', ru: 'по-моему', note: 'не «по моему мнению» — так не говорят', ex: 'In my opinion, this book is better.', exru: 'По-моему, эта книга лучше.' },
+    { en: 'personally', ru: 'лично я', note: 'подчёркивает именно твою позицию', ex: 'Personally, I prefer the short version.', exru: 'Лично я предпочитаю короткую версию.' },
+    { en: 'as far as I know', ru: 'насколько я знаю', note: 'когда не уверен на сто процентов', ex: 'As far as I know, the shop is closed.', exru: 'Насколько я знаю, магазин закрыт.' }
+  ] }
+];
+
+/* ═══════════════════════════════════════════════════════════════
+   🇷🇺 РУССКИЕ ЛОВУШКИ — 30 фраз, которые мы говорим «по-русски»
+   wrong → right, с объяснением почему. Это не «мелочи»: именно
+   эти конструкции слышны сразу.
+   ═══════════════════════════════════════════════════════════════ */
+const RU_TRAPS = [
+  { emoji: '😀', wrong: 'I very like it', right: 'I really like it', ru: 'Мне это очень нравится', why: '«very» не ставится перед глаголом — только перед прилагательным или наречием' },
+  { emoji: '🎂', wrong: 'I have 20 years', right: 'I am 20 years old', ru: 'Мне 20 лет', why: 'возраст — через «be», а не «have»' },
+  { emoji: '✅', wrong: 'I am agree with you', right: 'I agree with you', ru: 'Я согласен с тобой', why: 'agree — глагол, ему не нужен am/is/are' },
+  { emoji: '✍️', wrong: 'He said me the truth', right: 'He told me the truth', ru: 'Он сказал мне правду', why: 'say — без адресата, tell — с адресатом: tell me' },
+  { emoji: '🎵', wrong: 'I listen music every day', right: 'I listen to music every day', ru: 'Я слушаю музыку каждый день', why: 'listen требует «to» перед объектом' },
+  { emoji: '🙏', wrong: 'Please explain me the rule', right: 'Please explain the rule to me', ru: 'Объясни мне правило, пожалуйста', why: 'explain — без «me» сразу после себя: explain to me' },
+  { emoji: '🧥', wrong: 'It depends of the weather', right: 'It depends on the weather', ru: 'Это зависит от погоды', why: 'depend + on (не of)' },
+  { emoji: '💍', wrong: 'She is married with a doctor', right: 'She is married to a doctor', ru: 'Она замужем за врачом', why: 'married to, не with' },
+  { emoji: '😨', wrong: 'I am afraid from dogs', right: 'I am afraid of dogs', ru: 'Я боюсь собак', why: 'afraid + of' },
+  { emoji: '📅', wrong: 'I will meet you in the weekend', right: 'I will meet you at the weekend', ru: 'Я встречусь с тобой на выходных', why: 'at the weekend (BrE) / on the weekend (AmE)' },
+  { emoji: '❌', wrong: 'I did not went there', right: 'I did not go there', ru: 'Я туда не ходил', why: 'после did — только начальная форма' },
+  { emoji: '💡', wrong: 'I am interesting in art', right: 'I am interested in art', ru: 'Мне интересно искусство', why: 'interested = мне интересно, interesting = интересный' },
+  { emoji: '😴', wrong: 'The film was boring for me', right: 'The film was boring', ru: 'Мне было скучно на фильме', why: 'I was bored, the film was boring — не путай' },
+  { emoji: '🤔', wrong: 'How do you think?', right: 'What do you think?', ru: 'Как ты думаешь?', why: 'по-английски спрашивают «what do you think»' },
+  { emoji: '🍽️', wrong: 'On the picture I see a cat', right: 'In the picture I see a cat', ru: 'На картинке я вижу кота', why: 'in the picture, не on' },
+  { emoji: '📚', wrong: 'Can you give me an advice?', right: 'Can you give me some advice?', ru: 'Можешь дать мне совет?', why: 'advice неисчисляемое: нет «an advice» и «advices»' },
+  { emoji: '📨', wrong: 'I got many informations', right: 'I got a lot of information', ru: 'Я получил много информации', why: 'information не имеет множественного числа' },
+  { emoji: '🏠', wrong: 'We bought new furnitures', right: 'We bought new furniture', ru: 'Мы купили новую мебель', why: 'furniture — неисчисляемое' },
+  { emoji: '🎯', wrong: 'This is the most easiest task', right: 'This is the easiest task', ru: 'Это самая лёгкая задача', why: 'нельзя «most» и «-est» вместе' },
+  { emoji: '⭐', wrong: 'This one is more better', right: 'This one is better', ru: 'Эта лучше', why: 'better уже сравнительная степень' },
+  { emoji: '⏳', wrong: 'I am living here since 2020', right: 'I have been living here since 2020', ru: 'Я живу здесь с 2020 года', why: 'since требует Perfect' },
+  { emoji: '📆', wrong: 'Yesterday I have seen him', right: 'Yesterday I saw him', ru: 'Вчера я видел его', why: 'с yesterday — Past Simple, не Perfect' },
+  { emoji: '🌧️', wrong: 'If it will rain, we will stay', right: 'If it rains, we will stay', ru: 'Если пойдёт дождь, мы останемся', why: 'после if будущее не ставится' },
+  { emoji: '✉️', wrong: 'I look forward to see you', right: 'I look forward to seeing you', ru: 'Жду встречи с тобой', why: 'look forward to + -ing' },
+  { emoji: '🚫', wrong: 'Despite of the rain we walked', right: 'Despite the rain we walked', ru: 'Несмотря на дождь, мы гуляли', why: 'despite без of, in spite of с of' },
+  { emoji: '🧑\u200d💼', wrong: "He don't know the answer", right: "He doesn't know the answer", ru: 'Он не знает ответа', why: "he/she/it → doesn't" },
+  { emoji: '🗣️', wrong: "I didn't said anything", right: "I didn't say anything", ru: 'Я ничего не сказал', why: "после didn't — начальная форма" },
+  { emoji: '🕐', wrong: 'I am living in Brussels from 2019', right: 'I have lived in Brussels since 2019', ru: 'Я живу в Брюсселе с 2019 года', why: 'from — для периода в прошлом, since — до сейчас' },
+  { emoji: '🎓', wrong: 'I passed my exam on the university', right: 'I passed my exam at university', ru: 'Я сдал экзамен в университете', why: 'at university / at the university' },
+  { emoji: '📞', wrong: 'Call to me tomorrow', right: 'Call me tomorrow', ru: 'Позвони мне завтра', why: 'call — без «to» перед человеком' }
+];
