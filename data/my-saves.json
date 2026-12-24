@@ -1,10 +1,10 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T20:36:49.788Z",
+  "savedAt": "2026-12-24T20:37:09.243Z",
   "summary": {
     "artifacts": 36,
-    "myCards": 10,
+    "myCards": 11,
     "words": 0
   },
   "artifacts": [
@@ -780,7 +780,16 @@
       }
     ],
     "phrasal": [],
-    "life": []
+    "life": [],
+    "__test__": [
+      {
+        "id": "t1",
+        "en": "v91 probe",
+        "ru": "проверка",
+        "note": "",
+        "ts": 1798144628928
+      }
+    ]
   },
   "words": []
 }
