@@ -1,10 +1,10 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T19:23:57.140Z",
+  "savedAt": "2026-12-24T19:24:17.172Z",
   "summary": {
     "artifacts": 25,
-    "myCards": 5,
+    "myCards": 6,
     "words": 1
   },
   "artifacts": [
@@ -474,6 +474,12 @@
     "linkers": [],
     "adjprep": [],
     "core": [
+      {
+        "en": "wake up",
+        "ru": "просыпаться, будить",
+        "mine": true,
+        "id": "my:core:my1y9z6y7kp"
+      },
       {
         "en": "read",
         "ru": "читать; чтение",
