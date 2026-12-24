@@ -1,10 +1,10 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T19:42:19.953Z",
+  "savedAt": "2026-12-24T19:43:22.154Z",
   "summary": {
     "artifacts": 30,
-    "myCards": 10,
+    "myCards": 9,
     "words": 1
   },
   "artifacts": [
@@ -684,47 +684,7 @@
     ],
     "topics": [],
     "aux": [],
-    "hubs": [
-      {
-        "title_en": "get",
-        "emoji": "🤝",
-        "items": [
-          {
-            "w": "get a job",
-            "ru": "устроиться на работу",
-            "ex": "She got a job at a bank."
-          },
-          {
-            "w": "get married",
-            "ru": "жениться, выйти замуж",
-            "ex": "They got married last June."
-          },
-          {
-            "w": "get ready",
-            "ru": "приготовиться, собраться",
-            "ex": "Get ready, we're leaving in ten minutes."
-          },
-          {
-            "w": "get lost",
-            "ru": "заблудиться",
-            "ex": "We got lost in the old town."
-          },
-          {
-            "w": "get used to",
-            "ru": "привыкнуть к",
-            "ex": "I can't get used to the noise."
-          },
-          {
-            "w": "get in touch",
-            "ru": "связаться",
-            "ex": "Get in touch when you arrive."
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:hubs:my1yx6o5qkt"
-      }
-    ],
+    "hubs": [],
     "phrasal": [],
     "life": []
   },
