@@ -353,3 +353,32 @@
   .ch-trap-wrong, .ch-trap-right { font-size: .9rem; }
   .ch-linker-note { font-size: .84rem; }
 }
+
+/* ── 🧲 Предлог после прилагательного ──────────────────────── */
+.ch-adj-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.ch-adj-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fffdf7;
+  border: 1px solid #ecdcc0;
+  border-radius: 12px;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: border-color .12s ease, background .12s ease;
+}
+.ch-adj-row:hover { border-color: #c49a6c; background: #fff8ea; }
+.ch-adj-main { flex: 1; min-width: 0; }
+.ch-adj-main b { color: #3d2b1a; font-size: 1rem; }
+.ch-adj-ru { color: #8b5e2a; font-size: .86rem; }
+.ch-adj-ex {
+  color: #5f451f;
+  font-size: .88rem;
+  line-height: 1.4;
+  margin-top: 3px;
+}
+.ch-adjprep .ch-head { margin-bottom: 4px; }
+@media (max-width: 560px) {
+  .ch-adj-main b { font-size: .96rem; }
+  .ch-adj-ex { font-size: .84rem; }
+}

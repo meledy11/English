@@ -284,6 +284,33 @@
     return html;
   }
 
+  function adjPrepCard(g) {
+    var html = '<article class="ch-card ch-adjprep">';
+    html += '<div class="ch-head">' + sticker(g.emoji || '🧲', g.tone || 'c-blue') +
+      '<div class="ch-headtxt"><h3 class="ch-word">' + esc(g.prep) + '</h3>' +
+      '<div class="ch-sub"><span class="ch-ru ru">' + esc(g.ru) + '</span> ' +
+      '<span class="ch-tag">' + g.items.length + ' ' + plural(g.items.length, 'слово', 'слова', 'слов') + '</span></div></div>' +
+      '</div>';
+    html += '<div class="ch-adj-list">';
+    g.items.forEach(function (it) {
+      html += '<div class="ch-adj-row" data-ch-say="' + esc(it.ex) + '">' +
+        '<div class="ch-adj-main"><b>' + esc(it.adj) + '</b> <span class="ch-adj-ru ru">' + esc(it.ru) + '</span>' +
+        '<div class="ch-adj-ex">' + esc(it.ex) + '</div>' +
+        '<div class="ch-ex-ru ru">' + esc(it.exru) + '</div></div>' +
+        say(it.adj) + '</div>';
+    });
+    html += '</div></article>';
+    return html;
+  }
+
+  function plural(n, one, few, many) {
+    var a = Math.abs(n) % 100, b = a % 10;
+    if (a > 10 && a < 20) return many;
+    if (b > 1 && b < 5) return few;
+    if (b === 1) return one;
+    return many;
+  }
+
   /* ── тренировка по шпаргалкам ──────────────────────────────────── */
   var STATS_KEY = 'cheatsStats:v1';
   var overall = { answered: 0, correct: 0 };
@@ -412,6 +439,20 @@
           uniq([t.wrong].concat(shuffle(wrongPool).slice(0, 3))), t.right,
           'не «' + t.wrong + '», а «' + t.right + '» — ' + t.why);
         if (q) { q.ru = t.ru; q.speak = t.right; q.prompt = 'русская ловушка'; out.push(q); }
+      });
+    }
+
+    /* 10. предлог после прилагательного */
+    if (typeof ADJ_PREP !== 'undefined') {
+      var allPreps = ADJ_PREP.map(function (g) { return g.prep; });
+      ADJ_PREP.forEach(function (g) {
+        g.items.forEach(function (it) {
+          var rest = it.adj.replace(new RegExp('\\s+' + g.prep + '$', 'i'), '');
+          var q = makeQuestion('«' + it.ru + '» — ' + rest + ' ___ ?',
+            shuffle(allPreps).slice(0, 4), g.prep,
+            it.adj + ' — ' + it.ru + ' · ' + it.ex);
+          if (q) { q.speak = it.adj; q.ru = it.ru; q.prompt = 'предлог после прилагательного'; out.push(q); }
+        });
       });
     }
 
@@ -582,6 +623,12 @@
       });
       return htmlL;
     }
+    if (id === 'adjprep' && typeof ADJ_PREP !== 'undefined') {
+      var totalA = ADJ_PREP.reduce(function (n, g) { return n + g.items.length; }, 0);
+      return sectionHead('🧲', 'Предлог после прилагательного', totalA) +
+        '<div class="t-note">🧲 <b>У каждого прилагательного свой предлог:</b> afraid <b>of</b>, good <b>at</b>, interested <b>in</b>, married <b>to</b>, angry <b>with</b>. По-русски предлог один — по-английски свой. Учи парами: цепочка «прилагательное + предлог + пример».</div>' +
+        '<div class="ch-grid">' + ADJ_PREP.map(adjPrepCard).join('') + '</div>';
+    }
     if (id === 'traps' && typeof RU_TRAPS !== 'undefined') {
       return sectionHead('🇷🇺', 'Русские ловушки', RU_TRAPS.length) +
         '<div class="t-note">🇷🇺 <b>Так говорят по-русски, но не по-английски.</b> Слева — как получается «с русского», справа — как правильно, снизу — почему. Именно эти фразы слышны сразу.</div>' +
@@ -599,6 +646,7 @@
     { id: 'synonyms', emoji: '🔁', title: 'Синонимы' },
     { id: 'false', emoji: '⚠️', title: 'Ложные друзья' },
     { id: 'life', emoji: '🧠', title: 'Лайфхаки' },
+    { id: 'adjprep', emoji: '🧲', title: 'Предлог + прил.' },
     { id: 'linkers', emoji: '🔗', title: 'Связки' },
     { id: 'traps', emoji: '🇷🇺', title: 'Русские ловушки' }
   ];

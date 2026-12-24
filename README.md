@@ -93,12 +93,23 @@
   «🔁 Ещё раз» и «🔊 Весь рассказ». Ответы попадают в «🧠 Память о тебе»
   (`type: stories`). Кнопка «🐢 Медленно» — медленное проговаривание.
 
-- **🎁 Сочетания слов** — **15 глаголов / 101 сочетание**: `give · make · do ·
-  take · have · get · pay · keep · bring · turn · look · run · set · break ·
-  call`. Новые шесть (`make a decision`, `do the dishes`, `take part`,
-  `have a look`, `get used to`, `pay attention`) — по 7–8 фраз с переводом,
-  примером и 🔊, остальные по 6. Те же данные открываются плакатом
-  «Important English Vocabulary» в «🗂 Моих таблицах»;
+- **🎁 Сочетания слов** — **21 глагол / 145 сочетаний**: `give · make · do ·
+  take · have · get · pay · go · come · catch · hold · lose · miss · keep ·
+  bring · turn · look · run · set · break · call`. Новейшие шесть —
+  `go shopping`, `come up with`, `catch a cold`, `hold a meeting`,
+  `lose your temper`, `miss the bus` (и ещё ~40 фраз: `go wrong`,
+  `come true`, `catch up with`, `hold your breath`, `lose your way`,
+  `miss the point`). У каждой фразы перевод, пример и 🔊. Те же данные
+  открываются плакатом «Important English Vocabulary» в «🗂 Моих таблицах»;
+- **🧲 Предлог после прилагательного** — **10 предлогов, 56 слов**:
+  `about` (worried, excited, sure, sorry, curious), `at` (good, bad,
+  surprised, disappointed, brilliant), `by` (impressed, fascinated),
+  `for` (famous, responsible, ready, late), `from` (different, far, safe),
+  `in` (interested, involved, successful), `of` (afraid, proud, full, tired,
+  capable, fond), `on` (keen, based, focused), `to` (married, similar,
+  kind, addicted, allergic, grateful), `with` (happy, angry, satisfied,
+  busy, familiar). Внутри каждой группы — пара «прилагательное + предлог»,
+  перевод, пример и 🔊;
 - **📓 Фразовые глаголы из тетради** — 11 глаголов, всего **128** записей:
   `bring` (17), `come` (16), `put` (15), `go` (15), `look` (14), `take` (12),
   `get` (12), `run` (12), `buy` (5), `catch` (5), `press` (5): частица
@@ -686,7 +697,7 @@ python3 scripts/save_progress.py файл.json --push <TOKEN>   # + commit и pu
 | `sw.js`, `manifest.json` | PWA: офлайн-кэш и установка |
 | `tables-data.js`, `tables2-data.js`, `tables3-data.js` | таблицы/плакаты из скринов: Fixed Prepositions, союзы, фразовые глаголы, дни недели, кафе; новые плакаты «25 Prepositions» и «Auxiliary Words» |
 | `tables-app.js`, `tables-style.css` | вкладка «🗂 Мои таблицы» (каталог, экраны таблиц, тренировка, галерея скринов) + фирменные компоненты всего приложения: пилюли-кнопки, «бумажная» таблица глаголов, нумерованный список фраз, карточки предлогов |
-| `cheats-app.js`, `cheats-data.js`, `cheats-style.css` | вкладка «📌 Шпаргалки»: **10 разделов, 190 карточек** — вспомогательные глаголы с правилами по-русски, 15 глаголов-сочетаний (101 фраза), фразовые глаголы из тетради, 20 семей слов с примерами, словообразование, 18 наборов синонимов (72 слова, у каждого свой пример), 22 ложных друга переводчика, 27 лайфхаков, 30 связок для письма, 30 русских ловушек; тренировка — 527 вопросов |
+| `cheats-app.js`, `cheats-data.js`, `cheats-style.css` | вкладка «📌 Шпаргалки»: **11 разделов, 206 карточек** — вспомогательные глаголы с правилами по-русски, 21 глагол-сочетание (145 фраз), фразовые глаголы из тетради, 20 семей слов с примерами, словообразование, 18 наборов синонимов (72 слова, у каждого свой пример), 22 ложных друга переводчика, 27 лайфхаков, 56 прилагательных с предлогами (10 групп), 30 связок для письма, 30 русских ловушек; тренировка — 627 вопросов |
 | `memory.js` | «память о тебе»: SRS по Лейтнеру (боксы 0·1·3·7·16·35), стрик и дневная цель, единый банк ошибок, локальные напоминания; ключ `enMemory:v1` попадает в бэкап прогресса |
 | `course-data.js`, `course-app.js`, `course-style.css` | вкладка «🚀 План»: структурный курс 6 этапов × 4 шага (24 шага) — зачем, задания-пресеты в существующие тренажёры, отметки готовности, карта курса, прогресс `enCourse:v1`, полоска «следующий шаг» на Главной |
 | `speech-app.js`, `speech-data.js`, `speech-style.css` | вкладка «🗣 Произношение»: запись голоса (MediaRecorder), распознавание речи (Web Speech API), пословное сравнение с эталоном, 20 минимальных пар (ship/sheep, thin/tin), «услышь и выбери» + «скажи и проверь», результат в память/SRS, статистика `enSpeech:v1` |

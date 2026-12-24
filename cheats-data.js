@@ -1002,3 +1002,87 @@ const RU_TRAPS = [
   { emoji: '🎓', wrong: 'I passed my exam on the university', right: 'I passed my exam at university', ru: 'Я сдал экзамен в университете', why: 'at university / at the university' },
   { emoji: '📞', wrong: 'Call to me tomorrow', right: 'Call me tomorrow', ru: 'Позвони мне завтра', why: 'call — без «to» перед человеком' }
 ];
+
+/* ═══════════════════════════════════════════════════════════════
+   🧲 ПРЕДЛОГ ПОСЛЕ ПРИЛАГАТЕЛЬНОГО — 10 предлогов, 50 прилагательных
+   «afraid of», «good at», «interested in»: по-русски предлог один,
+   по-английски — свой у каждого слова. Учим парами, с примером.
+   ═══════════════════════════════════════════════════════════════ */
+const ADJ_PREP = [
+  { prep: 'about', emoji: '💭', tone: 'c-lav', ru: 'о чём', items: [
+    { adj: 'worried about', ru: 'обеспокоенный чем-то', ex: 'I am worried about the exam.', exru: 'Я волнуюсь из-за экзамена.' },
+    { adj: 'excited about', ru: 'в восторге от', ex: 'She is excited about the trip.', exru: 'Она в восторге от поездки.' },
+    { adj: 'sure about', ru: 'уверенный в', ex: 'Are you sure about that?', exru: 'Ты в этом уверен?' },
+    { adj: 'sorry about', ru: 'сожалеющий о', ex: 'I am sorry about the noise.', exru: 'Извините за шум.' },
+    { adj: 'curious about', ru: 'любопытный насчёт', ex: 'He is curious about space.', exru: 'Ему любопытен космос.' },
+    { adj: 'confused about', ru: 'сбитый с толку насчёт', ex: 'I am confused about the rules.', exru: 'Я запутался в правилах.' }
+  ] },
+  { prep: 'at', emoji: '🎯', tone: 'c-blue', ru: 'в чём', items: [
+    { adj: 'good at', ru: 'хороший в', ex: 'She is good at maths.', exru: 'Она хорошо разбирается в математике.' },
+    { adj: 'bad at', ru: 'плохой в', ex: 'I am bad at remembering names.', exru: 'Я плохо запоминаю имена.' },
+    { adj: 'surprised at', ru: 'удивлённый чему-то', ex: 'We were surprised at the price.', exru: 'Мы удивились цене.' },
+    { adj: 'disappointed at', ru: 'разочарованный в', ex: 'He was disappointed at the result.', exru: 'Он был разочарован результатом.' },
+    { adj: 'shocked at', ru: 'шокированный чем-то', ex: 'I was shocked at the news.', exru: 'Я был шокирован новостью.' },
+    { adj: 'brilliant at', ru: 'блестящий в', ex: 'She is brilliant at drawing.', exru: 'Она блестяще рисует.' }
+  ] },
+  { prep: 'by', emoji: '😮', tone: 'c-peach', ru: 'чем-то', items: [
+    { adj: 'surprised by', ru: 'удивлённый чем-то', ex: 'I was surprised by his answer.', exru: 'Я удивился его ответу.' },
+    { adj: 'impressed by', ru: 'впечатлённый чем-то', ex: 'We were impressed by the view.', exru: 'Мы были впечатлены видом.' },
+    { adj: 'shocked by', ru: 'шокированный чем-то', ex: 'They were shocked by the film.', exru: 'Они были шокированы фильмом.' },
+    { adj: 'fascinated by', ru: 'очарованный чем-то', ex: 'He is fascinated by history.', exru: 'Он очарован историей.' }
+  ] },
+  { prep: 'for', emoji: '⏰', tone: 'c-yellow', ru: 'для, за', items: [
+    { adj: 'famous for', ru: 'известный чем-то', ex: 'Paris is famous for its museums.', exru: 'Париж известен своими музеями.' },
+    { adj: 'responsible for', ru: 'ответственный за', ex: 'I am responsible for the budget.', exru: 'Я отвечаю за бюджет.' },
+    { adj: 'ready for', ru: 'готовый к', ex: 'Are you ready for the test?', exru: 'Ты готов к тесту?' },
+    { adj: 'late for', ru: 'опоздавший на', ex: 'Sorry, I am late for the meeting.', exru: 'Извините, я опоздал на встречу.' },
+    { adj: 'good for', ru: 'полезный для', ex: 'Vegetables are good for you.', exru: 'Овощи полезны для тебя.' },
+    { adj: 'sorry for', ru: 'виноватый за', ex: 'Sorry for being late.', exru: 'Извини за опоздание.' }
+  ] },
+  { prep: 'from', emoji: '🚧', tone: 'c-mint', ru: 'от, из', items: [
+    { adj: 'different from', ru: 'отличающийся от', ex: 'This version is different from the old one.', exru: 'Эта версия отличается от старой.' },
+    { adj: 'far from', ru: 'далёкий от', ex: 'The hotel is far from the centre.', exru: 'Отель далеко от центра.' },
+    { adj: 'safe from', ru: 'защищённый от', ex: 'The village is safe from floods.', exru: 'Деревня защищена от наводнений.' },
+    { adj: 'tired from', ru: 'уставший от', ex: 'I am tired from work.', exru: 'Я устал от работы.' }
+  ] },
+  { prep: 'in', emoji: '💡', tone: 'c-blue', ru: 'в чём', items: [
+    { adj: 'interested in', ru: 'интересующийся', ex: 'I am interested in design.', exru: 'Мне интересен дизайн.' },
+    { adj: 'involved in', ru: 'вовлечённый в', ex: 'He is involved in a new project.', exru: 'Он участвует в новом проекте.' },
+    { adj: 'successful in', ru: 'успешный в', ex: 'She is successful in her job.', exru: 'Она успешна в работе.' },
+    { adj: 'weak in', ru: 'слабый в', ex: 'I am weak in grammar.', exru: 'Я слаб в грамматике.' },
+    { adj: 'experienced in', ru: 'опытный в', ex: 'He is experienced in sales.', exru: 'Он опытен в продажах.' }
+  ] },
+  { prep: 'of', emoji: '😨', tone: 'c-peach', ru: 'чего', items: [
+    { adj: 'afraid of', ru: 'боящийся чего-то', ex: 'I am afraid of heights.', exru: 'Я боюсь высоты.' },
+    { adj: 'proud of', ru: 'гордящийся', ex: 'We are proud of you.', exru: 'Мы гордимся тобой.' },
+    { adj: 'full of', ru: 'полный чего-то', ex: 'The room was full of people.', exru: 'Комната была полна людей.' },
+    { adj: 'tired of', ru: 'уставший от', ex: 'I am tired of waiting.', exru: 'Я устал ждать.' },
+    { adj: 'capable of', ru: 'способный на', ex: 'She is capable of better work.', exru: 'Она способна на лучшую работу.' },
+    { adj: 'fond of', ru: 'любящий что-то', ex: 'He is fond of jazz.', exru: 'Он любит джаз.' },
+    { adj: 'jealous of', ru: 'завидующий', ex: 'He is jealous of her success.', exru: 'Он завидует её успеху.' },
+    { adj: 'sure of', ru: 'уверенный в', ex: 'Are you sure of it?', exru: 'Ты в этом уверен?' }
+  ] },
+  { prep: 'on', emoji: '⚓', tone: 'c-mint', ru: 'на, по', items: [
+    { adj: 'keen on', ru: 'увлечённый чем-то', ex: 'She is keen on photography.', exru: 'Она увлекается фотографией.' },
+    { adj: 'based on', ru: 'основанный на', ex: 'The film is based on a book.', exru: 'Фильм основан на книге.' },
+    { adj: 'focused on', ru: 'сосредоточенный на', ex: 'Stay focused on your goal.', exru: 'Держи фокус на цели.' },
+    { adj: 'hard on', ru: 'строгий к', ex: 'Do not be hard on yourself.', exru: 'Не будь к себе строг.' }
+  ] },
+  { prep: 'to', emoji: '💍', tone: 'c-lav', ru: 'к, кому', items: [
+    { adj: 'married to', ru: 'женатый на / замужем за', ex: 'She is married to a doctor.', exru: 'Она замужем за врачом.' },
+    { adj: 'similar to', ru: 'похожий на', ex: 'This word is similar to that one.', exru: 'Это слово похоже на то.' },
+    { adj: 'kind to', ru: 'добрый к', ex: 'Be kind to animals.', exru: 'Будь добр к животным.' },
+    { adj: 'polite to', ru: 'вежливый с', ex: 'He is polite to everyone.', exru: 'Он вежлив со всеми.' },
+    { adj: 'addicted to', ru: 'зависимый от', ex: 'He is addicted to his phone.', exru: 'Он зависим от телефона.' },
+    { adj: 'allergic to', ru: 'с аллергией на', ex: 'I am allergic to nuts.', exru: 'У меня аллергия на орехи.' },
+    { adj: 'grateful to', ru: 'благодарный кому-то', ex: 'I am grateful to my teacher.', exru: 'Я благодарен своему учителю.' }
+  ] },
+  { prep: 'with', emoji: '🤝', tone: 'c-yellow', ru: 'с, чем', items: [
+    { adj: 'happy with', ru: 'довольный чем-то', ex: 'I am happy with the result.', exru: 'Я доволен результатом.' },
+    { adj: 'angry with', ru: 'злой на кого-то', ex: 'She is angry with her brother.', exru: 'Она злится на брата.' },
+    { adj: 'satisfied with', ru: 'удовлетворённый', ex: 'We are satisfied with the service.', exru: 'Мы довольны обслуживанием.' },
+    { adj: 'busy with', ru: 'занятый чем-то', ex: 'He is busy with work.', exru: 'Он занят работой.' },
+    { adj: 'familiar with', ru: 'знакомый с', ex: 'Are you familiar with the rules?', exru: 'Ты знаком с правилами?' },
+    { adj: 'disappointed with', ru: 'разочарованный в', ex: 'I am disappointed with the film.', exru: 'Я разочарован фильмом.' }
+  ] }
+];

@@ -235,6 +235,62 @@ const VOCAB_POSTERS = [
     { w:'pay back', ru:'вернуть долг', ex:'I will pay you back on Friday.', exru:'Я верну тебе в пятницу.' },
     { w:'pay respect', ru:'проявлять уважение', ex:'We paid respect to the teacher.', exru:'Мы выразили уважение учителю.' }
   ] },
+  { id:'vocab-go', emoji:'🚶', group:'Сочетания слов', title_en:'Go', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#5aa9e6,#3f7fbf)', items:[
+    { w:'go shopping', ru:'ходить за покупками', ex:'We go shopping on Saturdays.', exru:'Мы ходим за покупками по субботам.' },
+    { w:'go for a walk', ru:'идти гулять', ex:'Let us go for a walk.', exru:'Давай пойдём гулять.' },
+    { w:'go on holiday', ru:'ехать в отпуск', ex:'They go on holiday in July.', exru:'Они едут в отпуск в июле.' },
+    { w:'go to bed', ru:'ложиться спать', ex:'I go to bed at eleven.', exru:'Я ложусь спать в одиннадцать.' },
+    { w:'go out', ru:'выходить из дома, гулять', ex:'We went out last night.', exru:'Мы гуляли вчера вечером.' },
+    { w:'go by bus', ru:'ехать на автобусе', ex:'I go to work by bus.', exru:'Я езжу на работу на автобусе.' },
+    { w:'go wrong', ru:'пойти не так', ex:'Something went wrong.', exru:'Что-то пошло не так.' },
+    { w:'go on', ru:'продолжать', ex:'Please go on with your story.', exru:'Продолжай свой рассказ.' }
+  ] },
+  { id:'vocab-come', emoji:'🚪', group:'Сочетания слов', title_en:'Come', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#7ac74f,#4c956c)', items:[
+    { w:'come back', ru:'возвращаться', ex:'Come back soon!', exru:'Возвращайся скорее!' },
+    { w:'come in', ru:'входить', ex:'Come in, please.', exru:'Входите, пожалуйста.' },
+    { w:'come from', ru:'быть родом из', ex:'I come from Russia.', exru:'Я из России.' },
+    { w:'come true', ru:'сбываться (о мечте)', ex:'Her dream came true.', exru:'Её мечта сбылась.' },
+    { w:'come across', ru:'случайно наткнуться', ex:'I came across an old photo.', exru:'Я случайно наткнулся на старое фото.' },
+    { w:'come over', ru:'заходить в гости', ex:'Come over for tea.', exru:'Заходи на чай.' },
+    { w:'come up with', ru:'придумать (идею)', ex:'He came up with a good plan.', exru:'Он придумал хороший план.' },
+    { w:'come along', ru:'идти вместе', ex:'Why don’t you come along?', exru:'Почему бы тебе не пойти с нами?' }
+  ] },
+  { id:'vocab-catch', emoji:'🧤', group:'Сочетания слов', title_en:'Catch', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#e8a33d,#c47a1c)', items:[
+    { w:'catch a bus', ru:'успеть на автобус', ex:'We caught the last bus.', exru:'Мы успели на последний автобус.' },
+    { w:'catch a cold', ru:'простудиться', ex:'Wear a coat or you will catch a cold.', exru:'Надень куртку, а то простудишься.' },
+    { w:'catch up with', ru:'догнать; наверстать', ex:'I need to catch up with my work.', exru:'Мне нужно наверстать работу.' },
+    { w:'catch your eye', ru:'привлечь внимание', ex:'The red dress caught my eye.', exru:'Красное платье привлекло моё внимание.' },
+    { w:'catch fire', ru:'загореться', ex:'The car caught fire.', exru:'Машина загорелась.' },
+    { w:'catch a glimpse', ru:'мельком увидеть', ex:'I caught a glimpse of the sea.', exru:'Я мельком увидел море.' },
+    { w:'catch someone’s attention', ru:'привлечь чьё-то внимание', ex:'The headline caught my attention.', exru:'Заголовок привлёк моё внимание.' }
+  ] },
+  { id:'vocab-hold', emoji:'🤲', group:'Сочетания слов', title_en:'Hold', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#b07cc6,#7d5590)', items:[
+    { w:'hold a meeting', ru:'проводить встречу', ex:'We hold a meeting every Monday.', exru:'Мы проводим встречу каждый понедельник.' },
+    { w:'hold on', ru:'подождать (на линии)', ex:'Hold on a moment, please.', exru:'Подождите минутку, пожалуйста.' },
+    { w:'hold your breath', ru:'затаить дыхание', ex:'Hold your breath and count to ten.', exru:'Задержи дыхание и сосчитай до десяти.' },
+    { w:'hold hands', ru:'держаться за руки', ex:'They held hands all evening.', exru:'Они весь вечер держались за руки.' },
+    { w:'hold a record', ru:'удерживать рекорд', ex:'She holds the world record.', exru:'Она держит мировой рекорд.' },
+    { w:'hold a competition', ru:'проводить соревнование', ex:'The school holds a competition in May.', exru:'Школа проводит соревнование в мае.' },
+    { w:'hold true', ru:'оставаться верным', ex:'The rule still holds true.', exru:'Правило по-прежнему верно.' }
+  ] },
+  { id:'vocab-lose', emoji:'💨', group:'Сочетания слов', title_en:'Lose', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#e07a5f,#b5563c)', items:[
+    { w:'lose weight', ru:'худеть', ex:'He wants to lose weight.', exru:'Он хочет похудеть.' },
+    { w:'lose your way', ru:'заблудиться', ex:'We lost our way in the woods.', exru:'Мы заблудились в лесу.' },
+    { w:'lose your temper', ru:'выйти из себя', ex:'Do not lose your temper.', exru:'Не выходи из себя.' },
+    { w:'lose time', ru:'терять время', ex:'Do not lose time on it.', exru:'Не теряй на это время.' },
+    { w:'lose a match', ru:'проиграть матч', ex:'Our team lost the match.', exru:'Наша команда проиграла матч.' },
+    { w:'lose interest', ru:'потерять интерес', ex:'He lost interest in chess.', exru:'Он потерял интерес к шахматам.' },
+    { w:'lose touch with', ru:'потерять связь с', ex:'I lost touch with my classmates.', exru:'Я потерял связь с одноклассниками.' }
+  ] },
+  { id:'vocab-miss', emoji:'🎯', group:'Сочетания слов', title_en:'Miss', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#c9a227,#8f6f0e)', items:[
+    { w:'miss the bus', ru:'опоздать на автобус', ex:'I missed the bus this morning.', exru:'Я опоздал на автобус утром.' },
+    { w:'miss a chance', ru:'упустить шанс', ex:'Do not miss this chance.', exru:'Не упусти этот шанс.' },
+    { w:'miss the point', ru:'не понять суть', ex:'You are missing the point.', exru:'Ты не понимаешь сути.' },
+    { w:'miss someone', ru:'скучать по кому-то', ex:'I miss my family.', exru:'Я скучаю по семье.' },
+    { w:'miss a class', ru:'пропустить занятие', ex:'She missed two classes.', exru:'Она пропустила два занятия.' },
+    { w:'miss your stop', ru:'проехать остановку', ex:'I missed my stop.', exru:'Я проехал свою остановку.' },
+    { w:'miss a goal', ru:'промахнуться по воротам', ex:'He missed an easy goal.', exru:'Он промахнулся по пустым воротам.' }
+  ] },
   { id:'vocab-keep', emoji:'🔒', group:'Сочетания слов', title_en:'Keep', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#6bbf8a,#3f8f5f)', items:[
     { w:'keep quiet', ru:'молчать, держать в тайне', ex:'Keep quiet during the lesson.', exru:'Молчи во время урока.' },
     { w:'keep smiling', ru:'продолжать улыбаться', ex:'Keep smiling!', exru:'Улыбайся дальше!' },
