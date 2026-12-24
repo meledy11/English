@@ -172,7 +172,16 @@
         '<div class="ch-fam-affix">' + esc(x.affix) + '</div>' +
         '<div class="ch-fam-ru ru">' + esc(x.ru) + '</div></div></div>';
     });
-    html += '</div></article>';
+    html += '</div>';
+    if (f.examples && f.examples.length) {
+      html += '<div class="ch-fam-exwrap">';
+      f.examples.forEach(function (e) {
+        html += '<div class="ch-ex"><div class="ch-ex-main"><span class="ch-en">' + esc(e.en) + '</span>' +
+          '<span class="ch-ex-ru ru">' + esc(e.ru) + '</span></div>' + say(e.en) + '</div>';
+      });
+      html += '</div>';
+    }
+    html += '</article>';
     return html;
   }
 
@@ -201,15 +210,48 @@
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(s.base) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(s.ru) + '</span></div></div>' +
       '<div class="ch-headbtns">' + fav({ id: 'cheat:syn:' + slug(s.base), type: 'other', title: s.base, subtitle: 'Синонимы', translation: s.ru, speakText: s.base, note: 'Синонимы' }) + say(s.base) + '</div></div>';
-    html += '<div class="ch-syn-chips">';
+    html += '<div class="ch-syn-list">';
     s.items.forEach(function (it) {
-      html += '<span class="ch-syn-chip" onclick="speakText(\'' + String(it.w).replace(/'/g, "\\'") + '\')">' +
-        '<b>' + esc(it.w) + '</b><i class="ru">' + esc(it.ru) + '</i></span>';
+      var w = String(it.w).replace(/'/g, "\\'");
+      html += '<div class="ch-syn-row" onclick="speakText(\'' + w + '\')" title="Прослушать">' +
+        '<span class="ch-syn-num">•</span>' +
+        '<div class="ch-syn-body"><div class="ch-syn-head"><b>' + esc(it.w) + '</b> <span class="ru">— ' + esc(it.ru) + '</span></div>' +
+        (it.ex ? '<div class="ch-syn-ex">' + esc(it.ex) + '</div>' : '') +
+        '</div></div>';
     });
     html += '</div></article>';
     return html;
   }
 
+
+  function falseCard(f) {
+    var html = '<article class="ch-card ch-false">';
+    html += '<div class="ch-head">' + sticker(f.emoji, 'c-peach') +
+      '<div class="ch-headtxt"><h3 class="ch-word">' + esc(f.w) + '</h3>' +
+      '<div class="ch-sub"><span class="ch-ru ru">' + esc(f.ru) + '</span></div></div>' +
+      '<div class="ch-headbtns">' +
+      fav({ id: 'cheat:false:' + slug(f.w), type: 'other', title: f.w, subtitle: 'Ложный друг', translation: f.ru, speakText: f.w, note: 'Ложные друзья' }) +
+      say(f.w) + '</div></div>';
+    html += '<div class="ch-false-trap">⚠ ' + esc(f.note) + '</div>';
+    html += '<div class="ch-ex"><div class="ch-ex-main"><span class="ch-en">' + esc(f.ex) + '</span>' +
+      '<span class="ch-ex-ru ru">' + esc(f.exru) + '</span></div>' + say(f.ex) + '</div>';
+    html += '</article>';
+    return html;
+  }
+
+  function hackCard(h) {
+    var html = '<article class="ch-card ch-life">';
+    html += '<div class="ch-head">' + sticker(h.emoji, h.tone) +
+      '<div class="ch-headtxt"><h3 class="ch-word">' + esc(h.title) + '</h3>' +
+      '<div class="ch-sub"><span class="ch-tag">' + esc(h.tag) + '</span></div></div>' +
+      '<div class="ch-headbtns">' +
+      fav({ id: 'cheat:life:' + slug(h.title), type: 'other', title: h.title, subtitle: 'Лайфхак · ' + h.tag, translation: h.text, speakText: h.ex, note: 'Лайфхак' }) +
+      '</div></div>';
+    html += '<div class="ch-life-text">' + esc(h.text) + '</div>';
+    if (h.ex) html += '<div class="ch-life-ex">' + esc(h.ex) + ' ' + say(h.ex) + '</div>';
+    html += '</article>';
+    return html;
+  }
 
   /* ── тренировка по шпаргалкам ──────────────────────────────────── */
   var STATS_KEY = 'cheatsStats:v1';
@@ -304,6 +346,16 @@
         if (q) { q.speak = x.w; out.push(q); }
       });
     });
+
+    /* 7. ложные друзья: «что значит слово?» */
+    if (typeof FALSE_FRIENDS !== 'undefined' && FALSE_FRIENDS.length) {
+      var ffPool = FALSE_FRIENDS.map(function (x) { return x.ru; });
+      FALSE_FRIENDS.forEach(function (x) {
+        var q = makeQuestion('Что значит «' + x.w + '»?', shuffle(ffPool).slice(0, 4), x.ru,
+          x.note + ' · ' + x.ex);
+        if (q) { q.speak = x.w; q.ru = x.ru; q.prompt = 'ложный друг'; out.push(q); }
+      });
+    }
 
     return shuffle(out);
   }
@@ -440,9 +492,27 @@
         '<div class="ch-grid">' + SUFFIX_SETS.map(suffixCard).join('') + '</div>';
     }
     if (id === 'synonyms') {
-      return sectionHead('🔁', 'Синонимы', SYNONYM_SETS.length) +
-        '<div class="t-note">🔁 <b>Одно слово — четыре оттенка.</b> Нажми на синоним, чтобы услышать произношение.</div>' +
+      var totalSyn = SYNONYM_SETS.reduce(function (n, x) { return n + x.items.length; }, 0);
+      return sectionHead('🔁', 'Синонимы', totalSyn) +
+        '<div class="t-note">🔁 <b>Одно слово — четыре оттенка.</b> У каждого синонима теперь свой пример: видно, когда какое слово уместно. Нажми на строку, чтобы услышать.</div>' +
         '<div class="ch-grid">' + SYNONYM_SETS.map(synonymCard).join('') + '</div>';
+    }
+    if (id === 'false' && typeof FALSE_FRIENDS !== 'undefined') {
+      return sectionHead('⚠️', 'Ложные друзья переводчика', FALSE_FRIENDS.length) +
+        '<div class="t-note">⚠️ <b>Слово похоже на русское, но значит другое.</b> magazine — это журнал, а не магазин; accurate — точный, а не аккуратный. Ошибаются все — запоминай парами.</div>' +
+        '<div class="ch-grid">' + FALSE_FRIENDS.map(falseCard).join('') + '</div>';
+    }
+    if (id === 'life' && typeof LIFEHACKS !== 'undefined') {
+      var tags = [];
+      LIFEHACKS.forEach(function (h) { if (tags.indexOf(h.tag) === -1) tags.push(h.tag); });
+      var html = sectionHead('🧠', 'Лайфхаки', LIFEHACKS.length) +
+        '<div class="t-note">🧠 <b>Правила, которые экономят месяцы:</b> как звучат окончания, где живёт -s в вопросе, чем make отличается от do, как учить слова, чтобы они не забывались.</div>';
+      tags.forEach(function (tag) {
+        var list = LIFEHACKS.filter(function (h) { return h.tag === tag; });
+        html += '<div class="ch-life-group"><div class="ch-life-cap">' + esc(tag) + ' · ' + list.length + '</div>' +
+          '<div class="ch-grid">' + list.map(hackCard).join('') + '</div></div>';
+      });
+      return html;
     }
     return '';
   }
@@ -453,7 +523,9 @@
     { id: 'phrasal', emoji: '📓', title: 'Фразовые' },
     { id: 'families', emoji: '🌱', title: 'Семьи слов' },
     { id: 'suffix', emoji: '🏷️', title: 'Словообразование' },
-    { id: 'synonyms', emoji: '🔁', title: 'Синонимы' }
+    { id: 'synonyms', emoji: '🔁', title: 'Синонимы' },
+    { id: 'false', emoji: '⚠️', title: 'Ложные друзья' },
+    { id: 'life', emoji: '🧠', title: 'Лайфхаки' }
   ];
 
   function toolbar() {

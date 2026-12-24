@@ -332,6 +332,10 @@ const WORD_FAMILIES = [
       { word: 'depress', affix: 'de-', ru: 'угнетать', emoji: '😞' },
       { word: 'pressing', affix: '-ing', ru: 'неотложный', emoji: '⏰' },
       { word: 'pressure', affix: '-ure', ru: 'давление', emoji: '🌡️' }
+    ],
+    examples: [
+      { en: 'The film impressed me a lot.', ru: 'Фильм произвёл на меня большое впечатление.' },
+      { en: 'I need to check my blood pressure.', ru: 'Мне нужно измерить давление.' }
     ]
   },
   {
@@ -342,6 +346,10 @@ const WORD_FAMILIES = [
       { word: 'sweatiness', affix: '-iness', ru: 'потливость', emoji: '🧴' },
       { word: 'sweater', affix: '-er', ru: 'свитер (не «потель»!)', emoji: '🧶' },
       { word: 'sweatshirt', affix: '-shirt', ru: 'толстовка', emoji: '👕' }
+    ],
+    examples: [
+      { en: 'It is hot and I am sweating.', ru: 'Жарко, и я потею.' },
+      { en: 'Take a sweater, it is cold outside.', ru: 'Возьми свитер, на улице холодно.' }
     ]
   },
   {
@@ -352,34 +360,309 @@ const WORD_FAMILIES = [
       { word: 'happily', affix: '-ly', ru: 'счастливо', emoji: '🌞' },
       { word: 'happier', affix: '-er', ru: 'счастливее', emoji: '⬆️' },
       { word: 'happiest', affix: '-est', ru: 'самый счастливый', emoji: '🏆' }
+    ],
+    examples: [
+      { en: 'Money does not always bring happiness.', ru: 'Деньги не всегда приносят счастье.' },
+      { en: 'She smiled happily.', ru: 'Она счастливо улыбнулась.' }
     ]
   },
   {
     base: 'glad', emoji: '😊', tone: 'c-mint', ru: 'рад, довольный',
     forms: [
-      { word: 'gladly', affix: '-ly', ru: 'охотно, с радостью', emoji: '🙌' },
-      { word: 'gladness', affix: '-ness', ru: 'радость', emoji: '🎉' },
-      { word: 'gladden', affix: '-en', ru: 'радовать', emoji: '🌞' },
-      { word: 'glad tidings', affix: 'phrase', ru: 'радостная весть', emoji: '📨' }
+      { word: 'gladly', affix: '-ly', ru: 'охотно', emoji: '🙌' },
+      { word: 'gladness', affix: '-ness', ru: 'радость', emoji: '🌟' },
+      { word: 'gladden', affix: '-en', ru: 'радовать', emoji: '🎈' },
+      { word: 'unglad', affix: 'un-', ru: 'недовольный (редко)', emoji: '😐' }
+    ],
+    examples: [
+      { en: 'I am glad to meet you.', ru: 'Рад познакомиться.' },
+      { en: 'He gladly helped us.', ru: 'Он охотно нам помог.' }
+    ]
+  },
+  {
+    base: 'act', emoji: '🎬', tone: 'c-peach', ru: 'действовать',
+    forms: [
+      { word: 'action', affix: '-ion', ru: 'действие', emoji: '⚡' },
+      { word: 'actor', affix: '-or', ru: 'актёр', emoji: '🎭' },
+      { word: 'active', affix: '-ive', ru: 'активный', emoji: '🏃' },
+      { word: 'activity', affix: '-ity', ru: 'деятельность', emoji: '📋' },
+      { word: 'react', affix: 're-', ru: 'реагировать', emoji: '↩️' },
+      { word: 'inactive', affix: 'in-', ru: 'неактивный', emoji: '💤' }
+    ],
+    examples: [
+      { en: 'We need action, not words.', ru: 'Нужны действия, а не слова.' },
+      { en: 'He reacted calmly.', ru: 'Он отреагировал спокойно.' }
+    ]
+  },
+  {
+    base: 'care', emoji: '❤️', tone: 'c-pink', ru: 'заботиться',
+    forms: [
+      { word: 'careful', affix: '-ful', ru: 'осторожный', emoji: '⚠️' },
+      { word: 'careless', affix: '-less', ru: 'небрежный', emoji: '🙈' },
+      { word: 'caring', affix: '-ing', ru: 'заботливый', emoji: '🤗' },
+      { word: 'carefully', affix: '-fully', ru: 'внимательно', emoji: '🔍' },
+      { word: 'carer', affix: '-er', ru: 'опекун, сиделка', emoji: '🧑\u200d⚕️' }
+    ],
+    examples: [
+      { en: 'Be careful with hot water.', ru: 'Будь осторожен с горячей водой.' },
+      { en: 'She carefully read the letter.', ru: 'Она внимательно прочитала письмо.' }
+    ]
+  },
+  {
+    base: 'help', emoji: '🤝', tone: 'c-mint', ru: 'помогать',
+    forms: [
+      { word: 'helper', affix: '-er', ru: 'помощник', emoji: '🧑\u200d🔧' },
+      { word: 'helpful', affix: '-ful', ru: 'полезный', emoji: '✅' },
+      { word: 'helpless', affix: '-less', ru: 'беспомощный', emoji: '😔' },
+      { word: 'unhelpful', affix: 'un-', ru: 'бесполезный', emoji: '🚫' },
+      { word: 'helpfully', affix: '-fully', ru: 'услужливо', emoji: '🙂' }
+    ],
+    examples: [
+      { en: 'Your advice was very helpful.', ru: 'Твой совет был очень полезен.' },
+      { en: 'He felt helpless without his phone.', ru: 'Без телефона он чувствовал себя беспомощным.' }
+    ]
+  },
+  {
+    base: 'hope', emoji: '🌅', tone: 'c-lav', ru: 'надеяться',
+    forms: [
+      { word: 'hopeful', affix: '-ful', ru: 'обнадёживающий', emoji: '🙏' },
+      { word: 'hopeless', affix: '-less', ru: 'безнадёжный', emoji: '🕳' },
+      { word: 'hopefully', affix: '-fully', ru: 'надеюсь, что', emoji: '🤞' },
+      { word: 'hopelessness', affix: '-lessness', ru: 'безнадёжность', emoji: '😶' },
+      { word: 'hoped', affix: '-ed', ru: 'надеялся', emoji: '📆' }
+    ],
+    examples: [
+      { en: 'I hope you will come.', ru: 'Надеюсь, ты придёшь.' },
+      { en: 'The situation looks hopeless.', ru: 'Ситуация выглядит безнадёжной.' }
+    ]
+  },
+  {
+    base: 'use', emoji: '🔧', tone: 'c-yellow', ru: 'использовать',
+    forms: [
+      { word: 'useful', affix: '-ful', ru: 'полезный', emoji: '✅' },
+      { word: 'useless', affix: '-less', ru: 'бесполезный', emoji: '🚫' },
+      { word: 'user', affix: '-er', ru: 'пользователь', emoji: '🧑\u200d💻' },
+      { word: 'usage', affix: '-age', ru: 'использование', emoji: '📊' },
+      { word: 'reuse', affix: 're-', ru: 'использовать повторно', emoji: '♻️' },
+      { word: 'misuse', affix: 'mis-', ru: 'неправильно применять', emoji: '⚠️' }
+    ],
+    examples: [
+      { en: 'This app is very useful.', ru: 'Это приложение очень полезное.' },
+      { en: 'Reuse the bag instead of buying a new one.', ru: 'Используй пакет повторно, а не покупай новый.' }
+    ]
+  },
+  {
+    base: 'move', emoji: '🚶', tone: 'c-blue', ru: 'двигаться',
+    forms: [
+      { word: 'movement', affix: '-ment', ru: 'движение', emoji: '🏃' },
+      { word: 'movable', affix: '-able', ru: 'передвижной', emoji: '🛞' },
+      { word: 'mover', affix: '-er', ru: 'грузчик, перевозчик', emoji: '📦' },
+      { word: 'immovable', affix: 'im-', ru: 'неподвижный', emoji: '🗿' },
+      { word: 'moving', affix: '-ing', ru: 'трогательный; переезд', emoji: '🥲' },
+      { word: 'remove', affix: 're-', ru: 'убирать', emoji: '🧽' }
+    ],
+    examples: [
+      { en: 'The film was very moving.', ru: 'Фильм был очень трогательным.' },
+      { en: 'Please remove your shoes.', ru: 'Пожалуйста, снимите обувь.' }
+    ]
+  },
+  {
+    base: 'create', emoji: '🎨', tone: 'c-peach', ru: 'создавать',
+    forms: [
+      { word: 'creative', affix: '-ive', ru: 'творческий', emoji: '💡' },
+      { word: 'creation', affix: '-ion', ru: 'создание', emoji: '🖼' },
+      { word: 'creator', affix: '-or', ru: 'создатель', emoji: '🧑\u200d🎨' },
+      { word: 'creativity', affix: '-ity', ru: 'креативность', emoji: '✨' },
+      { word: 'recreate', affix: 're-', ru: 'воссоздавать', emoji: '🔁' }
+    ],
+    examples: [
+      { en: 'She is a very creative person.', ru: 'Она очень творческий человек.' },
+      { en: 'The creator of the app is a student.', ru: 'Создатель приложения — студент.' }
+    ]
+  },
+  {
+    base: 'decide', emoji: '🧭', tone: 'c-lav', ru: 'решать',
+    forms: [
+      { word: 'decision', affix: '-ion', ru: 'решение', emoji: '✅' },
+      { word: 'decisive', affix: '-ive', ru: 'решительный', emoji: '⚡' },
+      { word: 'indecisive', affix: 'in-', ru: 'нерешительный', emoji: '🤔' },
+      { word: 'decidedly', affix: '-ly', ru: 'решительно', emoji: '❗' },
+      { word: 'undecided', affix: 'un-', ru: 'нерешённый', emoji: '❓' }
+    ],
+    examples: [
+      { en: 'It was a difficult decision.', ru: 'Это было трудное решение.' },
+      { en: 'He is too indecisive to choose.', ru: 'Он слишком нерешителен, чтобы выбрать.' }
     ]
   }
 ];
 
+
 /* ── 4. Синонимы ─────────────────────────────────────────────────── */
 const SYNONYM_SETS = [
-  { base: 'happy', emoji: '😄', tone: 'c-mint', ru: 'счастливый',
-    items: [{ w: 'glad', ru: 'рад' }, { w: 'joyful', ru: 'радостный' }, { w: 'cheerful', ru: 'бодрый' }, { w: 'pleased', ru: 'довольный' }] },
-  { base: 'beautiful', emoji: '💗', tone: 'c-pink', ru: 'красивый',
-    items: [{ w: 'pretty', ru: 'милый' }, { w: 'lovely', ru: 'прелестный' }, { w: 'attractive', ru: 'привлекательный' }, { w: 'cute', ru: 'симпатичный' }] },
-  { base: 'good', emoji: '👍', tone: 'c-blue', ru: 'хороший',
-    items: [{ w: 'great', ru: 'отличный' }, { w: 'nice', ru: 'славный' }, { w: 'excellent', ru: 'превосходный' }, { w: 'amazing', ru: 'потрясающий' }] },
-  { base: 'big', emoji: '🐘', tone: 'c-yellow', ru: 'большой',
-    items: [{ w: 'large', ru: 'крупный' }, { w: 'huge', ru: 'огромный' }, { w: 'enormous', ru: 'громадный' }, { w: 'giant', ru: 'гигантский' }] },
-  { base: 'angry', emoji: '😠', tone: 'c-peach', ru: 'злой',
-    items: [{ w: 'furious', ru: 'взбешённый' }, { w: 'mad', ru: 'разъярённый' }, { w: 'annoyed', ru: 'раздражённый' }, { w: 'cross', ru: 'сердитый' }] },
-  { base: 'tired', emoji: '🥱', tone: 'c-lav', ru: 'усталый',
-    items: [{ w: 'exhausted', ru: 'измотанный' }, { w: 'sleepy', ru: 'сонный' }, { w: 'worn out', ru: 'вымотанный' }, { w: 'drained', ru: 'обессиленный' }] }
+  {
+    base: 'happy', emoji: '😄', tone: 'c-mint', ru: 'счастливый',
+    items: [
+      { w: 'glad', ru: 'рад', ex: 'I am glad to see you.' },
+      { w: 'joyful', ru: 'радостный', ex: 'It was a joyful day.' },
+      { w: 'cheerful', ru: 'бодрый', ex: 'She has a cheerful voice.' },
+      { w: 'pleased', ru: 'довольный', ex: 'I am pleased with the result.' }
+    ]
+  },
+  {
+    base: 'beautiful', emoji: '🌸', tone: 'c-pink', ru: 'красивый',
+    items: [
+      { w: 'pretty', ru: 'хорошенькая, милая', ex: 'What a pretty dress!' },
+      { w: 'lovely', ru: 'чудесный', ex: 'We had a lovely evening.' },
+      { w: 'attractive', ru: 'привлекательный', ex: 'It is an attractive offer.' },
+      { w: 'gorgeous', ru: 'великолепный', ex: 'You look gorgeous today.' }
+    ]
+  },
+  {
+    base: 'good', emoji: '👍', tone: 'c-yellow', ru: 'хороший',
+    items: [
+      { w: 'great', ru: 'отличный', ex: 'That is a great idea.' },
+      { w: 'nice', ru: 'приятный', ex: 'Nice to meet you.' },
+      { w: 'excellent', ru: 'превосходный', ex: 'Your work is excellent.' },
+      { w: 'decent', ru: 'приличный', ex: 'We found a decent hotel.' }
+    ]
+  },
+  {
+    base: 'big', emoji: '🐘', tone: 'c-blue', ru: 'большой',
+    items: [
+      { w: 'large', ru: 'крупный', ex: 'A large pizza, please.' },
+      { w: 'huge', ru: 'огромный', ex: 'They live in a huge house.' },
+      { w: 'enormous', ru: 'громадный', ex: 'An enormous dog ran in.' },
+      { w: 'giant', ru: 'гигантский', ex: 'It was a giant mistake.' }
+    ]
+  },
+  {
+    base: 'angry', emoji: '😠', tone: 'c-peach', ru: 'злой',
+    items: [
+      { w: 'furious', ru: 'в ярости', ex: 'He was furious about it.' },
+      { w: 'mad', ru: 'злой (разг.)', ex: 'She got mad at me.' },
+      { w: 'annoyed', ru: 'раздражённый', ex: 'I am a bit annoyed.' },
+      { w: 'cross', ru: 'сердитый (брит.)', ex: 'Mum was cross with us.' }
+    ]
+  },
+  {
+    base: 'tired', emoji: '😴', tone: 'c-lav', ru: 'уставший',
+    items: [
+      { w: 'exhausted', ru: 'измотанный', ex: 'I am absolutely exhausted.' },
+      { w: 'sleepy', ru: 'сонный', ex: 'The kids are sleepy.' },
+      { w: 'worn out', ru: 'вымотанный', ex: 'He looked worn out.' },
+      { w: 'drained', ru: 'опустошённый', ex: 'I feel drained after work.' }
+    ]
+  },
+  {
+    base: 'bad', emoji: '👎', tone: 'c-blue', ru: 'плохой',
+    items: [
+      { w: 'poor', ru: 'слабый, плохой', ex: 'The sound quality is poor.' },
+      { w: 'awful', ru: 'ужасный', ex: 'The weather is awful.' },
+      { w: 'terrible', ru: 'страшный, ужасный', ex: 'It was a terrible mistake.' },
+      { w: 'horrible', ru: 'отвратительный', ex: 'What a horrible smell!' }
+    ]
+  },
+  {
+    base: 'small', emoji: '🐜', tone: 'c-mint', ru: 'маленький',
+    items: [
+      { w: 'little', ru: 'маленький, милый', ex: 'A little cat sat on the step.' },
+      { w: 'tiny', ru: 'крошечный', ex: 'There is a tiny bug on the screen.' },
+      { w: 'slight', ru: 'небольшой', ex: 'There is a slight delay.' },
+      { w: 'minor', ru: 'незначительный', ex: 'It is a minor problem.' }
+    ]
+  },
+  {
+    base: 'fast', emoji: '💨', tone: 'c-yellow', ru: 'быстрый',
+    items: [
+      { w: 'quick', ru: 'быстрый, скорый', ex: 'Let us have a quick break.' },
+      { w: 'rapid', ru: 'стремительный', ex: 'There was a rapid change.' },
+      { w: 'swift', ru: 'быстрый, чёткий', ex: 'He made a swift decision.' },
+      { w: 'speedy', ru: 'скорый', ex: 'Get well soon — speedy recovery!' }
+    ]
+  },
+  {
+    base: 'smart', emoji: '🧠', tone: 'c-lav', ru: 'умный',
+    items: [
+      { w: 'clever', ru: 'сообразительный', ex: 'That is a clever answer.' },
+      { w: 'bright', ru: 'способный', ex: 'She is a bright student.' },
+      { w: 'intelligent', ru: 'интеллектуальный', ex: 'He is an intelligent man.' },
+      { w: 'wise', ru: 'мудрый', ex: 'It was a wise choice.' }
+    ]
+  },
+  {
+    base: 'scared', emoji: '😨', tone: 'c-pink', ru: 'испуганный',
+    items: [
+      { w: 'afraid', ru: 'боящийся', ex: 'I am afraid of spiders.' },
+      { w: 'frightened', ru: 'напуганный', ex: 'The child looked frightened.' },
+      { w: 'terrified', ru: 'в ужасе', ex: 'She was terrified of exams.' },
+      { w: 'fearful', ru: 'опасливый', ex: 'He was fearful of changes.' }
+    ]
+  },
+  {
+    base: 'interesting', emoji: '🤩', tone: 'c-peach', ru: 'интересный',
+    items: [
+      { w: 'exciting', ru: 'захватывающий', ex: 'It was an exciting match.' },
+      { w: 'fascinating', ru: 'увлекательный', ex: 'A fascinating story!' },
+      { w: 'absorbing', ru: 'поглощающий внимание', ex: 'It is an absorbing book.' },
+      { w: 'engaging', ru: 'увлекающий', ex: 'She gave an engaging talk.' }
+    ]
+  },
+  {
+    base: 'difficult', emoji: '🧩', tone: 'c-blue', ru: 'трудный',
+    items: [
+      { w: 'hard', ru: 'тяжёлый', ex: 'That was a hard question.' },
+      { w: 'tough', ru: 'жёсткий, нелёгкий', ex: 'It was a tough week.' },
+      { w: 'challenging', ru: 'требующий усилий', ex: 'This is a challenging task.' },
+      { w: 'tricky', ru: 'с подвохом', ex: 'The rule is tricky.' }
+    ]
+  },
+  {
+    base: 'important', emoji: '🎯', tone: 'c-yellow', ru: 'важный',
+    items: [
+      { w: 'significant', ru: 'значимый', ex: 'There was a significant change.' },
+      { w: 'crucial', ru: 'ключевой', ex: 'Timing is crucial here.' },
+      { w: 'essential', ru: 'необходимый', ex: 'Water is essential for life.' },
+      { w: 'vital', ru: 'жизненно важный', ex: 'Sleep is vital for health.' }
+    ]
+  },
+  {
+    base: 'say', emoji: '💬', tone: 'c-mint', ru: 'говорить',
+    items: [
+      { w: 'state', ru: 'заявлять', ex: 'Please state your name.' },
+      { w: 'mention', ru: 'упоминать', ex: 'He mentioned your name.' },
+      { w: 'remark', ru: 'заметить', ex: 'She remarked on my accent.' },
+      { w: 'declare', ru: 'объявлять', ex: 'They declared the winner.' }
+    ]
+  },
+  {
+    base: 'look', emoji: '👀', tone: 'c-lav', ru: 'смотреть',
+    items: [
+      { w: 'glance', ru: 'взглянуть', ex: 'He glanced at his watch.' },
+      { w: 'stare', ru: 'пристально смотреть', ex: 'Do not stare at people.' },
+      { w: 'gaze', ru: 'любоваться взглядом', ex: 'She gazed at the sea.' },
+      { w: 'peek', ru: 'подглядывать', ex: 'No peeking at the answers!' }
+    ]
+  },
+  {
+    base: 'make', emoji: '🔨', tone: 'c-peach', ru: 'делать, создавать',
+    items: [
+      { w: 'create', ru: 'создавать', ex: 'She created a new design.' },
+      { w: 'produce', ru: 'производить', ex: 'The plant produces paper.' },
+      { w: 'build', ru: 'строить, собирать', ex: 'They built a house.' },
+      { w: 'manufacture', ru: 'изготавливать', ex: 'The factory manufactures parts.' }
+    ]
+  },
+  {
+    base: 'quiet', emoji: '🤫', tone: 'c-blue', ru: 'тихий',
+    items: [
+      { w: 'silent', ru: 'безмолвный', ex: 'The street was silent.' },
+      { w: 'calm', ru: 'спокойный', ex: 'Stay calm, please.' },
+      { w: 'still', ru: 'неподвижный, тихий', ex: 'The lake was still.' },
+      { w: 'peaceful', ru: 'мирный', ex: 'It is a peaceful village.' }
+    ]
+  }
 ];
+
 
 
 /* ── 5. Словообразование: суффиксы и приставки ───────────────────── */
@@ -456,4 +739,61 @@ const SUFFIX_SETS = [
       { from: 'end', to: 'endless', ru: 'бесконечный' }
     ]
   }
+];
+
+// ⚠️ Ложные друзья переводчика: слово, как тянет перевести, и что оно значит
+const FALSE_FRIENDS = [
+  { w: 'magazine', ru: 'журнал', note: 'не «магазин», а журнал', emoji: '📖', ex: 'I buy a car magazine every month.', exru: 'Я каждый месяц покупаю автомобильный журнал.' },
+  { w: 'accurate', ru: 'точный', note: 'не «аккуратный», а точный', emoji: '🎯', ex: 'The report is accurate.', exru: 'Отчёт точный.' },
+  { w: 'actual', ru: 'фактический, реальный', note: 'не «актуальный», а фактический', emoji: '📊', ex: 'The actual cost was higher.', exru: 'Фактическая стоимость оказалась выше.' },
+  { w: 'artist', ru: 'художник', note: 'не «артист», а художник', emoji: '🎨', ex: 'She is a young artist.', exru: 'Она молодая художница.' },
+  { w: 'baton', ru: 'палочка, жезл', note: 'не «батон», а палочка, жезл', emoji: '🥖', ex: 'The conductor raised his baton.', exru: 'Дирижёр поднял палочку.' },
+  { w: 'chef', ru: 'шеф-повар', note: 'не «шеф», а шеф-повар', emoji: '👨\u200d🍳', ex: 'The chef made a great soup.', exru: 'Шеф-повар сварил отличный суп.' },
+  { w: 'conductor', ru: 'дирижёр / кондуктор', note: 'дирижёр, кондуктор, проводник', emoji: '🚋', ex: 'The conductor checked our tickets.', exru: 'Кондуктор проверил наши билеты.' },
+  { w: 'intelligence', ru: 'интеллект; разведка', note: 'не «интеллигенция», а интеллект; разведка', emoji: '🧠', ex: 'Artificial intelligence is growing fast.', exru: 'Искусственный интеллект быстро развивается.' },
+  { w: 'journal', ru: 'научный журнал, дневник', note: 'не «журнал вообще», а научный журнал, дневник', emoji: '📔', ex: 'The study was published in a journal.', exru: 'Исследование опубликовали в научном журнале.' },
+  { w: 'mayor', ru: 'мэр', note: 'не «майор», а мэр', emoji: '🏛', ex: 'The mayor opened the new park.', exru: 'Мэр открыл новый парк.' },
+  { w: 'patron', ru: 'покровитель, постоянный клиент', note: 'не «патрон», а покровитель, постоянный клиент', emoji: '🤝', ex: 'He is a patron of the arts.', exru: 'Он покровитель искусства.' },
+  { w: 'physician', ru: 'врач', note: 'не «физик», а врач', emoji: '🩺', ex: 'You should see a physician.', exru: 'Тебе стоит обратиться к врачу.' },
+  { w: 'prospect', ru: 'перспектива, вид', note: 'не «проспект», а перспектива, вид', emoji: '🔭', ex: 'Job prospects look good.', exru: 'Перспективы трудоустройства выглядят хорошо.' },
+  { w: 'replica', ru: 'точная копия', note: 'не «реплика», а точная копия', emoji: '🗿', ex: 'This is a replica of the statue.', exru: 'Это точная копия статуи.' },
+  { w: 'spectacles', ru: 'очки', note: 'не «спектакли», а очки', emoji: '👓', ex: 'He took off his spectacles.', exru: 'Он снял очки.' },
+  { w: 'sympathy', ru: 'сочувствие', note: 'не «симпатия», а сочувствие', emoji: '💐', ex: 'We offer our deepest sympathy.', exru: 'Мы выражаем глубокое сочувствие.' },
+  { w: 'technique', ru: 'методика', note: 'не «техника» как устройство, а методика', emoji: '🛠', ex: 'This technique helps you relax.', exru: 'Эта методика помогает расслабиться.' },
+  { w: 'wagon', ru: 'товарный вагон, тележка', note: 'не «вагон» (поезда), но товарный вагон, тележка', emoji: '🛒', ex: 'He pushed the shopping wagon.', exru: 'Он толкал тележку для покупок.' },
+  { w: 'cabinet', ru: 'шкаф; кабинет министров', note: 'не «кабинет» президента, но шкаф; кабинет министров', emoji: '🗄', ex: 'The cups are in the cabinet.', exru: 'Чашки в шкафу.' },
+  { w: 'clay', ru: 'глина', note: 'не «клей», а глина', emoji: '🏺', ex: 'The children played with clay.', exru: 'Дети играли с глиной.' },
+  { w: 'family', ru: 'семья', note: 'не «фамилия», а семья', emoji: '👨\u200d👩\u200d👧', ex: 'My family is big.', exru: 'Моя семья большая.' },
+  { w: 'decade', ru: 'десятилетие', note: 'не «декада» (10 дней), а десятилетие', emoji: '📆', ex: 'Prices rose over the last decade.', exru: 'Цены выросли за последнее десятилетие.' }
+];
+
+// 🧠 Лайфхаки: короткие правила-подсказки с примером
+const LIFEHACKS = [
+  { id: 'b1', emoji: '🔊', tone: 'c-mint', tag: 'произношение', title: 'Как звучит -ed', text: 'После глухих — «т» (worked → уоркт), после звонких — «д» (played → плейд), а после t/d — «ид» (wanted → уонтид).', ex: 'worked, played, wanted' },
+  { id: 'b2', emoji: '💬', tone: 'c-blue', tag: 'произношение', title: 'Как звучит -s', text: 'После глухих — «с» (works), после звонких — «з» (plays), а после s/x/ch/sh — «из» (watches).', ex: 'works, plays, watches' },
+  { id: 'b3', emoji: '🎨', tone: 'c-peach', tag: 'грамматика', title: 'Порядок прилагательных', text: 'Мнение → размер → возраст → цвет → происхождение → материал: a lovely big old brown wooden table.', ex: 'a nice small new white dress' },
+  { id: 'b4', emoji: '🔨', tone: 'c-yellow', tag: 'грамматика', title: 'make или do', text: 'make — когда создаёшь результат (make a cake, make a decision); do — про процесс и рутину (do homework, do the dishes).', ex: 'make a mistake · do your best' },
+  { id: 'b5', emoji: '🗣', tone: 'c-lav', tag: 'грамматика', title: 'say или tell', text: 'tell всегда требует адресата: tell me; say идёт с тем, что сказано: say hello. Исключения — tell the truth, say nothing.', ex: 'Tell me the truth. · Say hello to her.' },
+  { id: 'b6', emoji: '⏱', tone: 'c-blue', tag: 'грамматика', title: 'since или for', text: 'since + точка старта (since 2020, since Monday); for + отрезок (for two years, for ten minutes).', ex: 'I have lived here for five years / since 2019.' },
+  { id: 'b7', emoji: '📅', tone: 'c-mint', tag: 'грамматика', title: 'at · on · in по времени', text: 'at — час (at 7), on — день и дата (on Monday), in — месяц и год (in July, in 2020).', ex: 'at 8 · on Friday · in spring' },
+  { id: 'b8', emoji: '🔁', tone: 'c-peach', tag: 'грамматика', title: 'used to и be used to', text: 'used to do — раньше делал (а теперь нет); be used to doing — привык сейчас.', ex: 'I used to smoke. · I am used to waking up early.' },
+  { id: 'b9', emoji: '❓', tone: 'c-lav', tag: 'грамматика', title: 'Где живёт -s в вопросе', text: 'В вопросе Present Simple -s переезжает в does: She lives → Does she live?', ex: 'Does she live here?' },
+  { id: 'b10', emoji: '🚫', tone: 'c-blue', tag: 'грамматика', title: 'Куда ставить not', text: 'not идёт к вспомогательному: I do not like, а не I like not. С be — сразу после: I am not tired.', ex: "I don't like it. · I am not ready." },
+  { id: 'b11', emoji: '🅰️', tone: 'c-yellow', tag: 'грамматика', title: 'a/an или the', text: 'a/an — первое упоминание и профессии (I am a driver); the — уже известный конкретный предмет (the driver we met).', ex: 'There is a cat. The cat is sleeping.' },
+  { id: 'b12', emoji: '🐱', tone: 'c-mint', tag: 'грамматика', title: 'Категория без «the»', text: 'О категории вообще артикль не нужен: I like cats, Life is short.', ex: 'I like coffee. · Books are useful.' },
+  { id: 'b13', emoji: '📦', tone: 'c-peach', tag: 'грамматика', title: 'some и any', text: 'some — утверждение и вежливая просьба (Can I have some water?); any — вопрос и отрицание (Do you have any time?).', ex: 'some money · any questions?' },
+  { id: 'b14', emoji: '🔢', tone: 'c-blue', tag: 'грамматика', title: 'much и many', text: 'many — для считаемых (many books), much — для несчитаемых (much water); a lot of — везде и всегда безопасно.', ex: 'many friends · much time' },
+  { id: 'b15', emoji: '🥄', tone: 'c-lav', tag: 'грамматика', title: 'few и a few', text: 'a few / a little — «немного, но есть»; few / little — «мало, почти нет».', ex: 'a few minutes · few chances' },
+  { id: 'b16', emoji: '🕰', tone: 'c-yellow', tag: 'грамматика', title: 'Маркеры Present Perfect', text: 'just, already, yet, ever, never, since, for → have/has + V3. Видишь их — почти наверняка Perfect.', ex: 'I have just finished.' },
+  { id: 'b17', emoji: '📆', tone: 'c-mint', tag: 'грамматика', title: 'Маркеры Past Simple', text: 'yesterday, ago, last week, in 2010 → вторая форма глагола, без have.', ex: 'I saw him yesterday.' },
+  { id: 'b18', emoji: '🎯', tone: 'c-peach', tag: 'грамматика', title: 'will или going to', text: 'will — решение сейчас и обещание; going to — заранее запланированное и предсказание по факту.', ex: 'I will help you. · I am going to move.' },
+  { id: 's1', emoji: '🧩', tone: 'c-blue', tag: 'слова', title: 'Учи слово блоками', text: 'Не «take», а take a shower, take a break, take part — так слово живёт в контексте и вспоминается быстрее.', ex: 'take a shower · take a break' },
+  { id: 's2', emoji: '🗂', tone: 'c-lav', tag: 'слова', title: 'Один корень — пятёрка слов', text: 'Выучил care — забери с собой careful, careless, caring, carefully: одно усилие, пять слов.', ex: 'care → careful → carefully' },
+  { id: 's3', emoji: '✍️', tone: 'c-yellow', tag: 'слова', title: 'Правило трёх предложений', text: 'Новое слово → предложение о себе → вслух. Своя история запоминается в разы лучше чужого примера.', ex: 'I booked a table for two.' },
+  { id: 's4', emoji: '🇷🇺', tone: 'c-peach', tag: 'слова', title: 'Не переводи слово в слово', text: 'Ищи английскую конструкцию, а не русскую кальку: «мне холодно» → I am cold, а не «to me is cold».', ex: 'I am cold. · It is raining.' },
+  { id: 'p1', emoji: '🔂', tone: 'c-mint', tag: 'память', title: 'Интервальное повторение', text: 'Повторяй через 1 → 3 → 7 → 16 → 35 дней. Это уже делает вкладка «🔥 Сегодня» — не пропускай её.', ex: 'боксы 0д · 1д · 3д · 7д · 16д · 35д' },
+  { id: 'p2', emoji: '🎧', tone: 'c-blue', tag: 'память', title: 'Тень за диктором', text: 'Повторяй вслух за озвучкой с той же интонацией (shadowing). Две минуты в день заметнее, чем час чтения.', ex: 'слушай → повторяй в унисон' },
+  { id: 'p3', emoji: '🐢', tone: 'c-lav', tag: 'память', title: 'Сначала медленно', text: 'Слушай на медленной скорости 🐢, пока не поймал ритм, — потом включай обычную. Понимание растёт от повторения, а не от скорости.', ex: '🐢 → 🔊' },
+  { id: 'p4', emoji: '📝', tone: 'c-peach', tag: 'память', title: 'Тренируй только ошибки', text: 'Не повторяй всё подряд: «🎯 Мои слабые места» собирает именно твои ошибки, а повторение по SRS — только то, что пора вспомнить.', ex: 'Слабые места · Повторить N' },
+  { id: 'p5', emoji: '🗣', tone: 'c-yellow', tag: 'память', title: 'Сначала скажи, потом проверь', text: 'Сначала произнеси фразу сам, только потом слушай эталон: иначе мозг узнаёт, а не вспоминает.', ex: 'скажи → проверь' }
 ];
