@@ -276,8 +276,16 @@
       '</div>' +
       '<div class="pg-last" id="pgLast">проверяю снимки в репозитории…</div>' +
       '<div class="pg-toast" id="homeProgressToast" hidden></div>' +
-      '</div>';
+      '</div>' +
+      '<div id="aiSettingsHost"></div>';   // 🔑 ключ и настройки ИИ — рядом с JSON
     host.innerHTML = html;
+
+    // монтируем карточку ИИ (если модуль ещё не готов — пробуем через мгновение)
+    var aiHost = document.getElementById('aiSettingsHost');
+    if (aiHost) {
+      if (window.AI && AI.mountSettings) AI.mountSettings(aiHost);
+      else setTimeout(function () { if (window.AI && AI.mountSettings) AI.mountSettings(aiHost); }, 60);
+    }
 
     document.getElementById('pgSave').addEventListener('click', saveToFile);
     document.getElementById('pgRestore').addEventListener('click', restoreFromRepo);

@@ -84,3 +84,55 @@
 
 .ai-foot-link { color: #8b5e34; font-weight: 700; text-decoration: underline; }
 .ai-foot-link:hover { color: #6d4c2f; }
+
+/* ── карточка настроек внутри «Мой прогресс» (а не поверх страницы) ── */
+.ai-settings-card { margin-top: 12px; }
+.ai-settings-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%;
+  border: 0; background: transparent; padding: 4px 2px; cursor: pointer;
+  font-family: inherit; text-align: left;
+}
+.ai-settings-ico { font-size: 1.15rem; }
+.ai-settings-title { font-weight: 800; color: #4a3823; font-size: .98rem; }
+.ai-settings-state {
+  font-size: .78rem; font-weight: 700; color: #9a8365;
+  background: #f3e9d8; border-radius: 8px; padding: 2px 8px;
+}
+.ai-settings-state.on { color: #2f6b45; background: #e3efdb; }
+.ai-settings-arrow { margin-left: auto; color: #8a7255; font-weight: 800; }
+.ai-settings-body { margin-top: 10px; }
+
+/* панель ИИ больше не «висит» над страницей: обычный блок внутри карточки */
+.ai-panel.ai-embed {
+  position: static !important; width: auto !important; max-width: none !important;
+  left: auto !important; right: auto !important; top: auto !important;
+  max-height: none !important; overflow: visible !important;
+  box-shadow: none !important; border: 1px solid #e6dac6; border-radius: 14px;
+  background: #fffdf8; padding: 12px 14px;
+}
+.ai-panel.ai-embed[hidden] { display: none !important; }
+
+/* маленькая подсказка вместо большой панели */
+#aiKeyToast {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; z-index: 9400;
+  display: flex; gap: 10px; align-items: center; max-width: min(560px, 94vw);
+  background: #4a3a22; color: #ffeecd; border-radius: 14px; padding: 10px 14px;
+  box-shadow: 0 12px 30px rgba(60, 40, 10, .35); font-size: .88rem; font-weight: 700;
+}
+#aiKeyToast button {
+  border: 0; border-radius: 9px; padding: 7px 11px; cursor: pointer;
+  font-family: inherit; font-weight: 800; font-size: .82rem; white-space: nowrap;
+}
+#aiKeyToastGo { background: #ffd08a; color: #4a3a22; }
+#aiKeyToastClose { background: transparent; color: #ffd08a; }
+
+/* кнопка в шапке: зелёная точка, если ключ уже сохранён */
+.ai-toggle.ai-key-on { position: relative; }
+.ai-toggle.ai-key-on::after {
+  content: ''; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px;
+  border-radius: 50%; background: #4f9d5a; border: 1px solid #fffdf8;
+}
+@media (max-width: 620px) {
+  .ai-settings-state { display: none; }
+  #aiKeyToast { left: 10px; right: 10px; transform: none; font-size: .84rem; }
+}

@@ -23,6 +23,9 @@
 
   var root = null, panel = null;
   var state = { busy: false, answer: '', error: '', status: '', showKey: false };
+  var settingsHost = null;      // куда смонтирована карточка настроек («Мой прогресс»)
+  var uiOpen = false;           // раскрыта ли карточка прямо сейчас
+  var UI_KEY = 'enAI:ui';
 
   /* ── настройки ─────────────────────────────────────────────────── */
   function settings() {
@@ -391,20 +394,106 @@
       .replace(/\n/g, '<br>');
   }
 
+  // панель живёт не в шапке, а карточкой в «Мой прогресс» (рядом с JSON)
   function renderPanel() {
-    if (!panel) return;
-    panel.innerHTML = panelHtml();
+    if (!settingsHost) return;
+    var body = settingsHost.querySelector('#aiPanel');
+    if (body) body.innerHTML = panelHtml();
+  }
+
+  function settingsCardHtml() {
+    var s = settings();
+    var status = s.key ? 'ключ сохранён · ' + mask(s.key) : 'ключ не задан';
+    return '<div class="pg-card ai-settings-card">' +
+      '<button type="button" class="ai-settings-toggle" data-ai-open="1" aria-expanded="' + (uiOpen ? 'true' : 'false') + '">' +
+        '<span class="ai-settings-ico">🔑</span>' +
+        '<span class="ai-settings-title">Ключ и настройки ИИ (DeepSeek)</span>' +
+        '<span class="ai-settings-state' + (s.key ? ' on' : '') + '">' + esc(status) + '</span>' +
+        '<span class="ai-settings-arrow">' + (uiOpen ? '▾' : '▸') + '</span>' +
+      '</button>' +
+      '<div class="ai-settings-body ai-panel ai-embed" id="aiPanel"' + (uiOpen ? '' : ' hidden') + '>' +
+        panelHtml() +
+      '</div>' +
+      '</div>';
+  }
+
+  function mountSettings(host) {
+    host = host || document.getElementById('aiSettingsHost');
+    if (!host) return false;
+    settingsHost = host;
+    host.innerHTML = settingsCardHtml();
+    // слушатели вешаем ОДИН раз: карточка перерисовывается, а элемент тот же
+    if (host.getAttribute('data-ai-bound') !== '1') {
+      host.setAttribute('data-ai-bound', '1');
+      host.addEventListener('click', function (e) { handleClick(e); });
+      host.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target && e.target.id === 'aiAskInput') {
+          e.preventDefault(); doAsk();
+        }
+      });
+    }
+    syncHeaderDot();
+    return true;
+  }
+
+  function syncHeaderDot() {
+    var btn = document.getElementById('aiToggleBtn');
+    if (!btn) return;
+    btn.classList.toggle('ai-key-on', hasKey());
+    btn.setAttribute('aria-expanded', uiOpen ? 'true' : 'false');
+  }
+
+  // открыть настройки: перейти на «Главную», раскрыть карточку и подвести к ней
+  function openSettings() {
+    uiOpen = true;
+    try { localStorage.setItem(UI_KEY, '1'); } catch (e) {}
+    try { if (window.switchTab) window.switchTab('tab0'); } catch (e) {}
+    setTimeout(function () {
+      var host = document.getElementById('aiSettingsHost');
+      if (host) mountSettings(host);
+      if (!settingsHost) {
+        // на всякий случай: если карточки ещё нет, ставим её в блок прогресса
+        var home = document.getElementById('homeProgress');
+        if (home) {
+          var d = document.createElement('div');
+          d.id = 'aiSettingsHost';
+          home.appendChild(d);
+          mountSettings(d);
+        }
+      }
+      if (settingsHost) {
+        var card = settingsHost.querySelector('.ai-settings-card') || settingsHost;
+        try { card.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+        var inp = document.getElementById('aiKeyInput');
+        if (inp) { try { inp.focus(); } catch (e) {} }
+      }
+    }, 140);
   }
 
   function toggle(force) {
-    var wrap = document.getElementById('aiWrap');
-    if (!wrap) return;
-    var open = typeof force === 'boolean' ? force : wrap.hasAttribute('data-open') === false;
-    if (open) wrap.setAttribute('data-open', '1'); else wrap.removeAttribute('data-open');
-    if (panel) panel.hidden = !open;
-    var btn = document.getElementById('aiToggleBtn');
-    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) renderPanel();
+    var want = typeof force === 'boolean' ? force : !uiOpen;
+    if (want) openSettings();
+    else { uiOpen = false; try { localStorage.setItem(UI_KEY, '0'); } catch (e) {} renderPanel(); openSettingsClosed(); }
+  }
+  function openSettingsClosed() {
+    if (!settingsHost) return;
+    settingsHost.innerHTML = settingsCardHtml();
+    syncHeaderDot();
+  }
+
+  // маленькая неубиваемая подсказка вместо большой панели
+  function keyToast() {
+    var old = document.getElementById('aiKeyToast');
+    if (old) old.remove();
+    var t = document.createElement('div');
+    t.id = 'aiKeyToast';
+    t.innerHTML = '<span>🔑 Для ИИ-кнопок нужен ключ DeepSeek</span>' +
+      '<button type="button" id="aiKeyToastGo">Открыть настройки</button>' +
+      '<button type="button" id="aiKeyToastClose" aria-label="Закрыть">✕</button>';
+    document.body.appendChild(t);
+    t.querySelector('#aiKeyToastGo').addEventListener('click', function () { t.remove(); openSettings(); });
+    t.querySelector('#aiKeyToastClose').addEventListener('click', function () { t.remove(); });
+    setTimeout(function () { if (t.parentNode) t.remove(); }, 9000);
   }
 
   function doAsk() {
@@ -424,13 +513,28 @@
   }
 
   function bind() {
-    var wrap = document.getElementById('aiWrap');
-    if (!wrap) return;
-    panel = document.getElementById('aiPanel');
-    document.getElementById('aiToggleBtn').addEventListener('click', function () { toggle(); });
-    wrap.addEventListener('click', function (e) {
-      var t = e.target;
-      if (!t.closest) return;
+    var btn = document.getElementById('aiToggleBtn');
+    if (btn) btn.addEventListener('click', function () { openSettings(); });
+    // если карточка настроек уже нарисована (прогресс отрендерился раньше) — цепляемся к ней
+    var host = document.getElementById('aiSettingsHost');
+    if (host && !settingsHost) mountSettings(host);
+    syncHeaderDot();
+  }
+
+  function handleClick(e) {
+    var t = e.target;
+    if (!t.closest) return;
+    if (t.closest('[data-ai-open]')) {
+      uiOpen = !uiOpen;
+      try { localStorage.setItem(UI_KEY, uiOpen ? '1' : '0'); } catch (err) {}
+      openSettingsClosed();
+      if (uiOpen) {
+        var host2 = document.getElementById('aiSettingsHost');
+        if (host2) mountSettings(host2);
+        renderPanel();
+      }
+      return;
+    }
       if (t.closest('[data-ai-show]')) { state.showKey = !state.showKey; renderPanel(); return; }
       if (t.closest('[data-ai-save]')) {
         var k = document.getElementById('aiKeyInput');
@@ -445,6 +549,8 @@
         state.error = '';
         renderPanel();
         syncAiButtons();
+        syncHeaderDot();
+        if (uiOpen && settingsHost) { var _h = settingsHost; settingsHost = null; mountSettings(_h); }
         return;
       }
       if (t.closest('[data-ai-clear]')) {
@@ -454,6 +560,8 @@
         state.answer = ''; state.error = '';
         renderPanel();
         syncAiButtons();
+        syncHeaderDot();
+        if (uiOpen && settingsHost) { var _h2 = settingsHost; settingsHost = null; mountSettings(_h2); }
         return;
       }
       if (t.closest('[data-ai-check]')) {
@@ -467,12 +575,6 @@
         return;
       }
       if (t.closest('[data-ai-ask]')) { doAsk(); return; }
-    });
-    wrap.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target && e.target.id === 'aiAskInput') {
-        e.preventDefault(); doAsk();
-      }
-    });
   }
 
   // кнопки «🤖» в разных вкладках: скрываем, если ключа нет? Нет — показываем и подсказываем.
@@ -509,15 +611,14 @@
 
   function requireKey() {
     if (hasKey()) return true;
-    toggle(true);
-    state.error = 'Для кнопок «🤖» нужен API-ключ DeepSeek: вставь его выше и нажми «Сохранить».';
-    renderPanel();
+    state.error = 'Для кнопок «🤖» нужен API-ключ DeepSeek: он вставляется в «Мой прогресс» → «Ключ и настройки ИИ».';
+    keyToast();
     return false;
   }
 
   function init() {
     root = document.getElementById('aiWrap');
-    if (!root) return;
+    try { uiOpen = localStorage.getItem(UI_KEY) === '1'; } catch (e) {}
     bind();
     syncAiButtons();
     renderPanel();
@@ -580,6 +681,8 @@
     showResult: showResult,
     requireKey: requireKey,
     toggle: toggle,
+    openSettings: openSettings,
+    mountSettings: mountSettings,
     syncButtons: syncAiButtons,
     cacheClear: function () { try { localStorage.removeItem(CACHE); } catch (e) {} },
     mask: mask
