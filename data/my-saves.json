@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T19:29:16.789Z",
+  "savedAt": "2026-12-24T19:30:41.762Z",
   "summary": {
-    "artifacts": 27,
-    "myCards": 7,
+    "artifacts": 28,
+    "myCards": 8,
     "words": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my1yi7xznnui",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: Грустный",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** sad\n**emoji:** 😢\n**Перевод:** грустный\n\n**items:**\n- **w:** unhappy · **Перевод:** несчастный, недовольный · **ex:** She looked unhappy after the call.\n- **w:** down · **Перевод:** подавленный, в упадке (разг.) · **ex:** He's been down since Monday.\n- **w:** gloomy · **Перевод:** мрачный, унылый · **ex:** The news put everyone in a gloomy mood.\n- **w:** miserable · **Перевод:** очень несчастный, жалкий · **ex:** I felt miserable all week.\n- **w:** blue · **Перевод:** хмурый, тоскующий (разг.) · **ex:** She's feeling a bit blue today.\n**tone:** c-lav",
+      "at": 1798140632759
+    },
     {
       "id": "ai:my1ydigwka6d",
       "type": "ai",
@@ -538,7 +547,43 @@
       }
     ],
     "suffix": [],
-    "synonyms": [],
+    "synonyms": [
+      {
+        "base": "sad",
+        "emoji": "😢",
+        "ru": "грустный",
+        "items": [
+          {
+            "w": "unhappy",
+            "ru": "несчастный, недовольный",
+            "ex": "She looked unhappy after the call."
+          },
+          {
+            "w": "down",
+            "ru": "подавленный, в упадке (разг.)",
+            "ex": "He's been down since Monday."
+          },
+          {
+            "w": "gloomy",
+            "ru": "мрачный, унылый",
+            "ex": "The news put everyone in a gloomy mood."
+          },
+          {
+            "w": "miserable",
+            "ru": "очень несчастный, жалкий",
+            "ex": "I felt miserable all week."
+          },
+          {
+            "w": "blue",
+            "ru": "хмурый, тоскующий (разг.)",
+            "ex": "She's feeling a bit blue today."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:synonyms:my1yi7xxb23"
+      }
+    ],
     "false": [],
     "traps": [],
     "linkers": [],
