@@ -59,3 +59,14 @@
   .dv-inp { flex: 1 1 100%; }
   .dev-open { width: 34px; height: 34px; }
 }
+/* 🔌 подключение: сводка статусов, подкарточки, шаги */
+.dv-conn-status { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .92rem; margin: 2px 0 8px; color: #5c4126; }
+.dv-conn-status b.ok { color: #2f6b4f; }
+.dv-conn-status b.no { color: #b0563f; }
+.dv-sub-card { border: 1px solid #e7ddcb; border-radius: 12px; padding: 12px; margin-top: 12px; background: #fffdf8; }
+.dv-sub-head { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #5c4126; margin-bottom: 6px; flex-wrap: wrap; }
+.dv-steps { display: flex; flex-direction: column; gap: 3px; font-size: .8rem; color: #7a6a52; margin-top: 10px; line-height: 1.55; }
+.dv-steps b { color: #5c4126; }
+.dv-link { color: #2f6b4f; font-weight: 600; }
+.dv-test { font-size: .82rem; margin-top: 8px; min-height: 1em; color: #2f6b4f; }
+.dv-test.err { color: #b0563f; }

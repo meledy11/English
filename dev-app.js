@@ -3,8 +3,8 @@
 // ───────────────────────────────────────────────────────────────────
 // Сюда убрано всё, что не нужно в обычной учёбе:
 //   • 🩺 Проверка приложения (35 автотестов, отчёт для копирования)
-//   • 🔐 Доступы: ключ DeepSeek, GitHub-токен, репозиторий архива,
-//     отправка/получение архива, авто-режим
+//   • 🔌 Подключение: ключ DeepSeek и GitHub-токен одним экраном —
+//     статус, «как получить», кнопка «Проверить», репозиторий архива
 //   • 🔊 Озвучка и размер шрифта — открывают те же панели, что и сверху
 //   • 🐞 Журнал ошибок: показать, скопировать, очистить
 //   • ℹ️ О системе: версия, кэш, размер данных, обновление
@@ -29,46 +29,89 @@
     var el = document.querySelector('[data-dv-status]');
     if (el) { el.textContent = msg || ''; el.className = 'dv-status' + (err ? ' err' : ''); }
   }
+  // результат последней проверки ключей — переживает перерисовку экрана
+  var testState = { ai: null, gh: null };
+  function testHtml(which, attr) {
+    var t = testState[which];
+    return '<div class="dv-test' + (t && t.err ? ' err' : '') + '" ' + attr + '>' + (t ? esc(t.text) : '') + '</div>';
+  }
 
-  /* ── 🔐 доступы: ключи, токен, архив ──────────────────────────── */
+  /* ── 🔌 подключение: два ключа одним экраном ──────────────────── */
+  function aiSettings() {
+    var s = {};
+    try { s = JSON.parse(localStorage.getItem('enAI:v1') || '{}') || {}; } catch (e) {}
+    return s;
+  }
+  function aiSaveKey(key) {
+    var s = aiSettings();
+    s.key = key;
+    try { localStorage.setItem('enAI:v1', JSON.stringify(s)); } catch (e) {}
+  }
+
   function gitBlock() {
     var st = (window.GitSync && GitSync.state) ? GitSync.state() : { token: false, auto: false, repo: '', appRepo: '' };
-    var hasKey = window.AI && AI.hasKey ? AI.hasKey() : false;
+    var hasKey = !!(aiSettings().key);
     var push = st.lastPush ? new Date(st.lastPush).toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
     var pull = st.lastPull ? new Date(st.lastPull).toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
 
     return '<div class="dv-card">' +
-      '<div class="dv-card-head">🔐 Доступы и архив' +
-        '<span class="dv-badge' + (hasKey ? ' on' : '') + '">' + (hasKey ? 'ключ ИИ есть' : 'ключа ИИ нет') + '</span>' +
-        '<span class="dv-badge' + (st.token ? ' on' : '') + '">' + (st.token ? 'токен GitHub есть' : 'токена GitHub нет') + '</span>' +
+      '<div class="dv-card-head">🔌 Подключение</div>' +
+      '<div class="dv-conn-status">' +
+        '<span>🤖 ИИ: <b class="' + (hasKey ? 'ok' : 'no') + '">' + (hasKey ? '✅ подключён' : '❌ не подключён') + '</b></span>' +
+        '<span>☁️ Архив: <b class="' + (st.token ? 'ok' : 'no') + '">' + (st.token ? '✅ подключён' : '❌ не подключён') + '</b></span>' +
       '</div>' +
-      '<div class="dv-note"><b>Ключ DeepSeek</b> нужен для разборов и ИИ-заданий. Хранится только в этом браузере, в репозиторий не попадает.</div>' +
-      '<div class="dv-row">' +
-        '<button type="button" class="dv-btn" data-dv="aikey">🤖 Ввести ключ ИИ</button>' +
-        (hasKey ? '<button type="button" class="dv-btn ghost" data-dv="aidel">🗑 Забыть ключ ИИ</button>' : '') +
+      '<div class="dv-note">Два ключа — для двух разных вещей. Оба хранятся <b>только в этом браузере</b> ' +
+        'и отправляются только в свои сервисы (DeepSeek и GitHub).</div>' +
+
+      '<div class="dv-sub-card">' +
+        '<div class="dv-sub-head">🤖 Ключ ИИ (DeepSeek)' +
+          '<span class="dv-badge' + (hasKey ? ' on' : '') + '">' + (hasKey ? 'подключён' : 'не подключён') + '</span></div>' +
+        '<div class="dv-note"><b>Зачем:</b> чтобы ИИ отвечал, разбирал слова, писал диалоги.<br>' +
+          '<b>Без него:</b> приложение работает как обычно, но ИИ-кнопки молчат.</div>' +
+        '<div class="dv-row">' +
+          '<input type="password" id="dvAiKey" class="dv-inp" autocomplete="off" spellcheck="false" placeholder="' + (hasKey ? 'ключ сохранён — вставь новый, чтобы заменить' : 'sk-…') + '">' +
+          '<button type="button" class="dv-btn primary" data-dv="ai-save">Сохранить</button>' +
+          '<button type="button" class="dv-btn" data-dv="ai-test">Проверить</button>' +
+          (hasKey ? '<button type="button" class="dv-btn ghost" data-dv="ai-del">Забыть</button>' : '') +
+        '</div>' +
+        testHtml('ai', 'data-dv-aitest') +
+        '<div class="dv-steps"><b>Как получить ключ:</b>' +
+          '<span>1. Открой <a class="dv-link" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com → API keys</a></span>' +
+          '<span>2. Пополни баланс (Billing) — без денег ключ не работает</span>' +
+          '<span>3. Create new key → скопируй и вставь выше</span>' +
+        '</div>' +
       '</div>' +
-      '<div class="dv-sep"></div>' +
-      '<div class="dv-note"><b>GitHub-токен</b> — для архива сохранений в репозитории. Тот же токен, что в «Мой прогресс». ' +
-        'Правильный токен: <b>fine-grained</b>, доступ только к <b>одному закрытому</b> репозиторию, право <b>Contents: Read and write</b>.</div>' +
-      '<div class="dv-row">' +
-        '<input type="password" id="dvToken" class="dv-inp" placeholder="github_pat_…" autocomplete="off" spellcheck="false" value="' + (st.token ? '••••••••' : '') + '">' +
-        '<button type="button" class="dv-btn primary" data-dv="token">🔑 Сохранить</button>' +
-        (st.token ? '<button type="button" class="dv-btn ghost" data-dv="forget">🚪 Забыть токен</button>' : '') +
+
+      '<div class="dv-sub-card">' +
+        '<div class="dv-sub-head">☁️ Токен GitHub (архив)' +
+          '<span class="dv-badge' + (st.token ? ' on' : '') + '">' + (st.token ? 'подключён' : 'не подключён') + '</span></div>' +
+        '<div class="dv-note"><b>Зачем:</b> чтобы сохранения отправлялись в git и не терялись.<br>' +
+          '<b>Без него:</b> всё хранится только в браузере этого устройства.</div>' +
+        '<div class="dv-row">' +
+          '<input type="password" id="dvToken" class="dv-inp" autocomplete="off" spellcheck="false" placeholder="' + (st.token ? 'токен сохранён — вставь новый, чтобы заменить' : 'github_pat_…') + '">' +
+          '<button type="button" class="dv-btn primary" data-dv="gh-save">Сохранить</button>' +
+          '<button type="button" class="dv-btn" data-dv="gh-test">Проверить</button>' +
+          (st.token ? '<button type="button" class="dv-btn ghost" data-dv="gh-del">Забыть</button>' : '') +
+        '</div>' +
+        testHtml('gh', 'data-dv-ghtest') +
+        '<div class="dv-steps"><b>Как получить токен:</b>' +
+          '<span>1. Открой <a class="dv-link" href="https://github.com/settings/tokens/new" target="_blank" rel="noopener">github.com/settings/tokens/new</a></span>' +
+          '<span>2. Note: <b>English</b> · Expiration: <b>90 days</b></span>' +
+          '<span>3. Отметь галочку <b>repo</b></span>' +
+          '<span>4. Generate token → скопируй и вставь выше</span>' +
+        '</div>' +
+        '<div class="dv-row">' +
+          '<input type="text" id="dvRepo" class="dv-inp" autocomplete="off" spellcheck="false" value="' + esc(st.repo || '') + '" title="Репозиторий архива: owner/name">' +
+          '<button type="button" class="dv-btn" data-dv="repo">📦 Сменить</button>' +
+        '</div>' +
+        '<div class="dv-row">' +
+          '<button type="button" class="dv-btn primary" data-dv="push">⬆️ Отправить архив</button>' +
+          '<button type="button" class="dv-btn" data-dv="pull">⬇️ Забрать из git</button>' +
+          '<button type="button" class="dv-btn" data-dv="auto">' + (st.auto ? '🔕 Выключить авто' : '🔔 Включить авто') + '</button>' +
+        '</div>' +
+        '<div class="dv-when">' + (push ? '⬆️ отправка: ' + esc(push) : '') + (push && pull ? ' · ' : '') +
+          (pull ? '⬇️ получение: ' + esc(pull) : '') + (push || pull ? '' : 'обмена ещё не было') + '</div>' +
       '</div>' +
-      '<div class="dv-row">' +
-        '<input type="text" id="dvRepo" class="dv-inp" placeholder="owner/репозиторий" autocomplete="off" spellcheck="false" value="' + esc(st.repo || '') + '" title="Репозиторий архива: owner/name">' +
-        '<button type="button" class="dv-btn" data-dv="repo">📦 Сменить репозиторий</button>' +
-      '</div>' +
-      (st.isPublicRisk ? '<div class="dv-warn">🔐 <b>Архив в публичном репозитории.</b> Письма, эссе и разборы сможет прочитать любой, ' +
-        'кто знает ссылку. Сделай отдельный <b>закрытый</b> репозиторий и впиши его выше — данные останутся только у тебя. ' +
-        'Авто-отправка в публичный репозиторий выключена.</div>' : '') +
-      '<div class="dv-row">' +
-        '<button type="button" class="dv-btn primary" data-dv="push">⬆️ Отправить архив</button>' +
-        '<button type="button" class="dv-btn" data-dv="pull">⬇️ Забрать из git</button>' +
-        '<button type="button" class="dv-btn" data-dv="auto">' + (st.auto ? '🔕 Выключить авто' : '🔔 Включить авто') + '</button>' +
-      '</div>' +
-      '<div class="dv-when">' + (push ? '⬆️ отправка: ' + esc(push) : '') + (push && pull ? ' · ' : '') +
-        (pull ? '⬇️ получение: ' + esc(pull) : '') + (push || pull ? '' : 'обмена ещё не было') + '</div>' +
       '<div class="dv-status" data-dv-status="1"></div>' +
       '</div>';
   }
@@ -111,25 +154,94 @@
 
   /* ── действия ─────────────────────────────────────────────────── */
   function act(what) {
-    if (what === 'aikey') { if (window.AI && AI.askKey) AI.askKey(); return; }
-    if (what === 'aidel') {
-      try { localStorage.removeItem('enAI:v1'); } catch (e) {}
+    if (what === 'ai-save') {
+      var inp = document.getElementById('dvAiKey');
+      var val = inp ? String(inp.value || '').trim() : '';
+      if (!val) { status('вставь ключ целиком (sk-…)', true); return; }
+      aiSaveKey(val);
+      if (window.AI && AI.syncButtons) AI.syncButtons();
+      render();
+      status('✅ ключ ИИ сохранён');
+      return;
+    }
+    if (what === 'ai-del') {
+      aiSaveKey('');
+      try { localStorage.removeItem('enAI:cache:v1'); } catch (e) {}
+      if (window.AI && AI.syncButtons) AI.syncButtons();
       toast('🗑 Ключ ИИ удалён из этого браузера');
       render();
       return;
     }
-    if (what === 'token') {
-      var inp = document.getElementById('dvToken');
-      var val = inp ? String(inp.value || '').trim() : '';
-      var masked = !val || val.indexOf('•') === 0;
-      var hasTok = GitSync.state().token;
-      if (masked && !hasTok) { status('вставь токен целиком (github_pat_…)', true); return; }
+    if (what === 'ai-test') {
+      var inpT = document.getElementById('dvAiKey');
+      var typed = inpT ? String(inpT.value || '').trim() : '';
+      var s = aiSettings();
+      var key = typed || String(s.key || '');
+      if (!key) { status('сначала вставь ключ', true); return; }
+      if (typed) aiSaveKey(typed);
+      var base = String(s.base || 'https://api.deepseek.com').replace(/\/+$/, '');
+      testState.ai = { text: '⏳ проверяю…', err: false };
+      render();
+      fetch(base + '/models', { headers: { 'Authorization': 'Bearer ' + key } })
+        .then(function (r) {
+          if (r.ok) {
+            testState.ai = { text: '✅ Ключ работает — DeepSeek отвечает', err: false };
+            render();
+            status('✅ ключ ИИ работает');
+          } else {
+            var msg = r.status === 401 ? 'ключ не принят (401) — проверь, что скопировала целиком'
+              : r.status === 402 ? 'на балансе нет денег (402) — пополни Billing'
+              : 'ошибка ' + r.status;
+            testState.ai = { text: '⚠ ' + msg, err: true };
+            render();
+            status('⚠ ' + msg, true);
+          }
+        })
+        .catch(function (e) {
+          testState.ai = { text: '⚠ нет связи: ' + e.message, err: true };
+          render();
+          status('⚠ нет связи с DeepSeek', true);
+        });
+      return;
+    }
+    if (what === 'gh-save') {
+      var inp2 = document.getElementById('dvToken');
+      var val2 = inp2 ? String(inp2.value || '').trim() : '';
       var rp = document.getElementById('dvRepo');
       var newRepo = rp ? String(rp.value || '').trim() : '';
-      if (!masked) GitSync.setToken(val);
+      if (val2) GitSync.setToken(val2);
       if (newRepo && newRepo !== GitSync.state().repo) GitSync.setRepo(newRepo);
-      if (inp) inp.value = '••••••••';
+      render();
       status('✅ сохранено: ' + GitSync.state().repo);
+      return;
+    }
+    if (what === 'gh-test') {
+      var inp3 = document.getElementById('dvToken');
+      var typed3 = inp3 ? String(inp3.value || '').trim() : '';
+      var tok = typed3 || (window.GitSync && GitSync.getToken ? GitSync.getToken() : '');
+      if (!tok) { status('сначала вставь токен', true); return; }
+      if (typed3) GitSync.setToken(typed3);
+      testState.gh = { text: '⏳ проверяю…', err: false };
+      render();
+      fetch('https://api.github.com/user', { headers: { 'Authorization': 'Bearer ' + tok, 'Accept': 'application/vnd.github+json' } })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+        .then(function (res) {
+          if (res.ok && res.j && res.j.login) {
+            testState.gh = { text: '✅ Токен работает — GitHub: ' + res.j.login, err: false };
+            render();
+            status('✅ токен GitHub работает');
+          } else {
+            var msg = res.status === 401 ? 'токен не принят (401) — выпусти новый' : 'ошибка ' + res.status;
+            testState.gh = { text: '⚠ ' + msg, err: true };
+            render();
+            status('⚠ ' + msg, true);
+          }
+        })
+        .catch(function (e) {
+          testState.gh = { text: '⚠ нет связи: ' + e.message, err: true };
+          render();
+          status('⚠ нет связи с GitHub', true);
+        });
       return;
     }
     if (what === 'repo') {
@@ -140,10 +252,9 @@
       status('📦 репозиторий архива: ' + GitSync.state().repo + (GitSync.state().isPublicRisk ? ' (публичный — с предупреждением)' : ''));
       return;
     }
-    if (what === 'forget') {
+    if (what === 'gh-del') {
       GitSync.setToken('');
       GitSync.allowPublic && GitSync.allowPublic(false);
-      var i2 = document.getElementById('dvToken'); if (i2) i2.value = '';
       toast('🚪 Токен удалён из этого браузера');
       render();
       return;
@@ -152,7 +263,6 @@
       status('⏳ отправляю…');
       GitSync.push().then(function (r) {
         if (r.ok) { GitSync.allowPublic(false); status('✅ в git: ' + r.count + ' наработок · ' + r.myCards + ' карточек'); render(); return; }
-        if (r.needsConfirm) { GitSync.allowPublic(true); status('🔐 ' + r.error, true); return; }
         status('⚠ ' + r.error, true);
       });
       return;

@@ -635,7 +635,7 @@
     if (state.error) html += '<div class="ai-error">⚠ ' + esc(state.error) + '</div>';
     if (state.busy) html += '<div class="ai-answer ai-loading">🤖 Думаю…</div>';
     else if (state.answer) html += '<div class="ai-answer">' + renderText(state.answer) + '</div>';
-    html += '<div class="ai-note ai-foot">Ключ выдаётся на platform.deepseek.com → API keys. Без ключа все вкладки работают как раньше, ' +
+    html += '<div class="ai-note ai-foot">Ключ выдаётся на <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com → API keys</a>. Без ключа все вкладки работают как раньше, ' +
       'а кнопки «🤖» подскажут, что его надо добавить.<br>' +
       'Нужен полный разбор своего текста? Вкладка <a href="#" data-goto="tab29" class="ai-foot-link">🤖 ИИ-разбор</a> — ' +
       'времена, конструкции, частицы, ошибки «было → стало → почему» и исправленный вариант.</div>';
@@ -740,26 +740,63 @@
     btn.setAttribute('aria-expanded', uiOpen ? 'true' : 'false');
   }
 
-  // ключ нужен здесь и сейчас: показываем карточку поверх текущей вкладки,
-  // НЕ уводя пользователя на Главную
+  // ключ нужен здесь и сейчас: простое окно «вставь ключ» — без всей панели настроек
   function openKeyModal() {
     var old = document.getElementById('aiKeyModal');
     if (old) old.remove();
     var m = document.createElement('div');
     m.id = 'aiKeyModal';
-    m.innerHTML = '<div class="ai-key-modal-card" role="dialog" aria-label="Ключ DeepSeek">' +
-      '<div class="ai-key-modal-head"><b>🔑 Ключ DeepSeek для ИИ-кнопок</b>' +
-      '<button type="button" class="ai-key-modal-close" aria-label="Закрыть">✕</button></div>' +
-      '<div id="aiKeyModalHost"></div>' +
-      '<div class="ai-key-modal-hint">Ключ хранится только в этом браузере (localStorage) и никогда не попадает в файлы проекта и в JSON прогресса.</div></div>';
+    m.innerHTML =
+      '<div class="ai-key-modal-card" role="dialog" aria-label="Ключ DeepSeek">' +
+        '<div class="ai-key-modal-head"><b>🔑 Вставь ключ DeepSeek</b>' +
+        '<button type="button" class="ai-key-modal-close" aria-label="Закрыть">✕</button></div>' +
+        '<div class="ai-key-modal-text">Ключ нужен для ИИ-кнопок: разборы, диалоги, лаборатория слова. ' +
+        'Он хранится только в этом браузере и никуда больше не отправляется.</div>' +
+        '<input id="aiKeyModalInput" type="password" class="ai-input ai-key-modal-input" autocomplete="off" spellcheck="false" placeholder="sk-…">' +
+        '<div class="ai-key-modal-row">' +
+          '<button type="button" class="ai-btn" id="aiKeyModalSave">Сохранить</button>' +
+          '<button type="button" class="ai-btn ghost" id="aiKeyModalCheck">Проверить</button>' +
+        '</div>' +
+        '<div class="ai-key-modal-status" id="aiKeyModalStatus"></div>' +
+        '<div class="ai-key-modal-hint">Где взять: <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener">platform.deepseek.com → API keys → Create new key</a>. ' +
+        'Сначала пополни баланс (Billing) — без денег ключ не работает.</div>' +
+      '</div>';
     document.body.appendChild(m);
-    mountSettings(m.querySelector('#aiKeyModalHost'));
+    var inp = m.querySelector('#aiKeyModalInput');
+    var st = m.querySelector('#aiKeyModalStatus');
     function close() { m.remove(); }
+    function say(msg, err) { st.textContent = msg || ''; st.className = 'ai-key-modal-status' + (err ? ' err' : ''); }
+    function doSave() {
+      var v = inp ? String(inp.value || '').trim() : '';
+      if (!v) { say('Вставь ключ целиком (sk-…)', true); return false; }
+      save({ key: v });
+      syncHeaderDot();
+      syncAiButtons();
+      say('✅ Ключ сохранён');
+      return true;
+    }
+    m.querySelector('#aiKeyModalSave').addEventListener('click', function () {
+      if (doSave()) setTimeout(close, 700);
+    });
+    m.querySelector('#aiKeyModalCheck').addEventListener('click', function () {
+      var v = inp ? String(inp.value || '').trim() : '';
+      if (v) save({ key: v });
+      if (!hasKey()) { say('Сначала вставь ключ', true); return; }
+      say('⏳ Проверяю…');
+      checkKey().then(function (r) {
+        if (r.ok) { say('✅ Ключ работает'); syncHeaderDot(); syncAiButtons(); }
+        else say('⚠ ' + r.text, true);
+      });
+    });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); m.querySelector('#aiKeyModalSave').click(); }
+    });
     m.querySelector('.ai-key-modal-close').addEventListener('click', close);
     m.addEventListener('click', function (e) { if (e.target === m) close(); });
     document.addEventListener('keydown', function esc(e) {
       if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
     });
+    if (inp) { try { inp.focus(); } catch (e) {} }
   }
 
   // единая точка «нужен ключ»: тост + карточка поверх страницы
@@ -827,10 +864,10 @@
     var t = document.createElement('div');
     t.id = 'aiKeyToast';
     t.innerHTML = '<span>🔑 Для ИИ-кнопок нужен ключ DeepSeek</span>' +
-      '<button type="button" id="aiKeyToastGo">Открыть настройки</button>' +
+      '<button type="button" id="aiKeyToastGo">Вставить ключ</button>' +
       '<button type="button" id="aiKeyToastClose" aria-label="Закрыть">✕</button>';
     document.body.appendChild(t);
-    t.querySelector('#aiKeyToastGo').addEventListener('click', function () { t.remove(); openSettings(); });
+    t.querySelector('#aiKeyToastGo').addEventListener('click', function () { t.remove(); openKeyModal(); });
     t.querySelector('#aiKeyToastClose').addEventListener('click', function () { t.remove(); });
     setTimeout(function () { if (t.parentNode) t.remove(); }, 9000);
   }
@@ -1274,7 +1311,7 @@
 
   function requireKey() {
     if (hasKey()) return true;
-    state.error = 'Для кнопок «🤖» нужен API-ключ DeepSeek: он вставляется в «Мой прогресс» → «Ключ и настройки ИИ».';
+    state.error = 'Для кнопок «🤖» нужен API-ключ DeepSeek: вставь его в открывшемся окне.';
     keyToast();
     return false;
   }

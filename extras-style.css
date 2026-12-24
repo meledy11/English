@@ -529,3 +529,10 @@ button.ai-saved-note:hover { background: #e8f0e0; }
   border-radius: 12px; padding: 9px 13px; font-size: .84rem;
 }
 .an-savehint, .lab-savehint, .tk-savehint { color: #7d9a74; font-size: .76rem; }
+/* простое окно «вставь ключ DeepSeek» */
+.ai-key-modal-text { font-size: .85rem; color: #6b5a44; line-height: 1.55; margin-bottom: 10px; }
+.ai-key-modal-input { width: 100%; box-sizing: border-box; }
+.ai-key-modal-row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.ai-key-modal-status { font-size: .82rem; margin-top: 8px; min-height: 1em; color: #2f6b4f; }
+.ai-key-modal-status.err { color: #b0563f; }
+.ai-key-modal-hint a { color: #2f6b4f; font-weight: 600; }
