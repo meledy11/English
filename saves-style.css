@@ -130,3 +130,27 @@
 .sv-row-type.kind-lab { background: #f2f6f9; border-color: #cfdfe8; color: #3b5f73; }
 .sv-row-type.kind-lesson { background: #fdf1ec; border-color: #eecdc0; color: #a4442c; }
 .sv-row-type.kind-cheats { background: #f3f7ee; border-color: #d6e3c4; color: #4c6b2f; }
+
+/* ── ☁️ архив в git ─────────────────────────────────────────────── */
+.sv-git {
+  background: #f6f9fb; border: 1px solid #cddfe9; border-radius: 14px;
+  padding: 12px 14px; margin: 12px 0;
+}
+.sv-git-head { font-size: .94rem; font-weight: 700; color: #2f5d7a; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sv-git-badge { font-size: .7rem; font-weight: 600; color: #7a8f9c; background: #fff; border: 1px solid #d7e3ea; border-radius: 999px; padding: 1px 8px; }
+.sv-git-badge.on { color: #2f6b4f; background: #eef7f1; border-color: #c6e3d3; }
+.sv-git-note { font-size: .8rem; color: #4f6a78; margin-top: 7px; line-height: 1.6; }
+.sv-git-note code { background: #fff; border: 1px solid #d7e3ea; border-radius: 5px; padding: 0 4px; font-size: .78rem; }
+.sv-git-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
+.sv-git-token {
+  flex: 1 1 240px; min-width: 0; border: 1px solid #cddfe9; background: #fff; border-radius: 10px;
+  padding: 9px 12px; font-size: .86rem; color: #33454f; outline: none;
+}
+.sv-git-token:focus { border-color: #8fb6c9; box-shadow: 0 0 0 3px rgba(143,182,201,.18); }
+.sv-git-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 9px; }
+.sv-git-status { font-size: .8rem; color: #2f6b4f; }
+.sv-git-status.err { color: #a4442c; }
+.sv-git-when { font-size: .74rem; color: #7a8f9c; margin-top: 7px; }
+@media (max-width: 560px) {
+  .sv-git-token { flex: 1 1 100%; }
+}
