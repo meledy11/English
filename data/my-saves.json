@@ -1,13 +1,31 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T21:15:30.179Z",
+  "savedAt": "2026-12-24T21:19:30.184Z",
   "summary": {
-    "artifacts": 38,
+    "artifacts": 40,
     "myCards": 12,
     "words": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my22c71r57f2",
+      "type": "ai",
+      "title": "Примеры: Я есть! Местоимения и am / is / are",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Hello, I am Anna. — Здравствуйте, я Анна.\nYou are my friend. — Ты мой друг.\nHe is a student today. — Он сегодня студент.\nMy name is Tom, I am a teacher. — Меня зовут Том, я учитель.\nHello, you are a student, and I am a teacher. — Здравствуйте, вы студент, а я учитель.\nShe is my friend, and he is a teacher. — Она моя подруга, а он учитель.",
+      "at": 1798147070127
+    },
+    {
+      "id": "ai:my22bzgq1el8",
+      "type": "ai",
+      "title": "Проще: Я есть! Местоимения и am / is / are",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Представь, что am, is, are — это три «клея»: каждый приклеивает своё слово к тому, кто действует. I — клей am, you — клей are, he/she — клей is. Как будто у каждого своя именная кружка.\n\nПравило на пальцах: смотри, о ком речь. Если о себе — говори am. Если о собеседнике (ты, вы) — are. Если о ком-то третьем (он, она) — is. Клей всегда стоит между «кто» и «какой он / кто он». По-русски мы говорим «я студент» без глагола, а по-английски глагол обязателен: I am a student.\n\nПримеры:\nHello, I am Anna. — Привет, я Анна.\nYou are my friend. — Ты мой друг.\nHe is a teacher today. — Он сегодня учитель.\n\nЛайфхак: запомни связку «I am — You are — He is» как считалку и проговаривай её перед фразой. Если сомневаешься — подставь в голове «я есть», «ты есть», «он есть»: клей не пропускай никогда.",
+      "at": 1798147060298
+    },
     {
       "id": "ai:my21d13lt7si",
       "type": "ai",
