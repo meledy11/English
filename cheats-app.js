@@ -456,6 +456,46 @@
       });
     }
 
+    /* ядро: что значит слово (дистракторы — из той же группы) */
+    if (typeof CORE_WORDS !== 'undefined' && CORE_WORDS.length) {
+      CORE_WORDS.forEach(function (w) {
+        // дистракторы — из той же группы; словарные пометки в скобках не берём,
+        // иначе варианты выглядят как «(предлог) из, от» и подсказывают ответ
+        var pool = CORE_WORDS.filter(function (x) {
+          return x.band === w.band && x.ru !== w.ru && x.ru.indexOf('(') === -1;
+        }).map(function (x) { return x.ru; });
+        var q = makeQuestion('«' + w.en + '» — что значит?', shuffle(pool).slice(0, 3), w.ru,
+          w.en + ' — ' + w.ru);
+        if (q) { q.speak = w.en; q.prompt = 'ядро 1000'; out.push(q); }
+      });
+    }
+
+    /* темы: перевод слова в контексте темы */
+    if (typeof TOPIC_SETS !== 'undefined' && TOPIC_SETS.length) {
+      TOPIC_SETS.forEach(function (t) {
+        var pool = t.items.map(function (it) { return it.ru; });
+        t.items.forEach(function (it) {
+          var others = pool.filter(function (r) { return r !== it.ru; });
+          var q = makeQuestion('«' + it.en + '» — что значит?', shuffle(others).slice(0, 3), it.ru,
+            t.title + ' · ' + it.en + ' — ' + it.ru);
+          if (q) { q.speak = it.en; q.prompt = 'темы словаря'; out.push(q); }
+        });
+      });
+    }
+
+    return shuffle(out);
+  }
+
+  // сессия из 12 вопросов: ядро и темы в приоритете, остальное — для разнообразия
+  function pickSession(all) {
+    var core = [], top = [], rest = [];
+    all.forEach(function (q) {
+      if (q.prompt === 'ядро 1000') core.push(q);
+      else if (q.prompt === 'темы словаря') top.push(q);
+      else rest.push(q);
+    });
+    var out = shuffle(core.slice()).slice(0, 4)
+      .concat(shuffle(top.slice()).slice(0, 2), shuffle(rest.slice()).slice(0, 6));
     return shuffle(out);
   }
 
@@ -464,7 +504,7 @@
       sess = { list: list.slice(), idx: 0, chosen: -1, answered: 0, correct: 0, mistakes: [], mode: mode || 'retry' };
     } else {
       var all = buildQuestions();
-      sess = { list: all.slice(0, 12), idx: 0, chosen: -1, answered: 0, correct: 0, mistakes: [], mode: 'all' };
+      sess = { list: pickSession(all), idx: 0, chosen: -1, answered: 0, correct: 0, mistakes: [], mode: 'all' };
     }
   }
 
@@ -558,7 +598,49 @@
       ' <span class="count">' + n + '</span>' + (extra ? ' <span class="ch-head-note">' + extra + '</span>' : '') + '</h3>';
   }
 
+  function wordChip(w) {
+    return '<span class="ch-word">' +
+      '<b class="ch-word-en">' + esc(w.en) + '</b>' +
+      '<span class="ch-word-ru">' + esc(w.ru) + '</span>' +
+      (say(w.en) || '') +
+      '</span>';
+  }
+
   function renderSection(id) {
+    if (id === 'core' && typeof CORE_WORDS !== 'undefined') {
+      var bands = (typeof CORE_BANDS !== 'undefined' && CORE_BANDS.length) ? CORE_BANDS
+        : [{ n: 1, emoji: '⭐', title: 'Ядро', note: '' }];
+      var html = sectionHead('⭐', 'Частотное ядро — 1000 слов', CORE_WORDS.length) +
+        '<div class="t-note">⭐ <b>Сначала — эти 1000 слов, а не случайные из списка.</b> ' +
+        'Пять групп по 200: от служебных (<b>the, be, of</b>) до абстракций (<b>knowledge, experience, freedom</b>). ' +
+        'Ядро покрывает примерно 80% бытовой речи — остальное добирается темами ниже.</div>';
+      bands.forEach(function (b) {
+        var words = CORE_WORDS.filter(function (w) { return w.band === b.n; });
+        if (!words.length) return;
+        html += '<details class="ch-core-band"' + (b.n === 1 ? ' open' : '') + '>' +
+          '<summary><span class="ch-core-title">' + (b.emoji || '⭐') + ' ' + esc(b.title) + '</span>' +
+          '<span class="ch-core-count">' + words.length + ' слов</span></summary>' +
+          (b.note ? '<div class="ch-core-note">' + esc(b.note) + '</div>' : '') +
+          '<div class="ch-words">' + words.map(wordChip).join('') + '</div>' +
+          '</details>';
+      });
+      return html;
+    }
+    if (id === 'topics' && typeof TOPIC_SETS !== 'undefined') {
+      var totalT = TOPIC_SETS.reduce(function (n, t) { return n + t.items.length; }, 0);
+      var h = sectionHead('🗂', 'Темы словаря', totalT) +
+        '<div class="t-note">🗂 <b>Лексика по темам:</b> дом, еда, город, здоровье, техника. ' +
+        'Тема даёт готовый набор для разговора: выучил 20 слов — можешь говорить на тему. ' +
+        'Нажми 🔊 у слова, чтобы услышать произношение.</div>';
+      TOPIC_SETS.forEach(function (t) {
+        h += '<div class="ch-topic">' +
+          '<div class="ch-topic-head"><span class="ch-topic-title">' + t.emoji + ' ' + esc(t.title) + '</span>' +
+          '<span class="ch-core-count">' + t.items.length + ' слов</span></div>' +
+          '<div class="ch-words">' + t.items.map(wordChip).join('') + '</div>' +
+          '</div>';
+      });
+      return h;
+    }
     if (id === 'aux') {
       var present = AUX_CHEATS.filter(function (a) { return a.group === 'present'; });
       var past = AUX_CHEATS.filter(function (a) { return a.group === 'past'; });
@@ -638,6 +720,8 @@
   }
 
   var SECTIONS = [
+    { id: 'core', emoji: '⭐', title: 'Ядро 1000' },
+    { id: 'topics', emoji: '🗂', title: 'Темы словаря' },
     { id: 'aux', emoji: '🧩', title: 'Вспомогательные' },
     { id: 'hubs', emoji: '🎁', title: 'Сочетания' },
     { id: 'phrasal', emoji: '📓', title: 'Фразовые' },

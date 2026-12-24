@@ -402,13 +402,16 @@
         '<div class="dt-keyhint">Пробел — прослушать ещё раз · Enter — проверить</div>';
     } else {
       var r = state.results[state.results.length - 1];
+      // разбор показываем только если было что сравнивать:
+      // при пустом поле и «Показать ответ» зачёркивать эталон нельзя
+      var showDiff = !!(r && r.typed && String(r.typed).trim());
       html += '<div class="dt-result ' + (r && r.correct ? 'ok' : 'bad') + '">' +
         '<div class="dt-verdict">' + (r && r.correct
           ? '✅ Верно!' + (r.typos ? ' (с опечатками: ' + r.typos + ')' : '')
-          : (r && r.revealed ? '👀 Ответ показан — прочитай и запомни'
+          : (r && r.revealed && !showDiff ? '👀 Ответ показан — прочитай и запомни'
             : '❌ Разбор: ' + verdictText(r))) + '</div>' +
-        '<div class="dt-diff">' + diffHtml(r) + '</div>' +
-        (r && r.extras.length ? '<div class="dt-extra">Лишнее: <s>' + r.extras.map(esc).join(' ') + '</s></div>' : '') +
+        (showDiff ? '<div class="dt-diff">' + diffHtml(r) + '</div>' : '') +
+        (r && r.extras.length && showDiff ? '<div class="dt-extra">Лишнее: <s>' + r.extras.map(esc).join(' ') + '</s></div>' : '') +
         '<div class="dt-answer"><span class="dt-answer-en">' + esc(it.en) + '</span>' +
           '<span class="dt-answer-btns">' +
             '<button type="button" class="dt-mini" data-dt-play="1" title="Прослушать">🔊</button>' +
@@ -546,16 +549,20 @@
   function check(revealed) {
     var it = current();
     if (!it) return;
-    var typed = revealed ? '' : (document.getElementById('dtInput') || {}).value || state.typed;
+    // Ввод читаем всегда: если напечатано верно и нажато «Показать ответ»,
+    // это не ошибка. «Ответ показан» — только когда поле пустое.
+    var typed = (document.getElementById('dtInput') || {}).value || state.typed || '';
     var r = compare(it.en, typed);
-    if (revealed) { r.correct = false; r.acc = 0; r.revealed = true; }
+    var empty = !String(typed).trim();
+    if (revealed) { r.revealed = true; r.empty = empty; }
+    if (empty) { r.correct = false; r.acc = 0; }
     r.item = it;
     r.typed = typed;
     state.typed = typed;
     state.results.push(r);
     state.checked = true;
     if (window.Memory) {
-      try { Memory.record({ en: it.en, ru: it.ru, type: 'dictation' }, r.correct ? 'ok' : 'bad'); } catch (e) {}
+      try { Memory.record({ en: it.en, ru: it.ru, type: 'dictation' }, r.correct ? 'ok' : (r.empty ? 'hard' : 'bad')); } catch (e) {}
     }
     state.session.words += r.statuses.length;
     state.session.wordsOk += r.okWords;

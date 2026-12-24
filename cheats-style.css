@@ -382,3 +382,61 @@
   .ch-adj-main b { font-size: .96rem; }
   .ch-adj-ex { font-size: .84rem; }
 }
+
+/* ═══ ⭐ Частотное ядро и 🗂 темы словаря ═══════════════════════════ */
+.ch-core-band {
+  margin: 0 0 14px;
+  border: 1px solid var(--line, #e6e6e6);
+  border-radius: 14px;
+  background: var(--card, #fff);
+  overflow: hidden;
+}
+.ch-core-band > summary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 12px 14px; cursor: pointer; list-style: none;
+  font-weight: 700; font-size: 15px;
+}
+.ch-core-band > summary::-webkit-details-marker { display: none; }
+.ch-core-band > summary::before {
+  content: '▸'; margin-right: 8px; color: #9a9a9a; font-size: 12px;
+}
+.ch-core-band[open] > summary::before { content: '▾'; }
+.ch-core-title { flex: 1 1 auto; }
+.ch-core-count {
+  flex: 0 0 auto; font-size: 12px; font-weight: 600; color: #6b6b6b;
+  background: #f1f1f3; border-radius: 999px; padding: 3px 9px; white-space: nowrap;
+}
+.ch-core-note {
+  padding: 0 14px 10px; font-size: 13px; line-height: 1.5; color: #5f5f66;
+}
+.ch-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 6px; padding: 0 12px 14px;
+}
+.ch-word {
+  display: flex; align-items: flex-start; gap: 6px;
+  padding: 6px 8px; border-radius: 10px; background: #fafafb;
+  border: 1px solid #efeff2; font-size: 14px; min-width: 0;
+}
+.ch-word-en { font-weight: 700; color: #1d1d20; white-space: nowrap; }
+.ch-word-ru {
+  color: #5f5f66; font-size: 13px; flex: 1 1 auto;
+  line-height: 1.35; word-break: break-word;
+}
+.ch-word .t-say-btn {
+  flex: 0 0 auto; width: 24px; height: 24px; padding: 0;
+  font-size: 12px; line-height: 22px; border-radius: 8px;
+}
+.ch-topic {
+  margin: 0 0 14px; border: 1px solid var(--line, #e6e6e6);
+  border-radius: 14px; background: var(--card, #fff); padding-top: 12px;
+}
+.ch-topic-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 0 14px 10px;
+}
+.ch-topic-title { font-weight: 700; font-size: 15px; }
+@media (max-width: 560px) {
+  .ch-words { grid-template-columns: 1fr; }
+}

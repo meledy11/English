@@ -336,7 +336,13 @@
     var d = byId(state.id);
     if (!d) return;
     var ln = d.lines[i];
-    state.checked[i] = { typed: '', level: 'bad', ratio: 0, revealed: true };
+    // если своя реплика уже набрана верно — «показать ответ» не делает её ошибкой
+    var input = root.querySelector('[data-dl-input="' + i + '"]');
+    var typed = input ? input.value : state.typed;
+    var res = typed && String(typed).trim() ? compare(typed, ln.en) : null;
+    state.checked[i] = res
+      ? { typed: typed, level: res.level === 'empty' ? 'bad' : res.level, ratio: res.ratio }
+      : { typed: '', level: 'bad', ratio: 0, revealed: true };
     try {
       if (window.Memory && Memory.record) {
         Memory.record({ en: ln.en, ru: ln.ru, note: 'диалог: ' + d.place, type: 'dialogs' }, 'bad');

@@ -254,16 +254,19 @@
     } else {
       var r = state.results[state.results.length - 1] || { statuses: [], acc: 0, correct: false };
       var pctAcc = Math.round((r.acc || 0) * 100);
-      var verdict = state.revealed
-        ? '👀 Эталон показан — засчитываем как промах'
+      var hadTyped = String(state.typed || r.typed || '').trim().length > 0;
+      // «Эталон показан» — только если писать было нечего; верный ввод не промах
+      var verdict = (!hadTyped && state.revealed)
+        ? '👀 Эталон показан — прочитай и запомни'
         : (r.correct ? '✅ Чисто!' : pctAcc >= 70 ? '👍 Почти: ' + pctAcc + '%' : '❌ ' + pctAcc + '%');
-      html += '<div class="pr-result ' + (r.correct && !state.revealed ? 'ok' : 'bad') + '">' +
+      var goodNow = hadTyped && (r.correct || (r.acc || 0) >= 0.7);
+      html += '<div class="pr-result ' + (goodNow ? 'ok' : 'bad') + '">' +
         '<div class="pr-verdict">' + verdict + '</div>' +
         '<div class="pr-etlon"><b>Эталон:</b> ' + esc(it.en) +
           (ipaOf(it.en) ? ' <span class="pr-ipa">[' + esc(ipaOf(it.en)) + ']</span>' : '') +
           ' <button type="button" class="pr-mini" data-pr-say="1">🔊</button></div>' +
-        (state.typed ? '<div class="pr-mine"><b>Твой вариант:</b> ' + esc(r.typed || state.typed) + '</div>' : '') +
-        (r.statuses && r.statuses.length && !state.revealed ? '<div class="pr-diff">' + r.statuses.map(function (x) {
+        (hadTyped ? '<div class="pr-mine"><b>Твой вариант:</b> ' + esc(r.typed || state.typed) + '</div>' : '') +
+        (r.statuses && r.statuses.length && String(state.typed || r.typed || '').trim() ? '<div class="pr-diff">' + r.statuses.map(function (x) {
           return '<span class="pr-w-' + x.st + '">' + esc(x.word) +
             (x.st !== 'ok' && x.typed ? '<i>' + esc(x.typed) + '</i>' : '') + '</span>';
         }).join(' ') + '</div>' : '') +
@@ -347,16 +350,18 @@
   function check(revealed) {
     var it = current();
     if (!it) return;
-    var typed = revealed ? '' : ((document.getElementById('prInput') || {}).value || state.typed || '');
+    // ввод читаем всегда: верный текст не становится промахом из-за «показать эталон»
+    var typed = (document.getElementById('prInput') || {}).value || state.typed || '';
+    var emptyTyped = !String(typed).trim();
     var r = compare(it.en, typed);
-    if (revealed) { r.correct = false; r.acc = 0; }
+    if (emptyTyped) { r.correct = false; r.acc = 0; }
     r.typed = typed;
     r.ru = it.ru;
     state.typed = typed;
     state.revealed = !!revealed;
     state.results.push(r);
     state.checked = true;
-    var good = !revealed && (r.correct || (r.acc || 0) >= 0.7);
+    var good = r.correct || (r.acc || 0) >= 0.7;
     if (good) state.session.ok++;
     else { state.session.bad++; state.session.miss.push(it); }
     saveRound(state.mode, good, Math.round((r.acc || 0) * 100));
@@ -405,6 +410,8 @@
   }
 
   window.Prod = {
+    // отладочный доступ к пулу источника (используется проверками целостности)
+    debugPool: function (mode) { return poolOf(mode || state.mode); },
     render: render,
     preset: function (p) {
       p = p || {};
