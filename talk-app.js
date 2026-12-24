@@ -188,6 +188,11 @@
         r.advice.filter(Boolean).map(function (a) { return '<li>' + esc(typeof a === 'string' ? a : (a.text || '')) + '</li>'; }).join('') +
         '</ul></div>';
     }
+    if (state.reviewArtId) {
+      h += '<div class="tk-card tk-savebar">💾 <b>Разбор сохранён</b>' +
+        '<button type="button" class="vault-btn is-saved" data-saved-id="' + esc(state.reviewArtId) + '">открыть</button>' +
+        '<span class="tk-savehint">он в «💾 Моих сохранениях» вместе с диалогом</span></div>';
+    }
     return h;
   }
 
@@ -274,8 +279,9 @@
       if (window.AI && AI.saveArt && state.review) {
         var revBody = (window.AI.objToText ? AI.objToText(state.review) : '') ||
           ('Диалог: ' + state.msgs.map(function (m) { return (m.who === 'me' ? '— ' : 'AI: ') + m.en; }).join('\n'));
-        AI.saveArt('ai', 'Разбор диалога: ' + (sc.title || 'разговор'), revBody + '\n\n**Диалог:**\n' +
+        var artRev = AI.saveArt('ai', 'Разбор диалога: ' + (sc.title || 'разговор'), revBody + '\n\n**Диалог:**\n' +
           state.msgs.map(function (m) { return (m.who === 'me' ? '— ' : 'AI: ') + m.en; }).join('\n'), 'tab30');
+        state.reviewArtId = artRev && artRev.id || '';
       }
       save(); render();
       var el = root.querySelector('.tk-card');
@@ -361,6 +367,7 @@
 
     function saveDialogArt() {
       if (!state.msgs.length) return;
+      if (sv.getAttribute('data-saved-id')) { if (window.AI && AI.openSaved) AI.openSaved(sv.getAttribute('data-saved-id')); return; }
       var sc = sceneById(state.scene) || { title: 'разговор' };
       var body = (state.topic ? '**Тема:** ' + state.topic + '\n' : '') +
         state.msgs.map(function (m) {
@@ -369,10 +376,13 @@
             (m.fix && m.fix.should ? '\n  ✅ ' + m.fix.should + (m.fix.why ? ' — ' + m.fix.why : '') : '');
         }).join('\n');
       if (window.AI && AI.saveArt) {
-        AI.saveArt('ai', 'Диалог: ' + (state.topic || sc.title || 'разговор'), body, 'tab30');
+        var artDlg = AI.saveArt('ai', 'Диалог: ' + (state.topic || sc.title || 'разговор'), body, 'tab30');
+        if (artDlg && artDlg.id) {
+          sv.setAttribute('data-saved-id', artDlg.id);
+          sv.textContent = '💾 сохранено · открыть';
+          sv.setAttribute('title', 'Уже в «Моих сохранениях» — нажми, чтобы открыть');
+        }
       }
-      sv.textContent = '✅ Сохранено';
-      sv.disabled = true;
     }
     var sendBtn = root.querySelector('#tkSend');
     if (sendBtn) sendBtn.addEventListener('click', send);

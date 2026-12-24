@@ -205,7 +205,16 @@
         r.tips.filter(Boolean).map(function (t) { return '<li>' + esc(typeof t === 'string' ? t : (t.text || '')) + '</li>'; }).join('') +
         '</ul></div>';
     }
+    h += savebarHtml(state.artId, 'Разбор');
     return h;
+  }
+
+  // 💾 разбор уже сохранён автоматически — даём открыть его
+  function savebarHtml(id, what) {
+    if (!id) return '';
+    return '<div class="an-card an-savebar">💾 <b>' + esc(what) + ' уже в «Моих сохранениях»</b>' +
+      '<button type="button" class="vault-btn is-saved" data-saved-id="' + esc(id) + '">открыть</button>' +
+      '<span class="an-savehint">найдётся поиском (Ctrl/⌘ + K), читается и без ключа ИИ</span></div>';
   }
 
   function render() {
@@ -351,7 +360,8 @@
       state.exBusy = false;
       state.ex = (res && res.data) || { raw: 'Пустой ответ модели.' };
       if (!state.ex.raw && window.AI && AI.saveArt) {
-        AI.saveArt('ai', 'Упражнения по моему тексту: ' + text.replace(/\s+/g, ' ').slice(0, 60), state.ex, 'tab29');
+        var artEx = AI.saveArt('ai', 'Упражнения по моему тексту: ' + text.replace(/\s+/g, ' ').slice(0, 60), state.ex, 'tab29');
+        state.exArtId = artEx && artEx.id || '';
       }
       render();
     }).catch(function (e) {
@@ -413,7 +423,8 @@
       state.result = (res && res.data) || { raw: 'Пустой ответ модели.' };
       state.fromCache = !!(res && res.cached);
       if (!state.result.raw && window.AI && AI.saveArt) {
-        AI.saveArt('ai', 'Разбор текста: ' + text.replace(/\s+/g, ' ').slice(0, 60), state.result, 'tab29');
+        var art = AI.saveArt('ai', 'Разбор текста: ' + text.replace(/\s+/g, ' ').slice(0, 60), state.result, 'tab29');
+        state.artId = art && art.id || '';
       }
       persist();
       render();

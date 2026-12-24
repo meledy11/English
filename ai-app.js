@@ -981,6 +981,65 @@
     notifyProgress();
     return item;
   }
+  /* ── 💾 «сохранить это» для любого блока приложения ──────────────
+     Кнопка с классом .vault-btn сохраняет текст того блока, в котором лежит:
+     текст берётся с экрана, служебные кнопки (🔊, 🤖, 📌, ☆) вырезаются.
+     Второй клик открывает уже сохранённую запись. */
+  function vaultText(el) {
+    if (!el) return '';
+    var clone = el.cloneNode(true);
+    clone.querySelectorAll('button, .fav-btn, .vault-btn, .ai-mini, svg, script, style').forEach(function (n) { n.remove(); });
+    var raw = clone.innerText || clone.textContent || '';
+    return raw.replace(/\u00a0/g, ' ')
+      .split('\n').map(function (x) { return x.replace(/\s+$/, '').trim(); })
+      .filter(function (x, i, a) { return x || (a[i - 1] || '').trim(); })
+      .join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+  function openSaved(id) {
+    try {
+      window.switchTab('tab35');
+      setTimeout(function () {
+        if (window.Saves && Saves.view) Saves.view(id);
+        else if (window.Saves && Saves.edit) Saves.edit(id);
+      }, 60);
+    } catch (e) {}
+  }
+  function vaultSave(btn, opts) {
+    opts = opts || {};
+    if (!btn) return null;
+    var have = btn.getAttribute('data-saved-id');
+    if (have) { openSaved(have); return null; }
+    var sel = btn.getAttribute('data-vault-host');
+    var host = opts.host || (sel ? document.querySelector(sel) : null) ||
+      (btn.closest ? (btn.closest('[data-vault]') || btn.closest('.ch-card')) : null);
+    var title = opts.title || btn.getAttribute('data-vault-title') ||
+      (host && host.getAttribute('data-vault-title')) || 'Сохранено из приложения';
+    var key = btn.getAttribute('data-vault-key');
+    var body = opts.body ||
+      (key && window.vaultBodies && window.vaultBodies[key]) || vaultText(host);
+    if (!body) return null;
+    var tab = btn.getAttribute('data-vault-tab') ||
+      (document.querySelector('.tab-content.active') || {}).id || '';
+    var item = saveArtifact({ type: opts.type || 'ai', title: title, body: body, tab: tab });
+    if (!item) return null;
+    btn.classList.add('is-saved');
+    btn.setAttribute('data-saved-id', item.id);
+    btn.innerHTML = '💾 сохранено · открыть';
+    btn.setAttribute('title', 'Лежит в «💾 Мои сохранения» — нажми, чтобы открыть');
+    if (lastPersistOk) savedToast(title);
+    return item;
+  }
+  // один обработчик на всё приложение: работает и после перерисовок
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('.vault-btn') : null;
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    vaultSave(t);
+  }, true);
+  window.vaultSave = vaultSave;
+  window.vaultText = vaultText;
+
   // короткое всплывающее подтверждение, что ответ ушёл в наработки
   var savedToastTimer = null;
   function savedToast(title) {
@@ -1241,6 +1300,9 @@
     lessonAsk: lessonAsk,
     artifacts: artifacts,
     savedBytes: savedBytes,
+    vaultSave: vaultSave,
+    vaultText: vaultText,
+    openSaved: openSaved,
     saveArtifact: saveArtifact,
     updateArtifact: updateArtifact,
     removeArtifacts: removeArtifacts,

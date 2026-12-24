@@ -511,3 +511,21 @@ button.ai-saved-note:hover { background: #e8f0e0; }
 .ai-key-modal-close:hover { background: #f7eddd; }
 .ai-key-modal-hint { font-size: .76rem; color: #a08a6c; margin-top: 8px; line-height: 1.45; }
 #aiKeyModal .ai-settings-card { border: 0; box-shadow: none; padding: 0; background: transparent; }
+
+/* ── 💾 «сохранить это» / чипы «уже в сохранениях» ───────────────── */
+.vault-btn {
+  border: 1px solid #dfcfb4; background: #fffdf7; color: #6b4f2e; cursor: pointer;
+  border-radius: 9px; padding: 3px 9px; font-size: .74rem; line-height: 1.5; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.vault-btn:hover { background: #f7eddd; border-color: #c9b28e; }
+.vault-btn.is-saved { background: #eef6ec; border-color: #bcd8b4; color: #3f6b34; }
+.ch-headbtns .vault-btn, .ch-headbtns .fav-btn { font-size: .8rem; padding: 3px 8px; }
+.ch-headbtns .fav-btn { border: 1px solid #dfcfb4; background: #fffdf7; border-radius: 9px; }
+
+.an-savebar, .lab-savebar, .tk-savebar {
+  display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
+  background: #f3f8f1; border: 1px solid #cfe3c9; color: #3f6b34;
+  border-radius: 12px; padding: 9px 13px; font-size: .84rem;
+}
+.an-savehint, .lab-savehint, .tk-savehint { color: #7d9a74; font-size: .76rem; }

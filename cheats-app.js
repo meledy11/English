@@ -253,6 +253,12 @@
           '</div>';
       }
     }
+    var savedIds = [lab.savedId, lab.chainSavedId].filter(Boolean);
+    if (savedIds.length) {
+      out += '<div class="lab-savebar">💾 <b>Результат уже в «Моих сохранениях»</b>' +
+        '<button type="button" class="vault-btn is-saved" data-saved-id="' + esc(savedIds[savedIds.length - 1]) + '">открыть</button>' +
+        '<span class="lab-savehint">его видно поиском (Ctrl/⌘ + K) и без ключа ИИ</span></div>';
+    }
     if (lab.chain) {
       var c = lab.chain;
       if (c.raw) {
@@ -361,7 +367,8 @@
       var payload = d && d.data ? d.data : d;
       lab.res = (payload && typeof payload === 'object') ? payload : { raw: 'Пустой ответ модели.' };
       if (!lab.res.raw && window.AI && AI.saveArt) {
-        AI.saveArt('ai', 'Лаборатория слова: ' + w, lab.res, 'tab19');
+        var artRes = AI.saveArt('ai', 'Лаборатория слова: ' + w, lab.res, 'tab19');
+        lab.savedId = artRes && artRes.id || '';
       }
       labRenderResult();
       if (btn) { btn.disabled = false; btn.textContent = '🤖 Проверить слово'; }
@@ -387,7 +394,8 @@
       var payload2 = d && d.data ? d.data : d;
       lab.chain = (payload2 && typeof payload2 === 'object') ? payload2 : { raw: 'Пустой ответ модели.' };
       if (!lab.chain.raw && window.AI && AI.saveArt) {
-        AI.saveArt('ai', 'Все превращения слова: ' + base, lab.chain, 'tab19');
+        var artChain = AI.saveArt('ai', 'Все превращения слова: ' + base, lab.chain, 'tab19');
+        lab.chainSavedId = artChain && artChain.id || '';
       }
       labRenderResult();
       if (btn) { btn.disabled = false; btn.textContent = '🔗 Все превращения слова'; }
@@ -470,8 +478,21 @@
     }
   }
 
+  // 💾 в наработки и ☆ в избранное — для статических карточек (семьи слов, словообразование)
+  var vaultBodies = window.vaultBodies = window.vaultBodies || {};
+  function vaultPut(key, text) { vaultBodies[key] = text; return key; }
+  function vaultBtn(title, key, cls) {
+    return '<button type="button" class="vault-btn ' + (cls || '') + '" data-vault-title="' + esc(title) +
+      '"' + (key ? ' data-vault-key="' + esc(key) + '"' : '') +
+      '" title="Сохранить в «💾 Мои сохранения» — можно будет открыть и без ИИ">💾</button>';
+  }
+  function favBtn(item) {
+    if (!window.favButtonHtml) return '';
+    return window.favButtonHtml(item, 'ch-fav');
+  }
+
   function familyCard(f) {
-    var html = '<article class="ch-card ch-fam">';
+    var html = '<article class="ch-card ch-fam" data-vault="1">';
     html += '<div class="ch-head">' + sticker(f.emoji, f.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(f.base) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(f.ru) + '</span></div></div>' +
@@ -479,6 +500,17 @@
         '<button type="button" class="ai-mini" data-ai-family data-base="' + esc(f.base) + '" data-ru="' + esc(f.ru) + '" ' +
         'data-forms="' + esc(f.forms.map(function (x) { return x.word + ' (' + x.affix + ')'; }).join(', ')) + '" ' +
         'title="ИИ: как из корня собирается вся семья" onclick="event.stopPropagation();window.aiFamilyBtn(this)">🤖</button>' +
+        vaultBtn('Семья слова «' + f.base + '»', vaultPut('family:' + f.base.toLowerCase(),
+          '**Семья слова «' + f.base + '»** — ' + (f.ru || '') + '\n\n' +
+          f.forms.map(function (x) {
+            return '- **' + x.word + '** (' + x.affix + ') — ' + (x.ru || '');
+          }).join('\n') +
+          ((f.examples && f.examples.length) ? '\n\n**Примеры:**\n' + f.examples.map(function (e2) {
+            return '- ' + e2.en + (e2.ru ? ' — ' + e2.ru : '');
+          }).join('\n') : ''))) +
+        favBtn({ id: 'family:' + f.base.toLowerCase(), type: 'other', title: f.base,
+          subtitle: 'семья слов: ' + f.forms.map(function (x) { return x.word; }).join(', '),
+          translation: f.ru, speakText: f.base, note: 'Семья слов' }) +
         say(f.base) + '</div></div>';
     html += '<div class="ch-fam-grid">';
     f.forms.forEach(function (x) {
@@ -503,7 +535,7 @@
   }
 
   function suffixCard(set) {
-    var html = '<article class="ch-card ch-suf">';
+    var html = '<article class="ch-card ch-suf" data-vault="1">';
     html += '<div class="ch-head">' + sticker(set.emoji, set.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(set.badge) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(set.title) + ' · ' + esc(set.ru) + '</span></div></div>' +
@@ -511,6 +543,15 @@
         '<button type="button" class="ai-mini" data-ai-suff data-badge="' + esc(set.badge) + '" data-title="' + esc(set.title) + '" ' +
         'data-ru="' + esc(set.ru) + '" data-pairs="' + esc(set.pairs.slice(0, 6).map(function (p) { return p.from + '→' + p.to; }).join(', ')) + '" ' +
         'title="ИИ: правило аффикса и когда его не используют" onclick="event.stopPropagation();window.aiSuffBtn(this)">🤖</button>' +
+        vaultBtn('Словообразование ' + set.badge + ' — ' + set.title, vaultPut('suffix:' + String(set.badge).toLowerCase(),
+          '**Словообразование ' + set.badge + '** — ' + (set.title || '') + ' · ' + (set.ru || '') + '\n\n' +
+          set.pairs.map(function (p2) {
+            return '- ' + p2.from + ' + ' + set.badge + ' → **' + p2.to + '**' + (p2.ru ? ' — ' + p2.ru : '');
+          }).join('\n'))) +
+        favBtn({ id: 'suffix:' + String(set.badge).toLowerCase(), type: 'other', title: set.badge,
+          subtitle: set.title + ' · ' + set.ru,
+          translation: set.pairs.slice(0, 8).map(function (x) { return x.from + ' → ' + x.to; }).join(', '),
+          speakText: '', note: 'Словообразование' }) +
         '</div></div>';
     html += '<div class="ch-list">';
     set.pairs.forEach(function (p) {
