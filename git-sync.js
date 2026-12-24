@@ -25,7 +25,11 @@
   'use strict';
 
   var REPO = 'meledy11/English';
-  var BRANCH = 'main';
+  // архив живёт в отдельной ветке: коммиты сохранений не заставляют Vercel
+  // пересобирать сайт (main = только код, saves = только данные)
+  var BRANCH = 'saves';
+  var BRANCH_FALLBACK = 'main';       // откуда взять архив, если в saves ещё пусто
+  var branchReady = false;
   var PATH = 'data/my-saves.json';
   var TOKEN_KEY = 'ghProgressToken:v1';
   var STATE_KEY = 'enGitSync:v1';
@@ -79,8 +83,8 @@
   function b64(str) { return btoa(unescape(encodeURIComponent(str))); }
   function b64dec(str) { return decodeURIComponent(escape(atob(String(str).replace(/\s/g, '')))); }
 
-  function ghGet(path, token) {
-    return fetch(api(path) + '?ref=' + BRANCH + '&cb=' + Date.now(), { headers: headers(token), cache: 'no-store' })
+  function ghGet(path, token, branch) {
+    return fetch(api(path) + '?ref=' + (branch || BRANCH) + '&cb=' + Date.now(), { headers: headers(token), cache: 'no-store' })
       .then(function (r) {
         if (r.status === 404) return null;
         if (r.status === 401 || r.status === 403) throw new Error('токен не подошёл или нет прав Contents: write');
@@ -90,7 +94,41 @@
         });
       });
   }
+  /** ветки saves может не быть — создаём её от main один раз */
+  function ghBranchApi() { return 'https://api.github.com/repos/' + repoName(); }
+  function ensureBranch(token) {
+    if (branchReady) return Promise.resolve(true);
+    return fetch(ghBranchApi() + '/branches/' + BRANCH, { headers: headers(token), cache: 'no-store' })
+      .then(function (r) {
+        if (r.ok) { branchReady = true; return true; }
+        return fetch(ghBranchApi() + '/git/ref/heads/' + BRANCH_FALLBACK, { headers: headers(token), cache: 'no-store' })
+          .then(function (r2) { return r2.ok ? r2.json() : null; })
+          .then(function (j) {
+            var sha = j && j.object && j.object.sha;
+            if (!sha) throw new Error('нет ветки ' + BRANCH_FALLBACK + ' — не от чего создать ' + BRANCH);
+            return fetch(ghBranchApi() + '/git/refs', {
+              method: 'POST',
+              headers: Object.assign({ 'Content-Type': 'application/json' }, headers(token)),
+              body: JSON.stringify({ ref: 'refs/heads/' + BRANCH, sha: sha })
+            });
+          })
+          .then(function (r3) {
+            if (r3 && !r3.ok) {
+              return r3.text().then(function (t) {
+                if (/already exists/i.test(t)) { branchReady = true; return true; }
+                throw new Error('не смог создать ветку ' + BRANCH + ': ' + t.slice(0, 120));
+              });
+            }
+            branchReady = true;
+            return true;
+          });
+      });
+  }
+
   function ghPut(path, text, message, token, sha) {
+    return ensureBranch(token).then(function () { return ghPutRaw(path, text, message, token, sha); });
+  }
+  function ghPutRaw(path, text, message, token, sha) {
     var body = { message: message, content: b64(text), branch: BRANCH };
     if (sha) body.sha = sha;
     return fetch(api(path), {
@@ -146,15 +184,30 @@
 
     if (busy && !opts.force) return Promise.resolve({ ok: false, error: 'уже идёт отправка' });
     busy = true;
-    var data = payload();
-    // если ключ случайно попал в текст вопроса или ответа — в git он не уедет
-    var text = JSON.stringify(data, null, 2)
-      .replace(/\bsk-[A-Za-z0-9_\-]{20,}|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}/g, '[ключ удалён]');
-    return ghGet(PATH, token)
+    var data, text;
+    function build() {
+      data = payload();
+      // если ключ случайно попал в текст вопроса или ответа — в git он не уедет
+      text = JSON.stringify(data, null, 2)
+        .replace(/\bsk-[A-Za-z0-9_\-]{20,}|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}/g, '[ключ удалён]');
+    }
+    // ВАЖНО: сначала подтягиваем архив из репозитория и объединяем с местным,
+    // иначе браузер «с нуля» затёр бы чужие сохранения своей пустой копией
+    return ghGet(PATH, token, BRANCH)
       .then(function (file) {
+        var sha = file ? file.sha : null;
+        if (file && file.text) { try { merge(JSON.parse(file.text)); } catch (e) {} }
+        if (file) return sha;
+        return ghGet(PATH, token, BRANCH_FALLBACK).then(function (old) {
+          if (old && old.text) { try { merge(JSON.parse(old.text)); } catch (e) {} }
+          return null;                     // в saves файла ещё нет → sha не нужен
+        });
+      })
+      .then(function (sha) {
+        build();
         return ghPut(PATH, text,
           'saves: ' + data.summary.artifacts + ' наработок · ' + new Date().toLocaleString('ru-RU'),
-          token, file ? file.sha : null);
+          token, sha);
       })
       .then(function () {
         busy = false;
@@ -173,7 +226,8 @@
     if (!token) return Promise.resolve({ ok: false, error: 'Нет токена — вставь его в «☁️ Архив в git».' });
     if (busy) return Promise.resolve({ ok: false, error: 'уже идёт обмен' });
     busy = true;
-    return ghGet(PATH, token)
+    return ghGet(PATH, token, BRANCH)
+      .then(function (file) { return file || ghGet(PATH, token, BRANCH_FALLBACK); })   // старый архив мог остаться в main
       .then(function (file) {
         if (!file || !file.text) throw new Error('в репозитории ещё нет архива — сначала отправь');
         var remote = JSON.parse(file.text);

@@ -167,7 +167,10 @@
 
   /* ── отправка в GitHub по токену ─────────────────────────────────── */
   var REPO = 'meledy11/English';
-  var BRANCH = 'main';
+  // снимки прогресса — в ветку saves, чтобы не пересобирать сайт на каждый коммит
+  var BRANCH = 'saves';
+  var BRANCH_FALLBACK = 'main';
+  var branchReady = false;
   var TOKEN_KEY = 'ghProgressToken:v1';
   var API = 'https://api.github.com/repos/' + REPO + '/contents/';
 
@@ -193,8 +196,8 @@
   }
 
   /** GET содержимого файла в репозитории → {text, sha} или null (404). */
-  function ghGet(path, token) {
-    return fetch(API + path + '?ref=' + BRANCH + '&cb=' + Date.now(), { headers: ghHeaders(token), cache: 'no-store' })
+  function ghGet(path, token, branch) {
+    return fetch(API + path + '?ref=' + (branch || BRANCH) + '&cb=' + Date.now(), { headers: ghHeaders(token), cache: 'no-store' })
       .then(function (r) {
         if (r.status === 404) return null;
         if (!r.ok) throw new Error('GET ' + path + ' → ' + r.status);
@@ -204,7 +207,40 @@
       });
   }
   /** PUT файла; token нужен с правом Contents: write. */
+  function repoApi() { return 'https://api.github.com/repos/' + REPO; }
+  /** ветки saves может не быть — создаём её от main один раз */
+  function ensureBranch(token) {
+    if (branchReady) return Promise.resolve(true);
+    return fetch(repoApi() + '/branches/' + BRANCH, { headers: ghHeaders(token), cache: 'no-store' })
+      .then(function (r) {
+        if (r.ok) { branchReady = true; return true; }
+        return fetch(repoApi() + '/git/ref/heads/' + BRANCH_FALLBACK, { headers: ghHeaders(token), cache: 'no-store' })
+          .then(function (r2) { return r2.ok ? r2.json() : null; })
+          .then(function (j) {
+            var sha = j && j.object && j.object.sha;
+            if (!sha) throw new Error('нет ветки ' + BRANCH_FALLBACK);
+            return fetch(repoApi() + '/git/refs', {
+              method: 'POST',
+              headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders(token)),
+              body: JSON.stringify({ ref: 'refs/heads/' + BRANCH, sha: sha })
+            });
+          })
+          .then(function (r3) {
+            if (r3 && !r3.ok) {
+              return r3.text().then(function (t) {
+                if (/already exists/i.test(t)) { branchReady = true; return true; }
+                throw new Error('не смог создать ветку ' + BRANCH + ': ' + t.slice(0, 120));
+              });
+            }
+            branchReady = true; return true;
+          });
+      });
+  }
+
   function ghPut(path, text, message, token, sha) {
+    return ensureBranch(token).then(function () { return ghPutRaw(path, text, message, token, sha); });
+  }
+  function ghPutRaw(path, text, message, token, sha) {
     var body = { message: message, content: b64(text), branch: BRANCH };
     if (sha) body.sha = sha;
     return fetch(API + path, {
@@ -253,7 +289,9 @@
       })
       .then(function () {
         onStep('2/4 · latest.json');
-        return ghGet('progress/latest.json', token).then(function (f) {
+        return ghGet('progress/latest.json', token, BRANCH)
+          .then(function (f) { return f || ghGet('progress/latest.json', token, BRANCH_FALLBACK); })
+          .then(function (f) {
           return ghPut('progress/latest.json', JSON.stringify(payload, null, 2),
             'progress: latest → ' + name, token, f ? f.sha : null);
         });
