@@ -653,21 +653,19 @@
     var s = settings();
     var html = '<div class="ai-head"><b>🤖 ИИ-помощник (DeepSeek)</b>' +
       '<span class="ai-note">ключ хранится только в localStorage этого браузера и отправляется только в выбранный API</span></div>';
+    // один экран для ключей: здесь только статус и переход в него
     html += '<div class="ai-row">' +
-      '<label class="ai-lbl">API-ключ <input id="aiKeyInput" type="' + (state.showKey ? 'text' : 'password') + '" ' +
-        'class="ai-input" autocomplete="off" spellcheck="false" placeholder="sk-…" value="' + (state.showKey ? esc(s.key) : '') + '"></label>' +
-      '<button type="button" class="ai-btn ghost" data-ai-show="1">' + (state.showKey ? '🙈 Скрыть' : '👁 Показать') + '</button>' +
-      '<button type="button" class="ai-btn" data-ai-save="1">Сохранить</button>' +
-      '<button type="button" class="ai-btn ghost" data-ai-clear="1">Забыть ключ</button>' +
-      '</div>';
-    html += '<div class="ai-row">' +
+      (s.key
+        ? '<button type="button" class="ai-btn ghost" data-ai-goto-dev="1">🔑 Ключ и токен — в разделе 🛠</button>' +
+          '<button type="button" class="ai-btn ghost" data-ai-check="1">Проверить ключ</button>'
+        : '<button type="button" class="ai-btn" data-ai-key="1">🔑 Вставить ключ</button>' +
+          '<button type="button" class="ai-btn ghost" data-ai-goto-dev="1">🛠 Все подключения</button>') +
       '<label class="ai-lbl">Модель <select id="aiModelSelect" class="ai-input">' +
         ['deepseek-chat', 'deepseek-reasoner'].map(function (m) {
           return '<option value="' + m + '"' + (s.model === m ? ' selected' : '') + '>' + m + '</option>';
         }).join('') + '</select></label>' +
-      '<label class="ai-lbl">Адрес API <input id="aiBaseInput" type="text" class="ai-input" spellcheck="false" value="' + esc(s.base) + '"></label>' +
-      '<button type="button" class="ai-btn ghost" data-ai-check="1">Проверить ключ</button>' +
-      '</div>';
+      '</div>' +
+      '<div class="ai-hint">Расход токенов и стоимости — 🛠 → «📊 Расход ИИ». Там же «экономный режим».</div>';
     html += '<div class="ai-status">' + esc(state.status || statusLine()) + '</div>';
     if (s.model === 'deepseek-reasoner') {
       html += '<div class="ai-error" style="background:#fff8e6;border-color:#f0e0b8;color:#7a5a12">💸 <b>deepseek-reasoner</b> считает ещё и цепочку рассуждений — такие запросы в 10–30 раз дороже. ' +
@@ -982,6 +980,11 @@
         syncAiButtons();
         syncHeaderDot();
         if (uiOpen && settingsHost) { var _h2 = settingsHost; settingsHost = null; mountSettings(_h2); }
+        return;
+      }
+      if (t.closest('[data-ai-key]')) { openKeyModal(); return; }
+      if (t.closest('[data-ai-goto-dev]')) {
+        try { switchTab('tab37'); } catch (e) {}
         return;
       }
       if (t.closest('[data-ai-check]')) {
