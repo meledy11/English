@@ -542,6 +542,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <link rel="stylesheet" href="speech-style.css">
 <link rel="stylesheet" href="prod-style.css">
 <link rel="stylesheet" href="stories-quiz.css">
+<link rel="stylesheet" href="dialogs-style.css">
 </head>
 <body>
 <div class="app-container">
@@ -586,6 +587,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   <button class="tab-btn" data-tab="tab3">⏳ Времена</button>
   <button class="tab-btn" data-tab="tab4">📖 Рассказы</button>
   <button class="tab-btn" data-tab="tab8">💬 Фразы</button>
+  <button class="tab-btn" data-tab="tab27" title="Диалоги: 14 бытовых сцен с озвучкой и режимом «ты за B»">🎭 Диалоги</button>
   <button class="tab-btn" data-tab="tab13">📖 Словарь</button>
   <button class="tab-btn" data-tab="tab6">📋 Таблица</button>
   <button class="tab-btn" data-tab="tab9">🔤 Приставки</button>
@@ -1215,6 +1217,13 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   </div>
 </div>
 
+<!-- ВКЛАДКА 27 — ДИАЛОГИ: 14 сцен, 111 реплик, режим «ты за B» -->
+<div id="tab27" class="tab-content">
+  <div class="t-sheet">
+    <div id="dialogsRoot"></div>
+  </div>
+</div>
+
 <!-- ВКЛАДКА 24 — ПЛАН: структурное обучение (6 этапов × 4 шага) -->
 <div id="tab24" class="tab-content">
   <div class="t-sheet">
@@ -1285,6 +1294,8 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="quizgen.js"></script>
 <script src="stories-data.js"></script>
 <script src="stories-quiz.js"></script>
+<script src="dialogues-data.js"></script>
+<script src="dialogs-app.js"></script>
 <script src="posters-data.js"></script>
 <script src="tables-data.js"></script>
 <script src="tables2-data.js"></script>
@@ -1475,6 +1486,7 @@ function switchTab(tabId, opts) {
   if (tabId === 'tab24' && window.Course) Course.render();
   if (tabId === 'tab25' && window.Speech) Speech.render();
   if (tabId === 'tab26' && window.Prod) Prod.render();
+  if (tabId === 'tab27' && window.Dialogs) Dialogs.render();
   document.body.classList.toggle('on-tables-tab', tabId === 'tab18');
   document.body.classList.toggle('on-constructions-tab', tabId === 'tab21');
   openFirstCard(target);

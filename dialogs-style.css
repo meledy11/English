@@ -1,0 +1,191 @@
+/* ═══════════════════════════════════════════════════════════
+   💬 Диалоги — стили (палитра приложения: #fff8ec / #f3e3c3 / #8b5e2a)
+   ═══════════════════════════════════════════════════════════ */
+
+#dialogsRoot { display: block; }
+
+/* ── шапка ───────────────────────────────────────────────── */
+.dl-hero {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: linear-gradient(135deg, #fff3dd, #f7e2bd);
+  border: 2px solid #e8c88a;
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.dl-hero-emoji { font-size: 2rem; line-height: 1; }
+.dl-hero-title { font-weight: 800; font-size: 1.08rem; color: #3d2b1a; }
+.dl-hero-sub { color: #7a5a35; font-size: .9rem; line-height: 1.45; margin-top: 4px; }
+
+/* ── фильтры / пилюли ────────────────────────────────────── */
+.dl-filters, .dl-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.dl-pill {
+  appearance: none;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 700;
+  color: #6b4a25;
+  background: #fffdf7;
+  border: 2px solid #e8d5b0;
+  border-radius: 999px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease, transform .1s ease;
+}
+.dl-pill:hover { border-color: #c49a6c; transform: translateY(-1px); }
+.dl-pill.is-on { background: linear-gradient(135deg, #c49a6c, #a97c4a); border-color: #a97c4a; color: #fff8ec; }
+
+/* ── карточки сцен ───────────────────────────────────────── */
+.dl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.dl-card {
+  background: #fffdf7;
+  border: 2px solid #e8d5b0;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow .14s ease, transform .14s ease;
+}
+.dl-card:hover { box-shadow: 0 6px 18px rgba(139, 94, 42, .14); transform: translateY(-2px); }
+.dl-card.is-done { border-color: #6b8e23; background: #f8fcef; }
+.dl-card-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.dl-card-emoji { font-size: 1.5rem; line-height: 1; }
+.dl-card-level {
+  background: #f3e3c3;
+  color: #8b5e2a;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: .74rem;
+  font-weight: 800;
+}
+.dl-card-done { margin-left: auto; color: #4f6b18; font-size: .8rem; font-weight: 800; }
+.dl-card-title { font-weight: 800; color: #3d2b1a; font-size: 1.02rem; line-height: 1.3; }
+.dl-card-en { color: #8b6946; font-size: .86rem; margin-top: 2px; }
+.dl-card-place { color: #7a5a35; font-size: .82rem; margin: 6px 0 10px; }
+.dl-card .dl-btn { margin-top: auto; }
+
+/* ── кнопки ──────────────────────────────────────────────── */
+.dl-btn {
+  appearance: none;
+  font: inherit;
+  font-weight: 700;
+  font-size: .9rem;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 2px solid #c49a6c;
+  background: #fff3dd;
+  color: #5f451f;
+  cursor: pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.dl-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(139, 94, 42, .16); }
+.dl-btn-main { background: linear-gradient(135deg, #c49a6c, #a97c4a); border-color: #a97c4a; color: #fff8ec; }
+.dl-btn-play { background: linear-gradient(135deg, #6b8e23, #4f6b18); border-color: #4f6b18; color: #fff; }
+.dl-btn-ghost { background: #fffdf7; }
+.dl-btn-mic { background: linear-gradient(135deg, #c0503f, #a13b2c); border-color: #a13b2c; color: #fff; }
+
+/* ── экран сцены ─────────────────────────────────────────── */
+.dl-scene-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.dl-scene-place { color: #7a5a35; font-size: .9rem; font-weight: 700; }
+.dl-scene-title { font-size: 1.35rem; font-weight: 800; color: #3d2b1a; line-height: 1.25; }
+.dl-scene-sub { color: #8b6946; font-size: .92rem; margin: 2px 0 12px; }
+.dl-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.dl-tip {
+  background: #fff3dd;
+  border-left: 4px solid #c49a6c;
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #6b4a25;
+  font-size: .9rem;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* ── реплики ─────────────────────────────────────────────── */
+.dl-lines { display: flex; flex-direction: column; gap: 10px; }
+.dl-line { display: flex; align-items: flex-start; gap: 8px; }
+.dl-line.dl-b { flex-direction: row-reverse; }
+.dl-who {
+  flex: 0 0 96px;
+  font-size: .74rem;
+  font-weight: 800;
+  color: #8b5e2a;
+  text-align: right;
+  padding-top: 8px;
+  line-height: 1.25;
+}
+.dl-line.dl-b .dl-who { text-align: left; color: #4f6b18; }
+.dl-bubble {
+  flex: 1;
+  background: #fffdf7;
+  border: 2px solid #e8d5b0;
+  border-radius: 16px 16px 16px 6px;
+  padding: 10px 13px;
+  min-width: 0;
+}
+.dl-line.dl-b .dl-bubble { border-radius: 16px 16px 6px 16px; background: #f7fbef; border-color: #cfdcae; }
+.dl-bubble-mine { background: #fffaf0 !important; border-color: #e8c88a !important; }
+.dl-en { color: #3d2b1a; font-size: 1rem; font-weight: 600; line-height: 1.45; }
+.dl-ru { margin-top: 4px; }
+.dl-say {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #e8d5b0;
+  background: #fffdf7;
+  cursor: pointer;
+  font-size: .85rem;
+  line-height: 1;
+  margin-top: 4px;
+}
+.dl-say:hover { border-color: #c49a6c; }
+.dl-say.is-speaking { border-color: #6b8e23; background: #f1f7e4; }
+
+/* ── режим «ты за B» ────────────────────────────────────── */
+.dl-prompt-line { color: #6b4a25; font-size: .9rem; line-height: 1.45; margin-bottom: 8px; }
+.dl-prompt-line i { color: #3d2b1a; font-style: italic; }
+.dl-input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: .95rem;
+  color: #3d2b1a;
+  border: 2px solid #e8d5b0;
+  border-radius: 12px;
+  padding: 9px 11px;
+  background: #fff;
+  resize: vertical;
+  line-height: 1.45;
+}
+.dl-input:focus { outline: none; border-color: #c49a6c; }
+.dl-role-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 9px; }
+.dl-rec-status { color: #7a5a35; font-size: .82rem; margin-top: 6px; min-height: 1em; }
+.dl-check { font-weight: 800; font-size: .84rem; margin-bottom: 6px; }
+.dl-check-ok { color: #4f6b18; }
+.dl-check-almost { color: #b06c1c; }
+.dl-check-bad { color: #a13b2c; }
+.dl-typed { color: #7a5a35; font-size: .85rem; margin-bottom: 6px; font-style: italic; }
+.dl-role-bar {
+  margin-top: 14px;
+  text-align: center;
+  color: #6b4a25;
+  font-size: .9rem;
+  background: #fff3dd;
+  border: 2px dashed #e8c88a;
+  border-radius: 14px;
+  padding: 10px;
+}
+
+@media (max-width: 560px) {
+  .dl-hero { padding: 12px; gap: 10px; }
+  .dl-hero-emoji { font-size: 1.6rem; }
+  .dl-grid { grid-template-columns: 1fr; }
+  .dl-scene-title { font-size: 1.18rem; }
+  .dl-who { flex: 0 0 62px; font-size: .68rem; }
+  .dl-en { font-size: .95rem; }
+  .dl-btn { font-size: .85rem; padding: 8px 12px; }
+  .dl-role-btns .dl-btn { flex: 1 1 auto; }
+}
