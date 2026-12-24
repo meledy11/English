@@ -1,0 +1,178 @@
+/* ═══════════════════════════════════════════════════════════════════
+   course-style.css — вкладка «🚀 План» (структурное обучение)
+   Тот же бумажный язык: кремовая бумага, коричневые обводки, пилюли.
+   ═══════════════════════════════════════════════════════════════════ */
+
+#courseRoot { font-family: var(--t-font); color: var(--t-ink, #3d2b1a); }
+
+/* ── шапка ───────────────────────────────────────────────────────── */
+.cr-hero {
+  display: flex; gap: 13px; align-items: center; flex-wrap: wrap;
+  background: linear-gradient(135deg, #fdf3e0, #f6e7c9);
+  border: 2px solid #ead9b4; border-radius: 24px;
+  padding: 14px 16px; margin-bottom: 10px;
+  box-shadow: 0 6px 16px rgba(120, 88, 46, .10);
+}
+.cr-hero-badge {
+  flex: 0 0 auto; width: 62px; height: 62px; border-radius: 18px;
+  background: #fff8ea; border: 1.5px solid #e6d5b8;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 1.4rem; line-height: 1;
+}
+.cr-hero-badge span {
+  font-size: .52rem; font-weight: 900; color: #a3835a;
+  text-transform: uppercase; letter-spacing: .03em; margin-top: 3px;
+}
+.cr-hero-txt { flex: 1 1 230px; min-width: 0; }
+.cr-hero-txt h2 { margin: 0 0 3px; font-size: 1.12rem; font-weight: 900; color: #3a2817; }
+.cr-hero-txt p { margin: 0; font-size: .82rem; line-height: 1.4; color: #7a5a35; }
+.cr-hero-txt b { color: #6d4c2f; }
+
+.cr-ring {
+  flex: 0 0 auto; width: 84px; height: 84px; border-radius: 50%; position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: conic-gradient(#9a6a38 calc(var(--p, 0) * 1%), #efe2c8 0);
+}
+.cr-ring::before {
+  content: ''; position: absolute; inset: 8px; border-radius: 50%;
+  background: #fffdf6; border: 1.5px solid #ead9b4;
+}
+.cr-ring b { position: relative; font-size: 1.02rem; font-weight: 900; color: #6d4c2f; line-height: 1; }
+.cr-ring span {
+  position: relative; font-size: .5rem; font-weight: 800; color: #a3835a;
+  text-transform: uppercase; letter-spacing: .03em; margin-top: 2px;
+}
+
+.cr-bar { height: 8px; border-radius: 99px; background: #efe2c8; overflow: hidden; margin-bottom: 14px; }
+.cr-bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #c8a06a, #9a6a38); transition: width .3s; }
+
+/* ── карточка шага ───────────────────────────────────────────────── */
+.cr-card {
+  background: #fffdf6; border: 1.5px solid #e6d5b8; border-radius: 22px;
+  padding: 14px; margin-bottom: 18px;
+  box-shadow: 0 8px 20px rgba(120, 88, 46, .10);
+}
+.cr-card.is-done { border-color: #cfe3b6; background: #fdfef8; }
+.cr-card-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; margin-bottom: 8px; }
+.cr-card-title {
+  font-size: 1.05rem; font-weight: 900; color: #2d1f10;
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+}
+.cr-step-num {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 9px;
+  background: #f3e8d0; border: 1.5px solid #e0cda8; color: #6d4c2f;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: .78rem; font-weight: 900;
+}
+.cr-card-meta { font-size: .74rem; font-weight: 800; color: #a3835a; margin-left: auto; }
+.cr-why {
+  font-size: .82rem; line-height: 1.45; color: #6b5133; font-weight: 700;
+  background: #fdf6e6; border-radius: 12px; padding: 8px 11px; margin-bottom: 10px;
+}
+
+.cr-tasks { display: flex; flex-direction: column; gap: 6px; }
+.cr-task {
+  display: flex; align-items: center; gap: 8px;
+  background: #fffdf7; border: 1.5px solid #eadfc8; border-radius: 13px;
+  padding: 7px 9px; min-width: 0;
+}
+.cr-task.is-done { background: #f4f9ec; border-color: #cfe3b6; }
+.cr-check {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; cursor: pointer;
+  border: 1.5px solid #dcc49c; background: #fffdf7; color: #8a5b2e;
+  font-size: .8rem; font-weight: 900; line-height: 1;
+}
+.cr-task.is-done .cr-check { background: #e4f2dd; border-color: #b9d6a6; color: #3f6b28; }
+.cr-task-label { flex: 1 1 auto; font-size: .84rem; font-weight: 800; color: #3a2817; min-width: 0; }
+.cr-go {
+  flex: 0 0 auto; border: none; cursor: pointer; border-radius: 999px;
+  padding: 7px 13px; font-family: inherit; font-size: .76rem; font-weight: 900;
+  color: #fff8ea; background: linear-gradient(180deg, #9a6a38, #7c5228);
+}
+.cr-go:hover { filter: brightness(1.08); }
+
+.cr-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.cr-primary {
+  flex: 1 1 170px; border: none; cursor: pointer; border-radius: 15px;
+  padding: 13px 18px; font-family: inherit; font-size: .92rem; font-weight: 900;
+  color: #fff8ea; background: linear-gradient(180deg, #9a6a38, #7c5228);
+  box-shadow: 0 6px 14px rgba(122, 82, 40, .25);
+}
+.cr-primary:hover { filter: brightness(1.07); }
+.cr-ghost {
+  border: 1.5px solid #c8a97c; background: #fffdf7; color: #6d4c2f;
+  border-radius: 15px; padding: 12px 16px; font-family: inherit;
+  font-size: .84rem; font-weight: 800; cursor: pointer;
+}
+.cr-ghost:hover { background: #f8eed7; }
+
+/* ── карта курса ─────────────────────────────────────────────────── */
+.cr-group-cap {
+  font-size: .72rem; font-weight: 900; letter-spacing: .05em;
+  text-transform: uppercase; color: #a3835a; margin: 0 2px 8px;
+}
+.cr-stage { margin-bottom: 12px; }
+.cr-stage-head { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin-bottom: 6px; }
+.cr-stage-emoji { font-size: .95rem; }
+.cr-stage-head b { font-size: .88rem; font-weight: 900; color: #3a2817; }
+.cr-stage-note { font-size: .72rem; color: #a3835a; font-weight: 700; }
+.cr-stage-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.cr-chip {
+  border: 1.5px solid #e0cda8; background: #fffdf7; color: #6d4c2f;
+  border-radius: 999px; padding: 7px 13px; font-family: inherit;
+  font-size: .78rem; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px; text-align: left;
+}
+.cr-chip:hover { background: #f8eed7; }
+.cr-chip.is-done { background: #eef6e4; border-color: #cfe3b6; color: #3f6b28; }
+.cr-chip.is-current {
+  background: linear-gradient(180deg, #9a6a38, #7c5228); border-color: #6d4c2f; color: #fff8ea;
+  box-shadow: 0 3px 8px rgba(122, 82, 40, .25);
+}
+
+/* ── подвал ──────────────────────────────────────────────────────── */
+.cr-footer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 6px;
+  padding-top: 12px; border-top: 1px dashed #e0cda8;
+}
+.cr-note { font-size: .74rem; color: #a3835a; font-weight: 700; flex: 1 1 200px; line-height: 1.4; }
+
+@media (max-width: 560px) {
+  .cr-hero { gap: 10px; padding: 12px; }
+  .cr-hero-badge { width: 52px; height: 52px; font-size: 1.2rem; border-radius: 15px; }
+  .cr-hero-txt h2 { font-size: 1rem; }
+  .cr-ring { width: 72px; height: 72px; }
+  .cr-ring b { font-size: .9rem; }
+  .cr-card-title { font-size: .96rem; }
+  .cr-card-meta { margin-left: 0; }
+  .cr-task { flex-wrap: wrap; }
+  .cr-task-label { flex: 1 1 100%; order: 3; }
+  .cr-chip { font-size: .74rem; padding: 6px 11px; }
+}
+
+/* ── полоска «следующий шаг» на Главной ──────────────────────────── */
+.cr-home {
+  display: flex; align-items: center; gap: 11px;
+  background: linear-gradient(135deg, #fdf3e0, #f6e7c9);
+  border: 2px solid #ead9b4; border-radius: 18px;
+  padding: 10px 12px; margin: 12px 0 4px;
+  box-shadow: 0 4px 12px rgba(120, 88, 46, .10);
+}
+.cr-home-ico {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px;
+  background: #fff8ea; border: 1.5px solid #e6d5b8; font-size: 1.3rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.cr-home-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.cr-home-txt b { font-size: .88rem; font-weight: 900; color: #3a2817; }
+.cr-home-txt span { font-size: .74rem; font-weight: 700; color: #8b6f4e; }
+.cr-home-go {
+  flex: 0 0 auto; border: none; cursor: pointer; border-radius: 999px;
+  padding: 9px 15px; font-family: inherit; font-size: .78rem; font-weight: 900;
+  color: #fff8ea; background: linear-gradient(180deg, #9a6a38, #7c5228);
+}
+.cr-home-go:hover { filter: brightness(1.08); }
+@media (max-width: 560px) {
+  .cr-home-txt b { font-size: .82rem; }
+  .cr-home-go { padding: 8px 12px; font-size: .74rem; }
+}

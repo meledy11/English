@@ -527,6 +527,8 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <link rel="stylesheet" href="constructions-style.css">
 <link rel="stylesheet" href="dictation-style.css">
 <link rel="stylesheet" href="today-style.css">
+<link rel="stylesheet" href="course-style.css">
+<link rel="stylesheet" href="speech-style.css">
 </head>
 <body>
 <div class="app-container">
@@ -585,6 +587,8 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   <button class="tab-btn" data-tab="tab11">🧠 Тест</button>
   <button class="tab-btn" data-tab="tab21" title="120 конструкций: № · Группа · Конструкция · Значение · Пример · Перевод">🧩 Конструкции</button>
   <button class="tab-btn" data-tab="tab22" title="Диктант: услышь фразу и напечатай её — мягкая проверка опечаток">🎧 Диктант</button>
+  <button class="tab-btn" data-tab="tab24" title="План: 6 этапов и 24 шага — что учить за чем, с прогрессом">🚀 План</button>
+  <button class="tab-btn" data-tab="tab25" title="Произношение: микрофон, распознавание речи и минимальные пары">🗣 Произношение</button>
 </div>
 
 <!-- ГЛАВНАЯ: карта приложения -->
@@ -596,6 +600,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
     </div>
     <div class="card-body open"><div class="inner-content">
       <p class="home-hero">Не нужно открывать всё подряд. Иди <b>по шагам</b>: сначала слова и формы, потом предложения, в конце — проверка себя. В каждом разделе английские слова озвучиваются кнопкой 🔊.</p>
+      <div id="homeCourseStrip"></div>
       <div id="homeStreakStrip"></div>
       <div id="homeLevels"></div>
       <div id="homeProgress"></div>
@@ -1189,6 +1194,20 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   </div>
 </div>
 
+<!-- ВКЛАДКА 24 — ПЛАН: структурное обучение (6 этапов × 4 шага) -->
+<div id="tab24" class="tab-content">
+  <div class="t-sheet">
+    <div id="courseRoot"></div>
+  </div>
+</div>
+
+<!-- ВКЛАДКА 25 — ПРОИЗНОШЕНИЕ: микрофон, распознавание, минимальные пары -->
+<div id="tab25" class="tab-content">
+  <div class="t-sheet">
+    <div id="speechRoot"></div>
+  </div>
+</div>
+
 <!-- ВКЛАДКА 21 — КОНСТРУКЦИИ (120 моделей: № · Группа · Конструкция · Значение · Пример · Перевод) -->
 <div id="tab21" class="tab-content">
   <div class="t-sheet">
@@ -1256,6 +1275,10 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="constructions-data.js"></script>
 <script src="constructions-app.js"></script>
 <script src="dictation-app.js"></script>
+<script src="course-data.js"></script>
+<script src="course-app.js"></script>
+<script src="speech-data.js"></script>
+<script src="speech-app.js"></script>
 <script src="today-app.js"></script>
 <script src="levels-app.js"></script>
 <script src="progress-app.js"></script>
@@ -1276,6 +1299,12 @@ let currentRootTopic = 'all';
 let learnedRoots = JSON.parse(localStorage.getItem('learnedRoots') || '[]');
 let currentMagicTab = 'verbs';
 let currentQuizCategory = 'all';
+// открыть тест на нужной категории (использует вкладка «🚀 План»)
+window.openQuizCategory = function (cat) {
+  currentQuizCategory = cat || 'all';
+  renderQuizFilters();
+  renderQuiz();
+};
 let quizState = {};
 let currentBuilderCategory = 'all';
 let builderState = {};
@@ -1419,6 +1448,8 @@ function switchTab(tabId, opts) {
   if (tabId === 'tab21' && window.Constructions) Constructions.render();
   if (tabId === 'tab22' && window.Dictation) Dictation.render();
   if (tabId === 'tab23' && window.Today) Today.render();
+  if (tabId === 'tab24' && window.Course) Course.render();
+  if (tabId === 'tab25' && window.Speech) Speech.render();
   document.body.classList.toggle('on-tables-tab', tabId === 'tab18');
   document.body.classList.toggle('on-constructions-tab', tabId === 'tab21');
   openFirstCard(target);

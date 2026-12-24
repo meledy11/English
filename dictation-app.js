@@ -650,6 +650,15 @@
   }
 
   window.Dictation = {
+    // пресет для курса «План»: открыть диктант уже с нужным банком
+    preset: function (p) {
+      p = p || {};
+      if (p.bank) state.bank = p.bank;
+      if (p.size) state.size = parseInt(p.size, 10) || state.size;
+      if (p.diff) state.diff = p.diff;
+      state.view = 'setup';
+      render();
+    },
     render: function () {
       if (!rootEl) rootEl = document.getElementById('dictationRoot');
       if (!rootEl) return;

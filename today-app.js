@@ -60,7 +60,7 @@
     word: 'слово', phrase: 'фраза', sentence: 'предложение',
     verb: 'глагол', prefix: 'приставка', suffix: 'суффикс',
     tense: 'спряжение', quiz: 'тест', table: 'таблица',
-    cheats: 'шпаргалка', dictation: 'диктант', other: 'карточка'
+    cheats: 'шпаргалка', dictation: 'диктант', speech: 'произношение', course: 'курс', other: 'карточка'
   };
   function typeLabel(t) { return TYPE_LABEL[t] || 'карточка'; }
 
