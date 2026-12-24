@@ -138,10 +138,23 @@
   }
 
   /* ── отправка ──────────────────────────────────────────────────── */
+  var OK_KEY = 'enGitSync:publicOk';
   function push(opts) {
     opts = opts || {};
     var token = getToken();
     if (!token) return Promise.resolve({ ok: false, error: 'Нет токена — вставь его в «☁️ Архив в git».' });
+    // публичный репозиторий приложения: письма и эссе станут доступны по ссылке
+    if (repoName() === REPO && !opts.force) {
+      var ok = '';
+      try { ok = sessionStorage.getItem(OK_KEY) || ''; } catch (e) {}
+      if (!ok) {
+        return Promise.resolve({
+          ok: false, needsConfirm: true,
+          error: 'Архив попадёт в ПУБЛИЧНЫЙ репозиторий ' + REPO + ' — его сможет прочитать любой. ' +
+                 'Лучше закрытый репозиторий. Нажми ещё раз, если всё равно хочешь отправить сюда.'
+        });
+      }
+    }
     if (busy && !opts.force) return Promise.resolve({ ok: false, error: 'уже идёт отправка' });
     busy = true;
     var data = payload();
@@ -229,6 +242,7 @@
   function schedule() {
     var s = readState();
     if (!s.auto || !getToken()) return;
+    if (repoName() === REPO) return;          // в публичный репозиторий сами не отправляем
     if (timer) clearTimeout(timer);
     timer = setTimeout(function () { timer = null; push().then(function () {}); }, 9000);
   }
@@ -277,6 +291,12 @@
     pull: pull,
     setAuto: setAuto,
     setRepo: setRepo,
+    allowPublic: function (v) {
+      try {
+        if (v) sessionStorage.setItem(OK_KEY, '1');
+        else sessionStorage.removeItem(OK_KEY);
+      } catch (e) {}
+    },
     repoName: repoName,
     autoPull: autoPull,
     setToken: setToken,

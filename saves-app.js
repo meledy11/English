@@ -170,12 +170,16 @@
     if (what === 'token') {
       var inp = document.getElementById('svGitToken');
       var val = inp ? String(inp.value || '').trim() : '';
-      if (!val || val.indexOf('•') === 0) { gitStatus('вставь токен целиком (github_pat_…)', true); return; }
-      GitSync.setToken(val);
+      var masked = !val || val.indexOf('•') === 0;
+      var hasTok = GitSync.state().token;
+      if (masked && !hasTok) { gitStatus('вставь токен целиком (github_pat_…)', true); return; }
       var rp = document.getElementById('svGitRepo');
-      if (rp) GitSync.setRepo(rp.value);
+      var newRepo = rp ? String(rp.value || '').trim() : '';
+      if (!masked) GitSync.setToken(val);
+      if (newRepo && newRepo !== GitSync.state().repo) GitSync.setRepo(newRepo);
       if (inp) inp.value = '••••••••';
-      gitStatus('✅ токен сохранён в этом браузере');
+      var st2 = GitSync.state();
+      gitStatus('✅ сохранено: ' + (masked ? 'репозиторий ' + st2.repo : 'токен и репозиторий ' + st2.repo));
       render();
       return;
     }
@@ -196,8 +200,9 @@
     if (what === 'push') {
       gitStatus('⏳ отправляю…');
       GitSync.push().then(function (r) {
-        if (r.ok) { gitStatus('✅ в git: ' + r.count + ' наработок · ' + r.myCards + ' своих карточек'); render(); }
-        else { gitStatus('⚠ ' + r.error, true); }
+        if (r.ok) { GitSync.allowPublic(false); gitStatus('✅ в git: ' + r.count + ' наработок · ' + r.myCards + ' своих карточек'); render(); return; }
+        if (r.needsConfirm) { GitSync.allowPublic(true); gitStatus('🔐 ' + r.error, true); return; }
+        gitStatus('⚠ ' + r.error, true);
       });
       return;
     }
