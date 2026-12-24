@@ -68,7 +68,7 @@
   function headHtml() {
     var all = list();
     var bytes = (window.AI && AI.savedBytes) ? AI.savedBytes() : 0;
-    var kb = Math.round(bytes / 1024);
+    var kb = Math.round(bytes / 1024); // КБ в единицах квоты браузера (~5 МБ = 5120 КБ)
     var kbLabel = kb >= 1024 ? (kb / 1024).toFixed(1) + ' МБ' : kb + ' КБ';
     var ai = all.filter(function (a) { return (a.type || 'ai') === 'ai'; }).length;
     var lessons = all.filter(function (a) { return a.type === 'lesson'; }).length;

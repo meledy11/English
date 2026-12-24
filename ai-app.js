@@ -921,10 +921,11 @@
   var BODY_MAX = 30000;
 
   // сколько места занимают наработки — показываем в «Моих сохранениях»
+  // «занято» считаем в тех же единицах, в которых браузер меряет квоту (~5 МБ на сайт)
   function savedBytes() {
     var raw = '';
     try { raw = localStorage.getItem(SAVED) || ''; } catch (e) {}
-    return raw.length * 2; // UTF-16
+    return raw.length;
   }
   // запись с защитой от переполнения localStorage
   var lastPersistOk = true;
