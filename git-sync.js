@@ -177,6 +177,16 @@
 
   /* ── отправка ──────────────────────────────────────────────────── */
   var OK_KEY = 'enGitSync:publicOk';
+  // отпечаток содержимого: метку времени savedAt не учитываем — она новая при каждом вызове
+  function canon(v) {
+    return JSON.stringify(v, function (k, val) { return k === 'savedAt' ? undefined : val; });
+  }
+  function hashOf(str) {
+    var h = 5381, i = 0, n = str.length;
+    for (; i < n; i++) { h = ((h * 33) ^ str.charCodeAt(i)) >>> 0; }
+    return n + ':' + h.toString(36);
+  }
+
   function push(opts) {
     opts = opts || {};
     var token = getToken();
@@ -184,7 +194,7 @@
 
     if (busy && !opts.force) return Promise.resolve({ ok: false, error: 'уже идёт отправка' });
     busy = true;
-    var data, text;
+    var data, text, skipped = false;
     function build() {
       data = payload();
       // если ключ случайно попал в текст вопроса или ответа — в git он не уедет
@@ -193,10 +203,14 @@
     }
     // ВАЖНО: сначала подтягиваем архив из репозитория и объединяем с местным,
     // иначе браузер «с нуля» затёр бы чужие сохранения своей пустой копией
+    var remoteHash = '';
     return ghGet(PATH, token, BRANCH)
       .then(function (file) {
         var sha = file ? file.sha : null;
-        if (file && file.text) { try { merge(JSON.parse(file.text)); } catch (e) {} }
+        if (file && file.text) {
+          try { merge(JSON.parse(file.text)); } catch (e) {}
+          try { remoteHash = hashOf(canon(JSON.parse(file.text))); } catch (e) {}
+        }
         if (file) return sha;
         return ghGet(PATH, token, BRANCH_FALLBACK).then(function (old) {
           if (old && old.text) { try { merge(JSON.parse(old.text)); } catch (e) {} }
@@ -205,14 +219,25 @@
       })
       .then(function (sha) {
         build();
+        var h = hashOf(canon(data));
+        if (!opts.force && (h === remoteHash || h === readState().lastHash)) {
+          busy = false;
+          skipped = true;                      // в git уже ровно это — коммит не нужен
+          writeState({ lastHash: h });
+          return { ok: true, skipped: true, count: data.summary.artifacts };
+        }
         return ghPut(PATH, text,
           'saves: ' + data.summary.artifacts + ' наработок · ' + new Date().toLocaleString('ru-RU'),
-          token, sha);
+          token, sha).then(function (r) {
+            writeState({ lastHash: h });   // тот же самый архив второй раз не отправляем
+            return r;
+          });
       })
       .then(function () {
         busy = false;
         writeState({ lastPush: new Date().toISOString() });
-        return { ok: true, count: data.summary.artifacts, myCards: data.summary.myCards, words: data.summary.words };
+        return { ok: true, skipped: skipped, count: data.summary.artifacts,
+                 myCards: data.summary.myCards, words: data.summary.words };
       })
       .catch(function (e) {
         busy = false;
@@ -284,11 +309,24 @@
   }
 
   /* ── авто-отправка после изменений ─────────────────────────────── */
+  // Не чаще раза в 10 минут: каждое сохранение = коммит = деплой в Vercel,
+  // а дневной лимит деплоев (100) выгорал за полчаса работы приложения.
+  var AUTO_MIN_MS = 10 * 60 * 1000;
+  var lastAutoMs = 0;
   function schedule() {
     var s = readState();
     if (!s.auto || !getToken()) return;
     if (timer) clearTimeout(timer);
-    timer = setTimeout(function () { timer = null; push().then(function () {}); }, 9000);
+    var wait = 9000;
+    if (lastAutoMs) {
+      var left = AUTO_MIN_MS - (Date.now() - lastAutoMs);
+      if (left > wait) wait = left;
+    }
+    timer = setTimeout(function () {
+      timer = null;
+      lastAutoMs = Date.now();
+      push().then(function () {});
+    }, wait);
   }
 
   document.addEventListener('en-progress-refresh', schedule);
