@@ -221,6 +221,43 @@
     ], { maxTokens: 400 });
   }
 
+  // ── полный разбор произвольного текста (вкладка «🤖 ИИ-разбор») ──
+  // Возвращает { data, cached }, где data — разобранный JSON или { raw }.
+  function parseJsonLoose(txt) {
+    var raw = String(txt || '').replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+    var m = raw.match(/\{[\s\S]*\}/);
+    if (m) raw = m[0];
+    try { return JSON.parse(raw); } catch (e) { return { raw: String(txt || '') }; }
+  }
+
+  function analyzeText(text) {
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    var key = 'an|' + clean.slice(0, 400);
+    var hit = cacheGet(key);
+    if (hit) return Promise.resolve({ data: parseJsonLoose(hit), cached: true });
+    var prompt = 'Текст ученика:\n"""\n' + String(text || '').trim() + '\n"""\n\n' +
+      'Разбери этот текст по полочкам и ответь ТОЛЬКО валидным JSON без пояснений и без markdown:\n' +
+      '{"summary":"1–2 предложения по-русски: о чём текст и главная проблема",' +
+      '"level":"A1|A2|B1|B2|C1 — примерный уровень",' +
+      '"tenses":[{"phrase":"фраза из текста","form":"время или форма (Present Simple, Past Simple, to be, -ing-форма…)","why":"почему здесь именно это время, коротко"}],' +
+      '"constructions":[{"phrase":"фраза из текста","name":"конструкция (there is, used to, going to, have to…)","note":"что она делает и как строится"}],' +
+      '"particles":[{"word":"артикль/предлог/частица/союз из текста","role":"артикль|предлог|частица|союз|вспомогательный глагол","note":"зачем он здесь нужен и что будет без него"}],' +
+      '"mistakes":[{"was":"как в тексте","should":"как правильно","why":"почему так, по-русски, 1 фраза","type":"время|порядок слов|артикль|предлог|лексика|орфография"}],' +
+      '"fixed":"весь текст исправленным вариантом, естественный английский, тот же смысл",' +
+      '"fixed_ru":"перевод исправленного варианта по-русски",' +
+      '"tips":["2–4 коротких правила или фразы-заготовки, чтобы не повторять ошибку"]}\n' +
+      'Требования: времена, конструкции и частицы — только те, что реально есть в тексте (2–6 пунктов в каждом ' +
+      'разделе, если их нет — пустой массив); ошибки — все реальные (если ошибок нет — пустой массив); ' +
+      'никакой похвалы и воды; объяснения по-русски, примеры по-английски.';
+    return call([
+      { role: 'system', content: SYS_TEACHER + ' Сейчас ты разбираешь текст ученика по полочкам и отвечаешь строго в JSON.' },
+      { role: 'user', content: prompt }
+    ], { maxTokens: 1500, temperature: 0.2 }).then(function (txt) {
+      cacheSet(key, txt);
+      return { data: parseJsonLoose(txt), cached: false };
+    });
+  }
+
   function storyTasks(text) {
     var key = 'st|' + text.length + '|' + text.slice(0, 120);
     return cached(key, [
@@ -269,7 +306,9 @@
     if (state.busy) html += '<div class="ai-answer ai-loading">🤖 Думаю…</div>';
     else if (state.answer) html += '<div class="ai-answer">' + renderText(state.answer) + '</div>';
     html += '<div class="ai-note ai-foot">Ключ выдаётся на platform.deepseek.com → API keys. Без ключа все вкладки работают как раньше, ' +
-      'а кнопки «🤖» подскажут, что его надо добавить.</div>';
+      'а кнопки «🤖» подскажут, что его надо добавить.<br>' +
+      'Нужен полный разбор своего текста? Вкладка <a href="#" data-goto="tab29" class="ai-foot-link">🤖 ИИ-разбор</a> — ' +
+      'времена, конструкции, частицы, ошибки «было → стало → почему» и исправленный вариант.</div>';
     return html;
   }
 
@@ -467,6 +506,7 @@
     storyTasks: storyTasks,
     constructionHelp: constructionHelp,
     dialogHint: dialogHint,
+    analyzeText: analyzeText,
     showResult: showResult,
     requireKey: requireKey,
     toggle: toggle,

@@ -81,3 +81,6 @@
 .ai-mini:hover { background: #f7eddd; }
 .ai-mini.ai-no-key { opacity: .6; border-style: dotted; }
 .ch-word .ai-mini { width: 22px; height: 22px; font-size: 11px; }
+
+.ai-foot-link { color: #8b5e34; font-weight: 700; text-decoration: underline; }
+.ai-foot-link:hover { color: #6d4c2f; }
