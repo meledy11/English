@@ -1986,6 +1986,9 @@
     var ok = idx === q.correct;
     if (ok) { tr.right++; clearErrors(t.id, q.item.en); }
     else { tr.wrong.push(q); saveError(t.id, q.item.en); }
+    if (window.Memory) {
+      try { Memory.record({ en: q.item.en, ru: q.item.ru, type: 'table' }, ok ? 'ok' : 'bad'); } catch (e) {}
+    }
     var buttons = document.querySelectorAll('#tablesDetail .t-answer');
     buttons.forEach(function (b, i) {
       b.disabled = true;

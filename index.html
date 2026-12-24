@@ -524,6 +524,9 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 </style>
 <link rel="stylesheet" href="tables-style.css">
 <link rel="stylesheet" href="cheats-style.css">
+<link rel="stylesheet" href="constructions-style.css">
+<link rel="stylesheet" href="dictation-style.css">
+<link rel="stylesheet" href="today-style.css">
 </head>
 <body>
 <div class="app-container">
@@ -559,6 +562,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 </div>
 <div class="tabs">
   <button class="tab-btn active" data-tab="tab0">🏠 Главная</button>
+  <button class="tab-btn" data-tab="tab23" title="Серия, дневная цель, повторение по SRS и мои слабые места">🔥 Сегодня</button>
   <button class="tab-btn" data-tab="tab18">🗂 Мои таблицы</button>
   <button class="tab-btn" data-tab="tab19">📌 Шпаргалки</button>
   <button class="tab-btn" data-tab="tab20">🔢 Числа</button>
@@ -579,6 +583,8 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   <button class="tab-btn" data-tab="tab16" title="Режим скрытия перевода: сначала вспомни сам, потом проверь себя">🙈 Проверка знаний</button>
   <button class="tab-btn" data-tab="tab17">🔀 Спряжение</button>
   <button class="tab-btn" data-tab="tab11">🧠 Тест</button>
+  <button class="tab-btn" data-tab="tab21" title="120 конструкций: № · Группа · Конструкция · Значение · Пример · Перевод">🧩 Конструкции</button>
+  <button class="tab-btn" data-tab="tab22" title="Диктант: услышь фразу и напечатай её — мягкая проверка опечаток">🎧 Диктант</button>
 </div>
 
 <!-- ГЛАВНАЯ: карта приложения -->
@@ -590,6 +596,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
     </div>
     <div class="card-body open"><div class="inner-content">
       <p class="home-hero">Не нужно открывать всё подряд. Иди <b>по шагам</b>: сначала слова и формы, потом предложения, в конце — проверка себя. В каждом разделе английские слова озвучиваются кнопкой 🔊.</p>
+      <div id="homeStreakStrip"></div>
       <div id="homeLevels"></div>
       <div id="homeProgress"></div>
       <div class="search-input-wrapper" style="margin:16px 0 4px;"><input type="text" class="search-input" id="homeGlobalSearch" placeholder="🔎 Поиск по всему приложению: слово, глагол, приставка, корень, время…" aria-label="Поиск по всему приложению"></div>
@@ -611,6 +618,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <button type="button" class="section-card" data-goto="tab4"><span class="sc-ico">📖</span><span class="sc-title">300 рассказов по уровням</span><span class="sc-desc">A1–B2 и 10 тем: подсветка слов, перевод и транскрипция</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab18"><span class="sc-ico">🗂</span><span class="sc-title">Мои таблицы</span><span class="sc-desc">Предлоги, фразовые глаголы, наречия, семья, разговорные формы — карточками и с тренировкой</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab19"><span class="sc-ico">📌</span><span class="sc-title">Шпаргалки</span><span class="sc-desc">am/is/are, do/does, have/has, фразовые глаголы из тетради, семьи слов и синонимы — коротко с переводом</span><span class="sc-go">Открыть →</span></button>
+<button type="button" class="section-card" data-goto="tab21"><span class="sc-ico">🧩</span><span class="sc-title">Конструкции — 120 моделей</span><span class="sc-desc">S + V, can have, модальные, инверсия, reported speech: таблица с мини-схемами, примерами и переводом</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab20"><span class="sc-ico">🔢</span><span class="sc-title">Числа</span><span class="sc-desc">До 100 000 и миллиона: как формируются числа и порядковые — первый, второй, двадцать первый</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab8"><span class="sc-ico">💬</span><span class="sc-title">300 фраз</span><span class="sc-desc">Повседневные фразы по темам, с поиском и озвучкой</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab13"><span class="sc-ico">🔤</span><span class="sc-title">Словарь · 1591 слово с транскрипцией</span><span class="sc-desc">Слова с транскрипцией по частям речи: ищи и слушай</span><span class="sc-go">Открыть →</span></button>
@@ -624,9 +632,11 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
       </div>
       <h3 class="group-title">🎲 Практика и проверка</h3>
       <div class="section-grid">
+<button type="button" class="section-card" data-goto="tab23"><span class="sc-ico">🔥</span><span class="sc-title">Сегодня · серия и слабые места</span><span class="sc-desc">Дневная цель, календарь 5 недель, повторение по SRS и банк ошибок из всех тренажёров — тренируй только то, что забывается.</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab15"><span class="sc-ico">⭐</span><span class="sc-title">Избранное</span><span class="sc-desc">Слова, глаголы и фразы со звёздочкой ☆ — всё в одном месте, с поиском и сортировкой.<span id="favHomeCount"></span></span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab16"><span class="sc-ico">🎓</span><span class="sc-title">Проверка знаний</span><span class="sc-desc">Перевод скрыт: вспомни сам, открой ответ и отметь «знаю / учу / повторить».</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab17"><span class="sc-ico">🔀</span><span class="sc-title">Спряжение времён</span><span class="sc-desc">Выбирай форму глагола во всех 12 временах: правильные и неправильные, с любым местоимением.</span><span class="sc-go">Открыть →</span></button>
+<button type="button" class="section-card" data-goto="tab22"><span class="sc-ico">🎧</span><span class="sc-title">Диктант — услышь и напиши</span><span class="sc-desc">Приложение произносит слово, фразу или предложение — ты печатаешь. Мягкая проверка: опечатка не считается ошибкой.</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab7"><span class="sc-ico">🎲</span><span class="sc-title">Пример с любым глаголом</span><span class="sc-desc">Выбери глагол — получи предложения во всех временах</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab12"><span class="sc-ico">🏗️</span><span class="sc-title">Конструктор предложений</span><span class="sc-desc">Собери предложение, построй вопрос, пройди диалог</span><span class="sc-go">Открыть →</span></button>
 <button type="button" class="section-card" data-goto="tab14"><span class="sc-ico">🎯</span><span class="sc-title">Задания из словаря</span><span class="sc-desc">Предложения, вопросы и карточки собираются сами</span><span class="sc-go">Открыть →</span></button>
@@ -1165,6 +1175,27 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   </div>
 </div>
 
+<!-- ВКЛАДКА 22 — ДИКТАНТ (аудирование + письмо: услышь и напиши) -->
+<div id="tab22" class="tab-content">
+  <div class="t-sheet">
+    <div id="dictationRoot"></div>
+  </div>
+</div>
+
+<!-- ВКЛАДКА 23 — СЕГОДНЯ: стрик, дневная цель, повторение (SRS), банк ошибок -->
+<div id="tab23" class="tab-content">
+  <div class="t-sheet">
+    <div id="todayRoot"></div>
+  </div>
+</div>
+
+<!-- ВКЛАДКА 21 — КОНСТРУКЦИИ (120 моделей: № · Группа · Конструкция · Значение · Пример · Перевод) -->
+<div id="tab21" class="tab-content">
+  <div class="t-sheet">
+    <div id="constructionsRoot"></div>
+  </div>
+</div>
+
 <!-- ВКЛАДКА 20 — ЧИСЛА -->
 <div id="tab20" class="tab-content">
   <div class="t-sheet">
@@ -1200,6 +1231,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 </div>
 
 <script src="audio.js"></script>
+<script src="memory.js"></script>
 <script src="verbs.js"></script>
 <script src="tenses.js"></script>
 <script src="phrases.js"></script>
@@ -1221,6 +1253,10 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="cheats-data.js"></script>
 <script src="cheats-app.js"></script>
 <script src="numbers-app.js"></script>
+<script src="constructions-data.js"></script>
+<script src="constructions-app.js"></script>
+<script src="dictation-app.js"></script>
+<script src="today-app.js"></script>
 <script src="levels-app.js"></script>
 <script src="progress-app.js"></script>
 <script src="favorites.js"></script>
@@ -1380,7 +1416,11 @@ function switchTab(tabId, opts) {
   if (tabId === 'tab18' && window.TablesApp) TablesApp.home();
   if (tabId === 'tab19' && window.Cheats) Cheats.render();
   if (tabId === 'tab20' && window.Numbers) Numbers.render();
+  if (tabId === 'tab21' && window.Constructions) Constructions.render();
+  if (tabId === 'tab22' && window.Dictation) Dictation.render();
+  if (tabId === 'tab23' && window.Today) Today.render();
   document.body.classList.toggle('on-tables-tab', tabId === 'tab18');
+  document.body.classList.toggle('on-constructions-tab', tabId === 'tab21');
   openFirstCard(target);
   try { history.replaceState(null, '', '#' + tabId); } catch (e) {}
   if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2948,6 +2988,15 @@ function answerQuiz(qIdx, optIdx) {
   const key = quizKey(q);
   if (quizProgress[key] && quizProgress[key].chosen >= 0) return;
   quizProgress[key] = { chosen: optIdx, correct: optIdx === q.correct, ts: Date.now() };
+  if (window.Memory) {
+    try {
+      Memory.record({
+        en: String(q.options[q.correct]),
+        ru: String(q.q).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(),
+        type: 'quiz'
+      }, optIdx === q.correct ? 'ok' : 'bad');
+    } catch (e) {}
+  }
   saveQuizProgress();
   renderQuizFilters();
   renderQuiz();

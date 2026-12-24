@@ -1,0 +1,224 @@
+/* ═══════════════════════════════════════════════════════════════════
+   constructions-style.css — вкладка «🧩 Конструкции»
+   Тот же бумажный язык, что в «Моих таблицах» и «Шпаргалках»:
+   кремовая бумага, коричневые обводки, пилюли, стикеры,
+   цветные кирпичики-схемы вместо картинок.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Таблица из шести колонок — на этой вкладке бумажный лист шире. */
+body.on-constructions-tab .app-container { max-width: 1120px; }
+
+#constructionsRoot {
+  font-family: var(--t-font);
+  color: var(--t-ink, #3d2b1a);
+}
+
+/* ── шапка ───────────────────────────────────────────────────────── */
+.cs-hero {
+  display: flex; gap: 13px; align-items: center;
+  background: linear-gradient(135deg, #fdf3e0, #f6e7c9);
+  border: 2px solid #ead9b4; border-radius: 24px;
+  padding: 14px 16px; margin-bottom: 12px;
+  box-shadow: 0 6px 16px rgba(120, 88, 46, .10);
+}
+.cs-hero-emoji {
+  flex: 0 0 auto; width: 56px; height: 56px; border-radius: 18px;
+  background: #fff8ea; border: 1.5px solid #e6d5b8; font-size: 1.8rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.cs-hero-txt h2 { margin: 0 0 3px; font-size: 1.16rem; font-weight: 900; color: #3a2817; }
+.cs-hero-txt p { margin: 0; font-size: .84rem; line-height: 1.4; color: #7a5a35; }
+.cs-hero-txt b { color: #6d4c2f; }
+
+/* ── легенда схем ────────────────────────────────────────────────── */
+.cs-legend {
+  background: #fffdf6; border: 1.5px dashed #e0cda8; border-radius: 18px;
+  padding: 10px 12px; margin-bottom: 12px;
+}
+.cs-legend-cap { font-size: .74rem; font-weight: 900; letter-spacing: .04em;
+  text-transform: uppercase; color: #a3835a; margin-bottom: 7px; }
+.cs-legend-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-legend .cs-tok { cursor: default; }
+
+/* ── инструменты ─────────────────────────────────────────────────── */
+.cs-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.cs-search {
+  flex: 1 1 240px; display: flex; align-items: center; gap: 8px;
+  background: #fffdf7; border: 1.5px solid #c8a97c; border-radius: 999px;
+  padding: 4px 14px; min-width: 0;
+}
+.cs-search span { font-size: .95rem; opacity: .75; }
+.cs-search input {
+  flex: 1 1 auto; min-width: 0; border: none; background: transparent;
+  font-family: var(--t-font); font-size: .88rem; font-weight: 700; color: #43301c;
+  padding: 8px 0; outline: none;
+}
+.cs-search input::placeholder { color: #b39b78; font-weight: 600; }
+
+/* ── фильтр по группам ───────────────────────────────────────────── */
+.cs-groups { display: flex; gap: 7px; overflow-x: auto; padding: 2px 2px 8px; }
+.cs-groups::-webkit-scrollbar { height: 5px; }
+@media (min-width: 981px) {
+  .cs-groups { flex-wrap: wrap; overflow: visible; }
+}
+.cs-groups::-webkit-scrollbar-thumb { background: #dcc49c; border-radius: 99px; }
+.cs-gpill { padding: 7px 12px !important; font-size: .78rem !important; flex: 0 0 auto; }
+.cs-gpill b { font-weight: 900; opacity: .65; font-size: .72rem; }
+.cs-gdot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--gt, #a3835a); border: 1px solid rgba(0, 0, 0, .12);
+  display: inline-block;
+}
+.cs-gpill.on .cs-gdot { border-color: rgba(255, 255, 255, .6); }
+
+.cs-count { font-size: .78rem; font-weight: 700; color: #8b6f4e; margin: 0 2px 8px; }
+.cs-count b { color: #6d4c2f; }
+
+/* ── таблица ─────────────────────────────────────────────────────── */
+.cs-tablewrap {
+  border: 1.5px solid #e6d5b8; border-radius: 18px;
+  background: #fffdf6; overflow: auto; max-height: 76vh;
+  box-shadow: inset 0 1px 0 #fff;
+}
+.cs-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .85rem; }
+.cs-table thead th {
+  position: sticky; top: 0; z-index: 2;
+  background: linear-gradient(180deg, #f8eedb, #f0e1c4);
+  color: #5a3f22; font-size: .72rem; font-weight: 900;
+  letter-spacing: .05em; text-transform: uppercase;
+  text-align: left; padding: 10px 10px; white-space: nowrap;
+  border-bottom: 2px solid #e0cda8;
+}
+.cs-table thead th:first-child { border-top-left-radius: 16px; }
+.cs-table thead th:last-child { border-top-right-radius: 16px; }
+.cs-th-num { width: 46px; text-align: center !important; }
+
+.cs-row:nth-child(even) { background: #fdf8ee; }
+.cs-row:hover { background: #fbf0d8; }
+.cs-row td {
+  padding: 10px; vertical-align: top; min-width: 0;
+  border-bottom: 1px dashed #ece0c7;
+}
+.cs-row:last-child td { border-bottom: none; }
+
+.cs-num { text-align: center; width: 46px; }
+.cs-num-b {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 30px; height: 30px; padding: 0 5px; border-radius: 11px;
+  background: var(--gc, #f3e8d0); border: 1.5px solid var(--gb, #e0cda8);
+  color: var(--gt, #6d4c2f); font-size: .8rem; font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.cs-grp { width: 158px; }
+.cs-gchip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--gc, #f3e8d0); border: 1.5px solid var(--gb, #e0cda8);
+  color: var(--gt, #6d4c2f); border-radius: 12px;
+  padding: 4px 9px; font-size: .74rem; font-weight: 800; line-height: 1.25;
+}
+.cs-gemoji { font-size: .85rem; }
+
+.cs-pat { min-width: 190px; }
+.cs-mean { color: #6b5133; font-weight: 700; min-width: 130px; }
+.cs-ex-en { font-weight: 800; color: #2d1f10; }
+.cs-exbtns { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
+.cs-ru { color: #8b6f4e; font-size: .82rem; min-width: 130px; }
+
+/* ── мини-схема: цветные кирпичики ───────────────────────────────── */
+.cs-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; }
+.cs-tok {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  border-radius: 9px; border: 1.5px solid #ded2bb;
+  background: #f4efe4; color: #7a6444;
+  padding: 2px 7px; font-size: .76rem; font-weight: 800;
+  font-family: Consolas, ui-monospace, monospace;
+  line-height: 1.5; white-space: nowrap;
+}
+.cs-tok i {
+  font-family: var(--t-font); font-style: normal;
+  font-size: .64rem; font-weight: 700; opacity: .75; text-transform: none;
+  white-space: nowrap;
+}
+.cs-plus { color: #b8a184; font-weight: 900; font-size: .72rem; }
+
+.cs-tok.r-subj   { background: #e6eefb; border-color: #c6d8f2; color: #2f567f; }
+.cs-tok.r-verb   { background: #e4f2dd; border-color: #c3e0b4; color: #3f6b28; }
+.cs-tok.r-obj    { background: #fdeade; border-color: #f2cdb4; color: #8a4f27; }
+.cs-tok.r-comp   { background: #eeebfa; border-color: #d5cdf0; color: #4b3f7f; }
+.cs-tok.r-marker { background: #f4efe4; border-color: #ded2bb; color: #7a6444; }
+
+/* ── кнопки в строке ─────────────────────────────────────────────── */
+.cs-say, .cs-fav {
+  width: 26px; height: 26px; min-width: 0; min-height: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9px; border: 1.5px solid #e0cda8; background: #fffdf7;
+  color: #8a5b2e; font-size: .74rem; cursor: pointer; line-height: 1;
+  transition: background .15s, transform .12s;
+}
+.cs-say:hover, .cs-fav:hover { background: #f8eed7; }
+.cs-say:active, .cs-fav:active { transform: scale(.94); }
+.cs-fav.active { background: #ffe9a8; border-color: #e8c46a; color: #a06f10; }
+
+/* ── пусто ───────────────────────────────────────────────────────── */
+.cs-empty {
+  text-align: center; padding: 26px 14px; font-weight: 800; color: #8b6f4e;
+  background: #fffdf6; border: 1.5px dashed #e0cda8; border-radius: 18px;
+}
+
+/* ── цвета групп A–N (одна точка правды: любой [data-g]) ─────────── */
+#constructionsRoot [data-g="A"] { --gc:#eaf5df; --gb:#cfe3b6; --gt:#4d6b2f; }
+#constructionsRoot [data-g="B"] { --gc:#fdf3d0; --gb:#ecd97f; --gt:#7a5f14; }
+#constructionsRoot [data-g="C"] { --gc:#fce8ec; --gb:#f2c9d2; --gt:#8a3f52; }
+#constructionsRoot [data-g="D"] { --gc:#e6eefb; --gb:#c6d8f2; --gt:#2f567f; }
+#constructionsRoot [data-g="E"] { --gc:#eeebfa; --gb:#d5cdf0; --gt:#4b3f7f; }
+#constructionsRoot [data-g="F"] { --gc:#fdeade; --gb:#f2cdb4; --gt:#8a4f27; }
+#constructionsRoot [data-g="G"] { --gc:#e3f4f0; --gb:#bde0d8; --gt:#2c6b5f; }
+#constructionsRoot [data-g="H"] { --gc:#f5eddb; --gb:#ddd0b0; --gt:#6b5330; }
+#constructionsRoot [data-g="I"] { --gc:#eceff4; --gb:#cdd6e2; --gt:#3d4a5c; }
+#constructionsRoot [data-g="J"] { --gc:#f7efe2; --gb:#e6d3b4; --gt:#7a5a33; }
+#constructionsRoot [data-g="K"] { --gc:#fbe9e3; --gb:#f0c6b8; --gt:#8a3d27; }
+#constructionsRoot [data-g="L"] { --gc:#eaf0e2; --gb:#cbdcc0; --gt:#4a6335; }
+#constructionsRoot [data-g="M"] { --gc:#f0ecf7; --gb:#d6cfeb; --gt:#4f4275; }
+#constructionsRoot [data-g="N"] { --gc:#e8f1e9; --gb:#c5ddc8; --gt:#2f5c39; }
+
+/* ── телефон: строки таблицы превращаются в карточки ────────────── */
+@media (max-width: 980px) {
+  .cs-tablewrap { max-height: none; border: none; background: transparent; overflow: visible; border-radius: 0; }
+  .cs-table { display: block; font-size: .88rem; }
+  .cs-table thead { display: none; }
+  .cs-table tbody { display: block; }
+  .cs-row {
+    display: block; position: relative;
+    background: #fffdf6; border: 1.5px solid #e6d5b8; border-radius: 16px;
+    padding: 10px 12px; margin-bottom: 10px;
+    box-shadow: 0 5px 14px rgba(120, 88, 46, .08);
+  }
+  .cs-row:nth-child(even) { background: #fdf8ee; }
+  .cs-row td { display: block; padding: 0; border: none; }
+  .cs-row td + td { margin-top: 6px; }
+  .cs-row .cs-num, .cs-row .cs-grp { display: inline-block; vertical-align: middle; width: auto; }
+  .cs-row .cs-num { margin: 0 6px 0 0 !important; }
+  .cs-num-b { height: 26px; min-width: 26px; border-radius: 9px; }
+  .cs-row .cs-grp { margin: 0 !important; }
+  .cs-pat { margin-top: 8px !important; }
+  .cs-gchip { font-size: .72rem; }
+  .cs-pat { margin-top: 8px !important; }
+  .cs-mean::before, .cs-ex::before, .cs-ru::before {
+    content: attr(data-label); display: block;
+    font-size: .64rem; font-weight: 900; letter-spacing: .05em;
+    text-transform: uppercase; color: #b39b78; margin-bottom: 1px;
+  }
+  .cs-mean { font-size: .84rem; }
+  .cs-ru { font-size: .84rem; }
+  .cs-say, .cs-fav { width: 30px; height: 30px; font-size: .8rem; }
+  .cs-legend .cs-tok { font-size: .72rem; }
+}
+
+@media (max-width: 420px) {
+  .cs-hero { gap: 10px; padding: 12px; }
+  .cs-hero-emoji { width: 46px; height: 46px; font-size: 1.5rem; border-radius: 14px; }
+  .cs-hero-txt h2 { font-size: 1.02rem; }
+  .cs-hero-txt p { font-size: .8rem; }
+  .cs-tok { font-size: .72rem; }
+}

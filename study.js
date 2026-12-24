@@ -434,6 +434,12 @@
     if (idx >= deck.length) return;
     var item = deck[idx];
     grade(item.id, level);
+    if (window.Memory) {
+      try {
+        Memory.record({ en: item.en, ru: item.ru, note: item.note, type: item.source || 'word' },
+          level === 2 ? 'ok' : level === 1 ? 'hard' : 'bad');
+      } catch (e) {}
+    }
     if (level === 0) {
       session.again[item.id] = true;
       deck.push(item); // «повторить» — карточка вернётся в конец сессии

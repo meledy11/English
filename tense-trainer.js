@@ -349,6 +349,16 @@
         sessionAnswered++;
         overall.answered++;
         if (opt === q.correct) { sessionCorrect++; overall.correct++; } else { sessionMistakes.push(q); }
+        if (window.Memory) {
+          try {
+            Memory.record({
+              en: q.pronoun.text + ' ' + q.correct + '.',
+              ru: '',
+              note: (q.tenseRu || q.tenseName || '') + ' · ' + q.pronoun.text,
+              type: 'tense'
+            }, opt === q.correct ? 'ok' : 'bad');
+          } catch (e) {}
+        }
         try { localStorage.setItem('enTenseTrainerStats:v1', JSON.stringify(overall)); } catch (e) {}
         render();
       });

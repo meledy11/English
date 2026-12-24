@@ -327,6 +327,12 @@
     var ok = q.options[optIdx] === q.correct;
     if (ok) { sess.correct++; overall.correct++; }
     else { sess.mistakes.push(q); }
+    if (window.Memory) {
+      try {
+        Memory.record({ en: q.correct, ru: q.ru || '', note: q.prompt || '', type: 'cheats' },
+          ok ? 'ok' : 'bad');
+      } catch (e) {}
+    }
     try { localStorage.setItem(STATS_KEY, JSON.stringify(overall)); } catch (e) {}
     render();
   }
