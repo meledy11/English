@@ -472,6 +472,127 @@
     addRenderOnly();
   }
 
+  /* ── ➕ свои карточки в шпаргалках (выглядят как встроенные) ────── */
+  function myAll(sec) {
+    return (window.MyCards && MyCards.all) ? MyCards.all(sec) : [];
+  }
+  function mineChip(sec, id) {
+    if (!id) return '';
+    return '<button type="button" class="my-del" data-my-del="' + esc(sec + '|' + id) +
+      '" title="Это моя карточка — удалить">✕ моя</button>';
+  }
+
+  var MY_SECTION_HINT = {
+    families: 'одно слово-корень, например: care, light, work',
+    suffix: 'суффикс или пример, например: -tion, -ful, -less',
+    synonyms: 'русское или английское слово, например: быстрый, say',
+    false: 'английское слово, например: pathetic, cabinet',
+    traps: 'фраза «по-русски», например: «я делаю фото»',
+    linkers: 'связка или мысль, например: however, «причина»',
+    adjprep: 'прилагательное, например: proud, afraid'
+  };
+  var MY_SECTION_TIP = {
+    families: 'ИИ соберёт семью: приставки, суффиксы, перевод каждой формы и примеры.',
+    suffix: 'ИИ покажет, из чего растёт слово и что добавляет суффикс.',
+    synonyms: 'ИИ подберёт синонимы с оттенками и примерами.',
+    false: 'ИИ объяснит, чем слово похоже на русское и что оно значит на самом деле.',
+    traps: 'ИИ перепишет фразу так, как её реально говорят англичане.',
+    linkers: 'ИИ подберёт связку с примером и скажет, когда её берут.',
+    adjprep: 'ИИ покажет предлог, который нужен после прилагательного.'
+  };
+
+  function myCardBar(sec) {
+    var n = myAll(sec).length;
+    return '<div class="my-add" data-my-sec="' + esc(sec) + '">' +
+      '<div class="my-add-head">➕ Своя карточка с ИИ' +
+        (n ? ' <span class="my-add-count">своих: ' + n + '</span>' : '') + '</div>' +
+      '<div class="my-add-row">' +
+        '<input type="text" class="lab-input my-add-input" id="myAddInput_' + esc(sec) + '" autocomplete="off" ' +
+          'placeholder="' + esc(MY_SECTION_HINT[sec] || 'слово или фраза') + '">' +
+        '<button type="button" class="lab-btn primary my-add-go" data-my-go="' + esc(sec) + '">🤖 Сделать карточку</button>' +
+      '</div>' +
+      '<div class="my-addhint">' + esc(MY_SECTION_TIP[sec] || '') +
+        ' Появится здесь же, как встроенная, с 🤖, 🔊 и 💾. Удалить — крестиком «✕ моя».</div>' +
+      '<div class="my-addmsg" data-my-msg="' + esc(sec) + '"></div>' +
+      '</div>';
+  }
+
+  var myBusy = {};
+
+  function myCardMake(sec) {
+    if (myBusy[sec]) return;
+    var inp = document.getElementById('myAddInput_' + sec);
+    var msg = document.querySelector('[data-my-msg="' + sec + '"]');
+    var word = (inp && inp.value || '').trim();
+    function say(t, err) {
+      if (!msg) return;
+      msg.className = 'my-addmsg' + (err ? ' err' : ' ok');
+      msg.textContent = t;
+    }
+    if (!word) { say('Напиши слово, суффикс или фразу.', true); return; }
+    if (!(window.AI && AI.hasKey && AI.hasKey())) {
+      say('Нужен ключ ИИ — он вставляется в «🤖 ИИ» в верхней строке.', true);
+      try { if (AI.askKey) AI.askKey(); } catch (e) {}
+      return;
+    }
+    if (!(window.AI && AI.customCard)) { say('ИИ не подключён.', true); return; }
+    myBusy[sec] = true;
+    say('⏳ ИИ собирает карточку…');
+    AI.customCard(sec, word).then(function (d) {
+      myBusy[sec] = false;
+      var data = d && d.data ? d.data : d;
+      if (!data || data.raw || (!data.base && !data.badge && !data.w && !data.right && !data.en && !data.adj)) {
+        say('ИИ ответил непонятно — попробуй другое слово.', true);
+        return;
+      }
+      data.emoji = data.emoji || '✨';
+      data.tone = data.tone || 'c-lav';
+      var added = MyCards.add(sec, data);
+      if (!added) { say('Не получилось сохранить карточку — возможно, нет места в браузере.', true); return; }
+      if (window.AI && AI.saveArt) {
+        AI.saveArt('ai', 'Моя карточка · ' + sec + ': ' + word, AI.objToText ? AI.objToText(data) : JSON.stringify(data), 'tab19');
+      }
+      render();
+      var again = document.querySelector('[data-my-msg="' + sec + '"]');
+      if (again) { again.className = 'my-addmsg ok'; again.textContent = '✅ Карточка добавлена — она ниже, вместе со встроенными.'; }
+      try {
+        var card = document.querySelector('.ch-card.my-card');
+        if (card) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      } catch (e) {}
+    }).catch(function (e) {
+      myBusy[sec] = false;
+      say((e && e.message) || 'ИИ не ответил — попробуй позже.', true);
+    });
+  }
+
+  function myCardWire() {
+    document.querySelectorAll('[data-my-go]').forEach(function (b) {
+      if (b.getAttribute('data-bound') === '1') return;
+      b.setAttribute('data-bound', '1');
+      b.addEventListener('click', function () { myCardMake(b.getAttribute('data-my-go')); });
+    });
+    document.querySelectorAll('.my-add-input').forEach(function (inp) {
+      if (inp.getAttribute('data-bound') === '1') return;
+      inp.setAttribute('data-bound', '1');
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          var bar = inp.closest('.my-add');
+          if (bar) myCardMake(bar.getAttribute('data-my-sec'));
+        }
+      });
+    });
+    document.querySelectorAll('[data-my-del]').forEach(function (b) {
+      if (b.getAttribute('data-bound') === '1') return;
+      b.setAttribute('data-bound', '1');
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var p = String(b.getAttribute('data-my-del') || '').split('|');
+        if (p[0] && p[1] && window.MyCards) { MyCards.remove(p[0], p[1]); render(); }
+      });
+    });
+  }
+
   function labHtml() {
     var prev = labPreview();
     var hasKey = !!(window.AI && AI.hasKey && AI.hasKey());
@@ -693,7 +814,7 @@
   }
 
   function familyCard(f) {
-    var html = '<article class="ch-card ch-fam" data-vault="1">';
+    var html = '<article class="ch-card ch-fam' + (f.mine ? ' my-card' : '') + '" data-vault="1">';
     html += '<div class="ch-head">' + sticker(f.emoji, f.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(f.base) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(f.ru) + '</span></div></div>' +
@@ -701,6 +822,7 @@
         '<button type="button" class="ai-mini" data-ai-family data-base="' + esc(f.base) + '" data-ru="' + esc(f.ru) + '" ' +
         'data-forms="' + esc(f.forms.map(function (x) { return x.word + ' (' + x.affix + ')'; }).join(', ')) + '" ' +
         'title="ИИ: как из корня собирается вся семья" onclick="event.stopPropagation();window.aiFamilyBtn(this)">🤖</button>' +
+        (f.mine ? mineChip('families', f.id) : '') +
         vaultBtn('Семья слова «' + f.base + '»', vaultPut('family:' + f.base.toLowerCase(),
           '**Семья слова «' + f.base + '»** — ' + (f.ru || '') + '\n\n' +
           f.forms.map(function (x) {
@@ -736,7 +858,7 @@
   }
 
   function suffixCard(set) {
-    var html = '<article class="ch-card ch-suf" data-vault="1">';
+    var html = '<article class="ch-card ch-suf' + (set.mine ? ' my-card' : '') + '" data-vault="1">';
     html += '<div class="ch-head">' + sticker(set.emoji, set.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(set.badge) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(set.title) + ' · ' + esc(set.ru) + '</span></div></div>' +
@@ -744,6 +866,7 @@
         '<button type="button" class="ai-mini" data-ai-suff data-badge="' + esc(set.badge) + '" data-title="' + esc(set.title) + '" ' +
         'data-ru="' + esc(set.ru) + '" data-pairs="' + esc(set.pairs.slice(0, 6).map(function (p) { return p.from + '→' + p.to; }).join(', ')) + '" ' +
         'title="ИИ: правило аффикса и когда его не используют" onclick="event.stopPropagation();window.aiSuffBtn(this)">🤖</button>' +
+        (set.mine ? mineChip('suffix', set.id) : '') +
         vaultBtn('Словообразование ' + set.badge + ' — ' + set.title, vaultPut('suffix:' + String(set.badge).toLowerCase(),
           '**Словообразование ' + set.badge + '** — ' + (set.title || '') + ' · ' + (set.ru || '') + '\n\n' +
           set.pairs.map(function (p2) {
@@ -768,7 +891,7 @@
   }
 
   function synonymCard(s) {
-    var html = '<article class="ch-card ch-syn">';
+    var html = '<article class="ch-card ch-syn' + (s.mine ? ' my-card' : '') + '">';
     html += '<div class="ch-head">' + sticker(s.emoji, s.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(s.base) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(s.ru) + '</span></div></div>' +
@@ -776,6 +899,7 @@
         '<button type="button" class="ai-mini" data-ai-syn data-base="' + esc(s.base) + '" data-ru="' + esc(s.ru) + '" ' +
         'data-items="' + esc(s.items.map(function (x) { return x.w + ' (' + x.ru + ')'; }).join(', ')) + '" ' +
         'title="ИИ: оттенки смысла — когда какое слово" onclick="event.stopPropagation();window.aiSynBtn(this)">🤖</button>' +
+        (s.mine ? mineChip('synonyms', s.id) : '') +
         fav({ id: 'cheat:syn:' + slug(s.base), type: 'other', title: s.base, subtitle: 'Синонимы', translation: s.ru, speakText: s.base, note: 'Синонимы' }) + say(s.base) + '</div></div>';
     html += '<div class="ch-syn-list">';
     s.items.forEach(function (it) {
@@ -792,11 +916,12 @@
 
 
   function falseCard(f) {
-    var html = '<article class="ch-card ch-false">';
+    var html = '<article class="ch-card ch-false' + (f.mine ? ' my-card' : '') + '">';
     html += '<div class="ch-head">' + sticker(f.emoji, 'c-peach') +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(f.w) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(f.ru) + '</span></div></div>' +
       '<div class="ch-headbtns">' +
+      (f.mine ? mineChip('false', f.id) : '') +
       fav({ id: 'cheat:false:' + slug(f.w), type: 'other', title: f.w, subtitle: 'Ложный друг', translation: f.ru, speakText: f.w, note: 'Ложные друзья' }) +
       say(f.w) + '</div></div>';
     html += '<div class="ch-false-trap">⚠ ' + esc(f.note) + '</div>';
@@ -821,12 +946,13 @@
   }
 
   function linkerCard(l, fn, emoji) {
-    var html = '<article class="ch-card ch-linker">';
+    var html = '<article class="ch-card ch-linker' + (l.mine ? ' my-card' : '') + '">';
     html += '<div class="ch-head">' + sticker(emoji || '🔗', 'c-mint') +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(l.en) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(l.ru) + '</span>' +
       (fn ? ' <span class="ch-tag">' + esc(fn) + '</span>' : '') + '</div></div>' +
       '<div class="ch-headbtns">' +
+      (l.mine ? mineChip('linkers', l.id) : '') +
       fav({ id: 'cheat:linker:' + slug(l.en), type: 'other', title: l.en, subtitle: 'Связка · ' + l.ru, translation: l.ru, speakText: l.en, note: 'Связки' }) +
       say(l.en) + '</div></div>';
     if (l.note) html += '<div class="ch-linker-note">📌 ' + esc(l.note) + '</div>';
@@ -837,11 +963,12 @@
   }
 
   function trapCard(t) {
-    var html = '<article class="ch-card ch-trap">';
+    var html = '<article class="ch-card ch-trap' + (t.mine ? ' my-card' : '') + '">';
     html += '<div class="ch-head">' + sticker(t.emoji || '🇷🇺', 'c-peach') +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(t.ru) + '</h3>' +
       '<div class="ch-sub"><span class="ch-tag">русская ловушка</span></div></div>' +
       '<div class="ch-headbtns">' +
+      (t.mine ? mineChip('traps', t.id) : '') +
       fav({ id: 'cheat:trap:' + slug(t.right), type: 'other', title: t.right, subtitle: 'Русская ловушка', translation: t.wrong, speakText: t.right, note: 'Русские ловушки' }) +
       say(t.right) + '</div></div>';
     html += '<div class="ch-trap-wrong"><span class="ch-trap-mark">✖</span>' + esc(t.wrong) + '</div>';
@@ -852,11 +979,12 @@
   }
 
   function adjPrepCard(g) {
-    var html = '<article class="ch-card ch-adjprep">';
+    var html = '<article class="ch-card ch-adjprep' + ((g.items[0] && g.items[0].mine) ? ' my-card' : '') + '">';
     html += '<div class="ch-head">' + sticker(g.emoji || '🧲', g.tone || 'c-blue') +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(g.prep) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(g.ru) + '</span> ' +
       '<span class="ch-tag">' + g.items.length + ' ' + plural(g.items.length, 'слово', 'слова', 'слов') + '</span></div></div>' +
+      '<div class="ch-headbtns">' + ((g.items[0] && g.items[0].mine) ? mineChip('adjprep', g.items[0].id) : '') + '</div>' +
       '</div>';
     html += '<div class="ch-adj-list">';
     g.items.forEach(function (it) {
@@ -1234,29 +1362,37 @@
         '<div class="ch-grid">' + PHRASAL_NOTE.map(phrasalCard).join('') + '</div>';
     }
     if (id === 'families') {
-      return sectionHead('🌱', 'Семьи слов', WORD_FAMILIES.length) +
+      var famAll = WORD_FAMILIES.concat(myAll('families'));
+      return sectionHead('🌱', 'Семьи слов', famAll.length) +
         '<div class="t-note">🌱 <b>Знаешь корень — понимаешь всю семью:</b> press → impress, compress, pressure; sweat → sweaty, sweatiness; glad → gladly, gladness.</div>' +
-        '<div class="ch-grid">' + WORD_FAMILIES.map(familyCard).join('') + '</div>';
+        myCardBar('families') +
+        '<div class="ch-grid">' + famAll.map(familyCard).join('') + '</div>';
     }
     if (id === 'suffix') {
-      var totalS = SUFFIX_SETS.reduce(function (n, x) { return n + x.pairs.length; }, 0);
+      var sufAll = SUFFIX_SETS.concat(myAll('suffix'));
+      var totalS = sufAll.reduce(function (n, x) { return n + ((x.pairs || []).length); }, 0);
       return sectionHead('🏷️', 'Словообразование', totalS) +
         '<div class="t-note">🏷️ <b>Один суффикс — другая часть речи:</b> -ness и -ity дают существительное от прилагательного, -tion и -ment — от глагола. Внутри карточки видно, из чего выросло слово.</div>' +
-        '<div class="ch-grid">' + SUFFIX_SETS.map(suffixCard).join('') + '</div>';
+        myCardBar('suffix') +
+        '<div class="ch-grid">' + sufAll.map(suffixCard).join('') + '</div>';
     }
     if (id === 'lab') {
       return labHtml();
     }
     if (id === 'synonyms') {
-      var totalSyn = SYNONYM_SETS.reduce(function (n, x) { return n + x.items.length; }, 0);
+      var synAll = SYNONYM_SETS.concat(myAll('synonyms'));
+      var totalSyn = synAll.reduce(function (n, x) { return n + ((x.items || []).length); }, 0);
       return sectionHead('🔁', 'Синонимы', totalSyn) +
         '<div class="t-note">🔁 <b>Одно слово — четыре оттенка.</b> У каждого синонима теперь свой пример: видно, когда какое слово уместно. Нажми на строку, чтобы услышать.</div>' +
-        '<div class="ch-grid">' + SYNONYM_SETS.map(synonymCard).join('') + '</div>';
+        myCardBar('synonyms') +
+        '<div class="ch-grid">' + synAll.map(synonymCard).join('') + '</div>';
     }
     if (id === 'false' && typeof FALSE_FRIENDS !== 'undefined') {
-      return sectionHead('⚠️', 'Ложные друзья переводчика', FALSE_FRIENDS.length) +
+      var ffAll = FALSE_FRIENDS.concat(myAll('false'));
+      return sectionHead('⚠️', 'Ложные друзья переводчика', ffAll.length) +
         '<div class="t-note">⚠️ <b>Слово похоже на русское, но значит другое.</b> magazine — это журнал, а не магазин; accurate — точный, а не аккуратный. Ошибаются все — запоминай парами.</div>' +
-        '<div class="ch-grid">' + FALSE_FRIENDS.map(falseCard).join('') + '</div>';
+        myCardBar('false') +
+        '<div class="ch-grid">' + ffAll.map(falseCard).join('') + '</div>';
     }
     if (id === 'life' && typeof LIFEHACKS !== 'undefined') {
       var tags = [];
@@ -1278,18 +1414,29 @@
         htmlL += '<div class="ch-life-group"><div class="ch-life-cap">' + g.emoji + ' ' + esc(g.fn) + ' · ' + g.items.length + '</div>' +
           '<div class="ch-grid">' + g.items.map(function (l) { return linkerCard(l, g.fn, g.emoji); }).join('') + '</div></div>';
       });
-      return htmlL;
+      var myL = myAll('linkers');
+      if (myL.length) {
+        htmlL += '<div class="ch-life-group"><div class="ch-life-cap">✍️ Мои связки · ' + myL.length + '</div>' +
+          '<div class="ch-grid">' + myL.map(function (l) { return linkerCard(l, l.fn || 'моя связка', l.emoji || '✍️'); }).join('') + '</div></div>';
+      }
+      return myCardBar('linkers') + htmlL;
     }
     if (id === 'adjprep' && typeof ADJ_PREP !== 'undefined') {
       var totalA = ADJ_PREP.reduce(function (n, g) { return n + g.items.length; }, 0);
       return sectionHead('🧲', 'Предлог после прилагательного', totalA) +
         '<div class="t-note">🧲 <b>У каждого прилагательного свой предлог:</b> afraid <b>of</b>, good <b>at</b>, interested <b>in</b>, married <b>to</b>, angry <b>with</b>. По-русски предлог один — по-английски свой. Учи парами: цепочка «прилагательное + предлог + пример».</div>' +
-        '<div class="ch-grid">' + ADJ_PREP.map(adjPrepCard).join('') + '</div>';
+        myCardBar('adjprep') +
+        '<div class="ch-grid">' + ADJ_PREP.concat(myAll('adjprep').map(function (x) {
+          return { prep: x.prep || 'мои', emoji: x.emoji || '🧲', tone: 'c-lav', ru: x.ru || '',
+            items: [{ adj: x.adj, ru: x.ru || '', ex: x.ex || '', exru: x.exru || '', mine: x.mine, id: x.id }] };
+        })).map(adjPrepCard).join('') + '</div>';
     }
     if (id === 'traps' && typeof RU_TRAPS !== 'undefined') {
-      return sectionHead('🇷🇺', 'Русские ловушки', RU_TRAPS.length) +
+      var trAll = RU_TRAPS.concat(myAll('traps'));
+      return sectionHead('🇷🇺', 'Русские ловушки', trAll.length) +
         '<div class="t-note">🇷🇺 <b>Так говорят по-русски, но не по-английски.</b> Слева — как получается «с русского», справа — как правильно, снизу — почему. Именно эти фразы слышны сразу.</div>' +
-        '<div class="ch-grid">' + RU_TRAPS.map(trapCard).join('') + '</div>';
+        myCardBar('traps') +
+        '<div class="ch-grid">' + trAll.map(trapCard).join('') + '</div>';
     }
     return '';
   }
@@ -1367,6 +1514,7 @@
       });
     });
     bindActions();
+    myCardWire();
     if (state.section === 'lab' || state.section === 'all') {
       if (state.section === 'lab') labWire();
     }
