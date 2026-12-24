@@ -3,9 +3,9 @@
   "format": "my-saves/v1",
   "savedAt": "2026-12-24T21:13:47.494Z",
   "summary": {
-    "artifacts": 36,
-    "myCards": 11,
-    "words": 0
+    "artifacts": 38,
+    "myCards": 12,
+    "words": 1
   },
   "artifacts": [
     {
@@ -319,6 +319,24 @@
       "tab": "tab33",
       "body": "# 👋 Я есть! Местоимения и am / is / are · A1\n**Цель:** Здороваться, представляться и строить первые фразы: I am…, You are…, He is…\n**Якорь:** 🪝 Якорь: глагол be (быть) — как хамелеон: для каждого героя надевает свою маску: I → am, he/she/it → is, you/we/they → are. Русский «есть» мы чаще пропускаем («Я студент»), а англичанин без этой связки фразу не построит.\n## Шаг 1. Герои предложения — местоимения\nЧтобы сказать «я, ты, он…», нужны личные местоимения: I [ай] — я · you [ю] — ты/вы · he [хи] — он · she [ши] — она · it [ит] — оно (предмет/животное) · we [ви] — мы · they [зей] — они.\n## Шаг 2. Три маски глагола be\nУ be в настоящем времени всего три формы: am / is / are. Запомни пару герой → маска — и предложения собираются как конструктор.\n## Шаг 3. Как это звучит в жизни\nВ быстрой речи формы сливаются и сокращаются: I am = I’m [айм], you are = you’re [юа], he is = he’s [хиз]. Эти сокращения — норма в разговоре и письме друзьям.\n## Таблица: местоимение + be + пример\n| Кто | be | Сокращение | Пример | Перевод |\n| --- | --- | --- | --- | --- |\n| I | am | I’m | I am Alex. | Я Алекс. |\n| you | are | you’re | You are my friend. | Ты мой друг. |\n| he | is | he’s | He is a doctor. | Он врач. |\n| she | is | she’s | She is happy. | Она счастлива. |\n| it | is | it’s | It is a cat. | Это кот. |\n| we | are | we’re | We are students. | Мы студенты. |\n| they | are | they’re | They are at home. | Они дома. |\n## Правила\n- Порядок железный: Кто → be → что/кто: She is a teacher. (Нельзя «Is she a teacher» в обычном утверждении — это уже вопрос.)\n- Отрицание: добавь not: I am not tired. He isn’t here. We aren’t late.\n- Вопрос: be выезжает вперёд: Are you ready? — Yes, I am. / No, I’m not.\n- Короткий ответ повторяет be: Yes, she is. (Нельзя: Yes, she does — это будет из другого времени.)\n## Ловушки\n- Русское «я студент» без глагола → по-английски обязательно I am a student (артикль a тоже нужен про профессию).\n- it — не только «оно»: так говорят про погоду и время: It is cold. It is 5 o’clock.\n- you переводится и «ты», и «вы» — форма be от этого не меняется: you are.\n## Слова\n- hello — привет\n- name — имя\n- friend — друг\n- student — студент\n- teacher — учитель\n- today — сегодня\n## Фразы вслух\n- Hello! My name is Alex. — Привет! Меня зовут Алекс.\n- I am from Russia. — Я из России.\n- Nice to meet you. — Приятно познакомиться.\n- How are you today? — Как ты сегодня?\n## Диктант\n- I am a student.\n- She is my friend.\n- We are at home.\n- It is a big cat.\n- They are happy today.",
       "at": 1798121930580
+    },
+    {
+      "id": "ai:my21d13lt7si",
+      "type": "ai",
+      "title": "Разбор ошибки",
+      "kind": "other",
+      "tab": "tab22",
+      "body": "1) Пропущен артистль **a** перед профессией в единственном числе. В диктанте на слух «a» легко сливается с «see» и теряется.\n\n2) Правильно: *I need to see **a** dentist.* Артикль нужен, потому что речь о любом одном стоматологе, а не о конкретном; исчисляемое существительное в ед. числе не может стоять без артикля или другого определителя.\n\n3) Подсказка: после *see a / go to a / call a* + профессия всегда ставь **a** — *see a doctor, call a plumber*.",
+      "at": 1798145429457
+    },
+    {
+      "id": "ai:my21a8rbk4vt",
+      "type": "ai",
+      "title": "Перевод: pay",
+      "kind": "trans",
+      "tab": "tab36",
+      "body": "**pay** [peɪ] — платить\nЧасть речи: глагол\nРазбор: Основное значение — отдавать деньги за товар или услугу. Также употребляется шире: pay attention (обращать внимание), pay a visit (нанести визит) — то есть «отдавать» что-то нематериальное.\nКогда говорят: Говорят о деньгах, счетах, зарплате, штрафах. Не говорят «pay the bill to someone» — предлог to с pay в значении «платить кому-то» не ставится: pay him, pay the waiter.\nФормы: paid — paid — paying\nСочетания: pay the bill — оплатить счёт; pay attention — обращать внимание; pay in cash — платить наличными; pay off a debt — погасить долг\nСинонимы: settle — оплатить счёт (формальнее, о долгах и счетах); cover — покрыть расходы (разговорно); fork out — раскошелиться (разговорно, с неохотой)\nПримеры:\n- I paid for dinner. — Я заплатил за ужин.\n- She pays rent every month. — Она платит за квартиру каждый месяц.\n- He paid me back the next day. — Он вернул мне деньги на следующий день.\nЛовушка: Нельзя сказать «pay for the bill» — for нужен только с предметом покупки (pay for dinner), а с самим счётом: pay the bill.",
+      "at": 1798145299415
     }
   ],
   "myCards": {
@@ -678,6 +696,130 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:families:my1prhcm4vw"
+      },
+      {
+        "base": "voice",
+        "emoji": "🗣️",
+        "ru": "голос",
+        "forms": [
+          {
+            "word": "voice",
+            "affix": "корень",
+            "ru": "голос",
+            "emoji": "🗣️"
+          },
+          {
+            "word": "voiced",
+            "affix": "-d",
+            "ru": "озвученный; звонкий (о звуке)",
+            "emoji": "🔊"
+          },
+          {
+            "word": "voiceless",
+            "affix": "-less",
+            "ru": "безголосый; глухой (о звуке)",
+            "emoji": "🔇"
+          },
+          {
+            "word": "voicing",
+            "affix": "-ing",
+            "ru": "озвучивание; озвучка",
+            "emoji": "🎙️"
+          },
+          {
+            "word": "voiceover",
+            "affix": "over",
+            "ru": "закадровый голос",
+            "emoji": "🎬"
+          },
+          {
+            "word": "voicemail",
+            "affix": "mail",
+            "ru": "голосовая почта",
+            "emoji": "📩"
+          },
+          {
+            "word": "voice actor",
+            "affix": "actor",
+            "ru": "актёр озвучивания",
+            "emoji": "🎭"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She has a soft voice.",
+            "ru": "У неё мягкий голос."
+          },
+          {
+            "en": "The film was voiced in Russian.",
+            "ru": "Фильм озвучили на русском."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my21h5ydock"
+      },
+      {
+        "base": "pay",
+        "emoji": "💸",
+        "ru": "платить",
+        "forms": [
+          {
+            "word": "payment",
+            "affix": "-ment",
+            "ru": "платёж",
+            "emoji": "🧾"
+          },
+          {
+            "word": "payable",
+            "affix": "-able",
+            "ru": "подлежащий оплате",
+            "emoji": "📅"
+          },
+          {
+            "word": "payer",
+            "affix": "-er",
+            "ru": "плательщик",
+            "emoji": "👤"
+          },
+          {
+            "word": "payee",
+            "affix": "-ee",
+            "ru": "получатель платежа",
+            "emoji": "🏦"
+          },
+          {
+            "word": "payback",
+            "affix": "back",
+            "ru": "возврат денег",
+            "emoji": "↩️"
+          },
+          {
+            "word": "overpay",
+            "affix": "over-",
+            "ru": "переплатить",
+            "emoji": "⬆️"
+          },
+          {
+            "word": "underpay",
+            "affix": "under-",
+            "ru": "недоплатить",
+            "emoji": "⬇️"
+          }
+        ],
+        "examples": [
+          {
+            "en": "You can pay by card or in cash.",
+            "ru": "Можно заплатить картой или наличными."
+          },
+          {
+            "en": "The payment is due on Friday.",
+            "ru": "Платёж нужно внести в пятницу."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my21gs4x62a"
       }
     ],
     "suffix": [],
@@ -782,5 +924,13 @@
     "phrasal": [],
     "life": []
   },
-  "words": []
+  "words": [
+    {
+      "en": "I would like to go to China and learn Chinese. To enjoy delicious food. I love good food.",
+      "ru": "Я хотела бы поехать в Китай и выучить китайский язык. Наслаждаться вкусными блюдами. Я люблю вкусно поесть.",
+      "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
+      "box": 0,
+      "due": "2026-12-24"
+    }
+  ]
 }
