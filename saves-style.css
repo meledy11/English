@@ -154,3 +154,13 @@
 @media (max-width: 560px) {
   .sv-git-token { flex: 1 1 100%; }
 }
+.sv-git-repo {
+  flex: 1 1 200px; min-width: 0; border: 1px solid #cddfe9; background: #fff; border-radius: 10px;
+  padding: 9px 12px; font-size: .84rem; color: #33454f; outline: none; font-family: inherit;
+}
+.sv-git-repo:focus { border-color: #8fb6c9; box-shadow: 0 0 0 3px rgba(143,182,201,.18); }
+.sv-git-warn {
+  font-size: .8rem; line-height: 1.6; color: #8a3b26; background: #fdf3ef;
+  border: 1px solid #f0ccc2; border-radius: 10px; padding: 9px 11px; margin-top: 9px;
+}
+.sv-git-warn code { background: #fff; border: 1px solid #f0ccc2; border-radius: 5px; padding: 0 4px; }

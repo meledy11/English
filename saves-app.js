@@ -129,13 +129,18 @@
         '<span class="sv-git-badge' + (st.token ? ' on' : '') + '">' + (st.token ? 'токен есть' : 'нужен токен') + '</span>' +
         '<span class="sv-git-badge' + (st.auto && st.token ? ' on' : '') + '">' + (st.auto ? 'авто' : 'вручную') + '</span>' +
       '</div>' +
+      (st.isPublicRisk ? '<div class="sv-git-warn">🔐 <b>Внимание.</b> Архив лежит в том же <b>публичном</b> репозитории, что и само приложение, — ' +
+        'значит письма, эссе и разборы сможет прочитать любой, кто знает ссылку. Сделай отдельный <b>закрытый</b> репозиторий ' +
+        '(например <code>meledy11/English-archive</code>, Private) и впиши его в поле выше — данные останутся только у тебя.</div>' : '') +
       '<div class="sv-git-note"><b>Зачем вторая копия.</b> В браузере (localStorage) — <b>рабочая</b> копия: её читает приложение, ' +
         'и она работает без интернета. JSON-файл — снимок руками. Git — <b>архив навсегда</b>: бесплатно, с историей, ' +
         'открывается с любого устройства. Файл в репозитории: <code>' + esc((window.GitSync && GitSync.path) || 'data/my-saves.json') + '</code></div>' +
       '<div class="sv-git-row">' +
         '<input type="password" id="svGitToken" class="sv-git-token" placeholder="github_pat_… (тот же, что в «Мой прогресс»)" ' +
           'autocomplete="off" spellcheck="false" value="' + (st.token ? '••••••••' : '') + '">' +
-        '<button type="button" class="sv-btn" data-sv-git="token">🔑 Сохранить токен</button>' +
+        '<input type="text" id="svGitRepo" class="sv-git-repo" placeholder="meledy11/English" ' +
+          'autocomplete="off" spellcheck="false" value="' + esc(st.repo || '') + '" title="Репозиторий для архива: owner/name. Лучше отдельный ЗАКРЫТЫЙ">' +
+        '<button type="button" class="sv-btn" data-sv-git="token">🔑 Сохранить</button>' +
         (st.token ? '<button type="button" class="sv-btn" data-sv-git="forget">🚪 Забыть токен</button>' : '') +
       '</div>' +
       '<div class="sv-git-actions">' +
@@ -167,6 +172,8 @@
       var val = inp ? String(inp.value || '').trim() : '';
       if (!val || val.indexOf('•') === 0) { gitStatus('вставь токен целиком (github_pat_…)', true); return; }
       GitSync.setToken(val);
+      var rp = document.getElementById('svGitRepo');
+      if (rp) GitSync.setRepo(rp.value);
       if (inp) inp.value = '••••••••';
       gitStatus('✅ токен сохранён в этом браузере');
       render();

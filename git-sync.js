@@ -29,7 +29,12 @@
   var PATH = 'data/my-saves.json';
   var TOKEN_KEY = 'ghProgressToken:v1';
   var STATE_KEY = 'enGitSync:v1';
-  var API = 'https://api.github.com/repos/' + REPO + '/contents/';
+  function repoName() {
+    var s = readState();
+    var r = String(s.repo || REPO).trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/$/, '');
+    return /^[\w.-]+\/[\w.-]+$/.test(r) ? r : REPO;
+  }
+  function api(path) { return 'https://api.github.com/repos/' + repoName() + '/contents/' + path; }
 
   var busy = false;
   var timer = null;
@@ -59,7 +64,8 @@
   }
   function state() {
     var s = readState();
-    return { token: !!getToken(), auto: !!s.auto, lastPush: s.lastPush || '', lastPull: s.lastPull || '', busy: busy };
+    return { token: !!getToken(), auto: !!s.auto, lastPush: s.lastPush || '', lastPull: s.lastPull || '', busy: busy,
+      repo: repoName(), appRepo: REPO, isPublicRisk: repoName() === REPO };
   }
 
   /* ── GitHub API ────────────────────────────────────────────────── */
@@ -74,7 +80,7 @@
   function b64dec(str) { return decodeURIComponent(escape(atob(String(str).replace(/\s/g, '')))); }
 
   function ghGet(path, token) {
-    return fetch(API + path + '?ref=' + BRANCH + '&cb=' + Date.now(), { headers: headers(token), cache: 'no-store' })
+    return fetch(api(path) + '?ref=' + BRANCH + '&cb=' + Date.now(), { headers: headers(token), cache: 'no-store' })
       .then(function (r) {
         if (r.status === 404) return null;
         if (r.status === 401 || r.status === 403) throw new Error('токен не подошёл или нет прав Contents: write');
@@ -87,7 +93,7 @@
   function ghPut(path, text, message, token, sha) {
     var body = { message: message, content: b64(text), branch: BRANCH };
     if (sha) body.sha = sha;
-    return fetch(API + path, {
+    return fetch(api(path), {
       method: 'PUT',
       headers: Object.assign({ 'Content-Type': 'application/json' }, headers(token)),
       body: JSON.stringify(body)
@@ -232,6 +238,11 @@
   window.addEventListener('online', function () { if (readState().auto && getToken()) schedule(); });
 
   function setAuto(v) { writeState({ auto: !!v }); return !!v; }
+  function setRepo(r) {
+    var clean = String(r || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\/$/, '');
+    writeState({ repo: /^[\w.-]+\/[\w.-]+$/.test(clean) ? clean : REPO });
+    return repoName();
+  }
 
   /* ── авто-приём при открытии (новое устройство / после чистки) ───── */
   var PULL_KEY = 'enGitSync:pullAt';
@@ -265,6 +276,8 @@
     push: push,
     pull: pull,
     setAuto: setAuto,
+    setRepo: setRepo,
+    repoName: repoName,
     autoPull: autoPull,
     setToken: setToken,
     getToken: getToken,
