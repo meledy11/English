@@ -260,6 +260,9 @@
         }).join('') + '</div></div>';
     }
 
+    if (state.mode === 'pairs' && !SR) {
+      html += '<div class="sp-start-note">Распознавания речи нет — пары пойдут в режиме «услышь и выбери» (выбор из двух слов).</div>';
+    }
     var n = state.mode === 'pairs' ? ((typeof MINIMAL_PAIRS !== 'undefined') ? MINIMAL_PAIRS.length : 0) : buildPool(state.mode).length;
     html += '<button type="button" class="sp-start" data-sp-go="1"' + (n ? '' : ' disabled') + '>▶ Начать</button>';
     html += '<div class="sp-start-note">' + (n
@@ -470,7 +473,9 @@
     if (state.mode === 'pairs') {
       var p = state.queue[state.idx];
       if (!p) return;
-      var kind = Math.random() < 0.5 ? 'listen' : 'say';
+      // без распознавания «скажи и проверь» проверить нельзя — не даём тупик
+      var kind = (SR && Math.random() < 0.5) ? 'say' : 'listen';
+      state.picked = null;
       state.round = {
         pair: p,
         kind: kind,
