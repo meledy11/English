@@ -70,3 +70,9 @@
 .dv-link { color: #2f6b4f; font-weight: 600; }
 .dv-test { font-size: .82rem; margin-top: 8px; min-height: 1em; color: #2f6b4f; }
 .dv-test.err { color: #b0563f; }
+/* журнал запросов к ИИ */
+.dv-log { margin-top: 10px; border-top: 1px solid #eef3f6; padding-top: 8px; display: grid; gap: 5px; }
+.dv-log-row { display: flex; gap: 8px; align-items: baseline; font-size: .78rem; color: #5c7482; }
+.dv-log-time { flex: 0 0 38px; color: #90a4ae; }
+.dv-log-head { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dv-log-num { flex: 0 0 auto; color: #2f5d7a; font-weight: 600; }

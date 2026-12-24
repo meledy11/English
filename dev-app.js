@@ -116,6 +116,45 @@
       '</div>';
   }
 
+  /* ── 📊 расход ИИ ─────────────────────────────────────────────── */
+  function aiBlock() {
+    var u = (window.AI && AI.usage) ? AI.usage() : { calls: 0, tokens: 0, prompt: 0, out: 0, hit: 0, log: [] };
+    var st = (window.AI && AI.settings) ? AI.settings() : { eco: false, model: '' };
+    var cny = (window.AI && AI.costCny) ? AI.costCny(u) : 0;
+    var avg = u.calls ? Math.round(u.tokens / u.calls) : 0;
+    var log = (u.log || []).slice(0, 6);
+    return '<div class="dv-card">' +
+      '<div class="dv-card-head">📊 Расход ИИ' +
+        '<span class="dv-badge' + (st.eco ? ' on' : '') + '">' + (st.eco ? 'экономный режим' : 'обычный режим') + '</span>' +
+      '</div>' +
+      '<div class="dv-info">' +
+        '<div><span>запросов с этого браузера</span><b>' + u.calls + '</b></div>' +
+        '<div><span>токенов всего</span><b>' + (u.tokens || 0).toLocaleString('ru-RU') + '</b></div>' +
+        '<div><span>из них промпт / ответ</span><b>' + (u.prompt || 0).toLocaleString('ru-RU') + ' / ' + (u.out || 0).toLocaleString('ru-RU') + '</b></div>' +
+        '<div><span>в среднем на запрос</span><b>' + avg.toLocaleString('ru-RU') + ' токенов</b></div>' +
+        '<div><span>≈ стоимость</span><b>¥' + cny.toFixed(2) + '</b></div>' +
+      '</div>' +
+      (log.length
+        ? '<div class="dv-log">' + log.map(function (r) {
+            var t = new Date(r.at);
+            var hh = ('0' + t.getHours()).slice(-2) + ':' + ('0' + t.getMinutes()).slice(-2);
+            return '<div class="dv-log-row"><span class="dv-log-time">' + hh + '</span>' +
+              '<span class="dv-log-head">' + esc(r.head || '') + '</span>' +
+              '<span class="dv-log-num">' + (r.tokens || 0).toLocaleString('ru-RU') + ' т</span></div>';
+          }).join('') + '</div>'
+        : '<div class="dv-note">Запросов ещё не было — здесь появится журнал: время, начало запроса и сколько токенов он съел.</div>') +
+      '<div class="dv-note" style="margin-top:8px"><b>Если на platform.deepseek.com больше, чем здесь</b> — этим ключом пользуется ' +
+        'что-то ещё (другой браузер, другой сайт) или там другой период. Ключ живёт в одном браузере: ' +
+        '«🗑 Забыть ключ ИИ» → выпустить новый.</div>' +
+      '<div class="dv-row">' +
+        '<button type="button" class="dv-btn" data-dv="eco">' + (st.eco ? '🪙 Выключить экономный режим' : '🪙 Включить экономный режим') + '</button>' +
+        '<button type="button" class="dv-btn ghost" data-dv="stats-clear">🧹 Очистить статистику</button>' +
+      '</div>' +
+      '<div class="dv-note" style="margin-top:6px">Экономный режим: всегда <b>deepseek-chat</b> (не reasoner) и ответы до 600 токенов — ' +
+        'на разборах и переводах разницы почти не видно, а стоят такие запросы в разы меньше.</div>' +
+      '</div>';
+  }
+
   /* ── 🐞 журнал ошибок ─────────────────────────────────────────── */
   function errorsBlock() {
     if (!window.Guard) return '';
@@ -298,6 +337,18 @@
       }
       return;
     }
+    if (what === 'eco') {
+      if (!window.AI) return;
+      var cur = AI.settings().eco;
+      AI.save({ eco: !cur });
+      toast(!cur ? '🪙 Экономный режим включён: deepseek-chat, ответы до 600 токенов' : 'Экономный режим выключен');
+      render();
+      return;
+    }
+    if (what === 'stats-clear') {
+      if (window.AI && AI.clearUsage) { AI.clearUsage(); toast('🧹 Статистика расхода очищена'); render(); }
+      return;
+    }
     if (what === 'errs') { if (window.Guard) Guard.showErrors(); return; }
     if (what === 'errc') { if (window.Guard) { Guard.clearErrors(); toast('🧹 Журнал ошибок очищен'); render(); } return; }
     if (what === 'protect') {
@@ -327,6 +378,7 @@
         '<div class="dv-sub">Служебный раздел: проверка приложения, ключи и архив, озвучка, журнал ошибок. ' +
         'В обычном меню его нет — вход по кнопке <b>🛠</b> в шапке.</div>' +
       '</div>' +
+      aiBlock() +
       errorsBlock() +
       aboutBlock() +
       '<div class="dv-card dv-card-clean"><div id="diagRoot"></div></div>' +

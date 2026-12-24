@@ -35,7 +35,8 @@
     return {
       key: String(s.key || ''),
       model: String(s.model || DEFAULTS.model),
-      base: String(s.base || DEFAULTS.base).replace(/\/+$/, '')
+      base: String(s.base || DEFAULTS.base).replace(/\/+$/, ''),
+      eco: !!s.eco
     };
   }
   function save(patch) {
@@ -74,13 +75,29 @@
   function usage(patch) {
     var u = null;
     try { u = JSON.parse(localStorage.getItem(STATS) || 'null'); } catch (e) {}
-    if (!u || typeof u !== 'object') u = { calls: 0, tokens: 0 };
+    if (!u || typeof u !== 'object') u = { calls: 0, tokens: 0, prompt: 0, out: 0, hit: 0, log: [] };
+    if (!Array.isArray(u.log)) u.log = [];
+    ['prompt', 'out', 'hit'].forEach(function (k) { if (typeof u[k] !== 'number') u[k] = 0; });
     if (patch) {
       u.calls += patch.calls || 0;
       u.tokens += patch.tokens || 0;
+      u.prompt += patch.prompt || 0;
+      u.out += patch.out || 0;
+      u.hit += patch.hit || 0;
+      if (patch.log) { u.log.unshift(patch.log); u.log = u.log.slice(0, 25); }
       try { localStorage.setItem(STATS, JSON.stringify(u)); } catch (e) {}
     }
     return u;
+  }
+
+  function clearUsage() {
+    try { localStorage.setItem(STATS, JSON.stringify({ calls: 0, tokens: 0, prompt: 0, out: 0, hit: 0, log: [] })); } catch (e) {}
+  }
+
+  /** грубая оценка стоимости в юанях по тарифу deepseek-chat — для ориентира */
+  function costCny(u) {
+    var miss = Math.max(0, (u.prompt || 0) - (u.hit || 0));
+    return Math.round((miss / 1e6 * 2 + (u.hit || 0) / 1e6 * 0.2 + (u.out || 0) / 1e6 * 3) * 100) / 100;
   }
 
   /* ── запрос к API ──────────────────────────────────────────────── */
@@ -105,10 +122,10 @@
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.key },
       signal: ctrl.signal,
       body: JSON.stringify({
-        model: opts.model || s.model,
+        model: s.eco ? 'deepseek-chat' : (opts.model || s.model),
         messages: messages,
         temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.3,
-        max_tokens: opts.maxTokens || 800,
+        max_tokens: s.eco ? Math.min(opts.maxTokens || 800, 600) : (opts.maxTokens || 800),
         stream: false
       })
     }).then(function (r) {
@@ -119,7 +136,24 @@
         var content = data && data.choices && data.choices[0] && data.choices[0].message
           ? String(data.choices[0].message.content || '') : '';
         if (!content) throw new Error('Пустой ответ от модели. Попробуй переформулировать запрос.');
-        usage({ calls: 1, tokens: (data.usage && data.usage.total_tokens) || 0 });
+        var us = data.usage || {};
+        var head = '';
+        for (var i = messages.length - 1; i >= 0; i--) {
+          if (messages[i] && messages[i].role === 'user') { head = String(messages[i].content || '').replace(/\s+/g, ' ').slice(0, 70); break; }
+        }
+        var chars = 0;
+        messages.forEach(function (m) { chars += String((m && m.content) || '').length; });
+        usage({
+          calls: 1,
+          tokens: us.total_tokens || 0,
+          prompt: us.prompt_tokens || 0,
+          out: us.completion_tokens || 0,
+          hit: us.prompt_cache_hit_tokens || 0,
+          log: { at: new Date().toISOString(),
+            model: s.eco ? 'deepseek-chat (эконом)' : (opts.model || s.model),
+            chars: chars, tokens: us.total_tokens || 0,
+            hit: us.prompt_cache_hit_tokens || 0, head: head }
+        });
         return content.trim();
       });
     }).catch(function (err) {
@@ -158,6 +192,14 @@
     });
   }
 
+  /* ── защита от космических счетов: длинный текст режем ─────────── */
+  var TEXT_MAX = 6000;                 // ~1500 токенов на текст ученика
+  function cut(text) {
+    var t = String(text == null ? '' : text);
+    if (t.length <= TEXT_MAX) return t;
+    return t.slice(0, TEXT_MAX) + '\n…[текст обрезан до ' + TEXT_MAX + ' символов, чтобы не тратить токены]';
+  }
+
   /* ── хелперы для вкладок ───────────────────────────────────────── */
   var SYS_TEACHER = 'Ты — внимательный преподаватель английского для русскоязычного ученика. ' +
     'Объясняй по-русски, коротко и по делу, без воды и без похвалы. Примеры — по-английски с переводом. ' +
@@ -180,7 +222,7 @@
     return cached(key, [
       { role: 'system', content: SYS_TEACHER + ' Сейчас ты проверяешь письменную работу.' },
       { role: 'user', content:
-        'Задание: ' + (task || 'написать текст') + '\nМинимум слов: ' + (minWords || 0) + '\n\nТекст ученика:\n"""\n' + text + '\n"""\n\n' +
+        'Задание: ' + (task || 'написать текст') + '\nМинимум слов: ' + (minWords || 0) + '\n\nТекст ученика:\n"""\n' + cut(text) + '\n"""\n\n' +
         'Дай разбор в таком порядке и коротко:\n' +
         '1) Оценка одной строкой (получилось ли задание).\n' +
         '2) Ошибки: не больше 6 самых важных, формат «было → стало — почему» (по-русски).\n' +
@@ -436,7 +478,7 @@
       { role: 'system', content: SYS_TEACHER + ' Сейчас ты проверяешь письменную работу ученика и отвечаешь строго в JSON.' },
       { role: 'user', content:
         'Работа: ' + (ctx.kind || 'письмо') + '. Задание: ' + (ctx.task || 'свободная тема — оценить как связный текст') + '.\n' +
-        'Минимум слов: ' + (ctx.minWords || 0) + '.\n\nТекст ученика:\n"""\n' + text + '\n"""\n\n' +
+        'Минимум слов: ' + (ctx.minWords || 0) + '.\n\nТекст ученика:\n"""\n' + cut(text) + '\n"""\n\n' +
         'Отвечай ТОЛЬКО JSON: {"score":"7/10","level":"A2|B1|B2|C1 — уровень текста",' +
         '"verdict":"получилось ли задание, 1–2 фразы по-русски",' +
         '"errors":[{"was":"как написано","should":"как правильно","why":"почему, по-русски"}] — до 8 самых важных,' +
@@ -455,7 +497,7 @@
     return askJson([
       { role: 'system', content: SYS_TEACHER + ' Сейчас ты анализируешь текст ученика как экзаменатор и отвечаешь строго в JSON.' },
       { role: 'user', content:
-        'Тип работы: ' + (ctx.kind || 'свободный текст') + '.\n\nТекст:\n"""\n' + text + '\n"""\n\n' +
+        'Тип работы: ' + (ctx.kind || 'свободный текст') + '.\n\nТекст:\n"""\n' + cut(text) + '\n"""\n\n' +
         'Отвечай ТОЛЬКО JSON: {"level":"уровень CEFR с обоснованием в 1 фразе",' +
         '"tone":"тон текста: нейтральный / дружеский / формальный — и уместен ли он",' +
         '"structure":["как устроен текст: вступление, абзацы, вывод — по пункту"] — 3–4 пункта,' +
@@ -477,7 +519,7 @@
     return askJson([
       { role: 'system', content: SYS_TEACHER + ' Сейчас ты переводчик и разборщик и отвечаешь строго в JSON.' },
       { role: 'user', content:
-        'Запрос: «' + text + '». Направление: ' + (toRu ? 'английский → русский' : 'русский → английский') + '.\n' +
+        'Запрос: «' + cut(text) + '». Направление: ' + (toRu ? 'английский → русский' : 'русский → английский') + '.\n' +
         'Ответь ТОЛЬКО JSON: {"src":"как правильно пишется исходное",' +
         '"en":"английский вариант (слово или фраза)","ru":"перевод по-русски",' +
         '"ipa":"транскрипция английского в квадратных скобках",' +
@@ -593,7 +635,7 @@
     return cached(key, [
       { role: 'system', content: SYS_TEACHER },
       { role: 'user', content:
-        'Текст: """\n' + text + '\n"""\n\n' +
+        'Текст: """\n' + cut(text) + '\n"""\n\n' +
         'Сделай три вещи, коротко и по-русски: 1) пересказ в 2 предложениях по-английски (уровень A2), ' +
         '2) три вопроса по тексту по-английски с переводом, 3) два полезных слова или выражения из текста с переводом.' }
     ], { maxTokens: 600 });
@@ -627,6 +669,10 @@
       '<button type="button" class="ai-btn ghost" data-ai-check="1">Проверить ключ</button>' +
       '</div>';
     html += '<div class="ai-status">' + esc(state.status || statusLine()) + '</div>';
+    if (s.model === 'deepseek-reasoner') {
+      html += '<div class="ai-error" style="background:#fff8e6;border-color:#f0e0b8;color:#7a5a12">💸 <b>deepseek-reasoner</b> считает ещё и цепочку рассуждений — такие запросы в 10–30 раз дороже. ' +
+        'Для проверки слов и разборов хватает <b>deepseek-chat</b>. Подробный расход — 🛠 → «📊 Расход ИИ».</div>';
+    }
     html += '<div class="ai-ask">' +
       '<textarea id="aiAskInput" class="ai-ask-input" rows="2" placeholder="Спроси про английский: «чем differ отличается от different», «проверь фразу I look forward to meet you»"></textarea>' +
       '<div class="ai-row"><button type="button" class="ai-btn" data-ai-ask="1">Спросить</button>' +
@@ -1470,6 +1516,8 @@
     askJson: askJson,
     checkKey: checkKey,
     usage: usage,
+    clearUsage: clearUsage,
+    costCny: costCny,
     explainError: explainError,
     reviewText: reviewText,
     wordExamples: wordExamples,
