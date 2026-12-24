@@ -24,7 +24,10 @@
     checked: false,
     result: null,
     showModel: false,
-    showTemplate: false
+    showTemplate: false,
+    aiBusy: false,
+    aiData: null,
+    aiErr: ''
   };
 
   var TYPES = {
@@ -32,7 +35,16 @@
     letter: { label: 'Письма другу', emoji: '📨' },
     essay:  { label: 'Эссе', emoji: '💬' },
     email:  { label: 'Деловые письма', emoji: '💼' },
-    story:  { label: 'Рассказы и описания', emoji: '📖' }
+    story:  { label: 'Рассказы и описания', emoji: '📖' },
+    free:   { label: 'Свободное письмо', emoji: '✍️' }
+  };
+
+  // «Свободное письмо»: без задания — пишешь что хочешь, ИИ разбирает
+  var FREE_TASK = {
+    id: 'free', type: 'free', emoji: '✍️', title: 'Свободное письмо',
+    task: 'Пиши что хочешь: письмо, эссе, заметку, кусок дневника. ИИ разберёт ошибки, оценит уровень ' +
+      'и покажет, как сказать сильнее.',
+    minWords: 20, plan: [], bullets: [], template: '', model: '', modelRu: ''
   };
 
   var STOP = ('a an the and or but if of to in on at for with from by as is are was were be been am i you he she it we they my your his her its our their me him us them this that these those '
@@ -62,8 +74,13 @@
   }
   function draftOf(id) { return store().drafts[id] || ''; }
   function doneOf(id) { return store().done[id] || null; }
+  function tasksAll() {
+    var base = (typeof WRITING_TASKS !== 'undefined') ? WRITING_TASKS.slice() : [];
+    return [FREE_TASK].concat(base);
+  }
+
   function taskById(id) {
-    var list = (typeof WRITING_TASKS !== 'undefined') ? WRITING_TASKS : [];
+    var list = tasksAll();
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
@@ -160,7 +177,7 @@
 
   /* ── список заданий ────────────────────────────────────────────── */
   function listHtml() {
-    var tasks = (typeof WRITING_TASKS !== 'undefined') ? WRITING_TASKS : [];
+    var tasks = tasksAll();
     var done = store().done;
     var html = '<div class="wr-hero">' +
         '<div class="wr-hero-emoji" aria-hidden="true">✍️</div>' +
@@ -185,7 +202,7 @@
     tasks.forEach(function (t) {
       if (state.type !== 'all' && t.type !== state.type) return;
       var d = done[t.id];
-      html += '<button type="button" class="wr-card" data-wr-task="' + t.id + '">' +
+      html += '<button type="button" class="wr-card' + (t.type === 'free' ? ' wr-card-free' : '') + '" data-wr-task="' + t.id + '">' +
         '<span class="wr-card-emoji">' + t.emoji + '</span>' +
         '<span class="wr-card-body">' +
           '<b class="wr-card-title">' + esc(t.title) + '</b>' +
@@ -222,15 +239,17 @@
 
     html += '<div class="wr-task"><b>Задание.</b> ' + esc(t.task) + '</div>';
 
-    html += '<div class="wr-plan"><b>План по абзацам</b><ol>' +
-      t.plan.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' +
-      '<div class="wr-bullets"><b>Обязательно упомянуть</b><ul>' +
-      t.bullets.map(function (b, i) {
-        var mark = '';
-        if (r && r.bullets[i]) mark = r.bullets[i].ok ? '<span class="wr-ok">✅</span>' : '<span class="wr-no">⚠</span>';
-        return '<li>' + mark + esc(b.ru) + '</li>';
-      }).join('') + '</ul></div>' +
-      '</div>';
+    if (t.plan && t.plan.length) {
+      html += '<div class="wr-plan"><b>План по абзацам</b><ol>' +
+        t.plan.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' +
+        ((t.bullets && t.bullets.length) ? '<div class="wr-bullets"><b>Обязательно упомянуть</b><ul>' +
+        t.bullets.map(function (b, i) {
+          var mark = '';
+          if (r && r.bullets[i]) mark = r.bullets[i].ok ? '<span class="wr-ok">✅</span>' : '<span class="wr-no">⚠</span>';
+          return '<li>' + mark + esc(b.ru) + '</li>';
+        }).join('') + '</ul></div>' : '') +
+        '</div>';
+    }
 
     // связки — по клику вставляются в текст
     html += '<div class="wr-linkers"><b>Связки</b> <span class="wr-linkers-hint">нажми, чтобы вставить</span>';
@@ -254,11 +273,13 @@
       '<div class="wr-actions">' +
         '<button type="button" class="wr-primary" data-wr-check="1">Проверить текст</button>' +
         '<button type="button" class="ai-act" data-wr-ai="1" data-ai-need-key="1">🤖 Разбор от ИИ</button>' +
+        '<button type="button" class="ai-act ghost" data-wr-analyze="1" data-ai-need-key="1">📊 Проанализировать</button>' +
         '<button type="button" class="wr-ghost" data-wr-model="1">' + (state.showModel ? 'Скрыть образец' : '👀 Показать образец') + '</button>' +
         '<button type="button" class="wr-ghost" data-wr-clear="1">Очистить</button>' +
       '</div></div>';
 
     if (r) html += resultHtml(r, t);
+    if (state.aiBusy || state.aiErr || state.aiData) html += aiPanelHtml();
 
     if (state.showModel) {
       html += '<div class="wr-model"><div class="wr-model-head"><b>Образец ответа</b>' + say(t.model) +
@@ -267,6 +288,154 @@
         '<div class="wr-model-ru ru">' + esc(t.modelRu) + '</div></div>';
     }
     return html;
+  }
+
+  /* ── 🤖 ИИ-разбор и 📊 анализ письма ──────────────────────────── */
+  function aiPanelHtml() {
+    var h = '<div class="wr-ai">';
+    var d = state.aiData;
+    if (state.aiBusy) {
+      return '<div class="wr-ai"><div class="wr-ai-head">🤖 ИИ читает текст…</div>' +
+        '<div class="wr-ai-busy">⏳ Обычно 5–15 секунд.</div></div>';
+    }
+    if (state.aiErr) {
+      return '<div class="wr-ai"><div class="wr-ai-head">⚠ Не получилось</div>' +
+        '<div class="wr-ai-err">' + esc(state.aiErr) + '</div>' +
+        '<button type="button" class="wr-ghost" data-wr-aiclose="1">✕ Закрыть</button></div>';
+    }
+    if (!d) return '';
+    var data = d.data || {};
+
+    if (d.mode === 'analyze') {
+      h += '<div class="wr-ai-head">📊 Анализ текста' +
+        (data.level ? '<span class="wr-ai-score">' + esc(data.level) + '</span>' : '') +
+        '<button type="button" class="wr-ai-x" data-wr-aiclose="1" title="Закрыть">✕</button></div>';
+      if (data.tone) h += aiLine('🎭 Тон', data.tone);
+      if (data.structure && data.structure.length) h += aiList('🧱 Структура', data.structure);
+      if (data.cohesion) h += aiLine('🔗 Связность', data.cohesion);
+      if (data.vocabulary) h += aiLine('📚 Лексика', data.vocabulary);
+      if (data.grammar) h += aiLine('🧩 Грамматика', data.grammar);
+      if (data.length) h += aiLine('📏 Объём', data.length);
+      if (data.strengths && data.strengths.length) h += aiList('✅ Сильное', data.strengths, 'good');
+      if (data.gaps && data.gaps.length) h += aiList('⚠ Слабое', data.gaps, 'bad');
+      if (data.plan && data.plan.length) h += aiList('🗺 Что делать', data.plan);
+      if (data.next) h += '<div class="wr-ai-next">🎯 ' + esc(data.next) + '</div>';
+      h += '<div class="wr-ai-foot"><span class="wr-ai-saved">💾 сохранено в «Мои сохранения»</span></div>';
+      return h + '</div>';
+    }
+
+    // разбор
+    h += '<div class="wr-ai-head">🤖 ИИ-разбор письма' +
+      (data.score ? '<span class="wr-ai-score">' + esc(data.score) + '</span>' : '') +
+      (data.level ? '<span class="wr-ai-lvl">' + esc(data.level) + '</span>' : '') +
+      '<button type="button" class="wr-ai-x" data-wr-aiclose="1" title="Закрыть">✕</button></div>';
+    if (data.verdict) h += '<div class="wr-ai-verdict ru">' + esc(data.verdict) + '</div>';
+
+    if (data.errors && data.errors.length) {
+      h += '<div class="wr-ai-block"><div class="wr-ai-cap">❗ Ошибки — можно сразу в повторение</div>';
+      data.errors.forEach(function (m) {
+        if (!m) return;
+        h += '<div class="wr-ai-mist"><div class="wr-ai-mist-top">' +
+          (m.was ? '<s>' + esc(m.was) + '</s> → ' : '') + '<b>' + esc(m.should || '') + '</b></div>' +
+          (m.why ? '<div class="wr-ai-why ru">' + esc(m.why) + '</div>' : '') + '</div>';
+      });
+      h += '<button type="button" class="wr-ghost" data-wr-aisrs="1">📌 Все ошибки в повторение</button></div>';
+    } else {
+      h += '<div class="wr-ai-block"><div class="wr-ai-ok">✅ Ошибок не нашлось — чисто.</div></div>';
+    }
+
+    if (data.stronger && data.stronger.length) {
+      h += '<div class="wr-ai-block"><div class="wr-ai-cap">💪 Сказать сильнее</div>';
+      data.stronger.forEach(function (x) {
+        if (!x) return;
+        h += '<div class="wr-ai-strong"><s>' + esc(x.was || '') + '</s> → <b>' + esc(x.better || '') + '</b></div>';
+      });
+      h += '</div>';
+    }
+    if (data.structure && data.structure.length) h += aiList('🧱 Структура', data.structure);
+    if (data.phrases && data.phrases.length) {
+      h += '<div class="wr-ai-block"><div class="wr-ai-cap">💎 Фразы на будущее</div><div class="wr-ai-chips">' +
+        data.phrases.filter(Boolean).map(function (p) {
+          return '<button type="button" class="wr-chip" data-wr-link="' + esc(p) + '" title="Вставить в текст">' + esc(p) + '</button>';
+        }).join('') + '</div></div>';
+    }
+    if (data.fixed) {
+      h += '<div class="wr-ai-block"><div class="wr-ai-cap">✅ Исправленный текст ' + say(data.fixed) + '</div>' +
+        '<div class="wr-ai-fixed">' + esc(data.fixed).replace(/\n/g, '<br>') + '</div>' +
+        (data.fixed_ru ? '<div class="wr-ai-fixed-ru ru">' + esc(data.fixed_ru) + '</div>' : '') + '</div>';
+    }
+    if (data.next) h += '<div class="wr-ai-next">🎯 ' + esc(data.next) + '</div>';
+    h += '<div class="wr-ai-foot"><span class="wr-ai-saved">💾 сохранено в «Мои сохранения»</span></div>';
+    return h + '</div>';
+  }
+
+  function aiLine(cap, text) {
+    return '<div class="wr-ai-line"><b>' + esc(cap) + '</b><span class="ru">' + esc(text) + '</span></div>';
+  }
+  function aiList(cap, arr, cls) {
+    return '<div class="wr-ai-block"><div class="wr-ai-cap">' + esc(cap) + '</div><ul class="wr-ai-list ' + (cls || '') + '">' +
+      arr.filter(Boolean).map(function (x) { return '<li>' + esc(typeof x === 'string' ? x : JSON.stringify(x)) + '</li>'; }).join('') + '</ul></div>';
+  }
+
+  function aiRun(mode) {
+    saveDraft();
+    var ta = document.getElementById('wrText');
+    var txt = ta ? String(ta.value || '').trim() : String(state.text || '').trim();
+    if (!txt) { if (ta) ta.focus(); return; }
+    if (words(txt) < 5) {
+      state.aiErr = 'Слишком коротко для разбора — напиши хотя бы одно предложение (5+ слов).';
+      state.aiData = null; render(); return;
+    }
+    if (!window.AI || !(AI.hasKey && AI.hasKey())) {
+      state.aiErr = 'Нужен ключ DeepSeek — он вставляется в панели «🤖 ИИ» в верхней строке. Текст никуда не пропал.';
+      state.aiData = null; render();
+      try { if (AI.askKey) AI.askKey(); } catch (e) {}
+      return;
+    }
+    var t = taskById(state.taskId) || FREE_TASK;
+    state.aiBusy = true; state.aiErr = ''; state.aiData = null;
+    render();
+    var ctx = { kind: TYPES[t.type] ? TYPES[t.type].label : 'письмо', task: t.task, minWords: t.minWords };
+    var pr = mode === 'analyze' ? AI.analyzeWriting(txt, ctx) : AI.reviewWriting(txt, ctx);
+    pr.then(function (d) {
+      state.aiBusy = false;
+      var data = d && d.data ? d.data : d;
+      if (!data || data.raw) {
+        state.aiErr = 'ИИ ответил не по форме — нажми ещё раз.';
+        render();
+        return;
+      }
+      state.aiData = { mode: mode, data: data, at: Date.now() };
+      var title = (mode === 'analyze' ? 'ИИ-анализ текста: ' : 'ИИ-разбор письма: ') + t.title;
+      if (window.AI && AI.saveArt) {
+        AI.saveArt('ai', title, (window.AI.objToText ? AI.objToText(data) : JSON.stringify(data)) +
+          '\n\n**Текст:**\n' + txt, 'tab23');
+      }
+      render();
+      var box = root.querySelector('.wr-ai');
+      if (box) { try { box.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }
+    }).catch(function (e) {
+      state.aiBusy = false;
+      state.aiErr = (e && e.message) || 'ИИ не ответил.';
+      render();
+    });
+  }
+
+  function aiToSrs() {
+    var d = state.aiData && state.aiData.data;
+    if (!d || !d.errors || !d.errors.length || !window.Memory) return;
+    d.errors.forEach(function (m) {
+      if (m && m.should) {
+        Memory.record({ en: m.should, ru: m.why || '', note: (m.was ? m.was + ' → ' : '') + m.should, type: 'word' }, 'bad');
+      }
+    });
+    var box = root.querySelector('.wr-ai-block');
+    if (box) {
+      var note = document.createElement('div');
+      note.className = 'wr-ai-ok';
+      note.textContent = '📌 ' + d.errors.length + ' ошибок ушли в повторение — они появятся в «🧠 Сегодня».';
+      box.appendChild(note);
+    }
   }
 
   function resultHtml(r, t) {
@@ -329,6 +498,7 @@
     state.result = null;
     state.showModel = false;
     state.showTemplate = false;
+    state.aiBusy = false; state.aiData = null; state.aiErr = '';
     render();
     window.scrollTo({ top: Math.max((root ? root.getBoundingClientRect().top : 0) + window.pageYOffset - 70, 0), behavior: 'smooth' });
   }
@@ -384,17 +554,10 @@
         if (box) box.remove();
         return;
       }
-      if (t.closest('[data-wr-ai]')) {
-        saveDraft();
-        if (!window.AI || !AI.requireKey()) return;
-        var task2 = taskById(state.taskId);
-        var ta2 = document.getElementById('wrText');
-        var txt = ta2 ? String(ta2.value || '').trim() : state.text;
-        if (!txt) { if (ta2) ta2.focus(); return; }
-        var anchor = root.querySelector('.wr-actions') || root.querySelector('.wr-editor');
-        AI.showResult('Разбор письма', AI.reviewText(txt, task2.task, task2.minWords), anchor);
-        return;
-      }
+      if (t.closest('[data-wr-ai]')) { aiRun('review'); return; }
+      if (t.closest('[data-wr-analyze]')) { aiRun('analyze'); return; }
+      if (t.closest('[data-wr-aiclose]')) { state.aiData = null; state.aiErr = ''; state.aiBusy = false; render(); return; }
+      if (t.closest('[data-wr-aisrs]')) { aiToSrs(); return; }
       if (t.closest('[data-wr-check]')) {
         saveDraft();
         var task = taskById(state.taskId);

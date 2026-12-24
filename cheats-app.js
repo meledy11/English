@@ -93,11 +93,11 @@
 
   /* ── блоки ──────────────────────────────────────────────────────── */
   function auxCard(a) {
-    var html = '<article class="ch-card ch-aux">';
+    var html = '<article class="ch-card ch-aux' + (a.mine ? ' my-card' : '') + '">';
     html += '<div class="ch-head">' + sticker(a.emoji, a.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(a.aux) + '</h3>' +
       '<div class="ch-sub"><span class="ch-who">' + esc(a.who) + '</span> <span class="ch-ru ru">' + esc(a.whoRu) + '</span></div></div>' +
-      '<div class="ch-headbtns">' +
+      '<div class="ch-headbtns">' + (a.mine ? mineChip('aux', a.id) : '') +
       fav({ id: 'cheat:' + slug(a.aux), type: 'other', title: a.aux, subtitle: a.who, translation: a.whoRu, speakText: a.aux, note: 'Вспомогательный глагол' }) +
       say(a.aux) + '</div></div>';
     html += '<div class="ch-sense ru">💡 ' + esc(a.sense) + '</div>';
@@ -113,13 +113,14 @@
 
   function hubCard(p) {
     var title = String(p.title_en || p.id || '');
+    var mineHead = p.mine ? mineChip('hubs', p.id) : '';
     var emoji = p.emoji || EMOJI_BY_HUB[title.toLowerCase()] || '🎁';
     var items = p.items || [];
-    var html = '<article class="ch-card ch-hub">';
+    var html = '<article class="ch-card ch-hub' + (p.mine ? ' my-card' : '') + '">';
     html += '<div class="ch-head">' + sticker(emoji, 'c-cream') +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(title) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru">сочетания слов</span></div></div>' +
-      '<div class="ch-headbtns">' + fav({ id: 'cheat:hub:' + slug(title), type: 'other', title: title, subtitle: 'Сочетания слов', translation: title, speakText: title, note: 'Сочетания слов' }) + say(title) + '</div></div>';
+      '<div class="ch-headbtns">' + mineHead + fav({ id: 'cheat:hub:' + slug(title), type: 'other', title: title, subtitle: 'Сочетания слов', translation: title, speakText: title, note: 'Сочетания слов' }) + say(title) + '</div></div>';
     playMap['hub:' + slug(title)] = items.map(function (it) { return String(it.w); });
     html += '<button type="button" class="ch-play" data-ch-play="hub:' + slug(title) + '">🔊 Прослушать всё</button>';
     html += '<div class="ch-arrows">';
@@ -134,11 +135,13 @@
   }
 
   function phrasalCard(g) {
-    var html = '<article class="ch-card ch-pv">';
+    var html = '<article class="ch-card ch-pv' + (g.mine ? ' my-card' : '') + '">';
     html += '<div class="ch-head">' + sticker(g.emoji, g.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(g.verb) + '</h3>' +
-      '<div class="ch-sub"><span class="ch-ipa">[' + esc(g.ipa) + ']</span> <span class="ch-ru ru">' + esc(g.ru) + '</span></div></div>' +
-      '<div class="ch-headbtns"><span class="ch-badge">' + g.items.length + '</span>' + say(g.verb) + '</div></div>';
+      '<div class="ch-sub">' + (g.ipa ? '<span class="ch-ipa">[' + esc(g.ipa) + ']</span> ' : '') +
+        '<span class="ch-ru ru">' + esc(g.ru) + '</span></div></div>' +
+      '<div class="ch-headbtns">' + (g.mine ? mineChip('phrasal', g.id) : '') +
+        '<span class="ch-badge">' + g.items.length + '</span>' + say(g.verb) + '</div></div>';
     playMap['pv:' + g.id] = g.items.map(function (it) { return String(it.ex); });
     html += '<button type="button" class="ch-play" data-ch-play="pv:' + g.id + '">🔊 Прослушать всё</button>';
     html += '<div class="ch-list">';
@@ -473,6 +476,15 @@
   }
 
   /* ── ➕ свои карточки в шпаргалках (выглядят как встроенные) ────── */
+  function myWordChip(w) {
+    return '<span class="ch-word my-word">' +
+      '<b class="ch-word-en">' + esc(w.en) + '</b>' +
+      '<span class="ch-word-ru">' + esc(w.ru || '') + '</span>' +
+      say(w.en) +
+      '<button type="button" class="my-del tiny" data-my-del="core|' + esc(w.id) + '" title="Убрать моё слово">✕</button>' +
+      '</span>';
+  }
+
   function myAll(sec) {
     return (window.MyCards && MyCards.all) ? MyCards.all(sec) : [];
   }
@@ -489,7 +501,13 @@
     false: 'английское слово, например: pathetic, cabinet',
     traps: 'фраза «по-русски», например: «я делаю фото»',
     linkers: 'связка или мысль, например: however, «причина»',
-    adjprep: 'прилагательное, например: proud, afraid'
+    adjprep: 'прилагательное, например: proud, afraid',
+    core: 'слово, например: although, borrow',
+    topics: 'тема, например: аэропорт, собеседование',
+    aux: 'вспомогательный глагол, например: do, have',
+    hubs: 'ядро сочетаний, например: get, make',
+    phrasal: 'глагол, например: take, look',
+    life: 'тема лайфхака, например: произношение -ed'
   };
   var MY_SECTION_TIP = {
     families: 'ИИ соберёт семью: приставки, суффиксы, перевод каждой формы и примеры.',
@@ -498,7 +516,13 @@
     false: 'ИИ объяснит, чем слово похоже на русское и что оно значит на самом деле.',
     traps: 'ИИ перепишет фразу так, как её реально говорят англичане.',
     linkers: 'ИИ подберёт связку с примером и скажет, когда её берут.',
-    adjprep: 'ИИ покажет предлог, который нужен после прилагательного.'
+    adjprep: 'ИИ покажет предлог, который нужен после прилагательного.',
+    core: 'ИИ добавит слово в частотное ядро — с переводом и озвучкой.',
+    topics: 'ИИ соберёт 8–12 слов по теме.',
+    aux: 'ИИ объяснит, где нужен этот глагол, с правилами и примерами.',
+    hubs: 'ИИ соберёт 5–6 сочетаний с этим ядром.',
+    phrasal: 'ИИ соберёт 5–6 фразовых глаголов от этого глагола.',
+    life: 'ИИ сформулирует правило-лайфхак с примером.'
   };
 
   function myCardBar(sec) {
@@ -541,7 +565,9 @@
     AI.customCard(sec, word).then(function (d) {
       myBusy[sec] = false;
       var data = d && d.data ? d.data : d;
-      if (!data || data.raw || (!data.base && !data.badge && !data.w && !data.right && !data.en && !data.adj)) {
+      var hasField = data && ['base', 'badge', 'w', 'right', 'en', 'adj', 'aux', 'verb', 'title', 'title_en', 'tag']
+        .some(function (k) { return data[k]; });
+      if (!data || data.raw || !hasField) {
         say('ИИ ответил непонятно — попробуй другое слово.', true);
         return;
       }
@@ -932,11 +958,11 @@
   }
 
   function hackCard(h) {
-    var html = '<article class="ch-card ch-life">';
+    var html = '<article class="ch-card ch-life' + (h.mine ? ' my-card' : '') + '">';
     html += '<div class="ch-head">' + sticker(h.emoji, h.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(h.title) + '</h3>' +
       '<div class="ch-sub"><span class="ch-tag">' + esc(h.tag) + '</span></div></div>' +
-      '<div class="ch-headbtns">' +
+      '<div class="ch-headbtns">' + (h.mine ? mineChip('life', h.id) : '') +
       fav({ id: 'cheat:life:' + slug(h.title), type: 'other', title: h.title, subtitle: 'Лайфхак · ' + h.tag, translation: h.text, speakText: h.ex, note: 'Лайфхак' }) +
       '</div></div>';
     html += '<div class="ch-life-text">' + esc(h.text) + '</div>';
@@ -1071,9 +1097,9 @@
     });
 
     /* 4. семьи слов: что значит форма */
-    WORD_FAMILIES.forEach(function (f) {
-      var pool = f.forms.map(function (x) { return x.word; });
-      f.forms.forEach(function (x) {
+    WORD_FAMILIES.concat(myAll('families')).forEach(function (f) {
+      var pool = (f.forms || []).map(function (x) { return x.word; });
+      (f.forms || []).forEach(function (x) {
         var q = makeQuestion('«' + x.ru + '» — это какое слово от «' + f.base + '»?',
           shuffle(pool).slice(0, 4), x.word, x.word + ' = ' + f.base + ' + ' + x.affix);
         if (q) { q.speak = x.word; out.push(q); }
@@ -1081,9 +1107,9 @@
     });
 
     /* 5. словообразование */
-    (typeof SUFFIX_SETS !== 'undefined' ? SUFFIX_SETS : []).forEach(function (set) {
-      var pool = set.pairs.map(function (p) { return p.to; });
-      set.pairs.forEach(function (p) {
+    (typeof SUFFIX_SETS !== 'undefined' ? SUFFIX_SETS : []).concat(myAll('suffix')).forEach(function (set) {
+      var pool = (set.pairs || []).map(function (p) { return p.to; });
+      (set.pairs || []).forEach(function (p) {
         var q = makeQuestion('«' + p.ru + '» — ' + p.from + ' + ' + set.badge + ' = ?',
           shuffle(pool).slice(0, 4), p.to, p.from + ' + ' + set.badge + ' → ' + p.to);
         if (q) { q.speak = p.to; out.push(q); }
@@ -1091,9 +1117,9 @@
     });
 
     /* 6. синонимы */
-    SYNONYM_SETS.forEach(function (st) {
-      var pool = st.items.map(function (x) { return x.w; });
-      st.items.forEach(function (x) {
+    SYNONYM_SETS.concat(myAll('synonyms')).forEach(function (st) {
+      var pool = (st.items || []).map(function (x) { return x.w; });
+      (st.items || []).forEach(function (x) {
         var q = makeQuestion('Синоним к «' + st.base + '»: «' + x.ru + '»',
           shuffle(pool).slice(0, 4), x.w, st.base + ' = ' + x.w + ' — ' + x.ru);
         if (q) { q.speak = x.w; out.push(q); }
@@ -1102,8 +1128,9 @@
 
     /* 7. ложные друзья: «что значит слово?» */
     if (typeof FALSE_FRIENDS !== 'undefined' && FALSE_FRIENDS.length) {
-      var ffPool = FALSE_FRIENDS.map(function (x) { return x.ru; });
-      FALSE_FRIENDS.forEach(function (x) {
+      var ffAll2 = FALSE_FRIENDS.concat(myAll('false'));
+      var ffPool = ffAll2.map(function (x) { return x.ru; });
+      ffAll2.forEach(function (x) {
         var q = makeQuestion('Что значит «' + x.w + '»?', shuffle(ffPool).slice(0, 4), x.ru,
           x.note + ' · ' + x.ex);
         if (q) { q.speak = x.w; q.ru = x.ru; q.prompt = 'ложный друг'; out.push(q); }
@@ -1310,10 +1337,17 @@
     if (id === 'core' && typeof CORE_WORDS !== 'undefined') {
       var bands = (typeof CORE_BANDS !== 'undefined' && CORE_BANDS.length) ? CORE_BANDS
         : [{ n: 1, emoji: '⭐', title: 'Ядро', note: '' }];
-      var html = sectionHead('⭐', 'Частотное ядро — 1000 слов', CORE_WORDS.length) +
+      var myCore = myAll('core');
+      var html = sectionHead('⭐', 'Частотное ядро — 1000 слов', CORE_WORDS.length + myCore.length) +
         '<div class="t-note">⭐ <b>Сначала — эти 1000 слов, а не случайные из списка.</b> ' +
         'Пять групп по 200: от служебных (<b>the, be, of</b>) до абстракций (<b>knowledge, experience, freedom</b>). ' +
-        'Ядро покрывает примерно 80% бытовой речи — остальное добирается темами ниже.</div>';
+        'Ядро покрывает примерно 80% бытовой речи — остальное добирается темами ниже.</div>' +
+        myCardBar('core');
+      if (myCore.length) {
+        html += '<details class="ch-core-band my-band" open><summary><span class="ch-core-title">✨ Мои слова</span>' +
+          '<span class="ch-core-count">' + myCore.length + '</span></summary>' +
+          '<div class="ch-words">' + myCore.map(function (w) { return myWordChip(w); }).join('') + '</div></details>';
+      }
       bands.forEach(function (b) {
         var words = CORE_WORDS.filter(function (w) { return w.band === b.n; });
         if (!words.length) return;
@@ -1327,14 +1361,17 @@
       return html;
     }
     if (id === 'topics' && typeof TOPIC_SETS !== 'undefined') {
-      var totalT = TOPIC_SETS.reduce(function (n, t) { return n + t.items.length; }, 0);
+      var topicsAll = TOPIC_SETS.concat(myAll('topics'));
+      var totalT = topicsAll.reduce(function (n, t) { return n + t.items.length; }, 0);
       var h = sectionHead('🗂', 'Темы словаря', totalT) +
         '<div class="t-note">🗂 <b>Лексика по темам:</b> дом, еда, город, здоровье, техника. ' +
         'Тема даёт готовый набор для разговора: выучил 20 слов — можешь говорить на тему. ' +
         'Нажми 🔊 у слова, чтобы услышать произношение.</div>';
-      TOPIC_SETS.forEach(function (t) {
-        h += '<div class="ch-topic">' +
+      h += myCardBar('topics');
+      topicsAll.forEach(function (t) {
+        h += '<div class="ch-topic' + (t.mine ? ' my-card' : '') + '">' +
           '<div class="ch-topic-head"><span class="ch-topic-title">' + t.emoji + ' ' + esc(t.title) + '</span>' +
+          (t.mine ? mineChip('topics', t.id) : '') +
           '<span class="ch-core-count">' + t.items.length + ' слов</span></div>' +
           '<div class="ch-words">' + t.items.map(wordChip).join('') + '</div>' +
           '</div>';
@@ -1342,24 +1379,26 @@
       return h;
     }
     if (id === 'aux') {
-      var present = AUX_CHEATS.filter(function (a) { return a.group === 'present'; });
-      var past = AUX_CHEATS.filter(function (a) { return a.group === 'past'; });
-      return sectionHead('🧩', 'Вспомогательные глаголы', AUX_CHEATS.length) +
+      var auxAll = AUX_CHEATS.concat(myAll('aux').map(function (a) { return Object.assign({ group: 'present' }, a); }));
+      var present = auxAll.filter(function (a) { return a.group !== 'past'; });
+      var past = auxAll.filter(function (a) { return a.group === 'past'; });
+      return myCardBar('aux') + sectionHead('🧩', 'Вспомогательные глаголы', auxAll.length) +
         '<div class="t-note">🟢 <b>Настоящее:</b> am · is · are · do · does · have · has &nbsp;·&nbsp; 🔵 <b>Прошедшее:</b> was · were · did · had. В каждом примере нужный глагол выделен.</div>' +
         '<div class="ch-grid">' + present.map(auxCard).join('') + past.map(auxCard).join('') + '</div>';
     }
     if (id === 'hubs') {
-      var hubs = hubList();
+      var hubs = hubList().concat(myAll('hubs'));
       if (!hubs.length) return '';
-      return sectionHead('🎁', 'Сочетания слов', hubs.length) +
+      return myCardBar('hubs') + sectionHead('🎁', 'Сочетания слов', hubs.length) +
         '<div class="t-note">🔗 <b>Глагол + слово</b> — так английский запоминается быстрее: одно ядро и 6 готовых фраз. Нажми 🔊, чтобы услышать.</div>' +
         '<div class="ch-grid">' + hubs.map(hubCard).join('') + '</div>';
     }
     if (id === 'phrasal') {
-      var total = PHRASAL_NOTE.reduce(function (s, g) { return s + g.items.length; }, 0);
-      return sectionHead('📓', 'Фразовые глаголы из тетради', total) +
+      var pvAll = PHRASAL_NOTE.concat(myAll('phrasal'));
+      var total = pvAll.reduce(function (s, g) { return s + g.items.length; }, 0);
+      return myCardBar('phrasal') + sectionHead('📓', 'Фразовые глаголы из тетради', total) +
         '<div class="t-note">📓 <b>Тетрадь, страница 1–2.</b> Глагол + частица меняет смысл целиком: bring up — воспитывать, buy up — скупать. У каждого — перевод и живой пример.</div>' +
-        '<div class="ch-grid">' + PHRASAL_NOTE.map(phrasalCard).join('') + '</div>';
+        '<div class="ch-grid">' + pvAll.map(phrasalCard).join('') + '</div>';
     }
     if (id === 'families') {
       var famAll = WORD_FAMILIES.concat(myAll('families'));
@@ -1395,12 +1434,13 @@
         '<div class="ch-grid">' + ffAll.map(falseCard).join('') + '</div>';
     }
     if (id === 'life' && typeof LIFEHACKS !== 'undefined') {
+      var lifeAll = LIFEHACKS.concat(myAll('life').map(function (x) { return Object.assign({ tag: x.tag || '✨ Мои' }, x); }));
       var tags = [];
-      LIFEHACKS.forEach(function (h) { if (tags.indexOf(h.tag) === -1) tags.push(h.tag); });
-      var html = sectionHead('🧠', 'Лайфхаки', LIFEHACKS.length) +
+      lifeAll.forEach(function (h) { if (tags.indexOf(h.tag) === -1) tags.push(h.tag); });
+      var html = myCardBar('life') + sectionHead('🧠', 'Лайфхаки', lifeAll.length) +
         '<div class="t-note">🧠 <b>Правила, которые экономят месяцы:</b> как звучат окончания, где живёт -s в вопросе, чем make отличается от do, как учить слова, чтобы они не забывались.</div>';
       tags.forEach(function (tag) {
-        var list = LIFEHACKS.filter(function (h) { return h.tag === tag; });
+        var list = lifeAll.filter(function (h) { return h.tag === tag; });
         html += '<div class="ch-life-group"><div class="ch-life-cap">' + esc(tag) + ' · ' + list.length + '</div>' +
           '<div class="ch-grid">' + list.map(hackCard).join('') + '</div></div>';
       });
@@ -1575,6 +1615,7 @@
 
   window.Cheats = {
     render: render,
+    questions: function () { return buildQuestions(); },
     addWordsWithAI: addWordsWithAI,
     addWordsManual: addWordsManual,
     myWords: myWords,

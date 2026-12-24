@@ -13,13 +13,14 @@
 //   count(section)      — сколько своих
 //   clear()             — снести все (для тестов)
 //
-// Разделы: families, suffix, synonyms, false, traps, linkers, adjprep.
+// Разделы: core, topics, aux, hubs, phrasal, families, suffix, synonyms,
+//           false, traps, linkers, adjprep, life.
 // ═══════════════════════════════════════════════════════════════════
 (function () {
   'use strict';
 
   var KEY = 'enMyCards:v1';
-  var SECTIONS = ['families', 'suffix', 'synonyms', 'false', 'traps', 'linkers', 'adjprep'];
+  var SECTIONS = ['core', 'topics', 'aux', 'hubs', 'phrasal', 'families', 'suffix', 'synonyms', 'false', 'traps', 'linkers', 'adjprep', 'life'];
 
   function read() {
     var d = null;

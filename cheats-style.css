@@ -576,3 +576,33 @@
 .addw-del { border: 1px solid #e6d2c5; background: #fff; border-radius: 8px; cursor: pointer; padding: 2px 7px; font-size: .78rem; }
 .addw-del:hover { background: #fdf1ec; }
 .addw-empty { font-size: .82rem; color: #a08a6c; }
+
+/* ── ➕ свои карточки: бар, чип «моя», пометки ───────────────────── */
+.my-add {
+  background: #fffdf7; border: 1px dashed #dfcdaf; border-radius: 14px;
+  padding: 11px 13px; margin: 0 0 13px;
+}
+.my-add-head { font-size: .9rem; font-weight: 700; color: #5c4126; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.my-add-count { font-size: .72rem; font-weight: 600; color: #3f6b34; background: #f1f8ee; border: 1px solid #cfe3c9; border-radius: 999px; padding: 1px 8px; }
+.my-add-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.my-add-input { flex: 1 1 220px; min-width: 0; }
+.my-add-go { flex: 0 0 auto; }
+.my-addhint { font-size: .75rem; color: #a08a6c; margin-top: 7px; line-height: 1.5; }
+.my-addmsg.ok { background: #f1f8ee; border: 1px solid #cfe3c9; color: #3f6b34; border-radius: 10px; padding: 7px 11px; font-size: .82rem; margin-top: 8px; }
+.my-addmsg.err { background: #fdf1ec; border: 1px solid #eec3b4; color: #a4442c; border-radius: 10px; padding: 7px 11px; font-size: .82rem; margin-top: 8px; }
+
+.my-del {
+  border: 1px solid #e3cdea; background: #faf1fb; color: #6f3f7a; border-radius: 8px;
+  padding: 1px 7px; font-size: .7rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.my-del:hover { background: #f3e3f6; }
+.my-del.tiny { padding: 0 5px; font-size: .68rem; }
+.ch-card.my-card { box-shadow: 0 0 0 2px #f0e2f5 inset; }
+.ch-topic.my-card { box-shadow: 0 0 0 2px #f0e2f5 inset; border-radius: 12px; padding: 4px 8px; }
+.my-band .ch-core-title { color: #6f3f7a; }
+.ch-word.my-word { background: #faf1fb; border-color: #e3cdea; }
+
+@media (max-width: 560px) {
+  .my-add-input { flex: 1 1 100%; }
+  .my-add-go { flex: 1 1 100%; }
+}
