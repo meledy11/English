@@ -303,6 +303,15 @@
     render();
   }
 
+  // ⬅ закрывает мини-тест и возвращает к списку выражений
+  if (window.Nav) {
+    Nav.register('idiomsRoot', {
+      get: function () { return state.quiz ? 'quiz' : null; },
+      back: function () { state.quiz = null; state.view = 'list'; render(); },
+      forward: function () { state.quiz = buildQuiz(8); state.view = 'quiz'; render(); }
+    });
+  }
+
   window.Idioms = {
     render: function () { root = document.getElementById('idiomsRoot'); render(); },
     state: function () { return state; },

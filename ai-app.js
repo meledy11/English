@@ -617,6 +617,35 @@
     btn.setAttribute('aria-expanded', uiOpen ? 'true' : 'false');
   }
 
+  // ключ нужен здесь и сейчас: показываем карточку поверх текущей вкладки,
+  // НЕ уводя пользователя на Главную
+  function openKeyModal() {
+    var old = document.getElementById('aiKeyModal');
+    if (old) old.remove();
+    var m = document.createElement('div');
+    m.id = 'aiKeyModal';
+    m.innerHTML = '<div class="ai-key-modal-card" role="dialog" aria-label="Ключ DeepSeek">' +
+      '<div class="ai-key-modal-head"><b>🔑 Ключ DeepSeek для ИИ-кнопок</b>' +
+      '<button type="button" class="ai-key-modal-close" aria-label="Закрыть">✕</button></div>' +
+      '<div id="aiKeyModalHost"></div>' +
+      '<div class="ai-key-modal-hint">Ключ хранится только в этом браузере (localStorage) и никогда не попадает в файлы проекта и в JSON прогресса.</div></div>';
+    document.body.appendChild(m);
+    mountSettings(m.querySelector('#aiKeyModalHost'));
+    function close() { m.remove(); }
+    m.querySelector('.ai-key-modal-close').addEventListener('click', close);
+    m.addEventListener('click', function (e) { if (e.target === m) close(); });
+    document.addEventListener('keydown', function esc(e) {
+      if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); }
+    });
+  }
+
+  // единая точка «нужен ключ»: тост + карточка поверх страницы
+  function askKey() {
+    requireKey();
+    if (!hasKey()) openKeyModal();
+    return false;
+  }
+
   // открыть настройки: перейти на «Главную», раскрыть карточку и подвести к ней
   function openSettings() {
     uiOpen = true;
@@ -652,6 +681,8 @@
   // полностью убрать карточку со страницы — остаётся только кнопка 🤖 ИИ в шапке
   function closeSettings() {
     uiOpen = false;
+    var modal = document.getElementById('aiKeyModal');
+    if (modal) modal.remove();
     try { localStorage.removeItem(UI_KEY); } catch (e) {}
     if (settingsHost) {
       settingsHost.innerHTML = '';
@@ -1189,6 +1220,8 @@
     requireKey: requireKey,
     toggle: toggle,
     openSettings: openSettings,
+    openKeyModal: openKeyModal,
+    askKey: askKey,
     closeSettings: closeSettings,
     mountSettings: mountSettings,
     settingsOpen: function () { return !!uiOpen; },

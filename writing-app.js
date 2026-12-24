@@ -429,6 +429,14 @@
     render();
   }
 
+  if (window.Nav) {
+    Nav.register('writingRoot', {
+      get: function () { return state.view === 'write' ? 'write' : null; },
+      back: function () { try { saveDraft(); } catch (e) {} state.view = 'list'; render(); },
+      forward: function () { state.view = 'write'; render(); }
+    });
+  }
+
   window.Writing = {
     render: render,
     tasks: function () { return (typeof WRITING_TASKS !== 'undefined') ? WRITING_TASKS : []; },

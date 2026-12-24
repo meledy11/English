@@ -435,6 +435,14 @@
     }
   });
 
+  if (window.Nav) {
+    Nav.register('dialogsRoot', {
+      get: function () { return state.view === 'scene' ? 'scene' : null; },
+      back: function () { state.view = 'home'; render(); },
+      forward: function () { state.view = 'scene'; render(); }
+    });
+  }
+
   window.Dialogs = {
     render: render,
     openScene: openScene,

@@ -665,6 +665,14 @@
     render();
   }
 
+  if (window.Nav) {
+    Nav.register('dictationRoot', {
+      get: function () { return state.view !== 'setup' ? state.view : null; },
+      back: function () { state.view = 'setup'; render(); },
+      forward: function () { render(); }
+    });
+  }
+
   window.Dictation = {
     // пресет для курса «План»: открыть диктант уже с нужным банком
     preset: function (p) {

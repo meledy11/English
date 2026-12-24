@@ -2109,6 +2109,14 @@
     renderHome();
   }
 
+  if (window.Nav) {
+    Nav.register('tablesHome', {
+      get: function () { return state.view !== 'home' ? state.view : null; },
+      back: function () { state.view = 'home'; state.tableId = null; render(); },
+      forward: function () { render(); }
+    });
+  }
+
   window.TablesApp = {
     home: function () { renderHome(); },
     shots: function () { renderShots(); },

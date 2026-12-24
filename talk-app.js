@@ -222,7 +222,7 @@
       state.msgs = [];
       state.scene = sceneId;
       save();
-      try { AI.toggle(true); AI.requireKey(); } catch (e) {}
+      try { AI.askKey ? AI.askKey() : (AI.toggle(true), AI.requireKey()); } catch (e) {}
       render();
       return;
     }
@@ -405,6 +405,15 @@
     load();
     root.addEventListener('click', onClick);
     render();
+  }
+
+  // ⬅ из диалога возвращает к выбору ситуации/темы
+  if (window.Nav) {
+    Nav.register('talkRoot', {
+      get: function () { return state.scene ? 'chat' : null; },
+      back: function () { state.scene = null; save(); render(); },
+      forward: function () { if (state.msgs.length) { render(); } }
+    });
   }
 
   window.Talk = {

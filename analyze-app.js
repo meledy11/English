@@ -339,7 +339,7 @@
     if (!(window.AI && AI.hasKey && AI.hasKey())) {
       state.error = 'Упражнения делает ИИ — нужен API-ключ DeepSeek в панели «🤖 ИИ».';
       render();
-      try { AI.toggle(true); AI.requireKey(); } catch (e) {}
+      try { AI.askKey ? AI.askKey() : (AI.toggle(true), AI.requireKey()); } catch (e) {}
       return;
     }
     state.exBusy = true;
@@ -403,7 +403,7 @@
     if (!(window.AI && AI.hasKey && AI.hasKey())) {
       state.error = 'Для разбора нужен API-ключ DeepSeek — вставь его в панели «🤖 ИИ» в верхней строке и нажми «Сохранить». Текст никуда не пропал.';
       state.result = null; render();
-      try { AI.toggle(true); AI.requireKey(); } catch (e) {}
+      try { AI.askKey ? AI.askKey() : (AI.toggle(true), AI.requireKey()); } catch (e) {}
       return;
     }
     state.busy = true; state.error = ''; state.result = null; state.fromCache = false;

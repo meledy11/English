@@ -339,6 +339,15 @@
     render();
   }
 
+  // ⬅ из правки/просмотра возвращает к списку сохранений
+  if (window.Nav) {
+    Nav.register('savesRoot', {
+      get: function () { return state.view !== 'list' ? state.view : null; },
+      back: function () { state.view = 'list'; state.viewId = null; state.editId = null; render(); },
+      forward: function () { if (state.viewId) { state.view = 'view'; } render(); }
+    });
+  }
+
   window.Saves = {
     render: function () { root = document.getElementById('savesRoot'); render(); },
     state: function () { return state; },

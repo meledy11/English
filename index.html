@@ -464,6 +464,13 @@ details.diag-details summary { cursor: pointer; font-weight: 700; padding: 6px 0
   font-size:1.3rem; cursor:pointer; box-shadow:0 8px 20px rgba(60,35,10,.3); display:flex; align-items:center; justify-content:center; padding:0;
 }
 .quick-nav button:hover { background:#faeecb; border-color:#8b5e34; }
+.quick-nav button.is-off, .quick-nav button[aria-disabled="true"] { opacity:.45; background:#f3ecdd; }
+.quick-nav button.nav-flash { animation: navFlash .42s ease; }
+@keyframes navFlash {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(-3px); }
+  60% { transform: translateX(3px); }
+}
 .quick-nav button:active { transform:scale(.95); }
 .app-container { padding-bottom:84px; }
 @media (max-width:640px) {
@@ -1344,7 +1351,8 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 
 <!-- Плавающая навигация: назад / проверка знаний / главная -->
 <div class="quick-nav" aria-label="Быстрая навигация">
-  <button type="button" id="quickBackBtn" title="Назад">⬅</button>
+  <button type="button" id="quickBackBtn" title="Назад (Alt+←)">⬅</button>
+  <button type="button" id="quickFwdBtn" title="Вперёд (Alt+→)">➡</button>
   <button type="button" class="quick-nav-pill" data-goto="tab16" title="Режим скрытия перевода: слова, предложения и всё остальное без подсказок">🙈 Без перевода</button>
   <button type="button" data-goto="tab0" title="На главную">🏠</button>
 </div>
@@ -1363,6 +1371,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   </div>
 </div>
 
+<script src="nav.js"></script>
 <script src="audio.js"></script>
 <script src="memory.js"></script>
 <script src="verbs.js"></script>
@@ -1564,6 +1573,7 @@ function switchTab(tabId, opts) {
     window.__tabStack.push(_curActive.id);
     if (window.__tabStack.length > 30) window.__tabStack.shift();
   }
+  if (window.Nav && !opts.fromNav) Nav.record(tabId);
   tabs.forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
   contents.forEach(c => c.classList.toggle('active', c.id === tabId));
   if (tabId === 'tab8') renderPhrases();
@@ -1610,15 +1620,7 @@ document.addEventListener('click', (e) => {
 });
 // Кнопка «Назад» в плавающей панели — по собственной истории вкладок
 document.addEventListener('click', (e) => {
-  if (e.target.closest && e.target.closest('#quickBackBtn')) {
-    e.preventDefault();
-    const stack = window.__tabStack || [];
-    while (stack.length) {
-      const prev = stack.pop();
-      const cur = document.querySelector('.tab-content.active');
-      if (cur && prev !== cur.id) { switchTab(prev, { fromBack: true }); break; }
-    }
-  }
+  // кнопки ⬅/➡ обслуживает nav.js (вкладки + внутренние экраны)
 });
 // Компактная озвучка: маленькая кнопка открывает окошко настроек
 (function initAudioToggle() {

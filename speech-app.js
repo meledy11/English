@@ -960,6 +960,14 @@
     render();
   }
 
+  if (window.Nav) {
+    Nav.register('speechRoot', {
+      get: function () { return state.view !== 'setup' ? state.view : null; },
+      back: function () { state.view = 'setup'; render(); },
+      forward: function () { render(); }
+    });
+  }
+
   window.Speech = {
     render: render,
     preset: function (p) {

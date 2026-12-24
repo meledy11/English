@@ -492,3 +492,22 @@ button.ai-saved-note {
   border-radius: 8px; padding: 2px 7px; font-family: inherit;
 }
 button.ai-saved-note:hover { background: #e8f0e0; }
+
+/* ── карточка ключа поверх страницы (не уводит с вкладки) ────────── */
+#aiKeyModal {
+  position: fixed; inset: 0; z-index: 9700; background: rgba(30,20,8,.45);
+  display: flex; align-items: flex-start; justify-content: center; padding: 6vh 12px; overflow-y: auto;
+}
+.ai-key-modal-card {
+  width: min(620px, 96vw); background: #fffdf8; border: 1px solid #e0d2ba; border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(60,40,10,.32); padding: 14px 16px 10px;
+}
+.ai-key-modal-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.ai-key-modal-head b { color: #5c4126; font-size: .98rem; }
+.ai-key-modal-close {
+  margin-left: auto; border: 0; background: transparent; font-size: 1rem; color: #8a7255;
+  cursor: pointer; padding: 4px 8px; border-radius: 8px;
+}
+.ai-key-modal-close:hover { background: #f7eddd; }
+.ai-key-modal-hint { font-size: .76rem; color: #a08a6c; margin-top: 8px; line-height: 1.45; }
+#aiKeyModal .ai-settings-card { border: 0; box-shadow: none; padding: 0; background: transparent; }

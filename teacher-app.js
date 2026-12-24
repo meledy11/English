@@ -982,6 +982,15 @@
     render();
   }
 
+  // ⬅ из урока возвращает к списку уроков, ➡ — снова в урок
+  if (window.Nav) {
+    Nav.register('teacherRoot', {
+      get: function () { return S.view === 'lesson' ? 'lesson' : null; },
+      back: function () { S.view = 'home'; render(); try { window.scrollTo({ top: 0 }); } catch (e) {} },
+      forward: function () { S.view = 'lesson'; render(); }
+    });
+  }
+
   window.Teacher = {
     render: init,
     open: function (id) { S.view = 'lesson'; S.lessonId = id || TEACHER_LESSONS[0].id; render(); },

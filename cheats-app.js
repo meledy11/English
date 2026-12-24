@@ -881,7 +881,9 @@
       return html;
     }
     var donePct = Math.round(sess.idx / total * 100);
-    var h = '<div class="q-stats"><div class="q-stats-top"><b>🎯 Тренировка по шпаргалкам</b>' +
+    var h = '<div class="q-trainbar"><button type="button" class="tool-btn ghost" data-ch-act="list">← К шпаргалкам</button>' +
+      '<span class="q-trainbar-note">Esc — выйти из тренировки</span></div>' +
+      '<div class="q-stats"><div class="q-stats-top"><b>🎯 Тренировка по шпаргалкам</b>' +
       '<span>' + (sess.idx + 1) + ' / ' + total + '</span></div>' +
       '<div class="progress-bar"><div class="progress-fill" style="width:' + donePct + '%"></div></div>' +
       '<div class="q-chips"><span class="q-chip ok">✅ ' + sess.correct + '/' + sess.answered + '</span>' +
@@ -1072,13 +1074,14 @@
       '<div class="ch-hero-emoji">📌</div>' +
       '<div class="ch-hero-txt"><h2>Шпаргалки</h2>' +
       '<p>Короткие таблицы с переводом на русский: кто с кем дружит, что за чем идёт и что это значит. Всё в карточках, с озвучкой и ☆.</p></div></div>';
-    if (state.view === 'train') return html;
-    html += '<div class="filters ch-filters">';
-    html += '<button type="button" class="filter-btn ' + (state.section === 'all' ? 'active' : '') + '" data-ch-sec="all">📚 Все</button>';
-    SECTIONS.forEach(function (s) {
-      html += '<button type="button" class="filter-btn ' + (state.section === s.id ? 'active' : '') + '" data-ch-sec="' + s.id + '">' + s.emoji + ' ' + s.title + '</button>';
-    });
-    html += '</div>';
+    if (state.view !== 'train') {
+      html += '<div class="filters ch-filters">';
+      html += '<button type="button" class="filter-btn ' + (state.section === 'all' ? 'active' : '') + '" data-ch-sec="all">📚 Все</button>';
+      SECTIONS.forEach(function (s) {
+        html += '<button type="button" class="filter-btn ' + (state.section === s.id ? 'active' : '') + '" data-ch-sec="' + s.id + '">' + s.emoji + ' ' + s.title + '</button>';
+      });
+      html += '</div>';
+    }
     html += '<div class="ch-viewbar">';
     if (state.view === 'train') {
       html += '<button type="button" class="tool-btn ghost" data-ch-act="list">📋 К шпаргалкам</button>';
@@ -1165,8 +1168,25 @@
     });
   }
 
+  // ⬅ из тренировки возвращает к шпаргалкам, ➡ — снова в тренировку
+  if (window.Nav) {
+    Nav.register('cheatsRoot', {
+      get: function () { return state.view === 'train' ? 'train' : null; },
+      back: function () { state.view = 'list'; try { stopAll(); } catch (e) {} render(); },
+      forward: function () { state.view = 'train'; render(); }
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var tab19 = document.getElementById('tab19');
+    if (!tab19 || !tab19.classList.contains('active')) return;
+    if (state.view === 'train') { state.view = 'list'; try { stopAll(); } catch (err) {} render(); }
+  });
+
   window.Cheats = {
     render: render,
+    back: function () { state.view = 'list'; try { stopAll(); } catch (e) {} render(); },
+    view: function () { return state.view; },
     openSection: function (sec) {
       var exists = SECTIONS.some(function (x) { return x.id === sec; });
       state.section = exists ? sec : 'core';

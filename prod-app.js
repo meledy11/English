@@ -418,6 +418,14 @@
     render();
   }
 
+  if (window.Nav) {
+    Nav.register('prodRoot', {
+      get: function () { return state.view !== 'setup' ? state.view : null; },
+      back: function () { state.view = 'setup'; render(); },
+      forward: function () { render(); }
+    });
+  }
+
   window.Prod = {
     // отладочный доступ к пулу источника (используется проверками целостности)
     debugPool: function (mode) { return poolOf(mode || state.mode); },

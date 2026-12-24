@@ -430,6 +430,14 @@
     });
   }
 
+  if (window.Nav) {
+    Nav.register('todayRoot', {
+      get: function () { return state.view !== 'home' ? state.view : null; },
+      back: function () { state.view = 'home'; render(); },
+      forward: function () { render(); }
+    });
+  }
+
   window.Today = {
     render: render,
     startDue: startDue,
