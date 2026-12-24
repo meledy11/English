@@ -544,12 +544,17 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <link rel="stylesheet" href="stories-quiz.css">
 <link rel="stylesheet" href="dialogs-style.css">
 <link rel="stylesheet" href="writing-style.css">
+<link rel="stylesheet" href="ai-style.css">
 </head>
 <body>
 <div class="app-container">
 <div class="audio-wrap" id="audioWrap">
   <button type="button" class="audio-toggle" id="audioSettingsBtn" aria-expanded="false" aria-controls="audioSettingsPanel">🔊 Озвучка и настройки ⚙️</button>
   <button type="button" class="audio-toggle" id="hideRuToggle" aria-pressed="false" title="Скрыть все переводы на экране. Нажми на перевод, чтобы временно показать его обратно">🙈 Скрыть переводы</button>
+  <span id="aiWrap">
+    <button type="button" class="audio-toggle ai-toggle" id="aiToggleBtn" aria-expanded="false" aria-controls="aiPanel" title="ИИ-помощник на DeepSeek: ключ, проверка, быстрые вопросы">🤖 ИИ</button>
+    <div class="ai-panel" id="aiPanel" hidden></div>
+  </span>
   <div class="audio-bar audio-panel" id="audioSettingsPanel" aria-label="Настройки озвучки" hidden>
   <span class="audio-bar-title">🔊 Озвучка</span>
   <div class="seg" role="group" aria-label="Акцент английского">
@@ -1326,6 +1331,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="intonation-data.js"></script>
 <script src="writing-data.js"></script>
 <script src="writing-app.js"></script>
+<script src="ai-app.js"></script>
 <script src="speech-app.js"></script>
 <script src="prod-app.js"></script>
 <script src="today-app.js"></script>

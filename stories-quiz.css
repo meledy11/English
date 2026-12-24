@@ -159,3 +159,6 @@
   .sq-btn { font-size: .84rem; padding: 7px 12px; }
   .sq-open { width: 100%; }
 }
+
+/* 🤖 кнопка разбора рассказа */
+.sq-airow { margin: 8px 0 4px; }

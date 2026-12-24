@@ -271,6 +271,7 @@
             (x.st !== 'ok' && x.typed ? '<i>' + esc(x.typed) + '</i>' : '') + '</span>';
         }).join(' ') + '</div>' : '') +
         (r.extras && r.extras.length ? '<div class="pr-extras"><b>Лишнее:</b> ' + esc(r.extras.join(' ')) + '</div>' : '') +
+        (!goodNow && hadTyped && window.AI ? '<button type="button" class="ai-act" data-pr-ai="1" data-ai-need-key="1">🤖 Объяснить ошибку</button>' : '') +
         '</div>';
       html += '<div class="pr-actions">' +
         '<button type="button" class="pr-primary" data-pr-next="1">' + (state.idx + 1 >= total ? 'К результату →' : 'Дальше →') + '</button>' +
@@ -390,6 +391,14 @@
       if (t.closest('[data-pr-hint]')) { state.hintLevel = Math.min(3, state.hintLevel + 1); render(); return; }
       if (t.closest('[data-pr-check]')) { check(false); return; }
       if (t.closest('[data-pr-reveal]')) { check(true); return; }
+      if (t.closest('[data-pr-ai]')) {
+        if (!window.AI || !AI.requireKey()) return;
+        var r0 = state.results[state.results.length - 1] || {};
+        var it0 = current() || {};
+        AI.showResult('Разбор ошибки', AI.explainError(it0.en || '', r0.typed || state.typed || '',
+          'перевод с русского на английский'), t.closest('[data-pr-ai]'));
+        return;
+      }
       if (t.closest('[data-pr-next]')) { next(); return; }
       if (t.closest('[data-pr-again]')) {
         state.checked = false; state.revealed = false; state.typed = ''; state.hintLevel = 0;

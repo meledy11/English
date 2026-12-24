@@ -333,6 +333,8 @@
       '<span class="sq-tag">' + esc(item.tag) + '</span>' +
       '<span class="sq-step">Вопрос ' + (st.i + 1) + ' из ' + st.qs.length + '</span>' +
       '<span class="sq-score">✔ ' + st.correct + '</span></div>' +
+      (window.AI ? '<div class="sq-airow"><button type="button" class="ai-act" data-sq-ai="' + id + '" data-ai-need-key="1">' +
+        '🤖 Пересказ, вопросы и слова по рассказу</button></div>' : '') +
       '<div class="sq-prompt">' + esc(item.prompt) + '</div>' +
       '<div class="sq-audio"><button type="button" class="sq-btn sq-btn-play" onclick="speakText(' + q(item.audio) + ')">🔊 Послушать</button>' +
       '<button type="button" class="sq-btn sq-btn-ghost" onclick="StoryQuiz.slow(' + q(item.audio) + ')">🐢 Медленно</button></div>';
@@ -444,8 +446,16 @@
 
   /* ── обработчик клика (делегирование) ────────────────────────── */
   document.addEventListener('click', function (e) {
-    var t = e.target.closest ? e.target.closest('[data-sq-open],[data-sq-answer],[data-sq-next],[data-sq-restart]') : null;
+    var t = e.target.closest ? e.target.closest('[data-sq-open],[data-sq-answer],[data-sq-next],[data-sq-restart],[data-sq-ai]') : null;
     if (!t) return;
+    if (t.hasAttribute('data-sq-ai')) {
+      if (!window.AI || !AI.requireKey()) return;
+      var storyAi = findStory(t.getAttribute('data-sq-ai'));
+      if (!storyAi) return;
+      var textAi = storyAi.sents.map(function (x) { return plain(x.en); }).join(' ');
+      AI.showResult('Пересказ и вопросы по рассказу', AI.storyTasks(textAi), t);
+      return;
+    }
     if (t.hasAttribute('data-sq-open')) { toggle(t.getAttribute('data-sq-open')); return; }
     if (t.hasAttribute('data-sq-answer')) { answer(t.getAttribute('data-sq-answer'), Number(t.getAttribute('data-sq-opt'))); return; }
     if (t.hasAttribute('data-sq-next')) { next(t.getAttribute('data-sq-next')); return; }

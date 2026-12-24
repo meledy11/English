@@ -253,6 +253,7 @@
         ' · предложений: <span id="wrSents">' + splitSentences(text).length + '</span></div>' +
       '<div class="wr-actions">' +
         '<button type="button" class="wr-primary" data-wr-check="1">Проверить текст</button>' +
+        '<button type="button" class="ai-act" data-wr-ai="1" data-ai-need-key="1">🤖 Разбор от ИИ</button>' +
         '<button type="button" class="wr-ghost" data-wr-model="1">' + (state.showModel ? 'Скрыть образец' : '👀 Показать образец') + '</button>' +
         '<button type="button" class="wr-ghost" data-wr-clear="1">Очистить</button>' +
       '</div></div>';
@@ -381,6 +382,17 @@
         state.checked = false; state.result = null;
         var box = root.querySelector('.wr-result');
         if (box) box.remove();
+        return;
+      }
+      if (t.closest('[data-wr-ai]')) {
+        saveDraft();
+        if (!window.AI || !AI.requireKey()) return;
+        var task2 = taskById(state.taskId);
+        var ta2 = document.getElementById('wrText');
+        var txt = ta2 ? String(ta2.value || '').trim() : state.text;
+        if (!txt) { if (ta2) ta2.focus(); return; }
+        var anchor = root.querySelector('.wr-actions') || root.querySelector('.wr-editor');
+        AI.showResult('Разбор письма', AI.reviewText(txt, task2.task, task2.minWords), anchor);
         return;
       }
       if (t.closest('[data-wr-check]')) {

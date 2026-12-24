@@ -1,0 +1,71 @@
+/* ═══ 🤖 ИИ-помощник (DeepSeek) ═══════════════════════════════════ */
+#aiWrap { display: inline-block; position: relative; }
+.audio-toggle.ai-toggle { padding: 6px 12px; border-radius: 999px; border: 1px solid #e0d3bd;
+  background: #fffdf8; color: #6b5738; font-size: 13px; cursor: pointer; font-family: inherit; }
+.audio-toggle.ai-toggle[aria-expanded="true"] { background: linear-gradient(135deg, #a97c48, #8d6236); color: #fff; border-color: transparent; }
+.ai-panel {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 60;
+  width: min(860px, 92vw); padding: 14px 16px; border-radius: 14px;
+  background: #fffdf8; border: 1px solid #e6dac6; box-shadow: 0 10px 28px rgba(90, 70, 40, .12);
+  max-width: 860px;
+}
+.ai-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin-bottom: 10px; }
+.ai-head b { font-size: 15px; }
+.ai-note { font-size: 11.5px; color: #8d8577; }
+.ai-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-bottom: 8px; }
+.ai-lbl { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: #7b7365; }
+.ai-input {
+  padding: 8px 10px; border-radius: 10px; border: 1px solid #e2d5bf; background: #fff;
+  font-size: 13.5px; font-family: inherit; min-width: 180px; color: #2c2924;
+}
+.ai-input:focus { outline: 2px solid #d9b184; outline-offset: 1px; }
+.ai-btn { padding: 8px 14px; border-radius: 10px; border: 0; background: linear-gradient(135deg, #a97c48, #8d6236);
+  color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; }
+.ai-btn.ghost { background: #fff; color: #6b5738; border: 1px solid #e3d5bf; }
+.ai-status { font-size: 12.5px; color: #6f6759; margin: 4px 0 10px; }
+.ai-ask { margin: 6px 0 10px; }
+.ai-ask-input {
+  width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #e2d5bf; background: #fff;
+  font-size: 14px; font-family: inherit; resize: vertical; color: #2c2924; margin-bottom: 8px;
+}
+.ai-hint { font-size: 11.5px; color: #948b7c; align-self: center; }
+.ai-error { font-size: 13px; color: #9a4436; background: #fdf3f1; border: 1px solid #f0d5cd;
+  border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; }
+.ai-answer { font-size: 13.5px; line-height: 1.6; color: #2f2b25; background: #f8f6f1;
+  border: 1px solid #ece6db; border-radius: 12px; padding: 11px 13px; margin-bottom: 10px; }
+.ai-answer code { background: #fff; border: 1px solid #e8ddc9; border-radius: 5px; padding: 0 4px; font-size: 12.5px; }
+.ai-loading { color: #8d8577; font-style: italic; }
+.ai-foot { margin-top: 4px; }
+
+/* блоки «🤖» внутри вкладок */
+.ai-block {
+  margin: 12px 0; border-radius: 14px; border: 1px solid #e6dac6; background: #fffdf8;
+  padding: 12px 14px;
+}
+.ai-block-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.ai-block-close { background: none; border: 0; color: #9a9284; cursor: pointer; font-size: 14px; padding: 2px 4px; }
+.ai-block-body { font-size: 13.5px; line-height: 1.62; color: #2f2b25; }
+.ai-block-body code { background: #f4efe4; border-radius: 5px; padding: 0 4px; font-size: 12.5px; }
+.ai-block-error { color: #9a4436; }
+
+/* кнопки «🤖» в заданиях */
+.ai-act {
+  display: inline-flex; align-items: center; gap: 6px; margin: 6px 6px 6px 0;
+  padding: 7px 12px; border-radius: 10px; border: 1px dashed #d9c9ae; background: #fffdf8;
+  color: #7a6242; font-size: 13px; cursor: pointer; font-family: inherit;
+}
+.ai-act:hover { background: #f8f1e4; }
+.ai-act.ai-no-key { opacity: .75; border-style: dotted; }
+@media (max-width: 900px) {
+  /* на планшете и телефоне панель не привязана к кнопке: иначе она уезжает за экран */
+  .ai-panel {
+    position: fixed; left: 10px; right: 10px; top: 70px; width: auto;
+    max-width: none; max-height: 78vh; overflow-y: auto;
+  }
+}
+@media (max-width: 620px) {
+  .ai-panel { padding: 12px; top: 96px; }
+  .ai-input { min-width: 0; width: 100%; }
+  .ai-lbl { width: 100%; }
+  .ai-row .ai-btn { flex: 1 1 auto; }
+}

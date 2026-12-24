@@ -412,6 +412,7 @@
             : '❌ Разбор: ' + verdictText(r))) + '</div>' +
         (showDiff ? '<div class="dt-diff">' + diffHtml(r) + '</div>' : '') +
         (r && r.extras.length && showDiff ? '<div class="dt-extra">Лишнее: <s>' + r.extras.map(esc).join(' ') + '</s></div>' : '') +
+        ((!r || !r.correct) && showDiff && window.AI ? '<button type="button" class="ai-act" data-dt-ai="1" data-ai-need-key="1">🤖 Объяснить ошибку</button>' : '') +
         '<div class="dt-answer"><span class="dt-answer-en">' + esc(it.en) + '</span>' +
           '<span class="dt-answer-btns">' +
             '<button type="button" class="dt-mini" data-dt-play="1" title="Прослушать">🔊</button>' +
@@ -595,9 +596,17 @@
   }
 
   /* ── события ────────────────────────────────────────────────────── */
+  function aiExplain(btn) {
+    if (!window.AI || !AI.requireKey()) return;
+    var r = state.results[state.results.length - 1];
+    var it = current();
+    AI.showResult('Разбор ошибки', AI.explainError(it ? it.en : '', r && r.typed ? r.typed : '', 'диктант на слух'), btn);
+  }
+
   function bind() {
     rootEl.addEventListener('click', function (e) {
       var t = e.target;
+      if (t.closest && t.closest('[data-dt-ai]')) { aiExplain(t.closest('[data-dt-ai]')); return; }
       if (!t.closest) return;
       var el;
       if ((el = t.closest('[data-dt-bank]'))) {

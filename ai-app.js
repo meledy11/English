@@ -1,0 +1,419 @@
+// ═══════════════════════════════════════════════════════════════════
+// ai-app.js — 🤖 ИИ-помощник на DeepSeek
+// ───────────────────────────────────────────────────────────────────
+// Здесь только то, что нужно приложению:
+//   1) настройки: API-ключ, модель, адрес — ключ лежит в localStorage
+//      этого браузера и никуда, кроме выбранного API, не уходит;
+//   2) запрос к API (OpenAI-совместимый /chat/completions) с таймаутом,
+//      понятными ошибками и кэшем ответов (чтобы не платить дважды);
+//   3) панель «🤖 ИИ» в верхней строке: ключ, проверка, быстрый вопрос;
+//   4) универсальные хелперы для вкладок: explainError, reviewText,
+//      wordExamples, storyTasks — их вызывают кнопки «🤖» в заданиях.
+// Если ключа нет — кнопки честно говорят, что нужен ключ, и ничего не
+// ломают: всё остальное приложение работает как раньше.
+// ═══════════════════════════════════════════════════════════════════
+(function () {
+  'use strict';
+
+  var KEY = 'enAI:v1';
+  var CACHE = 'enAI:cache:v1';
+  var STATS = 'enAI:stats:v1';
+  var DEFAULTS = { key: '', model: 'deepseek-chat', base: 'https://api.deepseek.com' };
+  var CACHE_MAX = 240;
+
+  var root = null, panel = null;
+  var state = { busy: false, answer: '', error: '', status: '', showKey: false };
+
+  /* ── настройки ─────────────────────────────────────────────────── */
+  function settings() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    s = s && typeof s === 'object' ? s : {};
+    return {
+      key: String(s.key || ''),
+      model: String(s.model || DEFAULTS.model),
+      base: String(s.base || DEFAULTS.base).replace(/\/+$/, '')
+    };
+  }
+  function save(patch) {
+    var s = settings();
+    Object.keys(patch || {}).forEach(function (k) { s[k] = patch[k]; });
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    return s;
+  }
+  function hasKey() { return !!settings().key; }
+  function mask(key) {
+    key = String(key || '');
+    if (!key) return '';
+    if (key.length <= 12) return key.slice(0, 3) + '…';
+    return key.slice(0, 8) + '…' + key.slice(-4);
+  }
+
+  /* ── кэш ответов ───────────────────────────────────────────────── */
+  function cacheGet(k) {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(CACHE) || 'null'); } catch (e) {}
+    return (c && typeof c === 'object' && c[k]) ? c[k] : null;
+  }
+  function cacheSet(k, v) {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem(CACHE) || 'null'); } catch (e) {}
+    if (!c || typeof c !== 'object') c = {};
+    c[k] = v;
+    var keys = Object.keys(c);
+    if (keys.length > CACHE_MAX) {
+      keys.slice(0, keys.length - CACHE_MAX).forEach(function (x) { delete c[x]; });
+    }
+    try { localStorage.setItem(CACHE, JSON.stringify(c)); } catch (e) {}
+  }
+
+  /* ── счётчик запросов ──────────────────────────────────────────── */
+  function usage(patch) {
+    var u = null;
+    try { u = JSON.parse(localStorage.getItem(STATS) || 'null'); } catch (e) {}
+    if (!u || typeof u !== 'object') u = { calls: 0, tokens: 0 };
+    if (patch) {
+      u.calls += patch.calls || 0;
+      u.tokens += patch.tokens || 0;
+      try { localStorage.setItem(STATS, JSON.stringify(u)); } catch (e) {}
+    }
+    return u;
+  }
+
+  /* ── запрос к API ──────────────────────────────────────────────── */
+  function friendlyError(status, text) {
+    if (status === 401) return 'Ключ не принят (401). Проверь, что скопирован весь ключ и он активен.';
+    if (status === 402) return 'На балансе DeepSeek закончились средства (402). Пополни счёт или используй другой ключ.';
+    if (status === 429) return 'Слишком много запросов (429). Подожди минуту и повтори.';
+    if (status === 403) return 'Доступ запрещён (403). Ключ без прав на эту модель?';
+    if (status >= 500) return 'Сервер DeepSeek ответил ошибкой ' + status + '. Попробуй ещё раз через минуту.';
+    return 'Ошибка API ' + status + (text ? ': ' + String(text).slice(0, 160) : '');
+  }
+
+  function call(messages, opts) {
+    opts = opts || {};
+    var s = settings();
+    if (!s.key) return Promise.reject(new Error('Нет API-ключа. Открой «🤖 ИИ» в верхней строке и вставь ключ DeepSeek.'));
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, opts.timeout || 45000);
+    var url = s.base + '/chat/completions';
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.key },
+      signal: ctrl.signal,
+      body: JSON.stringify({
+        model: opts.model || s.model,
+        messages: messages,
+        temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.3,
+        max_tokens: opts.maxTokens || 800,
+        stream: false
+      })
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        if (!r.ok) throw new Error(friendlyError(r.status, t));
+        var data;
+        try { data = JSON.parse(t); } catch (e) { throw new Error('API вернул не JSON — возможно, неверный адрес.'); }
+        var content = data && data.choices && data.choices[0] && data.choices[0].message
+          ? String(data.choices[0].message.content || '') : '';
+        if (!content) throw new Error('Пустой ответ от модели. Попробуй переформулировать запрос.');
+        usage({ calls: 1, tokens: (data.usage && data.usage.total_tokens) || 0 });
+        return content.trim();
+      });
+    }).catch(function (err) {
+      if (err && err.name === 'AbortError') throw new Error('Превышено время ожидания (45 с). Проверь интернет и повтори.');
+      if (err instanceof TypeError) throw new Error('Не удалось связаться с API: сеть или CORS. Проверь интернет и адрес API.');
+      throw err;
+    }).finally(function () { clearTimeout(timer); });
+  }
+
+  function cached(cacheKey, messages, opts) {
+    var hit = cacheGet(cacheKey);
+    if (hit) return Promise.resolve(hit);
+    return call(messages, opts).then(function (txt) {
+      cacheSet(cacheKey, txt);
+      return txt;
+    });
+  }
+
+  function askJson(messages, opts) {
+    return call(messages, opts).then(function (txt) {
+      var raw = txt.replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+      var m = raw.match(/\{[\s\S]*\}|\[[\s\S]*\]/);
+      if (m) raw = m[0];
+      try { return JSON.parse(raw); } catch (e) { return { raw: txt }; }
+    });
+  }
+
+  function checkKey() {
+    return call([
+      { role: 'system', content: 'Ты проверяешь соединение. Ответь одним словом: ok' },
+      { role: 'user', content: 'ping' }
+    ], { maxTokens: 10, timeout: 20000 }).then(function (t) {
+      return { ok: true, text: t };
+    }).catch(function (e) {
+      return { ok: false, text: e.message };
+    });
+  }
+
+  /* ── хелперы для вкладок ───────────────────────────────────────── */
+  var SYS_TEACHER = 'Ты — внимательный преподаватель английского для русскоязычного ученика. ' +
+    'Объясняй по-русски, коротко и по делу, без воды и без похвалы. Примеры — по-английски с переводом. ' +
+    'Не выдумывай правил: если сомневаешься, скажи об этом.';
+
+  function explainError(target, typed, context) {
+    var key = 'ex|' + target + '|' + typed + '|' + (context || '');
+    return cached(key, [
+      { role: 'system', content: SYS_TEACHER },
+      { role: 'user', content:
+        'Ученик должен был написать: "' + target + '"\nОн написал: "' + typed + '"\n' +
+        (context ? 'Задание: ' + context + '\n' : '') +
+        'Разбери ошибку: 1) что именно не так, 2) как правильно и почему, 3) одно короткое правило или подсказка на будущее. ' +
+        'Максимум 120 слов, без списков длиннее трёх пунктов.' }
+    ], { maxTokens: 350 });
+  }
+
+  function reviewText(text, task, minWords) {
+    var key = 'wr|' + (task || '') + '|' + text.length + '|' + text.slice(0, 120);
+    return cached(key, [
+      { role: 'system', content: SYS_TEACHER + ' Сейчас ты проверяешь письменную работу.' },
+      { role: 'user', content:
+        'Задание: ' + (task || 'написать текст') + '\nМинимум слов: ' + (minWords || 0) + '\n\nТекст ученика:\n"""\n' + text + '\n"""\n\n' +
+        'Дай разбор в таком порядке и коротко:\n' +
+        '1) Оценка одной строкой (получилось ли задание).\n' +
+        '2) Ошибки: не больше 6 самых важных, формат «было → стало — почему» (по-русски).\n' +
+        '3) Что улучшить в содержании и связках (2 пункта).\n' +
+        '4) Исправленный вариант текста целиком (по-английски, сохрани стиль и длину).' }
+    ], { maxTokens: 1200 });
+  }
+
+  function wordExamples(word, ru, hint) {
+    var key = 'w|' + word + '|' + (ru || '');
+    return cached(key, [
+      { role: 'system', content: SYS_TEACHER },
+      { role: 'user', content:
+        'Слово: "' + word + '"' + (ru ? ' (перевод: ' + ru + ')' : '') + (hint ? ' — ' + hint : '') + '\n' +
+        'Дай: 3 коротких живых примера с этим словом (английский + перевод), 1 типичную ошибку русскоязычных с ним и 1 синоним. ' +
+        'Максимум 110 слов.' }
+    ], { maxTokens: 350 });
+  }
+
+  function storyTasks(text) {
+    var key = 'st|' + text.length + '|' + text.slice(0, 120);
+    return cached(key, [
+      { role: 'system', content: SYS_TEACHER },
+      { role: 'user', content:
+        'Текст: """\n' + text + '\n"""\n\n' +
+        'Сделай три вещи, коротко и по-русски: 1) пересказ в 2 предложениях по-английски (уровень A2), ' +
+        '2) три вопроса по тексту по-английски с переводом, 3) два полезных слова или выражения из текста с переводом.' }
+    ], { maxTokens: 600 });
+  }
+
+  /* ── панель «🤖 ИИ» ───────────────────────────────────────────── */
+  function statusLine() {
+    var s = settings(), u = usage();
+    if (!s.key) return '🔑 Ключ не задан — ИИ-кнопки спрячутся, остальное приложение работает как обычно.';
+    return '🔑 Ключ сохранён в этом браузере (' + mask(s.key) + ') · модель ' + s.model +
+      ' · запросов: ' + u.calls + (u.tokens ? ' · токенов: ' + u.tokens : '');
+  }
+
+  function panelHtml() {
+    var s = settings();
+    var html = '<div class="ai-head"><b>🤖 ИИ-помощник (DeepSeek)</b>' +
+      '<span class="ai-note">ключ хранится только в localStorage этого браузера и отправляется только в выбранный API</span></div>';
+    html += '<div class="ai-row">' +
+      '<label class="ai-lbl">API-ключ <input id="aiKeyInput" type="' + (state.showKey ? 'text' : 'password') + '" ' +
+        'class="ai-input" autocomplete="off" spellcheck="false" placeholder="sk-…" value="' + (state.showKey ? esc(s.key) : '') + '"></label>' +
+      '<button type="button" class="ai-btn ghost" data-ai-show="1">' + (state.showKey ? '🙈 Скрыть' : '👁 Показать') + '</button>' +
+      '<button type="button" class="ai-btn" data-ai-save="1">Сохранить</button>' +
+      '<button type="button" class="ai-btn ghost" data-ai-clear="1">Забыть ключ</button>' +
+      '</div>';
+    html += '<div class="ai-row">' +
+      '<label class="ai-lbl">Модель <select id="aiModelSelect" class="ai-input">' +
+        ['deepseek-chat', 'deepseek-reasoner'].map(function (m) {
+          return '<option value="' + m + '"' + (s.model === m ? ' selected' : '') + '>' + m + '</option>';
+        }).join('') + '</select></label>' +
+      '<label class="ai-lbl">Адрес API <input id="aiBaseInput" type="text" class="ai-input" spellcheck="false" value="' + esc(s.base) + '"></label>' +
+      '<button type="button" class="ai-btn ghost" data-ai-check="1">Проверить ключ</button>' +
+      '</div>';
+    html += '<div class="ai-status">' + esc(state.status || statusLine()) + '</div>';
+    html += '<div class="ai-ask">' +
+      '<textarea id="aiAskInput" class="ai-ask-input" rows="2" placeholder="Спроси про английский: «чем differ отличается от different», «проверь фразу I look forward to meet you»"></textarea>' +
+      '<div class="ai-row"><button type="button" class="ai-btn" data-ai-ask="1">Спросить</button>' +
+        '<span class="ai-hint">Ответы кэшируются: повторный вопрос не тратит токены</span></div>' +
+      '</div>';
+    if (state.error) html += '<div class="ai-error">⚠ ' + esc(state.error) + '</div>';
+    if (state.busy) html += '<div class="ai-answer ai-loading">🤖 Думаю…</div>';
+    else if (state.answer) html += '<div class="ai-answer">' + renderText(state.answer) + '</div>';
+    html += '<div class="ai-note ai-foot">Ключ выдаётся на platform.deepseek.com → API keys. Без ключа все вкладки работают как раньше, ' +
+      'а кнопки «🤖» подскажут, что его надо добавить.</div>';
+    return html;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  // очень простой рендер: переносы строк + **жирный** + `код`
+  function renderText(t) {
+    return esc(t)
+      .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/\n/g, '<br>');
+  }
+
+  function renderPanel() {
+    if (!panel) return;
+    panel.innerHTML = panelHtml();
+  }
+
+  function toggle(force) {
+    var wrap = document.getElementById('aiWrap');
+    if (!wrap) return;
+    var open = typeof force === 'boolean' ? force : wrap.hasAttribute('data-open') === false;
+    if (open) wrap.setAttribute('data-open', '1'); else wrap.removeAttribute('data-open');
+    if (panel) panel.hidden = !open;
+    var btn = document.getElementById('aiToggleBtn');
+    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) renderPanel();
+  }
+
+  function doAsk() {
+    var ta = document.getElementById('aiAskInput');
+    var q = ta ? String(ta.value || '').trim() : '';
+    if (!q) { if (ta) ta.focus(); return; }
+    if (!hasKey()) { state.error = 'Сначала вставь API-ключ DeepSeek и нажми «Сохранить».'; renderPanel(); return; }
+    state.busy = true; state.error = ''; state.answer = ''; renderPanel();
+    cached('ask|' + q.toLowerCase(), [
+      { role: 'system', content: SYS_TEACHER },
+      { role: 'user', content: q + '\n\nОтветь по-русски, коротко (до 120 слов). Если это английская фраза — сначала исправь её, потом объясни.' }
+    ], { maxTokens: 500 }).then(function (txt) {
+      state.busy = false; state.answer = txt; renderPanel();
+    }).catch(function (e) {
+      state.busy = false; state.error = e.message; renderPanel();
+    });
+  }
+
+  function bind() {
+    var wrap = document.getElementById('aiWrap');
+    if (!wrap) return;
+    panel = document.getElementById('aiPanel');
+    document.getElementById('aiToggleBtn').addEventListener('click', function () { toggle(); });
+    wrap.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t.closest) return;
+      if (t.closest('[data-ai-show]')) { state.showKey = !state.showKey; renderPanel(); return; }
+      if (t.closest('[data-ai-save]')) {
+        var k = document.getElementById('aiKeyInput');
+        var m = document.getElementById('aiModelSelect');
+        var b = document.getElementById('aiBaseInput');
+        var patch = {};
+        if (k && String(k.value).trim()) patch.key = String(k.value).trim();
+        if (m) patch.model = m.value;
+        if (b && String(b.value).trim()) patch.base = String(b.value).trim().replace(/\/+$/, '');
+        save(patch);
+        state.status = hasKey() ? '✅ Ключ сохранён: ' + mask(settings().key) : '⚠ Ключ пустой — ничего не сохранено';
+        state.error = '';
+        renderPanel();
+        syncAiButtons();
+        return;
+      }
+      if (t.closest('[data-ai-clear]')) {
+        save({ key: '' });
+        try { localStorage.removeItem(CACHE); } catch (e) {}
+        state.status = 'Ключ удалён из этого браузера, кэш ответов очищен.';
+        state.answer = ''; state.error = '';
+        renderPanel();
+        syncAiButtons();
+        return;
+      }
+      if (t.closest('[data-ai-check]')) {
+        state.status = '⏳ Проверяю ключ…'; state.error = ''; renderPanel();
+        checkKey().then(function (r) {
+          state.status = r.ok ? '✅ Ключ работает, модель ответила: «' +
+            r.text.replace(/[*_`#]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40) + '»'
+            : '⚠ ' + r.text;
+          renderPanel();
+        });
+        return;
+      }
+      if (t.closest('[data-ai-ask]')) { doAsk(); return; }
+    });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && e.target && e.target.id === 'aiAskInput') {
+        e.preventDefault(); doAsk();
+      }
+    });
+  }
+
+  // кнопки «🤖» в разных вкладках: скрываем, если ключа нет? Нет — показываем и подсказываем.
+  function syncAiButtons() {
+    document.querySelectorAll('[data-ai-need-key]').forEach(function (el) {
+      el.setAttribute('title', hasKey() ? 'Спросить у ИИ' : 'Нужен API-ключ — открой «🤖 ИИ» в верхней строке');
+      el.classList.toggle('ai-no-key', !hasKey());
+    });
+  }
+
+  /* ── общий диалог для ошибок: используется вкладками ───────────── */
+  function showResult(title, promise, targetEl) {
+    var box = document.createElement('div');
+    box.className = 'ai-block';
+    box.innerHTML = '<div class="ai-block-head"><b>🤖 ' + esc(title) + '</b>' +
+      '<button type="button" class="ai-block-close" aria-label="Закрыть">✕</button></div>' +
+      '<div class="ai-block-body ai-loading">🤖 Думаю…</div>';
+    if (targetEl && targetEl.parentNode) targetEl.parentNode.insertBefore(box, targetEl.nextSibling);
+    else document.body.appendChild(box);
+    box.querySelector('.ai-block-close').addEventListener('click', function () { box.remove(); });
+    promise.then(function (txt) {
+      var body = box.querySelector('.ai-block-body');
+      body.classList.remove('ai-loading');
+      body.innerHTML = renderText(txt);
+    }).catch(function (e) {
+      var body = box.querySelector('.ai-block-body');
+      body.classList.remove('ai-loading');
+      body.classList.add('ai-block-error');
+      body.innerHTML = '⚠ ' + esc(e.message);
+    });
+    return box;
+  }
+
+  function requireKey() {
+    if (hasKey()) return true;
+    toggle(true);
+    state.error = 'Для кнопок «🤖» нужен API-ключ DeepSeek: вставь его выше и нажми «Сохранить».';
+    renderPanel();
+    return false;
+  }
+
+  function init() {
+    root = document.getElementById('aiWrap');
+    if (!root) return;
+    bind();
+    syncAiButtons();
+    renderPanel();
+  }
+
+  window.AI = {
+    hasKey: hasKey,
+    settings: settings,
+    save: save,
+    call: call,
+    cached: cached,
+    askJson: askJson,
+    checkKey: checkKey,
+    usage: usage,
+    explainError: explainError,
+    reviewText: reviewText,
+    wordExamples: wordExamples,
+    storyTasks: storyTasks,
+    showResult: showResult,
+    requireKey: requireKey,
+    toggle: toggle,
+    syncButtons: syncAiButtons,
+    cacheClear: function () { try { localStorage.removeItem(CACHE); } catch (e) {} },
+    mask: mask
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
