@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-24T19:34:02.971Z",
+  "savedAt": "2026-12-24T19:34:29.209Z",
   "summary": {
-    "artifacts": 28,
+    "artifacts": 29,
     "myCards": 8,
     "words": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my1yn3fyqjr3",
+      "type": "ai",
+      "title": "Перевод: voice",
+      "kind": "trans",
+      "tab": "tab36",
+      "body": "**voice** [vɔɪs] — голос\nЧасть речи: существительное (также глагол)\nРазбор: Основное значение — «голос» как звук речи или пения, а также как способность говорить. В переносном смысле — «мнение, право голоса» (have a voice) и грамматический залог (active/passive voice). Как глагол — «выражать, озвучивать» (to voice concerns).\nКогда говорят: Говорят о звуке речи, пении, мнении и грамматическом залоге. Не используют для «голоса» в смысле голосования на выборах — там vote.\nФормы: мн. ч. voices; прош. voiced; -ing voicing\nСочетания: in a low voice — тихим голосом; raise one's voice — повысить голос; have a voice in — иметь право голоса в; passive voice — страдательный залог\nСинонимы: tone — тон, оттенок звучания; opinion — мнение (в значении «право голоса»); sound — звук (более общее)\nПримеры:\n- She spoke in a quiet voice. — Она говорила тихим голосом.\n- Employees should have a voice in decisions. — У сотрудников должно быть право голоса при принятии решений.\n- He voiced his concerns at the meeting. — Он озвучил свои опасения на встрече.\nЛовушка: Не переводите «voice» как «голос» в контексте выборов: «отдать голос» — to cast a vote, а не voice.",
+      "at": 1798140860207
+    },
     {
       "id": "ai:my1yi7xznnui",
       "type": "ai",
