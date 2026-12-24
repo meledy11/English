@@ -230,7 +230,7 @@
         if (scored.length > 4000) break;
       }
       scored.sort(function (a, b) { return b.sc - a.sc; });
-      list = scored.slice(0, 60).map(function (x) { return x.e; });
+      list = scored.slice(0, 100).map(function (x) { return x.e; });
     }
     results = list;
     sel = 0;

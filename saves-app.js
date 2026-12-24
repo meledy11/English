@@ -22,7 +22,8 @@
     editBody: '',
     viewId: null,
     checked: {},
-    msg: ''
+    msg: '',
+    limit: 50
   };
 
   function esc(s) {
@@ -66,6 +67,9 @@
   /* ── шапка со счётчиками ───────────────────────────────────────── */
   function headHtml() {
     var all = list();
+    var bytes = (window.AI && AI.savedBytes) ? AI.savedBytes() : 0;
+    var kb = Math.round(bytes / 1024);
+    var kbLabel = kb >= 1024 ? (kb / 1024).toFixed(1) + ' МБ' : kb + ' КБ';
     var ai = all.filter(function (a) { return (a.type || 'ai') === 'ai'; }).length;
     var lessons = all.filter(function (a) { return a.type === 'lesson'; }).length;
     return '<div class="sv-head"><div class="sv-head-ico">💾</div><div>' +
@@ -77,8 +81,10 @@
       '<span class="sv-stat">💾 всего: <b>' + all.length + '</b></span>' +
       '<span class="sv-stat">🤖 ответов ИИ: <b>' + ai + '</b></span>' +
       '<span class="sv-stat">🎓 уроков: <b>' + lessons + '</b></span>' +
-      '<span class="sv-stat">📦 лимит: 150 (старые вытесняются)</span>' +
-      '</div>';
+      '<span class="sv-stat">📦 лимита нет: хранится всё, что ты сохранила</span>' +
+      '<span class="sv-stat' + (kb > 3000 ? ' warn' : '') + '">💽 занято: <b>' + kbLabel + '</b> из ~5 МБ браузера</span>' +
+      '</div>' +
+      (kb > 3500 ? '<div class="sv-warn">⚠ Место в браузере почти закончилось. Выгрузи JSON (📥 Экспорт) и удали то, что уже не нужно — иначе новые сохранения могут не влезть.</div>' : '');
   }
 
   /* ── панель инструментов ───────────────────────────────────────── */
@@ -127,12 +133,19 @@
   }
 
   function listHtml() {
-    var arr = filtered();
-    if (!arr.length) {
+    var all = filtered();
+    var arr = all.slice(0, state.limit || 50);
+    if (!all.length) {
       return '<div class="sv-empty">Пока пусто. Как только попросишь ИИ что-то разобрать — ответ появится здесь сам. ' +
         'Сохранений ищутся и в общем поиске (Ctrl/⌘ + K).</div>';
     }
-    return '<div class="sv-list">' + arr.map(rowHtml).join('') + '</div>';
+    var h = '<div class="sv-list">' + arr.map(rowHtml).join('') + '</div>';
+    if (all.length > arr.length) {
+      h += '<div class="sv-more"><button type="button" class="sv-btn" data-sv="more">Показать ещё ' +
+        Math.min(50, all.length - arr.length) + ' из ' + (all.length - arr.length) + '</button>' +
+        '<span class="sv-more-note">показано ' + arr.length + ' из ' + all.length + '</span></div>';
+    }
+    return h;
   }
 
   /* ── просмотр целиком ──────────────────────────────────────────── */
@@ -291,6 +304,7 @@
       else if (act === 'save-edit') saveEdit();
       else if (act === 'cancel-edit') { state.view = 'list'; render(); }
       else if (act === 'back') { state.view = 'list'; state.viewId = null; render(); }
+      else if (act === 'more') { state.limit = (state.limit || 50) + 50; render(); }
       return;
     }
     var view = t.closest('[data-sv-view]');
@@ -304,7 +318,7 @@
     var srs = t.closest('[data-sv-srs]');
     if (srs) { toSrs(srs.getAttribute('data-sv-srs')); return; }
     var ty = t.closest('[data-sv-type]');
-    if (ty) { state.type = ty.getAttribute('data-sv-type'); render(); return; }
+    if (ty) { state.type = ty.getAttribute('data-sv-type'); state.limit = 50; render(); return; }
     var so = t.closest('[data-sv-sort]');
     if (so) { state.sort = so.getAttribute('data-sv-sort'); render(); return; }
   }

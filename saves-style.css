@@ -107,3 +107,14 @@
   .sv-row-btns .sv-btn { padding: 7px 11px; }
   .sv-panel-tools { margin-left: 0; width: 100%; }
 }
+
+.sv-stat.warn { border-color: #eec3b4; background: #fdf4f0; color: #a4442c; }
+.sv-stat.warn b { color: #8f3a25; }
+.sv-warn {
+  background: #fdf4f0; border: 1px solid #eec3b4; color: #a4442c;
+  border-radius: 12px; padding: 10px 13px; font-size: .84rem; line-height: 1.5; margin-bottom: 12px;
+}
+#aiSavedToast.warn { background: #a4442c; }
+
+.sv-more { display: flex; gap: 10px; align-items: center; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.sv-more-note { font-size: .76rem; color: #8a7255; }

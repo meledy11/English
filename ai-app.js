@@ -916,7 +916,39 @@
 
   /* ── наработки ИИ: всё, что ответил ИИ, можно найти поиском и удалить ── */
   var SAVED = 'enAI:saved:v1';
-  var SAVED_MAX = 150;
+  // лимита по количеству нет: сохраняем всё, удаляет только пользователь
+  // (в «💾 Мои сохранения» или в поиске). Ограничение только по размеру текста.
+  var BODY_MAX = 30000;
+
+  // сколько места занимают наработки — показываем в «Моих сохранениях»
+  function savedBytes() {
+    var raw = '';
+    try { raw = localStorage.getItem(SAVED) || ''; } catch (e) {}
+    return raw.length * 2; // UTF-16
+  }
+  // запись с защитой от переполнения localStorage
+  var lastPersistOk = true;
+  function persist(list) {
+    try {
+      localStorage.setItem(SAVED, JSON.stringify(list));
+      lastPersistOk = true;
+      return true;
+    } catch (e) {
+      lastPersistOk = false;
+      storageToast('Место в браузере закончилось — открой «💾 Мои сохранения»: выгрузи JSON (📥 Экспорт) и удали лишнее. Только что сделанный ответ остался на экране, но в список не попал.');
+      return false;
+    }
+  }
+  var storageMsgTimer = null;
+  function storageToast(msg) {
+    var el = document.getElementById('aiSavedToast');
+    if (!el) { el = document.createElement('div'); el.id = 'aiSavedToast'; document.body.appendChild(el); }
+    el.classList.add('warn');
+    el.textContent = '⚠ ' + msg;
+    if (storageMsgTimer) clearTimeout(storageMsgTimer);
+    storageMsgTimer = setTimeout(function () { el.classList.remove('on', 'warn'); }, 9000);
+    el.classList.add('on');
+  }
 
   function artifacts() {
     var a = null;
@@ -930,7 +962,7 @@
   function saveArtifact(a) {
     if (!a || !a.title) return null;
     var list = artifacts();
-    var body = String(a.body || '').slice(0, 4000);
+    var body = String(a.body || '').slice(0, BODY_MAX);
     // не дублируем один и тот же ответ
     for (var i = 0; i < list.length; i++) {
       if (list[i].title === a.title && String(list[i].body || '').slice(0, 200) === body.slice(0, 200)) return list[i];
@@ -944,8 +976,7 @@
       at: Date.now()
     };
     list.unshift(item);
-    if (list.length > SAVED_MAX) list = list.slice(0, SAVED_MAX);
-    try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) {}
+    persist(list);
     notifyProgress();
     return item;
   }
@@ -974,14 +1005,14 @@
       body: body,
       tab: tab || (document.querySelector('.tab-content.active') || {}).id || ''
     });
-    if (item) savedToast(title);
+    if (item && lastPersistOk) savedToast(title);
     return item;
   }
 
   function removeArtifact(id) {
     var list = artifacts().filter(function (x) { return x.id !== id; });
     setTimeout(notifyProgress, 0);
-    try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) {}
+    persist(list);
     return list;
   }
 
@@ -996,14 +1027,14 @@
         type: (patch && patch.type) || x.type,
         title: String((patch && patch.title != null ? patch.title : x.title) || '').slice(0, 160),
         tab: x.tab,
-        body: String((patch && patch.body != null ? patch.body : x.body) || '').slice(0, 4000),
+        body: String((patch && patch.body != null ? patch.body : x.body) || '').slice(0, BODY_MAX),
         at: x.at,
         editedAt: Date.now()
       };
       return found;
     });
     if (!found) return null;
-    try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) {}
+    persist(list);
     setTimeout(notifyProgress, 0);
     return found;
   }
@@ -1013,7 +1044,7 @@
     var kill = {};
     (ids || []).forEach(function (i) { kill[i] = 1; });
     var list = artifacts().filter(function (x) { return !kill[x.id]; });
-    try { localStorage.setItem(SAVED, JSON.stringify(list)); } catch (e) {}
+    persist(list);
     setTimeout(notifyProgress, 0);
     return list;
   }
@@ -1208,6 +1239,7 @@
     lesson: lesson,
     lessonAsk: lessonAsk,
     artifacts: artifacts,
+    savedBytes: savedBytes,
     saveArtifact: saveArtifact,
     updateArtifact: updateArtifact,
     removeArtifacts: removeArtifacts,
