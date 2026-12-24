@@ -493,6 +493,118 @@ const WORD_FAMILIES = [
       { en: 'It was a difficult decision.', ru: 'Это было трудное решение.' },
       { en: 'He is too indecisive to choose.', ru: 'Он слишком нерешителен, чтобы выбрать.' }
     ]
+  },
+  {
+    base: 'write', emoji: '✍️', tone: 'c-blue', ru: 'писать',
+    forms: [
+      { word: 'writer', affix: '-er', ru: 'писатель', emoji: '🧑\u200d💻' },
+      { word: 'writing', affix: '-ing', ru: 'письмо, письменность', emoji: '📄' },
+      { word: 'rewrite', affix: 're-', ru: 'переписывать', emoji: '🔁' },
+      { word: 'unwritten', affix: 'un-…-en', ru: 'неписаный', emoji: '📜' },
+      { word: 'writable', affix: '-able', ru: 'доступный для записи', emoji: '💾' }
+    ],
+    examples: [
+      { en: 'She is a famous writer.', ru: 'Она известная писательница.' },
+      { en: 'Please rewrite this sentence.', ru: 'Перепиши это предложение.' }
+    ]
+  },
+  {
+    base: 'teach', emoji: '🧑\u200d🏫', tone: 'c-mint', ru: 'учить, преподавать',
+    forms: [
+      { word: 'teacher', affix: '-er', ru: 'учитель', emoji: '🧑\u200d🏫' },
+      { word: 'teaching', affix: '-ing', ru: 'преподавание', emoji: '📚' },
+      { word: 'teachable', affix: '-able', ru: 'обучаемый', emoji: '🙂' },
+      { word: 'unteachable', affix: 'un-', ru: 'необучаемый', emoji: '🙃' },
+      { word: 'taught', affix: '(V3)', ru: 'научил (третья форма)', emoji: '✅' }
+    ],
+    examples: [
+      { en: 'My teacher explains everything twice.', ru: 'Мой учитель всё объясняет дважды.' },
+      { en: 'He has taught English for ten years.', ru: 'Он преподаёт английский десять лет.' }
+    ]
+  },
+  {
+    base: 'build', emoji: '🏗️', tone: 'c-peach', ru: 'строить',
+    forms: [
+      { word: 'builder', affix: '-er', ru: 'строитель', emoji: '👷' },
+      { word: 'building', affix: '-ing', ru: 'здание', emoji: '🏢' },
+      { word: 'rebuild', affix: 're-', ru: 'отстраивать', emoji: '🔁' },
+      { word: 'built-up', affix: '-up', ru: 'застроенный', emoji: '🏙' },
+      { word: 'well-built', affix: 'well-', ru: 'крепкого телосложения', emoji: '💪' }
+    ],
+    examples: [
+      { en: 'They are building a new school.', ru: 'Они строят новую школу.' },
+      { en: 'The bridge was rebuilt last year.', ru: 'Мост отстроили в прошлом году.' }
+    ]
+  },
+  {
+    base: 'work', emoji: '⚙️', tone: 'c-lav', ru: 'работать',
+    forms: [
+      { word: 'worker', affix: '-er', ru: 'рабочий, сотрудник', emoji: '🧑\u200d🏭' },
+      { word: 'working', affix: '-ing', ru: 'работающий', emoji: '🕘' },
+      { word: 'overwork', affix: 'over-', ru: 'перерабатывать', emoji: '😵' },
+      { word: 'rework', affix: 're-', ru: 'переделывать', emoji: '🔁' },
+      { word: 'workable', affix: '-able', ru: 'осуществимый', emoji: '✅' }
+    ],
+    examples: [
+      { en: 'He is a hard worker.', ru: 'Он работяга.' },
+      { en: 'Do not overwork yourself.', ru: 'Не перерабатывай.' }
+    ]
+  },
+  {
+    base: 'think', emoji: '💭', tone: 'c-yellow', ru: 'думать',
+    forms: [
+      { word: 'thinker', affix: '-er', ru: 'мыслитель', emoji: '🧠' },
+      { word: 'thinking', affix: '-ing', ru: 'мышление', emoji: '💡' },
+      { word: 'rethink', affix: 're-', ru: 'переосмыслить', emoji: '🔄' },
+      { word: 'thoughtful', affix: '-ful', ru: 'внимательный, задумчивый', emoji: '🤔' },
+      { word: 'thoughtless', affix: '-less', ru: 'бездумный', emoji: '🙈' }
+    ],
+    examples: [
+      { en: 'That is a thoughtful present.', ru: 'Это внимательный подарок.' },
+      { en: 'We need to rethink the plan.', ru: 'Нам нужно переосмыслить план.' }
+    ]
+  },
+  {
+    base: 'close', emoji: '🚪', tone: 'c-blue', ru: 'закрывать',
+    forms: [
+      { word: 'closed', affix: '-ed', ru: 'закрытый', emoji: '🔒' },
+      { word: 'closing', affix: '-ing', ru: 'закрытие', emoji: '⏳' },
+      { word: 'closure', affix: '-ure', ru: 'закрытие (учреждения)', emoji: '🏚' },
+      { word: 'disclose', affix: 'dis-', ru: 'раскрывать', emoji: '🔍' },
+      { word: 'enclose', affix: 'en-', ru: 'прилагать, огораживать', emoji: '📎' }
+    ],
+    examples: [
+      { en: 'The shop is closed on Sunday.', ru: 'Магазин закрыт в воскресенье.' },
+      { en: 'Please enclose a photo.', ru: 'Приложите фотографию.' }
+    ]
+  },
+  {
+    base: 'agree', emoji: '🤝', tone: 'c-mint', ru: 'соглашаться',
+    forms: [
+      { word: 'agreement', affix: '-ment', ru: 'соглашение', emoji: '📝' },
+      { word: 'disagree', affix: 'dis-', ru: 'не соглашаться', emoji: '🙅' },
+      { word: 'agreeable', affix: '-able', ru: 'приятный, приемлемый', emoji: '😊' },
+      { word: 'disagreement', affix: 'dis- + -ment', ru: 'разногласие', emoji: '⚡' },
+      { word: 'agreed', affix: '-ed', ru: 'согласованный', emoji: '✅' }
+    ],
+    examples: [
+      { en: 'We signed the agreement.', ru: 'Мы подписали соглашение.' },
+      { en: 'I disagree with this plan.', ru: 'Я не согласен с этим планом.' }
+    ]
+  },
+  {
+    base: 'strong', emoji: '💪', tone: 'c-peach', ru: 'сильный',
+    forms: [
+      { word: 'strongly', affix: '-ly', ru: 'настоятельно, сильно', emoji: '❗' },
+      { word: 'strength', affix: '(особая форма)', ru: 'сила', emoji: '🏋️' },
+      { word: 'strengthen', affix: '-en', ru: 'усиливать', emoji: '⬆️' },
+      { word: 'strong-willed', affix: '-willed', ru: 'волевой', emoji: '🧭' },
+      { word: 'stronger', affix: '-er', ru: 'сильнее', emoji: '🔝' }
+    ],
+    examples: [
+      { en: 'I strongly recommend this book.', ru: 'Настоятельно рекомендую эту книгу.' },
+      { en: 'Exercise strengthens the heart.', ru: 'Спорт укрепляет сердце.' }
+    ]
   }
 ];
 

@@ -176,6 +176,65 @@ const VOCAB_POSTERS = [
     { w:'give a reason', ru:'называть причину', ex:'Give a good reason.', exru:'Назови вескую причину.' },
     { w:'give a smile', ru:'улыбаться, дарить улыбку', ex:'She gave a smile and waved.', exru:'Она улыбнулась и помахала.' }
   ]},
+  { id:'vocab-make', emoji:'🔨', group:'Сочетания слов', title_en:'Make', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#e8a33d,#c47a1c)', items:[
+    { w:'make a decision', ru:'принимать решение', ex:'It was hard to make a decision.', exru:'Было трудно принять решение.' },
+    { w:'make a mistake', ru:'совершать ошибку', ex:'Everybody makes mistakes.', exru:'Все совершают ошибки.' },
+    { w:'make money', ru:'зарабатывать деньги', ex:'He makes money online.', exru:'Он зарабатывает в интернете.' },
+    { w:'make friends', ru:'заводить друзей', ex:'She makes friends easily.', exru:'Она легко заводит друзей.' },
+    { w:'make a difference', ru:'иметь значение, менять к лучшему', ex:'Your help made a difference.', exru:'Твоя помощь всё изменила.' },
+    { w:'make sense', ru:'иметь смысл', ex:'That makes sense now.', exru:'Теперь это имеет смысл.' },
+    { w:'make sure', ru:'убедиться', ex:'Make sure the door is locked.', exru:'Убедись, что дверь заперта.' },
+    { w:'make an effort', ru:'прилагать усилие', ex:'Make an effort to be on time.', exru:'Постарайся приходить вовремя.' }
+  ] },
+  { id:'vocab-do', emoji:'🛠️', group:'Сочетания слов', title_en:'Do', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#7ac74f,#4c956c)', items:[
+    { w:'do homework', ru:'делать домашнее задание', ex:'I do my homework after dinner.', exru:'Я делаю домашку после ужина.' },
+    { w:'do the dishes', ru:'мыть посуду', ex:'Can you do the dishes?', exru:'Можешь помыть посуду?' },
+    { w:'do the shopping', ru:'ходить за покупками', ex:'We do the shopping on Sunday.', exru:'Мы ходим за покупками в воскресенье.' },
+    { w:'do sports', ru:'заниматься спортом', ex:'I do sports twice a week.', exru:'Я занимаюсь спортом дважды в неделю.' },
+    { w:'do your best', ru:'делать всё возможное', ex:'Just do your best.', exru:'Просто сделай всё, что можешь.' },
+    { w:'do harm', ru:'вредить', ex:'Too much sugar does harm.', exru:'Слишком много сахара вредит.' },
+    { w:'do a favour', ru:'оказывать услугу', ex:'Could you do me a favour?', exru:'Не мог бы ты оказать мне услугу?' },
+    { w:'do research', ru:'проводить исследование', ex:'They do research on sleep.', exru:'Они исследуют сон.' }
+  ] },
+  { id:'vocab-take', emoji:'✋', group:'Сочетания слов', title_en:'Take', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#b07cc6,#7d5590)', items:[
+    { w:'take a shower', ru:'принимать душ', ex:'I take a shower every morning.', exru:'Я принимаю душ каждое утро.' },
+    { w:'take a break', ru:'сделать перерыв', ex:'Let us take a short break.', exru:'Давай сделаем короткий перерыв.' },
+    { w:'take part', ru:'участвовать', ex:'She took part in the contest.', exru:'Она участвовала в конкурсе.' },
+    { w:'take care of', ru:'заботиться о', ex:'Take care of your health.', exru:'Заботься о своём здоровье.' },
+    { w:'take notes', ru:'записывать, конспектировать', ex:'Take notes during the lesson.', exru:'Записывай во время урока.' },
+    { w:'take a photo', ru:'фотографировать', ex:'He took a photo of the sea.', exru:'Он сфотографировал море.' },
+    { w:'take your time', ru:'не спешить', ex:'Take your time, no rush.', exru:'Не спеши, время есть.' },
+    { w:'take place', ru:'происходить', ex:'The meeting takes place on Friday.', exru:'Встреча проходит в пятницу.' }
+  ] },
+  { id:'vocab-have', emoji:'🤲', group:'Сочетания слов', title_en:'Have', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#e07a5f,#b5563c)', items:[
+    { w:'have breakfast', ru:'завтракать', ex:'I have breakfast at eight.', exru:'Я завтракаю в восемь.' },
+    { w:'have a rest', ru:'отдыхать', ex:'Have a rest after work.', exru:'Отдохни после работы.' },
+    { w:'have a look', ru:'взглянуть', ex:'Have a look at this photo.', exru:'Взгляни на эту фотографию.' },
+    { w:'have fun', ru:'веселиться', ex:'We had fun at the party.', exru:'Мы повеселились на вечеринке.' },
+    { w:'have a problem', ru:'иметь проблему', ex:'I have a problem with my phone.', exru:'У меня проблема с телефоном.' },
+    { w:'have a talk', ru:'поговорить', ex:'Let us have a talk about it.', exru:'Давай поговорим об этом.' },
+    { w:'have an idea', ru:'иметь идею', ex:'I have an idea!', exru:'У меня есть идея!' },
+    { w:'have a cold', ru:'простудиться', ex:'She has a cold this week.', exru:'Она простужена на этой неделе.' }
+  ] },
+  { id:'vocab-get', emoji:'🎯', group:'Сочетания слов', title_en:'Get', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#5aa9e6,#3f7fbf)', items:[
+    { w:'get ready', ru:'готовиться', ex:'Get ready for school.', exru:'Собирайся в школу.' },
+    { w:'get married', ru:'жениться, выходить замуж', ex:'They got married in June.', exru:'Они поженились в июне.' },
+    { w:'get lost', ru:'заблудиться', ex:'We got lost in the old town.', exru:'Мы заблудились в старом городе.' },
+    { w:'get used to', ru:'привыкать к', ex:'I got used to the noise.', exru:'Я привык к шуму.' },
+    { w:'get in touch', ru:'связываться', ex:'Get in touch next week.', exru:'Свяжись на следующей неделе.' },
+    { w:'get better', ru:'становиться лучше, выздоравливать', ex:'She is getting better.', exru:'Она поправляется.' },
+    { w:'get a job', ru:'найти работу', ex:'He got a job in a cafe.', exru:'Он нашёл работу в кафе.' },
+    { w:'get rid of', ru:'избавляться от', ex:'Get rid of old clothes.', exru:'Избавься от старой одежды.' }
+  ] },
+  { id:'vocab-pay', emoji:'💸', group:'Сочетания слов', title_en:'Pay', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#c9a227,#8f6f0e)', items:[
+    { w:'pay attention', ru:'быть внимательным', ex:'Pay attention to the details.', exru:'Обращай внимание на детали.' },
+    { w:'pay a visit', ru:'наносить визит', ex:'We paid a visit to my aunt.', exru:'Мы навестили мою тётю.' },
+    { w:'pay in cash', ru:'платить наличными', ex:'Can I pay in cash?', exru:'Можно заплатить наличными?' },
+    { w:'pay by card', ru:'платить картой', ex:'I always pay by card.', exru:'Я всегда плачу картой.' },
+    { w:'pay the bill', ru:'оплачивать счёт', ex:'Let me pay the bill.', exru:'Позволь мне оплатить счёт.' },
+    { w:'pay back', ru:'вернуть долг', ex:'I will pay you back on Friday.', exru:'Я верну тебе в пятницу.' },
+    { w:'pay respect', ru:'проявлять уважение', ex:'We paid respect to the teacher.', exru:'Мы выразили уважение учителю.' }
+  ] },
   { id:'vocab-keep', emoji:'🔒', group:'Сочетания слов', title_en:'Keep', title_ru:'Important English Vocabulary', grad:'linear-gradient(135deg,#6bbf8a,#3f8f5f)', items:[
     { w:'keep quiet', ru:'молчать, держать в тайне', ex:'Keep quiet during the lesson.', exru:'Молчи во время урока.' },
     { w:'keep smiling', ru:'продолжать улыбаться', ex:'Keep smiling!', exru:'Улыбайся дальше!' },

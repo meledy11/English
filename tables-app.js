@@ -938,7 +938,7 @@
     if (vocabPosters.length) {
       register({
         id: 'vocab', level: 'B1', hidden: true, group: 'Слова и выражения', emoji: '🎁', tone: 'c-blue',
-        title: 'Important English Vocabulary', ru: 'Give, Keep, Bring, Turn, Look, Run, Set, Break, Call',
+        title: 'Important English Vocabulary', ru: 'Give, Make, Do, Take, Have, Get, Pay, Keep, Bring, Turn, Look, Run, Set, Break, Call',
         kind: 'vocabgrid', sections: vocabPosters,
         items: function () { var out = []; vocabPosters.forEach(function (p) { out = out.concat(posterItems(p)); }); return out; }
       });

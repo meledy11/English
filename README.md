@@ -69,9 +69,12 @@
   have · has` (настоящее) и `was · were · did · had` (прошлое). В каждой —
   с кем дружит (`he · she · it`), правило по-русски и три примера, где
   нужный глагол выделен красным, с переводом и 🔊;
-- **🎁 Сочетания слов** — `give / keep / bring / turn / look / run / set /
-  break / call` и их 6 готовых фраз со стрелками, как на плакате
-  «Important English Vocabulary»;
+- **🎁 Сочетания слов** — **15 глаголов / 101 сочетание**: `give · make · do ·
+  take · have · get · pay · keep · bring · turn · look · run · set · break ·
+  call`. Новые шесть (`make a decision`, `do the dishes`, `take part`,
+  `have a look`, `get used to`, `pay attention`) — по 7–8 фраз с переводом,
+  примером и 🔊, остальные по 6. Те же данные открываются плакатом
+  «Important English Vocabulary» в «🗂 Моих таблицах»;
 - **📓 Фразовые глаголы из тетради** — 11 глаголов, всего **128** записей:
   `bring` (17), `come` (16), `put` (15), `go` (15), `look` (14), `take` (12),
   `get` (12), `run` (12), `buy` (5), `catch` (5), `press` (5): частица
@@ -82,12 +85,15 @@
   `electric + -ity → electricity`, `inform + -tion → information`,
   `develop + -ment → development`, `teach + -er → teacher`,
   `use → useful / useless`;
-- **🌱 Семьи слов** — **12 семей** вместо четырёх: `happy → unhappy (un-) /
-  happiness (-ness) / happily (-ly) / happier (-er) / happiest (-est)`,
-  `press → impress / express / compress / depress / pressing / pressure`,
-  `sweat`, `glad`, `act`, `care`, `help`, `hope`, `use`, `move`, `create`,
-  `decide`. У каждой семьи теперь **два примера с переводом и 🔊** — видно,
-  как форма живёт в предложении;
+- **🌱 Семьи слов** — **20 семей, 103 формы**: `happy`, `press`, `sweat`,
+  `glad`, `act`, `care`, `help`, `hope`, `use`, `move`, `create`, `decide`,
+  `write` (`writer / writing / rewrite / unwritten`), `teach`
+  (`teacher / teaching / teachable`), `build` (`builder / building /
+  rebuild`), `work` (`worker / overwork / rework`), `think`
+  (`thinker / rethink / thoughtful`), `close` (`closed / closure /
+  disclose / enclose`), `agree` (`agreement / disagree / agreeable`),
+  `strong` (`strongly / strength / strengthen`). У каждой семьи **два
+  примера с переводом и 🔊** — видно, как форма живёт в предложении;
 - **🔁 Синонимы** — **18 наборов, 72 слова**, и у каждого синонима **свой
   пример**: `happy → glad («I am glad to see you») / joyful / cheerful /
   pleased`, `big → large / huge / enormous / giant`, `say → state / mention /
@@ -640,7 +646,7 @@ python3 scripts/save_progress.py файл.json --push <TOKEN>   # + commit и pu
 | `sw.js`, `manifest.json` | PWA: офлайн-кэш и установка |
 | `tables-data.js`, `tables2-data.js`, `tables3-data.js` | таблицы/плакаты из скринов: Fixed Prepositions, союзы, фразовые глаголы, дни недели, кафе; новые плакаты «25 Prepositions» и «Auxiliary Words» |
 | `tables-app.js`, `tables-style.css` | вкладка «🗂 Мои таблицы» (каталог, экраны таблиц, тренировка, галерея скринов) + фирменные компоненты всего приложения: пилюли-кнопки, «бумажная» таблица глаголов, нумерованный список фраз, карточки предлогов |
-| `cheats-app.js`, `cheats-data.js`, `cheats-style.css` | вкладка «📌 Шпаргалки»: 8 разделов — вспомогательные глаголы с правилами по-русски, сочетания слов, фразовые глаголы из тетради, 12 семей слов с примерами, словообразование, 18 наборов синонимов (72 слова, у каждого свой пример), 22 ложных друга переводчика, 27 лайфхаков |
+| `cheats-app.js`, `cheats-data.js`, `cheats-style.css` | вкладка «📌 Шпаргалки»: 8 разделов — вспомогательные глаголы с правилами по-русски, 15 глаголов-сочетаний (101 фраза), фразовые глаголы из тетради, 12 семей слов с примерами, словообразование, 18 наборов синонимов (72 слова, у каждого свой пример), 22 ложных друга переводчика, 27 лайфхаков |
 | `memory.js` | «память о тебе»: SRS по Лейтнеру (боксы 0·1·3·7·16·35), стрик и дневная цель, единый банк ошибок, локальные напоминания; ключ `enMemory:v1` попадает в бэкап прогресса |
 | `course-data.js`, `course-app.js`, `course-style.css` | вкладка «🚀 План»: структурный курс 6 этапов × 4 шага (24 шага) — зачем, задания-пресеты в существующие тренажёры, отметки готовности, карта курса, прогресс `enCourse:v1`, полоска «следующий шаг» на Главной |
 | `speech-app.js`, `speech-data.js`, `speech-style.css` | вкладка «🗣 Произношение»: запись голоса (MediaRecorder), распознавание речи (Web Speech API), пословное сравнение с эталоном, 20 минимальных пар (ship/sheep, thin/tin), «услышь и выбери» + «скажи и проверь», результат в память/SRS, статистика `enSpeech:v1` |
