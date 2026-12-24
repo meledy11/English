@@ -258,6 +258,72 @@
     });
   }
 
+  // ── ИИ-собеседник (вкладка «🗣 ИИ-собеседник») ─────────────────
+  function talkStart(scene, level) {
+    return askJson([
+      { role: 'system', content: SYS_TEACHER + ' Сейчас ты играешь роль в диалоге и отвечаешь строго в JSON.' },
+      { role: 'user', content:
+        'Сцена: ' + scene + '. Ты начинаешь разговор в этой роли. Ученик — уровень ' + (level || 'A2') + '.\n' +
+        'Ответь ТОЛЬКО JSON: {"en":"первая реплика по-английски, 1–2 коротких предложения, с вопросом ученику",' +
+        '"ru":"перевод реплики по-русски","task":"что ученику нужно сделать в ответ, по-русски, до 10 слов"}' }
+    ], { maxTokens: 300, temperature: 0.7 });
+  }
+
+  function talkReply(history, userText, scene, level) {
+    var tail = (history || []).slice(-12).map(function (m) {
+      return (m.who === 'me' ? 'УЧЕНИК: ' : 'ТЫ: ') + m.en;
+    }).join('\n');
+    return askJson([
+      { role: 'system', content: SYS_TEACHER + ' Сейчас ты ведёшь живой диалог и отвечаешь строго в JSON.' },
+      { role: 'user', content:
+        'Сцена: ' + scene + '. Ученик — уровень ' + (level || 'A2') + '.\nДиалог до сих пор:\n' + tail + '\n\n' +
+        'Новая реплика ученика: "' + userText + '"\n\n' +
+        'Ответь ТОЛЬКО JSON: {"reply_en":"твой ответ в роли собеседника, 1–2 предложения, естественно и с вопросом дальше",' +
+        '"reply_ru":"перевод","fix":{"was":"как сказал ученик","should":"как правильно","why":"почему, по-русски, 1 фраза"},"tip":"подсказка на будущее или пустая строка"}\n' +
+        'Правила: fix — только если в реплике ученика есть настоящая ошибка (грамматика, порядок слов, не то слово); ' +
+        'если всё нормально — "fix":null. Не хвали. Не выходи из роли.' }
+    ], { maxTokens: 500, temperature: 0.7 });
+  }
+
+  function talkReview(history, scene) {
+    var all = (history || []).map(function (m) {
+      return (m.who === 'me' ? 'УЧЕНИК: ' : 'СОБЕСЕДНИК: ') + m.en;
+    }).join('\n');
+    return askJson([
+      { role: 'system', content: SYS_TEACHER + ' Сейчас ты разбираешь диалог ученика и отвечаешь строго в JSON.' },
+      { role: 'user', content:
+        'Сцена: ' + scene + '.\nДиалог:\n' + all + '\n\n' +
+        'Ответь ТОЛЬКО JSON: {"level":"A1|A2|B1|B2 — как говорил ученик",' +
+        '"summary":"1–2 предложения: как прошёл разговор",' +
+        '"mistakes":[{"was":"фраза ученика","should":"как правильно","why":"почему","type":"время|порядок слов|артикль|предлог|лексика"}],' +
+        '"useful":[{"en":"фраза из диалога, которая пригодится","ru":"перевод"}],' +
+        '"advice":["1–3 коротких совета, что тренировать"]}\n' +
+        'Ошибки — только реальные из реплик ученика; если их нет — пустой массив.' }
+    ], { maxTokens: 700, temperature: 0.3 });
+  }
+
+  // ── упражнения из своего текста (вкладка «🤖 ИИ-разбор») ────────
+  function textExercises(text) {
+    var clean = String(text || '').replace(/\s+/g, ' ').trim();
+    var key = 'ex|' + clean.slice(0, 400);
+    var hit = cacheGet(key);
+    if (hit) return Promise.resolve({ data: parseJsonLoose(hit), cached: true });
+    return call([
+      { role: 'system', content: SYS_TEACHER + ' Сейчас ты делаешь упражнения из текста ученика и отвечаешь строго в JSON.' },
+      { role: 'user', content:
+        'Текст: "' + String(text || '').trim() + '"\n\n' +
+        'Сделай по этому тексту упражнения и ответь ТОЛЬКО JSON без markdown:\n' +
+        '{"cloze":[{"sentence":"предложение из текста с ___ вместо одного слова","answer":"пропущенное слово","hint":"подсказка по-русски"}],' +
+        '"questions":[{"q":"вопрос по тексту по-английски","options":["вариант 1","вариант 2","вариант 3","вариант 4"],"correct":0,"why":"почему этот ответ, по-русски"}],' +
+        '"words":[{"en":"полезное слово или выражение из текста","ru":"перевод"}]}\n' +
+        'Требования: 5 пропусков (ответ — одно слово), 4 вопроса (correct — индекс 0–3), 5 слов. ' +
+        'Использовать только то, что реально есть в тексте. По-английски — примеры, по-русски — объяснения.' }
+    ], { maxTokens: 1200, temperature: 0.3 }).then(function (txt) {
+      cacheSet(key, txt);
+      return { data: parseJsonLoose(txt), cached: false };
+    });
+  }
+
   function storyTasks(text) {
     var key = 'st|' + text.length + '|' + text.slice(0, 120);
     return cached(key, [
@@ -507,6 +573,10 @@
     constructionHelp: constructionHelp,
     dialogHint: dialogHint,
     analyzeText: analyzeText,
+    talkStart: talkStart,
+    talkReply: talkReply,
+    talkReview: talkReview,
+    textExercises: textExercises,
     showResult: showResult,
     requireKey: requireKey,
     toggle: toggle,

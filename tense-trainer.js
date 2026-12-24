@@ -188,8 +188,9 @@
   var sessionAnswered = 0;
   var sessionSkipped = 0;
   var sessionMistakes = [];
-  var overall = { answered: 0, correct: 0 };
+  var overall = { answered: 0, correct: 0, byTense: {} };
   try { overall = Object.assign(overall, JSON.parse(localStorage.getItem('enTenseTrainerStats:v1') || '{}')); } catch (e) {}
+  if (!overall.byTense || typeof overall.byTense !== 'object') overall.byTense = {};
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -246,6 +247,64 @@
     sessionAnswered = 0;
     sessionSkipped = 0;
     sessionMistakes = [];
+  }
+
+  function matrixHtml() {
+    var bt = overall.byTense || {};
+    var rows = TENSES_META.map(function (t) {
+      var s = bt[t.key] || { ok: 0, bad: 0 };
+      var total = (s.ok || 0) + (s.bad || 0);
+      var pct = total ? Math.round((s.ok || 0) / total * 100) : -1;
+      return { t: t, ok: s.ok || 0, bad: s.bad || 0, total: total, pct: pct };
+    });
+    var strong = rows.filter(function (r) { return r.total >= 3 && r.pct >= 80; }).length;
+    var weak = rows.filter(function (r) { return r.total >= 3 && r.pct < 60; }).sort(function (a, b) { return a.pct - b.pct; });
+    var untouched = rows.filter(function (r) { return !r.total; }).length;
+    var h = '<div class="tt-matrix-wrap"><div class="tt-matrix-title">📊 Матрица «время × уверенность»</div>';
+    h += '<div class="tt-matrix-sub">Считается по тренажёру «Спряжение». Сильные: <b>' + strong + '</b>' +
+      (weak.length ? ' · проваливается: <b>' + weak.slice(0, 3).map(function (r) { return r.t.name; }).join(', ') + '</b>' : ' · провалов нет') +
+      (untouched ? ' · ещё не трогали: <b>' + untouched + '</b>' : '') + '</div>';
+    h += '<div class="tt-matrix">';
+    rows.forEach(function (r) {
+      var cls = r.pct < 0 ? 'none' : r.pct >= 80 ? 'good' : r.pct >= 60 ? 'mid' : 'bad';
+      h += '<div class="tt-mx-row ' + cls + '">' +
+        '<div class="tt-mx-name">' + esc(r.t.name) + '<span>' + esc(r.t.formula) + '</span></div>' +
+        '<div class="tt-mx-bar"><div class="tt-mx-fill" style="width:' + (r.pct < 0 ? 0 : r.pct) + '%"></div></div>' +
+        '<div class="tt-mx-num">' + (r.pct < 0 ? '—' : r.pct + '%') + '<span>' + r.ok + '/' + r.total + '</span></div>' +
+        '</div>';
+    });
+    h += '</div>';
+    if (weak.length) {
+      h += '<button type="button" class="tool-btn" id="ttWeakBtn">😖 Тренировать слабые времена (' + weak.slice(0, 3).map(function (r) { return r.t.name; }).join(', ') + ')</button>';
+    }
+    return h + '</div>';
+  }
+
+  function renderMatrix() {
+    var box = document.getElementById('ttMatrix');
+    if (!box) return;
+    box.innerHTML = matrixHtml();
+    var wb = document.getElementById('ttWeakBtn');
+    if (wb) wb.addEventListener('click', function () {
+      var bt = overall.byTense || {};
+      var weak = TENSES_META.filter(function (t) {
+        var s = bt[t.key]; if (!s) return false;
+        var tot = (s.ok || 0) + (s.bad || 0);
+        return tot >= 3 && (s.ok || 0) / tot < 0.6;
+      });
+      var sel = document.getElementById('ttTenseSelect');
+      if (sel && weak.length) {
+        // берём самое слабое время и просим тренажёр собрать задания по нему
+        var found = Array.prototype.slice.call(sel.options).filter(function (o) { return o.value === weak[0].key; })[0];
+        if (found) {
+          sel.value = weak[0].key;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+      buildQuestions();
+      render();
+      renderMatrix();
+    });
   }
 
   function overallLine() {
@@ -348,7 +407,13 @@
         answeredCurrent = true;
         sessionAnswered++;
         overall.answered++;
-        if (opt === q.correct) { sessionCorrect++; overall.correct++; } else { sessionMistakes.push(q); }
+        var _ok = (opt === q.correct);
+        if (_ok) { sessionCorrect++; overall.correct++; } else { sessionMistakes.push(q); }
+        // статистика по каждому из 12 времён — основа матрицы «время × уверенность»
+        var _tk = q.tenseKey || 'other';
+        var _bt = overall.byTense[_tk] || { ok: 0, bad: 0 };
+        if (_ok) _bt.ok = (_bt.ok || 0) + 1; else _bt.bad = (_bt.bad || 0) + 1;
+        overall.byTense[_tk] = _bt;
         if (window.Memory) {
           try {
             Memory.record({
@@ -460,6 +525,7 @@
   }
 
   function renderTenseTrainer() {
+    setTimeout(renderMatrix, 0);
     bindUI();
     renderTheory();
     if (!questions.length) buildQuestions();

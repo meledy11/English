@@ -1,0 +1,330 @@
+// ═══════════════════════════════════════════════════════════════════
+// talk-app.js — вкладка «🗣 ИИ-собеседник»
+// ───────────────────────────────────────────────────────────────────
+// ИИ играет роль (бариста, врач, HR, стойка отеля, коллега, полиция),
+// ведёт живой разговор по-английски и мягко правит твои реплики.
+// В конце — разбор: уровень, ошибки (можно сразу отправить в повторение),
+// полезные фразы из диалога и советы.
+// Нужен ключ DeepSeek (панель «🤖 ИИ»). Без ключа вкладка показывает,
+// из чего состоит диалог, и просит ключ — ничего не ломается.
+// Диалог хранится в localStorage `enTalk:v1`.
+// ═══════════════════════════════════════════════════════════════════
+(function () {
+  'use strict';
+
+  var KEY = 'enTalk:v1';
+  var root = null;
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || window.mozSpeechRecognition;
+
+  var SCENES = [
+    { id: 'cafe', emoji: '☕', title: 'В кофейне', role: 'бариста', goal: 'Закажи напиток и что-нибудь поесть, спроси про размер и оплату' },
+    { id: 'doctor', emoji: '🩺', title: 'У врача', role: 'врач', goal: 'Расскажи, что болит, как давно и на что жалуешься' },
+    { id: 'job', emoji: '💼', title: 'Собеседование', role: 'HR-менеджер', goal: 'Расскажи о себе, опыте и почему хочешь эту работу' },
+    { id: 'hotel', emoji: '🏨', title: 'Стойка отеля', role: 'администратор отеля', goal: 'Заселись: бронь, номер, завтрак, поздний выезд' },
+    { id: 'smalltalk', emoji: '🤝', title: 'Small talk с коллегой', role: 'коллега', goal: 'Поболтай о выходных, погоде и планах' },
+    { id: 'airport', emoji: '✈️', title: 'В аэропорту', role: 'сотрудник стойки регистрации', goal: 'Зарегистрируйся, сдай багаж, спроси про гейт' }
+  ];
+
+  var state = { scene: null, level: 'A2', msgs: [], busy: false, review: null, err: '', listening: false };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function sayAttr(t) { return esc(String(t || '').replace(/\s+/g, ' ').trim().slice(0, 240)); }
+  function sayBtn(t) {
+    if (!t) return '';
+    return '<button type="button" class="tk-say" data-say="' + sayAttr(t) + '" title="Прослушать">🔊</button>';
+  }
+  function sceneById(id) {
+    for (var i = 0; i < SCENES.length; i++) if (SCENES[i].id === id) return SCENES[i];
+    return null;
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ scene: state.scene, level: state.level, msgs: state.msgs.slice(-40), review: state.review }));
+    } catch (e) {}
+  }
+  function load() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!s || typeof s !== 'object') return;
+    state.scene = s.scene || null;
+    state.level = s.level || 'A2';
+    state.msgs = Array.isArray(s.msgs) ? s.msgs : [];
+    state.review = s.review || null;
+  }
+  function hasKey() { return !!(window.AI && AI.hasKey && AI.hasKey()); }
+
+  /* ── вёрстка ───────────────────────────────────────────────────── */
+  function pickerHtml() {
+    var h = '<div class="tk-head"><div class="tk-head-ico">🗣</div><div>' +
+      '<h2>ИИ-собеседник — говори по-английски</h2>' +
+      '<p>Выбери ситуацию — ИИ сыграет вторую роль: будет отвечать по-английски, задавать вопросы ' +
+      'и мягко править твои реплики. Можно печатать или говорить 🎤. В конце — разбор диалога, ' +
+      'а ошибки одной кнопкой уходят в повторение (SRS).</p></div></div>';
+    h += '<div class="tk-scenes">';
+    SCENES.forEach(function (s) {
+      h += '<button type="button" class="tk-scene" data-scene="' + s.id + '">' +
+        '<span class="tk-scene-ico">' + s.emoji + '</span>' +
+        '<span class="tk-scene-title">' + esc(s.title) + '</span>' +
+        '<span class="tk-scene-goal">' + esc(s.goal) + '</span></button>';
+    });
+    h += '</div>';
+    h += '<div class="tk-levels"><span>Уровень: </span>';
+    ['A1', 'A2', 'B1', 'B2'].forEach(function (l) {
+      h += '<button type="button" class="tk-lvl' + (state.level === l ? ' on' : '') + '" data-lvl="' + l + '">' + l + '</button>';
+    });
+    h += '</div>';
+    if (!hasKey()) {
+      h += '<div class="tk-note">🔑 Для собеседника нужен API-ключ DeepSeek — он вставляется в панели ' +
+        '«🤖 ИИ» в верхней строке и хранится только в этом браузере.</div>';
+    }
+    return h;
+  }
+
+  function chatHtml() {
+    var sc = sceneById(state.scene) || { emoji: '🗣', title: 'Диалог', role: 'собеседник' };
+    var h = '<div class="tk-bar">' +
+      '<button type="button" class="tk-back" id="tkBack" title="Выбрать другую ситуацию">⬅</button>' +
+      '<div class="tk-bar-title">' + sc.emoji + ' ' + esc(sc.title) + ' <span class="tk-bar-role">· я ' + esc(sc.role) + '</span></div>' +
+      '<button type="button" class="tk-btn ghost" id="tkReset">🔄 Заново</button>' +
+      '<button type="button" class="tk-btn primary" id="tkReview"' + (state.msgs.length < 2 ? ' disabled' : '') + '>📊 Разбор диалога</button>' +
+      '</div>';
+
+    h += '<div class="tk-chat" id="tkChat">';
+    if (!state.msgs.length) {
+      h += '<div class="tk-loading">🤖 Собеседник собирается с мыслями…</div>';
+    }
+    state.msgs.forEach(function (m) {
+      if (m.who === 'me') {
+        h += '<div class="tk-m tk-mine"><div class="tk-bubble">' + esc(m.en) + '</div>' +
+          (m.fix && m.fix.should ? '<div class="tk-fix">✅ <b>' + esc(m.fix.should) + '</b>' +
+            (m.fix.why ? '<span> — ' + esc(m.fix.why) + '</span>' : '') + '</div>' : '') +
+          '</div>';
+      } else {
+        h += '<div class="tk-m"><div class="tk-bubble">' + sayBtn(m.en) + esc(m.en) + '</div>' +
+          (m.ru ? '<div class="tk-ru">' + esc(m.ru) + '</div>' : '') +
+          (m.task ? '<div class="tk-task">💬 ' + esc(m.task) + '</div>' : '') +
+          '</div>';
+      }
+    });
+    if (state.busy) h += '<div class="tk-m"><div class="tk-bubble tk-typing">…</div></div>';
+    h += '</div>';
+
+    h += '<div class="tk-inputrow">' +
+      '<textarea id="tkInput" class="tk-input" rows="2" placeholder="Твоя реплика по-английски… (Ctrl+Enter — отправить)"></textarea>' +
+      (SR ? '<button type="button" class="tk-mic" id="tkMic" title="Сказать голосом">🎤</button>' : '') +
+      '<button type="button" class="tk-send" id="tkSend"' + (state.busy ? ' disabled' : '') + '>Отправить</button>' +
+      '</div>';
+    if (state.err) h += '<div class="tk-err">⚠ ' + esc(state.err) + '</div>';
+
+    if (state.review) h += reviewHtml(state.review);
+    return h;
+  }
+
+  function reviewHtml(r) {
+    if (!r) return '';
+    if (r.raw) return '<div class="tk-card"><div class="tk-sec">📊 Разбор</div><div class="tk-raw">' + esc(r.raw).replace(/\n/g, '<br>') + '</div></div>';
+    var h = '<div class="tk-card"><div class="tk-sec">📊 Разбор диалога</div>';
+    if (r.level) h += '<span class="tk-lvl-badge">' + esc(r.level) + '</span> ';
+    if (r.summary) h += '<span class="tk-sum-text">' + esc(r.summary) + '</span>';
+    h += '</div>';
+
+    if (r.mistakes && r.mistakes.length) {
+      h += '<div class="tk-card"><div class="tk-sec">❗ Ошибки — можно сразу в повторение</div>';
+      r.mistakes.forEach(function (m) {
+        if (!m || !m.should) return;
+        h += '<div class="tk-mist"><div class="tk-mist-top">' +
+          (m.was ? '<s>' + esc(m.was) + '</s> → ' : '') + '✅ <b>' + esc(m.should) + '</b></div>' +
+          (m.why ? '<div class="tk-mist-why">' + esc(m.why) + '</div>' : '') +
+          '<div class="tk-mist-btns">' + sayBtn(m.should) +
+          '<button type="button" class="tk-btn tiny" data-tk-srs="' + sayAttr(m.should) + '" data-tk-srs-why="' + sayAttr(m.why || '') + '">📌 В повтор</button>' +
+          '</div></div>';
+      });
+      h += '</div>';
+    } else {
+      h += '<div class="tk-card"><div class="tk-sec">✅ Ошибок не нашлось</div></div>';
+    }
+    if (r.useful && r.useful.length) {
+      h += '<div class="tk-card"><div class="tk-sec">💎 Фразы из диалога</div>';
+      r.useful.forEach(function (u) {
+        if (!u || !u.en) return;
+        h += '<div class="tk-useful">' + sayBtn(u.en) + '<b>' + esc(u.en) + '</b>' +
+          (u.ru ? ' — ' + esc(u.ru) : '') + '</div>';
+      });
+      h += '</div>';
+    }
+    if (r.advice && r.advice.length) {
+      h += '<div class="tk-card"><div class="tk-sec">💡 Что тренировать</div><ul class="tk-tips">' +
+        r.advice.filter(Boolean).map(function (a) { return '<li>' + esc(typeof a === 'string' ? a : (a.text || '')) + '</li>'; }).join('') +
+        '</ul></div>';
+    }
+    return h;
+  }
+
+  function render() {
+    if (!root) return;
+    root.innerHTML = state.scene ? chatHtml() : pickerHtml();
+    wire();
+  }
+
+  /* ── действия ──────────────────────────────────────────────────── */
+  function start(sceneId) {
+    state.scene = sceneId;
+    state.msgs = [];
+    state.review = null;
+    state.err = '';
+    render();
+    if (!hasKey()) {
+      state.msgs = [];
+      state.scene = sceneId;
+      save();
+      try { AI.toggle(true); AI.requireKey(); } catch (e) {}
+      render();
+      return;
+    }
+    state.busy = true; render(); save();
+    var sc = sceneById(sceneId);
+    AI.talkStart(sc.role + ' — ' + sc.title + ' (цель ученика: ' + sc.goal + ')', state.level).then(function (d) {
+      var data = (d && d.data) || d || {};
+      state.busy = false;
+      if (data.raw) { state.msgs.push({ who: 'ai', en: String(data.raw).trim(), ru: '' }); }
+      else state.msgs.push({ who: 'ai', en: data.en || 'Hello! How can I help you?', ru: data.ru || '', task: data.task || '' });
+      save(); render();
+    }).catch(function (e) {
+      state.busy = false; state.err = e.message; render();
+    });
+  }
+
+  function send() {
+    var ta = root.querySelector('#tkInput');
+    var text = ta ? String(ta.value || '').trim() : '';
+    if (!text || state.busy) return;
+    state.err = '';
+    state.msgs.push({ who: 'me', en: text });
+    if (ta) ta.value = '';
+    state.busy = true; render();
+    var sc = sceneById(state.scene) || { role: 'собеседник' };
+    var hist = state.msgs.slice(0, -1);
+    AI.talkReply(hist, text, sc.role + ' — ' + sc.title, state.level).then(function (d) {
+      var data = (d && d.data) || d || {};
+      state.busy = false;
+      var last = state.msgs[state.msgs.length - 1];
+      if (last && last.who === 'me' && data.fix && data.fix.should) last.fix = data.fix;
+      if (data.raw) state.msgs.push({ who: 'ai', en: String(data.raw).trim(), ru: '' });
+      else state.msgs.push({ who: 'ai', en: data.reply_en || '…', ru: data.reply_ru || '', task: data.tip || '' });
+      save(); render();
+    }).catch(function (e) {
+      state.busy = false; state.err = e.message; render();
+    });
+  }
+
+  function review() {
+    if (state.busy) return;
+    var mine = state.msgs.filter(function (m) { return m.who === 'me'; });
+    if (!mine.length) { state.err = 'Скажи хотя бы одну реплику — тогда будет что разбирать.'; render(); return; }
+    state.busy = true; state.err = ''; render();
+    var sc = sceneById(state.scene) || { title: 'диалог' };
+    AI.talkReview(state.msgs, sc.title).then(function (d) {
+      state.busy = false;
+      state.review = (d && d.data) || d || null;
+      save(); render();
+      var el = root.querySelector('.tk-card');
+      if (el) { try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {} }
+    }).catch(function (e) {
+      state.busy = false; state.err = e.message; render();
+    });
+  }
+
+  var rec = null;
+  function mic() {
+    if (!SR) return;
+    if (state.listening && rec) { try { rec.stop(); } catch (e) {} return; }
+    rec = new SR();
+    rec.lang = 'en-US';
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    state.listening = true;
+    var micBtn = root.querySelector('#tkMic');
+    if (micBtn) { micBtn.classList.add('on'); micBtn.textContent = '⏹'; }
+    rec.onresult = function (e) {
+      var txt = '';
+      for (var i = 0; i < e.results.length; i++) txt += e.results[i][0].transcript + ' ';
+      var ta = root.querySelector('#tkInput');
+      if (ta) ta.value = (ta.value + ' ' + txt).trim();
+    };
+    rec.onerror = function (e) {
+      state.err = 'Микрофон не сработал (' + (e.error || 'ошибка') + '). Можно просто напечатать.';
+      render();
+    };
+    rec.onend = function () {
+      state.listening = false;
+      var b = root.querySelector('#tkMic');
+      if (b) { b.classList.remove('on'); b.textContent = '🎤'; }
+    };
+    try { rec.start(); } catch (e) {}
+  }
+
+  function toSrs(en, why) {
+    if (!window.Memory || !en) return;
+    Memory.record({ en: en, ru: why || '', type: 'phrase' }, 'bad');
+    var b = root.querySelector('[data-tk-srs="' + en.replace(/"/g, '&quot;') + '"]');
+    if (b) { b.textContent = '✅ В повторении'; b.disabled = true; }
+  }
+
+  function wire() {
+    root.querySelectorAll('[data-scene]').forEach(function (b) {
+      b.addEventListener('click', function () { start(b.getAttribute('data-scene')); });
+    });
+    root.querySelectorAll('[data-lvl]').forEach(function (b) {
+      b.addEventListener('click', function () { state.level = b.getAttribute('data-lvl'); save(); render(); });
+    });
+    var back = root.querySelector('#tkBack');
+    if (back) back.addEventListener('click', function () { state.scene = null; save(); render(); });
+    var reset = root.querySelector('#tkReset');
+    if (reset) reset.addEventListener('click', function () { start(state.scene); });
+    var rv = root.querySelector('#tkReview');
+    if (rv) rv.addEventListener('click', review);
+    var sendBtn = root.querySelector('#tkSend');
+    if (sendBtn) sendBtn.addEventListener('click', send);
+    var micBtn = root.querySelector('#tkMic');
+    if (micBtn) micBtn.addEventListener('click', mic);
+    var ta = root.querySelector('#tkInput');
+    if (ta) {
+      ta.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); send(); }
+      });
+      ta.focus();
+    }
+    root.querySelectorAll('[data-tk-srs]').forEach(function (b) {
+      b.addEventListener('click', function () { toSrs(b.getAttribute('data-tk-srs'), b.getAttribute('data-tk-srs-why')); });
+    });
+  }
+
+  function onClick(e) {
+    var s = e.target.closest ? e.target.closest('[data-say]') : null;
+    if (s) {
+      e.preventDefault();
+      var t = s.getAttribute('data-say');
+      if (t && window.speakText) speakText(t);
+    }
+  }
+
+  function boot() {
+    root = document.getElementById('talkRoot');
+    if (!root) return;
+    load();
+    root.addEventListener('click', onClick);
+    render();
+  }
+
+  window.Talk = {
+    render: function () { if (!root) root = document.getElementById('talkRoot'); render(); },
+    state: function () { return { scene: state.scene, msgs: state.msgs.length, busy: state.busy }; }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();

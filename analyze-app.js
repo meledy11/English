@@ -17,7 +17,10 @@
     busy: false,
     result: null,
     error: '',
-    fromCache: false
+    fromCache: false,
+    ex: null,          // упражнения из текста {cloze, questions, words}
+    exBusy: false,
+    exRevealed: false
   };
 
   var SAMPLE = 'Yesterday I go to the shop with my friend. We buyed a lot of food and then we was '
@@ -100,6 +103,7 @@
       '<div class="an-btns">' +
       '<button type="button" class="an-btn primary" id="anGo"' + (state.busy ? ' disabled' : '') + '>' +
       (state.busy ? '⏳ Разбираю…' : '🔍 Разобрать по полочкам') + '</button>' +
+      '<button type="button" class="an-btn" id="anEx">🎯 Упражнения из текста</button>' +
       '<button type="button" class="an-btn" id="anSample">📋 Пример</button>' +
       '<button type="button" class="an-btn ghost" id="anClear">🧹 Очистить</button>' +
       '</div>' +
@@ -140,7 +144,9 @@
         '<div class="an-mist-body">' +
         (m.type ? '<div class="an-mist-type">' + esc(m.type) + '</div>' : '') +
         (was ? '<div class="an-was"><span class="an-lbl">было</span> <s>' + esc(was) + '</s></div>' : '') +
-        (should ? '<div class="an-should">' + sayBtn(should) + '<span class="an-lbl an-lbl-ok">стало</span> ✅ ' + esc(should) + '</div>' : '') +
+        (should ? '<div class="an-should">' + sayBtn(should) + '<span class="an-lbl an-lbl-ok">стало</span> ✅ ' + esc(should) +
+          ' <button type="button" class="an-srs" data-an-srs="' + sayAttr(should) + '" data-an-srs-why="' + sayAttr(m.why || '') + '" ' +
+          'title="Добавить в повторение (SRS) — вернётся в «Сегодня»">📌 В повтор</button></div>' : '') +
         (m.why ? '<div class="an-why">' + esc(m.why) + '</div>' : '') +
         '</div></div>';
     });
@@ -206,7 +212,7 @@
     if (!root) return;
     root.innerHTML = headHtml() + editorHtml() + '<div id="anResult">' +
       (state.busy ? '' : (state.error ? '<div class="an-card an-err">⚠ ' + esc(state.error) + '</div>' : resultHtml(state.result))) +
-      '</div>';
+      '</div>' + exercisesHtml();
     var ta = root.querySelector('#anText');
     if (ta) {
       ta.addEventListener('input', onInput);
@@ -229,6 +235,13 @@
     });
     var cp = root.querySelector('#anCopy');
     if (cp) cp.addEventListener('click', function () { copyFixed(cp); });
+    var exBtn = root.querySelector('#anEx');
+    if (exBtn) exBtn.addEventListener('click', makeExercises);
+    var exCheck = root.querySelector('#anExCheck');
+    if (exCheck) exCheck.addEventListener('click', checkExercises);
+    root.querySelectorAll('[data-an-srs]').forEach(function (b) {
+      b.addEventListener('click', function () { addSrs(b); });
+    });
   }
 
   function onInput(e) {
@@ -261,6 +274,119 @@
       try { document.execCommand('copy'); done(); } catch (e) {}
       ta.remove();
     }
+  }
+
+  /* ── упражнения из своего текста ───────────────────────────────── */
+  function exercisesHtml() {
+    if (!state.ex) return '';
+    if (state.ex.raw) {
+      return '<div class="an-card"><div class="an-sec-title">🎯 Упражнения из текста</div>' +
+        '<div class="an-raw">' + esc(state.ex.raw).replace(/\n/g, '<br>') + '</div></div>';
+    }
+    var h = '<div class="an-card an-ex"><div class="an-sec-title">🎯 Упражнения из твоего текста</div>';
+    var ex = state.ex;
+    if (ex.cloze && ex.cloze.length) {
+      h += '<div class="an-ex-sub">1. Вставь пропущенные слова</div>';
+      ex.cloze.forEach(function (c, i) {
+        var okCls = '';
+        if (state.exRevealed) okCls = ' ' + (state.exChecked && state.exChecked['c' + i] ? 'right' : 'wrong');
+        h += '<div class="an-cloze' + okCls + '">' + esc(c.sentence).replace(/_{2,}|\u2026\u2026/g, '<span class="an-gap">____</span>') +
+          '<input type="text" class="an-cloze-in" data-c="' + i + '" autocomplete="off" spellcheck="false" placeholder="слово">' +
+          (state.exRevealed ? '<span class="an-cloze-ans">✅ ' + esc(c.answer) + '</span>' : '') +
+          (c.hint && !state.exRevealed ? '<span class="an-hint">' + esc(c.hint) + '</span>' : '') +
+          '</div>';
+      });
+    }
+    if (ex.questions && ex.questions.length) {
+      h += '<div class="an-ex-sub">2. Вопросы по тексту</div>';
+      ex.questions.forEach(function (q, qi) {
+        h += '<div class="an-q"><div class="an-q-text">' + esc(q.q) + '</div><div class="an-q-opts">';
+        (q.options || []).forEach(function (opt, oi) {
+          var cls = 'an-q-opt';
+          if (state.exRevealed) {
+            if (oi === Number(q.correct)) cls += ' right';
+            else if (state.exChecked && state.exChecked['q' + qi] === oi) cls += ' wrong';
+          }
+          h += '<button type="button" class="' + cls + '" data-q="' + qi + '" data-o="' + oi + '"' +
+            (state.exRevealed ? ' disabled' : '') + '>' + esc(opt) + '</button>';
+        });
+        h += '</div>' + (state.exRevealed && q.why ? '<div class="an-q-why">💡 ' + esc(q.why) + '</div>' : '') + '</div>';
+      });
+    }
+    if (ex.words && ex.words.length) {
+      h += '<div class="an-ex-sub">3. Слова из текста — в повторение</div><div class="an-words">';
+      ex.words.forEach(function (w) {
+        if (!w || !w.en) return;
+        h += '<span class="an-word">' + sayBtn(w.en) + '<b>' + esc(w.en) + '</b> — ' + esc(w.ru || '') +
+          ' <button type="button" class="an-srs" data-an-srs="' + sayAttr(w.en) + '" data-an-srs-why="' + sayAttr(w.ru || '') + '" title="В повторение">📌</button></span>';
+      });
+      h += '</div>';
+    }
+    if (!state.exRevealed) {
+      h += '<div class="an-fixed-btns"><button type="button" class="an-btn primary" id="anExCheck">Проверить</button></div>';
+    } else {
+      h += '<div class="an-fixed-btns"><button type="button" class="an-btn" id="anEx">🎯 Другие упражнения</button></div>';
+    }
+    return h + '</div>';
+  }
+
+  function makeExercises() {
+    var text = String(state.text || '').trim();
+    if (text.length < 20) {
+      state.error = 'Для упражнений нужен текст побольше — хотя бы два предложения.';
+      render(); return;
+    }
+    if (!(window.AI && AI.hasKey && AI.hasKey())) {
+      state.error = 'Упражнения делает ИИ — нужен API-ключ DeepSeek в панели «🤖 ИИ».';
+      render();
+      try { AI.toggle(true); AI.requireKey(); } catch (e) {}
+      return;
+    }
+    state.exBusy = true;
+    state.exRevealed = false;
+    state.exChecked = null;
+    state.ex = { cloze: [], questions: [], words: [] };
+    render();
+    AI.textExercises(text).then(function (res) {
+      state.exBusy = false;
+      state.ex = (res && res.data) || { raw: 'Пустой ответ модели.' };
+      render();
+    }).catch(function (e) {
+      state.exBusy = false;
+      state.ex = null;
+      state.error = e.message;
+      render();
+    });
+  }
+
+  function checkExercises() {
+    var ex = state.ex || {};
+    var checked = {};
+    document.querySelectorAll('.an-cloze-in').forEach(function (inp) {
+      var i = inp.getAttribute('data-c');
+      var c = (ex.cloze || [])[Number(i)];
+      checked['c' + i] = !!c && softEqual(c.answer, inp.value);
+    });
+    state.exChecked = checked;
+    state.exRevealed = true;
+    render();
+  }
+
+  function softEqual(a, b) {
+    function n(t) { return String(t || '').toLowerCase().replace(/[^a-zа-яё0-9 ]/gi, '').replace(/\s+/g, ' ').trim(); }
+    var x = n(a), y = n(b);
+    if (!x || !y) return false;
+    if (x === y) return true;
+    return x.length > 5 && y.length > 5 && (x.indexOf(y) === 0 || y.indexOf(x) === 0);
+  }
+
+  function addSrs(btn) {
+    var en = btn.getAttribute('data-an-srs');
+    var why = btn.getAttribute('data-an-srs-why') || '';
+    if (!en || !window.Memory) return;
+    try { Memory.record({ en: en, ru: why, type: 'phrase' }, 'bad'); } catch (e) {}
+    btn.textContent = '✅ В повторении';
+    btn.disabled = true;
   }
 
   /* ── запуск разбора ────────────────────────────────────────────── */
@@ -296,6 +422,15 @@
 
   /* ── озвучка и прочее по клику ─────────────────────────────────── */
   function onClick(e) {
+    var qopt = e.target.closest ? e.target.closest('.an-q-opt') : null;
+    if (qopt && !state.exRevealed) {
+      state.exChecked = state.exChecked || {};
+      state.exChecked['q' + qopt.getAttribute('data-q')] = Number(qopt.getAttribute('data-o'));
+      root.querySelectorAll('.an-q-opt[data-q="' + qopt.getAttribute('data-q') + '"]').forEach(function (b) {
+        b.classList.toggle('picked', b === qopt);
+      });
+      return;
+    }
     var say = e.target.closest ? e.target.closest('[data-say],[data-resay]') : null;
     if (say) {
       var t = say.getAttribute('data-say') || say.getAttribute('data-resay');
