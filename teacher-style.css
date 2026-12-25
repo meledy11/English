@@ -435,3 +435,4 @@
 .tc-talk-words { margin-bottom: 4px; }
 .tc-word-chip-mini { font-size: .8rem; }
 .tc-word-chip-mini.is-in-srs { border-color: #bfe3c9; background: #f6fcf8; color: var(--tc-green); }
+.tc-raw-p { white-space: pre-wrap; font-size: .9rem; line-height: 1.55; }

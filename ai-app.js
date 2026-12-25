@@ -173,7 +173,7 @@
     return 'Ошибка API ' + status + (text ? ': ' + String(text).slice(0, 160) : '');
   }
 
-  function call(messages, opts) {
+  function callOnce(messages, opts) {
     opts = opts || {};
     var s = settings();
     if (!s.key) return Promise.reject(new Error('Нет API-ключа. Открой «🤖 ИИ» в верхней строке и вставь ключ DeepSeek.'));
@@ -192,17 +192,21 @@
     });
     var ctrl = new AbortController();
     var timer = setTimeout(function () { ctrl.abort(); }, opts.timeout || 45000);
+    var body = {
+      model: s.eco ? 'deepseek-chat' : (opts.model || s.model),
+      messages: messages,
+      temperature: typeof opts.temperature === 'number' ? opts.temperature : 0,
+      max_tokens: s.eco ? Math.min(opts.maxTokens || 800, opts.ecoCap || 1600) : (opts.maxTokens || 800),
+      stream: false
+    };
+    // там, где ответ обязан быть JSON (новый урок, свободный вопрос) — просим у модели JSON-режим:
+    // он не даёт «болтовни» вокруг объекта и реже ломает разбор
+    if (opts.json) body.response_format = { type: 'json_object' };
     return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + s.key },
       signal: ctrl.signal,
-      body: JSON.stringify({
-        model: s.eco ? 'deepseek-chat' : (opts.model || s.model),
-        messages: messages,
-        temperature: typeof opts.temperature === 'number' ? opts.temperature : 0,
-        max_tokens: s.eco ? Math.min(opts.maxTokens || 800, 1600) : (opts.maxTokens || 800),
-        stream: false
-      })
+      body: JSON.stringify(body)
     }).then(function (r) {
       return r.text().then(function (t) {
         if (!r.ok) throw new Error(friendlyError(r.status, t));
@@ -238,6 +242,21 @@
       if (err instanceof TypeError) throw new Error('Не удалось связаться с API: сеть или CORS. Проверь интернет и адрес API.');
       throw err;
     }).finally(function () { clearTimeout(timer); });
+  }
+
+  /** вызов модели: если она не понимает response_format — повторяем без него */
+  function call(messages, opts) {
+    opts = opts || {};
+    return callOnce(messages, opts).catch(function (err) {
+      var msg = String((err && err.message) || '');
+      if (opts.json && !opts.__noJson && /response_format|json_object|400|неверн|Bad Request/i.test(msg)) {
+        var o2 = {};
+        Object.keys(opts).forEach(function (k) { o2[k] = opts[k]; });
+        o2.json = false; o2.__noJson = true;
+        return callOnce(messages, o2);
+      }
+      throw err;
+    });
   }
 
   /** сначала смотрим в сохранённое, и только потом идём в сеть */
@@ -754,29 +773,39 @@
   // поэтому сгенерированный урок проходит все 5 ступенек: разбор → микрофон → диктант → практика → итог.
   var LADDER_SCHEMA =
     '{"title":"…","emoji":"🎯","level":"A1|A2|B1","mins":10,"tag":"2–3 слова",' +
-    '"goal":"что ученик будет уметь после урока",' +
-    '"anchor":"🪝 <b>Якорь:</b> образ-мнемоника, 1–2 фразы",' +
-    '"blocks":[{"h":"Шаг 1. …","p":"2–3 фразы, главное в <b>…</b>"},ВСЕГО 3]' +
-    '"table":{"cap":"…","head":["",""],"rows":[["",""],ВСЕГО 5]}' +
-    '"rules":["4 правила, главное слово в <b>…</b>"],' +
-    '"traps":["3 ловушки русскоязычного"],' +
-    '"words":[{"en":"word","ru":"перевод","pre":"приставка или пусто","suf":"суффикс/окончание или пусто"} ВСЕГО 6],' +
-    '"speak":[{"en":"фраза","ru":"перевод"} ВСЕГО 4],' +
-    '"dictation":["5 коротких фраз"],' +
-    '"drills":[ВСЕГО 5 заданий: {"k":"choose","q":"… ___ …","opts":["a","b","c"],"a":1,"why":"почему"},' +
-    '{"k":"fill","q":"… ___ …","a":"ответ","why":"почему"},' +
-    '{"k":"ruen","ru":"русская фраза","a":"English answer","why":"почему"}]}';
+    '"goal":"что ученик будет уметь",' +
+    '"anchor":"🪝 <b>Якорь:</b> образ-мнемоника в 1 фразе",' +
+    '"blocks":[{"h":"Шаг 1. …","p":"до 200 символов, главное в <b>…</b>"},ВСЕГО 3]' +
+    '"table":{"cap":"…","head":["",""],"rows":[["",""],ВСЕГО 4]}' +
+    '"rules":["ВСЕГО 3 правила, главное в <b>…</b>"],' +
+    '"traps":["ВСЕГО 2 ловушки"],' +
+    '"words":[{"en":"word","ru":"перевод","pre":"приставка или пусто","suf":"суффикс или пусто"} ВСЕГО 5],' +
+    '"speak":[{"en":"фраза","ru":"перевод"} ВСЕГО 3],' +
+    '"dictation":["ВСЕГО 4 коротких фразы"],' +
+    '"drills":[ВСЕГО 4: {"k":"choose","q":"… ___ …","opts":["a","b","c"],"a":1,"why":"кратко"},' +
+    '{"k":"fill","q":"… ___ …","a":"ответ","why":"кратко"},' +
+    '{"k":"ruen","ru":"русская фраза","a":"English answer","why":"кратко"}]}';
 
-  function genLadder(topic) {
+  var LADDER_SIMPLE =
+    '{"title":"…","level":"A1|A2|B1","blocks":[{"h":"Шаг 1. …","p":"до 180 символов"},ВСЕГО 3],' +
+    '"table":{"cap":"…","head":["",""],"rows":[["",""],ВСЕГО 3]},' +
+    '"words":[{"en":"word","ru":"перевод"} ВСЕГО 4],' +
+    '"drills":[ВСЕГО 3: {"k":"fill","q":"… ___ …","a":"ответ","why":"кратко"}]}';
+
+  function genLadder(topic, simple) {
     var t = String(topic || '').trim().slice(0, 120);
+    var schema = simple ? LADDER_SIMPLE : LADDER_SCHEMA;
+    var tail = simple
+      ? 'Это сокращённый урок: только объяснение, таблица, 4 слова и 3 задания. Отвечай ТОЛЬКО JSON.'
+      : 'Требования: объяснения по-русски, примеры по-английски с переводом через «—»; ' +
+        'в полях pre/suf — реальные приставка и суффикс слова (или пустая строка); ' +
+        'разрешены только теги <b> и <br>; никакой воды, похвалы и длинных переводов; ' +
+        'держи каждое значение коротким, чтобы JSON целиком уложился в ответ.';
     return askJson([
       { role: 'system', content: TEACHER_SYS },
       { role: 'user', content:
-        'Собери урок по теме «' + t + '» для русскоязычного ученика. Отвечай ТОЛЬКО JSON:\n' + LADDER_SCHEMA + '\n' +
-        'Требования: объяснения по-русски, примеры по-английски с переводом через «—»; ' +
-        'в полях pre/suf указывай реальные приставку и суффикс слова (или пустую строку); ' +
-        'разрешены только теги <b> и <br>; никакой воды и похвалы; уровень и сложность подгони под тему.' }
-    ], { maxTokens: 1600, temperature: 0.3, tag: 'gen' });
+        'Собери урок по теме «' + t + '» для русскоязычного ученика. Отвечай ТОЛЬКО JSON без markdown:\n' + schema + '\n' + tail }
+    ], { maxTokens: simple ? 900 : 2000, ecoCap: simple ? 1200 : 2400, temperature: 0.3, tag: 'gen', json: true });
   }
 
   /* ── 💬 СВОБОДНОЕ ОБЩЕНИЕ: любой вопрос по грамматике ───────────── */
@@ -796,7 +825,7 @@
       '"trap":"одна типичная ошибка русскоязычного",' +
       '"tip":"мнемоника до 12 слов"}\n' +
       'Всего до 90 слов. Если вопрос не про английский — коротко верни к теме.' });
-    return askJson(msgs, { maxTokens: 520, temperature: 0.2, tag: 'fr' });
+    return askJson(msgs, { maxTokens: 640, ecoCap: 900, temperature: 0.2, tag: 'fr', json: true });
   }
 
   /* ── 🧩 разбор устойчивого выражения ───────────────────────────── */

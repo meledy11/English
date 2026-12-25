@@ -1081,6 +1081,7 @@
   function txt(x) { return plain(x); }
 
   function normalizeGenerated(raw, topic) {
+    var rawText = (raw && typeof raw === 'object' && raw.raw) ? String(raw.raw) : '';
     var o = (raw && typeof raw === 'object' && !raw.raw) ? raw : {};
     var blocks = (Array.isArray(o.blocks) ? o.blocks : []).map(function (b) {
       return { h: richText(b && (b.h || b.title)), p: richText(b && (b.p || b.body)) };
@@ -1118,7 +1119,17 @@
       return null;
     }).filter(Boolean).slice(0, 6);
 
-    if (!blocks.length) throw new Error('ИИ не дал объяснения — попробуй сформулировать тему иначе');
+    var looksJson = /^[\s\uFEFF]*[\[{]/.test(rawText);          // похоже на обрезанный JSON
+    if (!blocks.length && rawText.length > 60 && !looksJson) {
+      // ответ не влез в лимит или пришёл не по схеме — не выбрасываем его, показываем как есть
+      blocks = [{
+        h: 'Урок от ИИ — текст как есть',
+        p: '<div class="tc-raw-p">' + esc(rawText.slice(0, 4000)).replace(/\n/g, '<br>') + '</div>'
+      }];
+    }
+    if (!blocks.length) {
+      var bad = new Error('ИИ ответил не по формату'); bad.format = true; throw bad;
+    }
     if (!words.length) words = [{ en: '', ru: '' }].filter(function () { return false; });
     if (!speak.length) speak = [];
     if (!dict.length) dict = speak.map(function (x) { return x.en; }).filter(Boolean).slice(0, 5);
@@ -1168,7 +1179,13 @@
     S.gen.busy = true; S.gen.msg = '⏳ ИИ собирает урок: объяснение, таблица, примеры, диктант и 5 заданий…'; S.gen.err = false;
     render();
     AI.genLadder(topic).then(function (raw) {
-      var l = normalizeGenerated(raw, topic);
+      return normalizeGenerated(raw, topic);
+    }).catch(function (e) {
+      if (!(e && e.format)) throw e;
+      S.gen.msg = '⏳ Ответ не влез целиком — собираю короткую версию…';
+      render();
+      return AI.genLadder(topic, true).then(function (raw2) { return normalizeGenerated(raw2, topic); });
+    }).then(function (l) {
       // если такой урок уже есть — заменяем, чтобы не плодить дубли
       custom = custom.filter(function (c) { return String(c.topic || '').toLowerCase() !== topic.toLowerCase(); });
       custom.unshift(l);
