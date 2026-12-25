@@ -272,6 +272,19 @@
     if (digestTimer) clearTimeout(digestTimer);
     digestTimer = setTimeout(function () { digestInto(id, word, selectable); }, 140);
   }
+  /* «все» / «никуда» — разом включить или снять все разделы */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#addWordDigest [data-wd-all]') : null;
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var on = b.getAttribute('data-wd-all') === '1';
+    document.querySelectorAll('#addWordDigest .wd-cat[data-wd-cat]').forEach(function (c) {
+      c.classList.toggle('on', on);
+      c.classList.toggle('wd-cat-off', !on);
+    });
+  }, true);
+
   /* включить/выключить раздел прямо в выжимке */
   document.addEventListener('click', function (e) {
     var c = e.target && e.target.closest ? e.target.closest('#addWordDigest [data-wd-cat]') : null;
@@ -407,7 +420,7 @@
           '<option value="phrasal">📓 фразовые</option>' +
           '<option value="hubs">🎁 сочетания</option>' +
           '<option value="suffix">🏷️ словообразование</option>' +
-          '<option value="prefixes">🧬 приставки и корни</option>' +
+          '<option value="affixes">🧬 приставки и корни</option>' +
           '<option value="mine">➕ моё</option>' +
         '</select></label>' +
       '</div>' +
@@ -484,7 +497,7 @@
 
   /* тип и категория: что выбрала пользовательница, иначе решает ИИ/правило */
   var CAT_SET = ['families', 'synonyms', 'linkers', 'core', 'topics', 'phrasal', 'hubs', 'suffix',
-    'prefixes', 'traps', 'mine', 'sentences', 'text'];
+    'prefixes', 'affixes', 'aux', 'life', 'adjprep', 'false', 'traps', 'mine', 'sentences', 'text'];
   function readWordKind(first) {
     var sel = document.getElementById('addWordKind');
     var v = sel ? sel.value : '';
@@ -497,14 +510,22 @@
     if (!window.WordCat) return '';
     try { return WordCat.classify(en).cat || ''; } catch (e) { return ''; }
   }
-  function normCat(c) { c = String(c || '').trim(); return CAT_SET.indexOf(c) !== -1 ? c : ''; }
+  function normCat(c) {
+    var v = normCat0(c);
+    return v === 'prefixes' ? 'affixes' : v;
+  }
+  function normCat0(c) { c = String(c || '').trim(); return CAT_SET.indexOf(c) !== -1 ? c : ''; }
 
   function addWordRecord(w) {
     if (!window.Memory || !Memory.record) return null;
     var kind = (w.kind === 'phrase' || w.kind === 'text' || w.kind === 'word') ? (w.kind === 'text' ? 'phrase' : w.kind) : readWordKind(w.en);
     var manualCat = normCat(w.cat);          // раздел, выбранный руками в селекте
-    var cats = null;
-    if (w.cats && w.cats.length) {            // разделы, выбранные в выжимке — самый точный выбор
+    var cats = null, catsLock = false;
+    if (w.catsLock) {                         // явный выбор в выжимке (даже «никуда»)
+      cats = (w.cats || []).slice();
+      catsLock = true;
+      if (manualCat && cats.indexOf(manualCat) === -1) cats.unshift(manualCat);
+    } else if (w.cats && w.cats.length) {     // разделы, отмеченные в выжимке
       cats = w.cats.slice();
       if (manualCat && cats.indexOf(manualCat) === -1) cats.unshift(manualCat);
     } else if (w.all) {                       // «сразу во все подходящие разделы»
@@ -514,7 +535,7 @@
     var cat = manualCat || (cats && cats.length ? cats[0] : autoCat(w.en));
     Memory.record({
       en: w.en, ru: w.ru || '', note: w.note || w.example || '',
-      type: kind, cat: cat, cats: cats, own: 1, catLock: !!normCat(w.cat), keepType: !!w.kind
+      type: kind, cat: cat, cats: cats, catsLock: catsLock, own: 1, catLock: !!normCat(w.cat), keepType: !!w.kind
     }, 'new');
     return w;
   }
@@ -660,8 +681,10 @@
     var allEl = document.getElementById('addWordAll');
     var all = allEl ? !!allEl.checked : true;
     var picked = pickedCats();
+    var pickedAny = document.querySelectorAll('#addWordDigest .wd-cat[data-wd-cat]').length > 0;
     addw.items = words.map(function (w) {
-      var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [], kind: kind, cat: cat, all: all, cats: picked };
+      var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [], kind: kind, cat: cat, all: all,
+        cats: picked, catsLock: pickedAny };
       addWordRecord(card);
       return card;
     });
@@ -1707,7 +1730,7 @@
 
   /* ── секции ─────────────────────────────────────────────────────── */
   /* ➕ свои слова, которым классификатор назначил этот раздел */
-  var OWN_SKIP = { mine: 1, phrases: 1, dict: 1, affixes: 1, lab: 1, all: 1 };
+  var OWN_SKIP = { mine: 1, phrases: 1, dict: 1, lab: 1, all: 1 };
   var CHECK_TOPIC = {
     linkers: 'linkers', affixes: 'affixes', false: 'falseFriends', traps: 'traps',
     dict: 'dict', mine: 'mine', core: 'dict', topics: 'dict', phrases: 'cheats',

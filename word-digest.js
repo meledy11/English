@@ -19,8 +19,9 @@
   var CAT_LABEL = {
     core: '⭐ Ядро', families: '🌱 Семьи слов', synonyms: '🔁 Синонимы', linkers: '🔗 Связки',
     topics: '🗂 Темы словаря', phrasal: '📓 Фразовые', hubs: '🎁 Сочетания', suffix: '🏷️ Словообразование',
-    prefixes: '🧬 Приставки и корни', false: '⚠️ Ложные друзья', traps: '🇷🇺 Русские ловушки',
-    dict: '📖 Словарь', mine: '➕ Моё'
+    affixes: '🧬 Приставки и корни', prefixes: '🧬 Приставки и корни', false: '⚠️ Ложные друзья',
+    traps: '🇷🇺 Русские ловушки', aux: '🧩 Вспомогательные', life: '🧠 Лайфхаки',
+    adjprep: '🧲 Предлог + прил.', dict: '📖 Словарь', mine: '➕ Моё'
   };
   var POS_RU = {
     verb: 'глагол', noun: 'существительное', adjective: 'прилагательное', adverb: 'наречие',
@@ -192,7 +193,8 @@
     var out = [];
     try { out = (window.WordCat && WordCat.allCats) ? WordCat.allCats(w) : []; } catch (e) { out = []; }
     if (!out.length) { try { out = [WordCat.classify(w).cat]; } catch (e) {} }
-    out = out.filter(function (c) { return c && c !== 'mine'; });
+    out = out.map(function (c) { return c === 'prefixes' ? 'affixes' : c; })
+      .filter(function (c) { return c && c !== 'mine'; });
     return out;
   }
   function where(w) {
@@ -383,7 +385,8 @@
     }
 
     /* 8. куда попадёт (чипсы можно переключать) */
-    var sectAll = ['core', 'families', 'synonyms', 'linkers', 'topics', 'phrasal', 'hubs', 'suffix', 'prefixes', 'false', 'traps'];
+    var sectAll = ['core', 'topics', 'aux', 'hubs', 'phrasal', 'families', 'suffix', 'affixes',
+      'synonyms', 'false', 'life', 'adjprep', 'linkers', 'traps'];
     var on = d.cats.slice();
     var chip = function (c, isOn, muted) {
       return '<button type="button" class="wd-chip wd-cat' + (isOn ? ' on' : '') + (muted ? ' wd-cat-off' : '') +
@@ -398,6 +401,10 @@
       (opts.selectable ? rest.map(function (c) { return chip(c, false, true); }).join('') : '') +
       (!suited.length && !opts.selectable ? '<span class="wd-chip">➕ Мои слова (в базе нет)</span>' : '') +
       '<span class="wd-chip wd-dict">📖 Словарь</span>' +
+      (opts.selectable
+        ? '<button type="button" class="wd-allbtn" data-wd-all="1">все</button>' +
+          '<button type="button" class="wd-allbtn" data-wd-all="0">никуда</button>'
+        : '') +
       '</div></div>';
 
     /* 9. где уже есть */

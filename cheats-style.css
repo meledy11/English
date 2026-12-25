@@ -857,3 +857,10 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 .wd-cat.wd-cat-off { background: #f6f7f9; color: #93a3b3; }
 .wd-dict { background: #eef6ff; cursor: default; }
 .wd-hintline { font-size: 11px; font-weight: 400; text-transform: none; color: #8b9bab; margin-left: 6px; }
+
+/* v123: кнопки «все / никуда» в выжимке */
+.wd-allbtn {
+  font-size: 12px; padding: 3px 9px; border-radius: 9px; cursor: pointer;
+  border: 1px dashed #b7c6d6; background: #fff; color: #456; font-family: inherit;
+}
+.wd-allbtn:hover { background: #eef6ff; }

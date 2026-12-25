@@ -125,7 +125,20 @@
     }
     if (item.cat && !card.cat) card.cat = String(item.cat).slice(0, 20);
     if (item.cat && item.catLock) { card.cat = String(item.cat).slice(0, 20); card.cats = [card.cat]; }
-    if (item.cats && item.cats.length) card.cats = item.cats.slice(0, 6);
+    if (item.cats && item.cats.length) card.cats = item.cats.slice(0, 20);
+    // пользователь сам выбрал разделы (в т.ч. «никуда») — авто-раскладку не применяем
+    if (item.catsLock) {
+      if (item.cat) card.cat = String(item.cat).slice(0, 20);
+      card.cats = (item.cats || []).slice(0, 20);
+      if (!card.cats.length) {          // «никуда» — только мои слова, повторение и словарь
+        card.cat = 'mine';
+        card.cats = ['mine'];
+        card.own = 1;
+      }
+    }
+    // раздел «Приставки и корни» в шпаргалках называется affixes
+    if (card.cat === 'prefixes') card.cat = 'affixes';
+    if (card.cats) card.cats = card.cats.map(function (c) { return c === 'prefixes' ? 'affixes' : c; });
     if (item.own) card.own = 1;
     card.seen = (card.seen || 0) + 1;
     card.at = day;
