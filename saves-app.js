@@ -252,6 +252,15 @@
   }
 
   /* ── панель инструментов ───────────────────────────────────────── */
+  /* v133: версия и кнопка обновления — вверху, до прокрутки (раньше уезжали ниже экрана) */
+  function updateStripHtml() {
+    var v = (window.Safe && Safe.version) ? Safe.version() : '';
+    return '<div class="sv-update-strip">' +
+      '<span class="sv-ver">🏷️ версия приложения: <b>' + (v || 'проверяю…') + '</b></span>' +
+      '<button type="button" class="sv-btn primary sv-update-btn" data-sv="app-update" title="Проверить новую версию и загрузить её">🔄 Обновить приложение</button>' +
+      '</div>';
+  }
+
   function toolsHtml() {
     var kc = kindCounts();
     var h = '<div class="sv-tools">' +
@@ -279,8 +288,6 @@
       '<button type="button" class="sv-btn git" data-sv="git-push" title="Отправить сохранения в архив на GitHub">⬆️ Отправить в git</button>' +
       '<button type="button" class="sv-btn" data-sv="git-pull" title="Забрать архив из GitHub">⬇️ Забрать</button>' +
       '<button type="button" class="sv-btn" data-sv="restore-cards" title="Найти свои карточки в наработках и вернуть их в разделы и в повторение">🛟 Вернуть слова из наработок</button>' +
-      '<button type="button" class="sv-btn" data-sv="app-update" title="Проверить новую версию приложения и загрузить её">🔄 Обновить приложение</button>' +
-      versionHtml() +
       '<button type="button" class="sv-btn" data-sv="check-all">☑️ Выбрать все</button>' +
       '<button type="button" class="sv-btn danger" data-sv="delete-checked"' + (checkedCount ? '' : ' disabled') + '>🗑 Удалить выбранные' + (checkedCount ? ' (' + checkedCount + ')' : '') + '</button>' +
       '<button type="button" class="sv-btn" data-sv="dup-preview" title="Удаляет только наработки, все слова которых уже есть в словаре, связках или разделах">🧹 Убрать дубли</button>' +
@@ -370,7 +377,7 @@
     root = root || document.getElementById('savesRoot');
     if (!root) return;
     var body = state.view === 'view' ? viewHtml() : (state.view === 'edit' ? editHtml() : listHtml());
-    root.innerHTML = headHtml() + toolsHtml() + body;
+    root.innerHTML = updateStripHtml() + headHtml() + toolsHtml() + body;
     if (window.Guard && Guard.estimate) {
       Guard.estimate().then(function (e) {
         var el = root.querySelector('[data-sv-est]');
