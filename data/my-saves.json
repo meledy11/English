@@ -1,11 +1,11 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T18:07:53.807Z",
+  "savedAt": "2026-12-25T18:09:23.208Z",
   "summary": {
     "srs": 49,
     "artifacts": 114,
-    "myCards": 60,
+    "myCards": 61,
     "words": 17
   },
   "artifacts": [
@@ -2585,6 +2585,63 @@
       }
     ],
     "topics": [
+      {
+        "title": "Забыть и вспомнить",
+        "emoji": "🧠",
+        "items": [
+          {
+            "en": "forget",
+            "ru": "забывать"
+          },
+          {
+            "en": "forget about",
+            "ru": "забыть о чём-то"
+          },
+          {
+            "en": "forget to do",
+            "ru": "забыть сделать"
+          },
+          {
+            "en": "forget doing",
+            "ru": "забыть, как делал"
+          },
+          {
+            "en": "remember",
+            "ru": "помнить"
+          },
+          {
+            "en": "remind",
+            "ru": "напоминать"
+          },
+          {
+            "en": "remind of",
+            "ru": "напоминать о"
+          },
+          {
+            "en": "memory",
+            "ru": "память"
+          },
+          {
+            "en": "memorize",
+            "ru": "заучивать"
+          },
+          {
+            "en": "recall",
+            "ru": "вспоминать"
+          },
+          {
+            "en": "slip one's mind",
+            "ru": "вылететь из головы"
+          },
+          {
+            "en": "on the tip of my tongue",
+            "ru": "вертится на языке"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my3b0b3uc7p"
+      },
       {
         "title": "Забыть и вспомнить",
         "emoji": "🧠",
