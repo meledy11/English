@@ -321,6 +321,10 @@
     count: function () { return list().length; }
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  /* v131: тяжёлую вкладку строим при открытии */
+  var _bootLazy = function () {
+    if (window.whenTab) window.whenTab('tab34', boot); else boot();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _bootLazy);
+  else _bootLazy();
 })();

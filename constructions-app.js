@@ -308,6 +308,10 @@
     groups: function () { return CONSTRUCTION_GROUPS; }
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  /* v131: тяжёлую вкладку строим при открытии */
+  var _bootLazy = function () {
+    if (window.whenTab) window.whenTab('tab21', init); else init();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _bootLazy);
+  else _bootLazy();
 })();

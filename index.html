@@ -1513,11 +1513,19 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
     var h = document.documentElement;
     return (h.scrollTop + window.innerHeight) >= (h.scrollHeight - 80);
   }
-  function sync() {
+  // v131: не чаще одного раза за кадр — раньше читали scrollHeight на каждый пиксель прокрутки
+  var syncQueued = 0;
+  function syncNow() {
+    syncQueued = 0;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
     var long = (document.documentElement.scrollHeight - window.innerHeight) > 260;
     topBtn.hidden = !(y > 260);
     botBtn.hidden = !(long && !nearBottom());
+  }
+  function sync() {
+    if (syncQueued) return;
+    syncQueued = 1;
+    if (window.requestAnimationFrame) requestAnimationFrame(syncNow); else setTimeout(syncNow, 60);
   }
   topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
   botBtn.addEventListener('click', function () {
@@ -1675,10 +1683,25 @@ function openFirstCard(tabEl) {
   const icon = firstCard.querySelector('.expand-icon');
   if (body && !body.classList.contains('open')) { body.classList.add('open'); if (icon) icon.style.transform = 'rotate(180deg)'; }
 }
+/* v131 (поверх v120): тяжёлые разделы строим только когда вкладку реально открыли —
+   иначе телефон держит десятки тысяч узлов DOM и греется */
+window.__tabInitQ = window.__tabInitQ || {};
+window.__tabInited = window.__tabInited || {};
+window.whenTab = function (id, fn) {
+  if (window.__tabInited[id]) { try { fn(); } catch (e) {} return; }
+  (window.__tabInitQ[id] = window.__tabInitQ[id] || []).push(fn);
+};
+window.runTabInit = function (id) {
+  if (window.__tabInited[id]) return;
+  window.__tabInited[id] = 1;
+  (window.__tabInitQ[id] || []).forEach(function (f) { try { f(); } catch (e) {} });
+  window.__tabInitQ[id] = [];
+};
 function switchTab(tabId, opts) {
   opts = opts || {};
   const target = document.getElementById(tabId);
   if (!target) return;
+  if (window.runTabInit) window.runTabInit(tabId);
   const _curActive = document.querySelector('.tab-content.active');
   if (!opts.fromBack && _curActive && _curActive.id !== tabId) {
     window.__tabStack.push(_curActive.id);
@@ -1687,6 +1710,9 @@ function switchTab(tabId, opts) {
   if (window.Nav && !opts.fromNav) Nav.record(tabId);
   tabs.forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
   contents.forEach(c => c.classList.toggle('active', c.id === tabId));
+  if (tabId === 'tab2') { var _vin = document.getElementById('verbSearchInput'); if (_vin && _vin.value) searchVerbs(); else if (typeof allVerbs !== 'undefined') renderVerbCards(allVerbs); }
+  if (tabId === 'tab4') { renderStories300Filters(); renderStories300(); }
+  if (tabId === 'tab6') renderVerbsTable();
   if (tabId === 'tab8') renderPhrases();
   if (tabId === 'tab9') renderPrefixes();
   if (tabId === 'tab10') renderMagic();
@@ -3684,6 +3710,25 @@ function myDictWords() {
 window.myDictWords = myDictWords;
 
 let _cheatWords = null;          // кэш: слова из шпаргалок (синонимы, семьи, цепочки, фразовые, связки)
+/* v131: словарь шпаргалок достраивается в простое → обновляем открытую вкладку словаря,
+   но только если пользователь ничего не печатает (иначе перерисовка сотрёт ввод) */
+try {
+  window.addEventListener('cheatsDictReady', function () {
+    try {
+      _cheatWords = null;
+      var a = document.activeElement;
+      var typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+      if (typing) return;
+      var typed = ['dictSearchInput', 'addWordEn', 'chSearch'].some(function (id) {
+        var el = document.getElementById(id); return el && el.value;
+      });
+      if (typed) return;
+      var d13 = document.getElementById('tab13');
+      if (d13 && d13.classList.contains('active')) { renderDictFiltersAndLevels(); renderDictionary(); }
+    } catch (e) {}
+  });
+} catch (e) {}
+
 function cheatsDictWords() {
   if (_cheatWords) return _cheatWords;
   try {
@@ -4232,7 +4277,7 @@ function renderPhrases50() {
   });
   box.innerHTML = html;
 }
-renderStories300();
+window.whenTab('tab4', function () { renderStories300Filters(); renderStories300(); });
 renderPosters();
 function renderDays() {
   const box = document.getElementById('daysContainer');
@@ -4362,7 +4407,15 @@ if (fullscreenBtn) {
 function init() {
   if (window.__appInited) return;
   window.__appInited = true;
-  if (typeof verbs !== 'undefined') { allVerbs = verbs; renderVerbCards(allVerbs); renderVerbsTable(); populateVerbSelect(); }
+  if (typeof verbs !== 'undefined') {
+    allVerbs = verbs;
+    window.whenTab('tab2', function () {
+      var vin = document.getElementById('verbSearchInput');
+      if (vin && vin.value) searchVerbs(); else renderVerbCards(allVerbs);
+    });
+    window.whenTab('tab6', renderVerbsTable);
+    populateVerbSelect();
+  }
   if (typeof tenses !== 'undefined') renderTenses();
   const s = document.getElementById('verbSearchInput'), cb = document.getElementById('clearSearchBtn');
   if (s) s.addEventListener('input', searchVerbs);
@@ -4377,18 +4430,18 @@ function init() {
   if (tsort) tsort.addEventListener('change', () => { verbsTableShown = 60; renderVerbsTable(); });
   if (tmore) tmore.addEventListener('click', showMoreVerbsTable);
   if (tclear) tclear.addEventListener('click', () => { if (tsi) { tsi.value = ''; tclear.style.display = 'none'; verbsTableShown = 60; renderVerbsTable(); tsi.focus(); } });
-  renderCategoryFilters(); renderPhrases();
+  window.whenTab('tab8', function () { renderCategoryFilters(); renderPhrases(); });
   const ps = document.getElementById('phraseSearchInput'), cpb = document.getElementById('clearPhraseSearchBtn');
   if (ps) ps.addEventListener('input', searchPhrases);
   const pso = document.getElementById('phraseSort');
   if (pso) pso.addEventListener('change', () => { currentPhraseSort = pso.value; renderPhrases(); });
   if (cpb) cpb.addEventListener('click', () => { if (ps) { ps.value = ''; searchPhrases(); } });
-  renderPrefixes();
+  window.whenTab('tab9', function () { renderPrefixes(); });
   const pfx = document.getElementById('prefixSearchInput'), cpfb = document.getElementById('clearPrefixSearchBtn');
   if (pfx) pfx.addEventListener('input', searchPrefixes);
   if (cpfb) cpfb.addEventListener('click', () => { if (pfx) { pfx.value = ''; searchPrefixes(); } });
   renderPrefixNav();
-  renderMagic();
+  window.whenTab('tab10', function () { renderMagic(); });
   const mf = document.getElementById('magicFilters');
   if (mf) mf.querySelectorAll('.filter-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -4398,8 +4451,8 @@ function init() {
     });
   });
   renderQuizFilters(); renderQuiz();
-  renderBuilderFilters(); renderBuilder();
-  renderDictFiltersAndLevels(); renderDictionary();
+  window.whenTab('tab12', function () { renderBuilderFilters(); renderBuilder(); });
+  window.whenTab('tab13', function () { if (window.initDictLetterChips) initDictLetterChips(); renderDictFiltersAndLevels(); renderDictionary(); });
   const ds = document.getElementById('dictSearchInput'), cdb = document.getElementById('clearDictBtn');
   if (ds) ds.addEventListener('input', searchDictionary);
   if (cdb) cdb.addEventListener('click', () => { if (ds) { ds.value = ''; searchDictionary(); } });
@@ -4422,10 +4475,50 @@ function init() {
 
 // Старт: не зависим от загрузчика префиксов (раньше init() вызывал только он —
 // если prefixes-скрипты падали, остальное не запускалось вообще)
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => init());
-else init();
+// v131: если init() упадёт на конкретном телефоне, экран не должен остаться пустым
+function bootNote(id) {
+  return '<div style="margin:16px 14px;padding:14px 16px;border-radius:14px;background:#fff7e6;'
+    + 'border:1px solid #f0d9a8;color:#5b4a20;font-size:.95rem;line-height:1.45">'
+    + '<b>' + (id === 'boot' ? 'Загрузка не завершилась.' : 'Эта вкладка не отрисовалась.') + '</b><br>'
+    + 'Данные не потеряны — они в сохранёнках и в git.<br>'
+    + '<button class="btn" style="margin-top:10px" onclick="location.reload()">🔄 Перезагрузить</button> '
+    + '<button class="btn" style="margin-top:10px" onclick="switchTab(&quot;tab0&quot;)">🏠 На главную</button>'
+    + '</div>';
+}
+function bootApp() {
+  try {
+    init();
+  } catch (e) {
+    try { console.error('[boot] init упал:', e); } catch (_) {}
+    document.body.classList.add('boot-failed');
+    var box = document.getElementById('tab0');
+    if (box && !(box.innerText || '').trim()) box.innerHTML = bootNote('boot');
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
+else bootApp();
+
+// v131: сторож пустого экрана — так выглядел баг «белый экран под таббаром»
+setTimeout(function () {
+  try {
+    if (document.body.classList.contains('boot-failed')) return;
+    var box = document.querySelector('.tab-content.active');
+    if (!box) return;
+    if ((box.innerText || '').trim().length >= 20 || box.querySelectorAll('*').length >= 8) return;
+    document.body.classList.add('boot-failed');
+    box.innerHTML = bootNote(box.id);
+  } catch (e) {}
+}, 6000);
 // Когда prefixes-модули догрузятся — перерисуем их вкладку актуальным рендером
 function onPrefixesReady() {
+  // v131: вкладку приставок (≈5 тыс. узлов) строим при открытии, а не на старте
+  if (window.whenTab) {
+    window.whenTab('tab9', function () {
+      try { renderPrefixNav(); } catch (e) {}
+      if (typeof renderPrefixes === 'function') renderPrefixes();
+    });
+    return;
+  }
   try { renderPrefixNav(); } catch (e) {}
   if (typeof renderPrefixes === 'function') renderPrefixes();
 }
