@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T19:11:36.456Z",
+  "savedAt": "2026-12-25T19:14:36.572Z",
   "summary": {
-    "srs": 54,
+    "srs": 55,
     "artifacts": 130,
     "myCards": 81,
-    "words": 20
+    "words": 21
   },
   "artifacts": [
     {
@@ -3693,6 +3693,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "outburst",
+      "ru": "вспышка, взрыв (эмоций)",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -4428,6 +4435,24 @@
         "cat": "life",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:outburst": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "outburst",
+        "ru": "вспышка, взрыв (эмоций)",
+        "note": "",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -4461,7 +4486,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 22
+      "2026-12-25": 23
     },
     "goal": 10,
     "reminder": {
