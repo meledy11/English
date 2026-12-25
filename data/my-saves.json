@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T19:40:23.402Z",
+  "savedAt": "2026-12-25T19:43:31.530Z",
   "summary": {
     "srs": 71,
-    "artifacts": 134,
-    "myCards": 82,
+    "artifacts": 136,
+    "myCards": 83,
     "words": 36
   },
   "artifacts": [
+    {
+      "id": "ai:my3eejk4ixj3",
+      "type": "ai",
+      "title": "Семья слова «bet»",
+      "kind": "cheats",
+      "tab": "tab19",
+      "body": "**Семья слова «bet»** — ставка; держать пари\n\n- **bet** (корень) — ставка; пари\n- **bets** (-s) — ставки (мн. ч.)\n- **betting** (-ing) — делать ставки; ставки (процесс)\n- **bettor** (-or) — игрок, делающий ставки\n- **betting** (-ing) — относящийся к ставкам (прил.)\n- **bet** (корень) — держать пари (глагол)",
+      "at": 1798227801220
+    },
+    {
+      "id": "ai:my3eegbymb0c",
+      "type": "ai",
+      "title": "Моя карточка · families: bet",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** bet\n**emoji:** 🎲\n**Перевод:** ставка; держать пари\n\n**Формы:**\n- **Слово:** bet · **affix:** корень · **Перевод:** ставка; пари · **emoji:** 🎲\n- **Слово:** bets · **affix:** -s · **Перевод:** ставки (мн. ч.) · **emoji:** 🎲\n- **Слово:** betting · **affix:** -ing · **Перевод:** делать ставки; ставки (процесс) · **emoji:** 🎰\n- **Слово:** bettor · **affix:** -or · **Перевод:** игрок, делающий ставки · **emoji:** 🧑‍💼\n- **Слово:** betting · **affix:** -ing · **Перевод:** относящийся к ставкам (прил.) · **emoji:** 📊\n- **Слово:** bet · **affix:** корень · **Перевод:** держать пари (глагол) · **emoji:** 🤝\n**tone:** c-lav",
+      "at": 1798227797038
+    },
     {
       "id": "ai:my3dqn4dhshr",
       "type": "ai",
@@ -1206,6 +1224,52 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "bet",
+        "emoji": "🎲",
+        "ru": "ставка; держать пари",
+        "forms": [
+          {
+            "word": "bet",
+            "affix": "корень",
+            "ru": "ставка; пари",
+            "emoji": "🎲"
+          },
+          {
+            "word": "bets",
+            "affix": "-s",
+            "ru": "ставки (мн. ч.)",
+            "emoji": "🎲"
+          },
+          {
+            "word": "betting",
+            "affix": "-ing",
+            "ru": "делать ставки; ставки (процесс)",
+            "emoji": "🎰"
+          },
+          {
+            "word": "bettor",
+            "affix": "-or",
+            "ru": "игрок, делающий ставки",
+            "emoji": "🧑‍💼"
+          },
+          {
+            "word": "betting",
+            "affix": "-ing",
+            "ru": "относящийся к ставкам (прил.)",
+            "emoji": "📊"
+          },
+          {
+            "word": "bet",
+            "affix": "корень",
+            "ru": "держать пари (глагол)",
+            "emoji": "🤝"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3eegbvlx8"
+      },
       {
         "base": "burst",
         "emoji": "💥",
