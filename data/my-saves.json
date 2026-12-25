@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:38:10.785Z",
+  "savedAt": "2026-12-25T06:39:40.007Z",
   "summary": {
     "srs": 46,
-    "artifacts": 102,
-    "myCards": 53,
+    "artifacts": 103,
+    "myCards": 54,
     "words": 14
   },
   "artifacts": [
+    {
+      "id": "ai:my2mdncqs911",
+      "type": "ai",
+      "title": "Моя карточка · core: astonishing",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** astonishing\n**Перевод:** поразительный, удивительный\n**emoji:** ✨\n**tone:** c-lav",
+      "at": 1798180730234
+    },
     {
       "id": "ai:my2mbryc1pi7",
       "type": "ai",
@@ -2128,6 +2137,14 @@
     "linkers": [],
     "adjprep": [],
     "core": [
+      {
+        "en": "astonishing",
+        "ru": "поразительный, удивительный",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:core:my2mdnco8dx"
+      },
       {
         "en": "involved",
         "ru": "вовлечённый; причастный",
