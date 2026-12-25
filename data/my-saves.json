@@ -1,13 +1,121 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T00:26:53.828Z",
+  "savedAt": "2026-12-25T00:46:54.018Z",
   "summary": {
-    "artifacts": 42,
+    "artifacts": 54,
     "myCards": 14,
     "words": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my29sa6z7i9x",
+      "type": "ai",
+      "title": "Вопрос учителю: Почему s добавляется в present simpl к основному глаголу",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "В present simple окончание -s/-es появляется у глагола только в 3-м лице единственного числа (he, she, it) — это остаток древнего английского спряжения. С местоимениями I, you, we, they глагол идёт без окончания.\n\n| Лицо / местоимение | Форма глагола | Пример |\n|---|---|---|\n| I, you, we, they | без -s | They work here. |\n| he, she, it | + -s / -es | She works here. |\n| he, she, it (после -s, -sh, -ch, -x, -o) | + -es | He watches TV. |\n| he, she, it (согласная + y) | y → ies | She studies English. |\n\n📝 He plays football every day. — Он играет в футбол каждый день.\n\n💡 -s только у he/she/it; I, you, we, they — без -s.",
+      "at": 1798159578011
+    },
+    {
+      "id": "ai:my29rfgezh0l",
+      "type": "ai",
+      "title": "Вопрос учителю: Почему s добавляется и приведи больше примеров",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "В am/is/are буквы s нет: s появляется только в is (он/она/оно) и в сокращениях he's, she's, it's. Это не отдельное правило про «добавление s», а форма глагола be для 3-го лица ед. числа.\n\n| Лицо | Форма be | Пример |\n|---|---|---|\n| I | am | I am a student. |\n| you / we / they | are | They are friends. |\n| he / she / it | is | She is a doctor. |\n| сокращения | 'm / 's / 're | He's my brother. |\n\n📝 It is cold today. — Сегодня холодно.\n\n💡 I → am, he/she/it → is, you/we/they → are. s только в is и в 's.",
+      "at": 1798159538174
+    },
+    {
+      "id": "ai:my29nwhemc92",
+      "type": "ai",
+      "title": "Вопрос учителю: Модальные глаголы что это",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Модальные глаголы — это can, must, should и др.: они показывают отношение к действию (умение, обязанность, совет), а не само действие. Сейчас тема — am/is/are, но запомни главное: после модального глагола не ставится am/is/are.\n\n| Модальный глагол | Значение | Пример |\n|---|---|---|\n| can | умение, возможность | I can swim — Я умею плавать |\n| must | обязанность | You must go — Ты должен идти |\n| should | совет | You should rest — Тебе стоит отдохнуть |\n| may | разрешение | May I come in? — Можно войти? |\n\n📝 She can speak English. — Она умеет говорить по-английски.\n\n💡 После модального глагола — только инфинитив без to и без am/is/are.",
+      "at": 1798159373618
+    },
+    {
+      "id": "ai:my29n7o6nb6o",
+      "type": "ai",
+      "title": "Вопрос учителю: Урок 5 по классике учебников",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "«Урок 5 по классике» — это не термин, а просто пятый урок. По теме «I am / you are / he is» классическая подача: местоимение + am/is/are + остальное.\n\n| Местоимение | Глагол be | Пример |\n|---|---|---|\n| I | am | I am a student. |\n| you / we / they | are | You are ready. |\n| he / she / it | is | She is a doctor. |\n\n📝 I am a student. — Я студент.\n\n💡 I → am; he/she/it → is; you/we/they → are. Запомни тройку: am, is, are.",
+      "at": 1798159341462
+    },
+    {
+      "id": "ai:my29mayifd9v",
+      "type": "ai",
+      "title": "Вопрос учителю: Урок 4 в Английском",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Урок 4 — это местоимения и глагол to be (am / is / are). Сейчас разберём, кто с чем сочетается.\n\n| Местоимение | Глагол to be | Пример |\n|---|---|---|\n| I | am | I am a student. |\n| he / she / it | is | She is a doctor. |\n| you / we / they | are | They are friends. |\n\n📝 I am ready. — Я готов.\n\n💡 I → am, he/she/it → is, you/we/they → are. Запомни тройку: am-is-are.",
+      "at": 1798159299066
+    },
+    {
+      "id": "ai:my29lsadkcye",
+      "type": "ai",
+      "title": "Вопрос учителю: Урок 2-3 английского распиши уроки",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Тема «Я есть»: местоимения + am/is/are. Урок 2 — местоимения и am/is/are по лицам, урок 3 — вопросы, отрицания и короткие ответы.\n\n💡 I → am, he/she/it → is, you/we/they → are. Запомни тройку: am, is, are.",
+      "at": 1798159274869
+    },
+    {
+      "id": "ai:my29llob0gk1",
+      "type": "ai",
+      "title": "Вопрос учителю: Урок 2-3 английского распиши уроки",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Тема «Я есть»: местоимения + am/is/are. Урок 2 — местоимения и am/is/are по лицам, урок 3 — вопросы, отрицания и короткие ответы.\n\n| Лицо | Местоимение | Глагол |\n|---|---|---|\n| 1-е ед. | I | am |\n| 2-е ед./мн. | you | are |\n| 3-е ед. | he / she / it | is |\n| 1-е мн. | we | are |\n| 3-е мн. | they | are |\n\n📝 I am a student. — Я студент. She is my sister. — Она моя сестра.\n\n💡 I → am, he/she/it → is, you/we/they → are. Запомни тройку: am, is, are.",
+      "at": 1798159266299
+    },
+    {
+      "id": "ai:my29l6ciudq4",
+      "type": "ai",
+      "title": "Вопрос учителю: Урок 3 английского",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Тема урока 3: местоимения и формы am / is / are. Сейчас разберём, какая форма идёт с каким местоимением.\n\n| Местоимение | Форма be | Пример |\n|---|---|---|\n| I | am | I am a student. |\n| he / she / it | is | She is a doctor. |\n| you / we / they | are | They are friends. |\n\n📝 I am ready. — Я готов.\n\n💡 I → am, he/she/it → is, you/we/they → are. Запомни тройку: am-is-are.",
+      "at": 1798159246434
+    },
+    {
+      "id": "ai:my29krghdygp",
+      "type": "ai",
+      "title": "Вопрос учителю: Урок 2",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Тема урока 2: местоимения и формы глагола to be — am / is / are. Сейчас разберём, какая форма к какому местоимению подходит.\n\n💡 I → am, he/she/it → is, you/we/they → are. Запомни тройку: am-is-are.",
+      "at": 1798159227137
+    },
+    {
+      "id": "ai:my29kihhv7yn",
+      "type": "ai",
+      "title": "Вопрос учителю: Урок 2",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Тема урока 2: местоимения и формы глагола to be — am / is / are. Сейчас разберём, какая форма к какому местоимению подходит.\n\n| Местоимение | Форма to be | Пример |\n|---|---|---|\n| I | am | I am a student. |\n| he / she / it | is | She is a teacher. |\n| you / we / they | are | They are friends. |\n\n📝 I am ready. — Я готов.\n\n💡 I → am, he/she/it → is, you/we/they → are. Запомни тройку: am-is-are.",
+      "at": 1798159215509
+    },
+    {
+      "id": "ai:my29jqp28547",
+      "type": "ai",
+      "title": "Вопрос учителю: Объясни базу с чего начать учить английский распиши мне урок",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Начни с порядка слов: кто + am/is/are + кем/какой. Сначала выучи 7 местоимений и три формы глагола to be, потом собирай фразы.\n\n💡 I — am, he/she/it — is, you/we/they — are. Запомни тройку: am, is, are.",
+      "at": 1798159179494
+    },
+    {
+      "id": "ai:my29jgk7gvxg",
+      "type": "ai",
+      "title": "Вопрос учителю: Объясни базу с чего начать учить английский распиши мне урок",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Начни с порядка слов: кто + am/is/are + кем/какой. Сначала выучи 7 местоимений и три формы глагола to be, потом собирай фразы.\n\n| Местоимение | to be | Пример |\n|---|---|---|\n| I | am | I am a student. — Я студент. |\n| he / she / it | is | She is a doctor. — Она врач. |\n| you / we / they | are | They are friends. — Они друзья. |\n| вопрос | am/is/are вперёд | Are you a student? — Ты студент? |\n| отрицание | not после be | I am not tired. — Я не устал. |\n\n📝 I am a student. — Я студент.\n\n💡 I — am, he/she/it — is, you/we/they — are. Запомни тройку: am, is, are.",
+      "at": 1798159166359
+    },
     {
       "id": "ai:my28zakyqleb",
       "type": "ai",
