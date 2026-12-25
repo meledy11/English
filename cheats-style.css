@@ -850,3 +850,10 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 
 /* v122: кнопка «добавить родню» из выжимки */
 .wd-fambtn { margin-top: 8px; }
+
+/* v122: выбираемые разделы в выжимке */
+.wd-cat { cursor: pointer; border: 1px solid transparent; }
+.wd-cat.on { background: #e6f4ea; border-color: #b7dcc0; color: #1d5f31; }
+.wd-cat.wd-cat-off { background: #f6f7f9; color: #93a3b3; }
+.wd-dict { background: #eef6ff; cursor: default; }
+.wd-hintline { font-size: 11px; font-weight: 400; text-transform: none; color: #8b9bab; margin-left: 6px; }

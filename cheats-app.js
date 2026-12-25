@@ -258,19 +258,38 @@
   }, true);
 
   /* 📋 выжимка по слову — локально, без ключа ИИ */
-  function digestHtml(word) {
+  function digestHtml(word, selectable) {
     if (!window.WordDigest) return '';
-    try { return WordDigest.html(word); } catch (e) { return ''; }
+    try { return WordDigest.html(word, { selectable: !!selectable }); } catch (e) { return ''; }
   }
-  function digestInto(id, word) {
+  function digestInto(id, word, selectable) {
     var box = document.getElementById(id);
     if (!box) return;
-    box.innerHTML = digestHtml(word);
+    box.innerHTML = digestHtml(word, selectable);
   }
   var digestTimer = null;
-  function digestSoon(id, word) {
+  function digestSoon(id, word, selectable) {
     if (digestTimer) clearTimeout(digestTimer);
-    digestTimer = setTimeout(function () { digestInto(id, word); }, 140);
+    digestTimer = setTimeout(function () { digestInto(id, word, selectable); }, 140);
+  }
+  /* включить/выключить раздел прямо в выжимке */
+  document.addEventListener('click', function (e) {
+    var c = e.target && e.target.closest ? e.target.closest('#addWordDigest [data-wd-cat]') : null;
+    if (!c) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var wasOn = c.classList.contains('on');
+    c.classList.toggle('on', !wasOn);
+    c.classList.toggle('wd-cat-off', wasOn);
+  }, true);
+  /* какие разделы выбраны в выжимке (пусто → авто) */
+  function pickedCats() {
+    var out = [];
+    document.querySelectorAll('#addWordDigest .wd-cat.on').forEach(function (c) {
+      var v = c.getAttribute('data-wd-cat');
+      if (v && out.indexOf(v) === -1) out.push(v);
+    });
+    return out;
   }
 
   function labResultHtml() {
@@ -367,7 +386,7 @@
       '<div id="addWordInfo" class="lab-info">✍️ Начни вписывать слово — сразу проверю, есть ли оно в базе и куда его определить (без ключа и без ИИ).</div>' +
       '<label class="lab-addall"><input type="checkbox" id="addWordAll" checked> ' +
         '<b>сразу во все подходящие разделы</b> — связки, синонимы, темы словаря, семьи… (можно снять и выбрать свой ниже)</label>' +
-      '<div class="lab-digest" id="addWordDigest">' + digestHtml('') + '</div>' +
+      '<div class="lab-digest" id="addWordDigest">' + digestHtml('', true) + '</div>' +
       '<div class="t-note" style="margin:6px 0 0;">🎯 <b>Выбирать не обязательно.</b> Приложение само разложит: ' +
         'одно слово → в 📖 Словарь, словосочетание и фраза → в 💬 Фразы, связка → в 🔗 Связки, ' +
         'фразовый глагол → в 📓 Фразовые. Свою категорию можно поставить вручную — она главнее.</div>' +
@@ -483,12 +502,16 @@
   function addWordRecord(w) {
     if (!window.Memory || !Memory.record) return null;
     var kind = (w.kind === 'phrase' || w.kind === 'text' || w.kind === 'word') ? (w.kind === 'text' ? 'phrase' : w.kind) : readWordKind(w.en);
-    var cat = normCat(w.cat) || autoCat(w.en);
+    var manualCat = normCat(w.cat);          // раздел, выбранный руками в селекте
     var cats = null;
-    if (w.all) {                              // «сразу во все подходящие разделы»
+    if (w.cats && w.cats.length) {            // разделы, выбранные в выжимке — самый точный выбор
+      cats = w.cats.slice();
+      if (manualCat && cats.indexOf(manualCat) === -1) cats.unshift(manualCat);
+    } else if (w.all) {                       // «сразу во все подходящие разделы»
       cats = wordPlaces(w.en).cats.filter(function (c) { return c && c !== 'dict'; });
-      if (cat && cats.indexOf(cat) === -1) cats.unshift(cat);
+      if (manualCat && cats.indexOf(manualCat) === -1) cats.unshift(manualCat);
     }
+    var cat = manualCat || (cats && cats.length ? cats[0] : autoCat(w.en));
     Memory.record({
       en: w.en, ru: w.ru || '', note: w.note || w.example || '',
       type: kind, cat: cat, cats: cats, own: 1, catLock: !!normCat(w.cat), keepType: !!w.kind
@@ -608,7 +631,7 @@
       box.innerHTML = '✍️ Начни вписывать слово — сразу проверю, есть ли оно в базе и куда его определить (без ключа и без ИИ).';
       return;
     }
-    digestSoon('addWordDigest', first);
+    digestSoon('addWordDigest', first, true);
     var p = wordPlaces(first);
     var inSrs = false;
     try { inSrs = !!(window.Memory && Memory.knows && Memory.knows(first)); } catch (e) {}
@@ -636,8 +659,9 @@
     var cat = (document.getElementById('addWordCat') || {}).value || '';
     var allEl = document.getElementById('addWordAll');
     var all = allEl ? !!allEl.checked : true;
+    var picked = pickedCats();
     addw.items = words.map(function (w) {
-      var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [], kind: kind, cat: cat, all: all };
+      var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [], kind: kind, cat: cat, all: all, cats: picked };
       addWordRecord(card);
       return card;
     });

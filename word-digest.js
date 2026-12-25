@@ -294,7 +294,8 @@
     try { return window.sayText(word); } catch (e) { return ''; }
   }
 
-  function html(word) {
+  function html(word, opts) {
+    opts = opts || {};
     var d = get(word);
     if (!d) return '<div class="wd-empty">✍️ Впиши слово — покажу про него всё, что есть в базе: перевод, формы, родню, разделы.</div>';
     var h = '<div class="wd" data-wd="' + esc(d.word) + '">';
@@ -381,12 +382,22 @@
         '</div>';
     }
 
-    /* 8. куда попадёт */
-    h += '<div class="wd-block"><div class="wd-cap">📍 Куда попадёт</div><div class="wd-chips wd-cats">' +
-      (d.cats.length
-        ? d.cats.map(function (c) { return '<span class="wd-chip wd-cat" data-wd-cat="' + esc(c) + '">' + esc(CAT_LABEL[c] || c) + '</span>'; }).join('') +
-          '<span class="wd-chip wd-cat">📖 Словарь</span>'
-        : '<span class="wd-chip">➕ Мои слова (в базе нет)</span>') +
+    /* 8. куда попадёт (чипсы можно переключать) */
+    var sectAll = ['core', 'families', 'synonyms', 'linkers', 'topics', 'phrasal', 'hubs', 'suffix', 'prefixes', 'false', 'traps'];
+    var on = d.cats.slice();
+    var chip = function (c, isOn, muted) {
+      return '<button type="button" class="wd-chip wd-cat' + (isOn ? ' on' : '') + (muted ? ' wd-cat-off' : '') +
+        '" data-wd-cat="' + esc(c) + '" title="' + (isOn ? 'в этот раздел добавится' : 'нажми, чтобы добавить и сюда') + '">' +
+        esc(CAT_LABEL[c] || c) + '</button>';
+    };
+    var suited = on.filter(function (c) { return sectAll.indexOf(c) !== -1; });
+    var rest = sectAll.filter(function (c) { return suited.indexOf(c) === -1; });
+    h += '<div class="wd-block"><div class="wd-cap">📍 Куда попадёт ' +
+      (opts.selectable ? '<span class="wd-hintline">чипсы можно включать и выключать</span>' : '') + '</div><div class="wd-chips wd-cats">' +
+      (suited.length ? suited.map(function (c) { return chip(c, true); }).join('') : '') +
+      (opts.selectable ? rest.map(function (c) { return chip(c, false, true); }).join('') : '') +
+      (!suited.length && !opts.selectable ? '<span class="wd-chip">➕ Мои слова (в базе нет)</span>' : '') +
+      '<span class="wd-chip wd-dict">📖 Словарь</span>' +
       '</div></div>';
 
     /* 9. где уже есть */
