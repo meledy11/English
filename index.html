@@ -559,6 +559,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <link rel="stylesheet" href="constructions-style.css">
 <link rel="stylesheet" href="dictation-style.css">
 <link rel="stylesheet" href="today-style.css">
+<link rel="stylesheet" href="srs-style.css">
 <link rel="stylesheet" href="course-style.css">
 <link rel="stylesheet" href="speech-style.css">
 <link rel="stylesheet" href="prod-style.css">
@@ -616,6 +617,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <div class="tabs">
   <button class="tab-btn active" data-tab="tab0">🏠 Главная</button>
   <button class="tab-btn" data-tab="tab23" title="Серия, дневная цель, повторение по SRS и мои слабые места">🔥 Сегодня</button>
+  <button class="tab-btn" data-tab="tab38" title="Интервальное повторение: все слова и фразы по боксам, избранное, правка и удаление">🔁 Повторение</button>
   <button class="tab-btn" data-tab="tab18">🗂 Мои таблицы</button>
   <button class="tab-btn" data-tab="tab19">📌 Шпаргалки</button>
   <button class="tab-btn" data-tab="tab20">🔢 Числа</button>
@@ -1354,6 +1356,13 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   </div>
 </div>
 
+<!-- ВКЛАДКА 38 — ИНТЕРВАЛЬНОЕ ПОВТОРЕНИЕ (SRS) + ИЗБРАННОЕ -->
+<div id="tab38" class="tab-content">
+  <div class="t-sheet">
+    <div id="srsRoot"></div>
+  </div>
+</div>
+
 <!-- ВКЛАДКА 37 — ДЛЯ РАЗРАБОТЧИКА (вход по кнопке 🛠 в шапке) -->
 <div id="tab37" class="tab-content">
   <div class="t-sheet">
@@ -1407,6 +1416,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="audio.js"></script>
 <script src="memory.js"></script>
 <script src="word-srs.js"></script>
+<script src="srs-app.js"></script>
 <script src="verbs.js"></script>
 <script src="tenses.js"></script>
 <script src="phrases.js"></script>
@@ -1631,6 +1641,7 @@ function switchTab(tabId, opts) {
   if (tabId === 'tab21' && window.Constructions) Constructions.render();
   if (tabId === 'tab22' && window.Dictation) Dictation.render();
   if (tabId === 'tab23' && window.Today) Today.render();
+  if (tabId === 'tab38' && window.Srs) Srs.render();
   if (tabId === 'tab24' && window.Course) Course.render();
   if (tabId === 'tab25' && window.Speech) Speech.render();
   if (tabId === 'tab26' && window.Prod) Prod.render();
