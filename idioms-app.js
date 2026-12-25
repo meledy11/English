@@ -321,6 +321,10 @@
     count: function () { return list().length; }
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  /* v130: идиомы строим только при открытии вкладки */
+  var _bootI = function () {
+    if (window.whenTab) window.whenTab('tab34', boot); else boot();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _bootI);
+  else _bootI();
 })();
