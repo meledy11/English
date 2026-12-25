@@ -334,3 +334,87 @@
 .tc-ask-ex { font-size: .87rem; color: #4a3823; margin-top: 6px; }
 .tc-ask-tip { font-size: .85rem; color: #6b563c; margin-top: 6px; }
 .tc-ask-tools { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+
+/* ═══════════════════════════════════════════════════════════════
+   ✏️ СВОЙ УРОК · 💬 СВОБОДНОЕ ОБЩЕНИЕ · 🟪🟩 МОРФЕМЫ (v93)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── карточки «свой урок» / «свободное общение» ─────────────── */
+.tc-gen {
+  background: var(--tc-paper); border: 1px solid var(--tc-line); border-radius: 18px;
+  padding: 18px 20px; margin: 0 0 18px; box-shadow: 0 6px 18px rgba(120,100,70,.07);
+}
+.tc-gen-head { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+.tc-gen-ico {
+  flex: 0 0 auto; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+  font-size: 1.3rem; background: var(--tc-teal-soft); border: 1px solid #cdeae6;
+}
+.tc-gen-talk .tc-gen-ico { background: var(--tc-amber-soft); border-color: #f3e0bd; }
+.tc-gen-head b { font-size: 1.05rem; }
+.tc-gen-head p { margin: 4px 0 0; color: var(--tc-muted); font-size: .88rem; line-height: 1.5; }
+
+.tc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.tc-chip {
+  border: 1px dashed #d9cbb0; background: #fdfaf3; color: #6b5f4b;
+  border-radius: 999px; padding: 6px 12px; font-size: .82rem; font-weight: 700; cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.tc-chip:hover { background: #fbf3e3; border-color: var(--tc-amber); color: var(--tc-amber-d); }
+
+.tc-gen-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tc-input {
+  flex: 1 1 240px; min-width: 0; border: 1.5px solid var(--tc-line); border-radius: 12px;
+  padding: 12px 14px; font-size: .95rem; font-family: inherit; background: #fff; color: var(--tc-ink);
+}
+.tc-input:focus { outline: none; border-color: var(--tc-teal); box-shadow: 0 0 0 3px rgba(13,125,116,.12); }
+.tc-gen-msg { margin-top: 10px; font-size: .86rem; color: var(--tc-green); font-weight: 700; }
+.tc-gen-msg.is-err { color: var(--tc-red); }
+
+/* ── свои уроки в списке ────────────────────────────────────── */
+.tc-lesson-wrap { position: relative; }
+.tc-lesson.is-custom { border-color: #cdc2f5; box-shadow: 0 6px 18px rgba(124,92,240,.12); }
+.tc-lesson-del {
+  position: absolute; top: 8px; right: 8px; z-index: 2;
+  width: 28px; height: 28px; border-radius: 9px; border: 1px solid #e6dcc7; background: #fffdf8;
+  color: var(--tc-red); font-size: .85rem; cursor: pointer; line-height: 1;
+}
+.tc-lesson-del:hover { background: var(--tc-red-soft); }
+
+/* ── морфемы: приставка и суффикс ──────────────────────────── */
+.tc-mf-legend { font-size: .8rem; color: var(--tc-muted); margin: -4px 0 10px; }
+.tc-mf-p, .tc-mf-s { border-radius: 5px; padding: 0 2px; font-weight: 800; }
+.tc-mf-p { background: #ede7fd; color: #5b3fd6; border-bottom: 2px solid #b9a7f7; }
+.tc-mf-s { background: #e6f6ea; color: #1f7a45; border-bottom: 2px solid #9ad8ac; }
+
+/* ── 💬 чат свободного общения ─────────────────────────────── */
+.tc-talk { max-width: 900px; }
+.tc-talk-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.tc-talk-ttl { font-weight: 800; font-size: 1.05rem; margin-right: auto; }
+.tc-talk-list { display: flex; flex-direction: column; gap: 12px; margin: 14px 0; }
+.tc-talk-empty { color: var(--tc-muted); font-size: .9rem; }
+.tc-talk-q {
+  align-self: flex-end; max-width: 86%; background: linear-gradient(135deg, #0f766e, #115e59);
+  color: #f2fbfa; border-radius: 16px 16px 4px 16px; padding: 11px 15px; font-weight: 700; font-size: .93rem;
+}
+.tc-talk-a {
+  align-self: flex-start; max-width: 94%; background: var(--tc-paper); border: 1px solid var(--tc-line);
+  border-radius: 16px 16px 16px 4px; padding: 14px 16px; box-shadow: 0 5px 16px rgba(120,100,70,.07);
+}
+.tc-talk-rule { font-weight: 700; margin-bottom: 8px; }
+.tc-talk-a .ai-tbl { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: .86rem; }
+.tc-talk-a .ai-tbl th, .tc-talk-a .ai-tbl td { border: 1px solid var(--tc-line); padding: 6px 8px; text-align: left; }
+.tc-talk-a .ai-tbl th { background: #faf5ea; font-weight: 800; }
+.tc-talk-ex { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.tc-talk-trap { margin-top: 8px; background: var(--tc-red-soft); color: #8f3524; border-radius: 10px; padding: 8px 11px; font-size: .87rem; }
+.tc-talk-tip { margin-top: 8px; background: var(--tc-amber-soft); color: #7a5300; border-radius: 10px; padding: 8px 11px; font-size: .87rem; }
+.tc-talk-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.tc-talk-wait { color: var(--tc-muted); font-size: .9rem; }
+.tc-talk-raw { white-space: pre-wrap; font-size: .9rem; }
+
+@media (max-width: 620px) {
+  .tc-gen { padding: 14px; border-radius: 15px; }
+  .tc-gen-head { gap: 10px; }
+  .tc-gen-ico { width: 36px; height: 36px; font-size: 1.1rem; border-radius: 11px; }
+  .tc-talk-q, .tc-talk-a { max-width: 100%; }
+  .tc-gen-row .tc-btn-big { width: 100%; }
+}

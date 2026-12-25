@@ -9,6 +9,12 @@
   'use strict';
 
   var STORE = 'enTeacher:v1';
+  // быстрые темы для «Своего урока» и для свободного общения
+  var GEN_TOPICS = ['Present Perfect', 'Present Perfect vs Past Simple', 'Артикли a / the', 'since и for',
+    'Фразовые глаголы get', 'Герундий и инфинитив', 'Условные предложения', 'Пассивный залог'];
+  var TALK_TOPICS = ['since или for?', 'когда -ing, а когда to?', 'a или the?', 'do или make?',
+    'much или many?', 'used to — как работает?'];
+  var CUSTOM = 'enTeacherCustom:v1';        // сгенерированные уроки «✏️ Свой урок»
   var STEPS = [
     { ico: '🧠', name: 'Разбери' },
     { ico: '🔊', name: 'Повтори' },
@@ -19,6 +25,17 @@
 
   var root = null;
   var recog = null;
+
+  /* ── свои уроки (сгенерированные ИИ) ─────────────────────────── */
+  function loadCustom() {
+    try {
+      var a = JSON.parse(localStorage.getItem(CUSTOM) || '[]');
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function saveCustom(a) { try { localStorage.setItem(CUSTOM, JSON.stringify(a)); } catch (e) {} }
+  var custom = loadCustom();
+  function allLessons() { return TEACHER_LESSONS.concat(custom); }
 
   /* ── хранилище прогресса ─────────────────────────────────────── */
   function loadDb() {
@@ -40,14 +57,17 @@
       drill: { idx: 0, val: '', picked: null, checked: false, correct: false, revealed: false, results: [], extra: [], aiBusy: false, msg: '' },
       ai: { simple: '', examples: '', busy: '', err: '' },
       ask: { q: '', busy: false, answer: null },
+      gen: { topic: '', busy: false, msg: '', err: false },
+      talk: { q: '', busy: false, msgs: [], err: '' },
       final: { text: '', busy: false, asked: false, savedWords: false, saved: false }
     };
   }
   var S = fresh();
 
   function lesson() {
-    for (var i = 0; i < TEACHER_LESSONS.length; i++) {
-      if (TEACHER_LESSONS[i].id === S.lessonId) return TEACHER_LESSONS[i];
+    var all = allLessons();
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].id === S.lessonId) return all[i];
     }
     return TEACHER_LESSONS[0];
   }
@@ -136,8 +156,9 @@
     return Object.keys(db.done || {}).reduce(function (s, id) { return s + (db.done[id].stars || 0); }, 0);
   }
   function firstUndone() {
-    for (var i = 0; i < TEACHER_LESSONS.length; i++) {
-      if (!db.done[TEACHER_LESSONS[i].id]) return TEACHER_LESSONS[i];
+    var all = allLessons();
+    for (var i = 0; i < all.length; i++) {
+      if (!db.done[all[i].id]) return all[i];
     }
     return null;
   }
@@ -151,9 +172,9 @@
       '<h2 class="tc-hero-title">Английский по ступенькам — от «Hello» до свободной фразы</h2>' +
       '<p class="tc-hero-sub">Каждый урок — это понятное объяснение с таблицей и лайфхаками, живая озвучка, проверка произношения микрофоном, диктант, тренировка и личный разбор от ИИ. Идём от простого к сложному: 12 уроков A1 → B1.</p>' +
       '<div class="tc-hero-stats">' +
-      '<span class="tc-stat">📚 Уроков: <b>' + TEACHER_LESSONS.length + '</b></span>' +
+      '<span class="tc-stat">📚 Уроков: <b>' + allLessons().length + '</b>' + (custom.length ? ' <i>(+🤖 ' + custom.length + ')</i>' : '') + '</span>' +
       '<span class="tc-stat">✅ Пройдено: <b>' + doneCount() + '</b></span>' +
-      '<span class="tc-stat">⭐ Звёзд: <b>' + totalStars() + ' / ' + (TEACHER_LESSONS.length * 3) + '</b></span>' +
+      '<span class="tc-stat">⭐ Звёзд: <b>' + totalStars() + ' / ' + (allLessons().length * 3) + '</b></span>' +
       '<span class="tc-stat tc-stat-ai">' + (hasAI() ? '🤖 ИИ подключён' : '🔑 ИИ-разбор — по ключу') + '</span>' +
       '</div>' +
       (next ? '<button type="button" class="tc-btn tc-btn-big tc-btn-amber" data-tc="open" data-id="' + next.id + '">🚀 Продолжить: ' + esc(next.emoji + ' ' + next.title) + '</button>'
@@ -173,19 +194,53 @@
       '<div class="tc-method-card"><span>🏆</span><b>5. Забери в память</b><p>Итог, звёзды, личный ИИ-разбор и отправка слов в интервальное повторение.</p></div>' +
       '</div>';
 
-    h += '<div class="tc-grid">' + TEACHER_LESSONS.map(function (l, i) {
+    // ✏️ свой урок по любой теме + 💬 свободное общение
+    if (!GEN_TOPICS.length) { /* темы заданы ниже константой */ }
+    h += '<div class="tc-gen">' +
+      '<div class="tc-gen-head"><span class="tc-gen-ico">✏️</span><div>' +
+      '<b>Свой урок по любой теме</b>' +
+      '<p>12 уроков — это база, но собрать можно любой: напиши тему, и ИИ сделает полный урок по методике «Лесенка» — ' +
+      'объяснение, таблица, примеры, словá с подсветкой приставок и суффиксов, диктант и 5 заданий. ' +
+      'Один запрос, ответ кэшируется: повторно та же тема не тратит токены.</p></div></div>' +
+      '<div class="tc-chips">' + GEN_TOPICS.map(function (t) {
+        return '<button type="button" class="tc-chip" data-tc="gen-chip" data-q="' + esc(t) + '">' + esc(t) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="tc-gen-row">' +
+      '<input id="tcTopic" class="tc-input" type="text" placeholder="любая грамматика: Present Perfect, артикли, since/for, get…" value="' + esc(S.gen.topic || '') + '">' +
+      '<button type="button" class="tc-btn tc-btn-ai tc-btn-big' + (S.gen.busy ? ' is-busy' : '') + '" data-tc="gen"' + (S.gen.busy ? ' disabled' : '') + '>' +
+      (S.gen.busy ? '⏳ Собираю урок…' : '🎓 Собрать урок') + '</button></div>' +
+      (S.gen.msg ? '<div class="tc-gen-msg' + (S.gen.err ? ' is-err' : '') + '">' + esc(S.gen.msg) + '</div>' : '') +
+      (hasAI() ? '' : '<div class="tc-ai-hint">нужен ключ DeepSeek — 🛠 → «🔌 Подключение»</div>') +
+      '</div>';
+
+    h += '<div class="tc-gen tc-gen-talk">' +
+      '<div class="tc-gen-head"><span class="tc-gen-ico">💬</span><div>' +
+      '<b>Свободное общение</b>' +
+      '<p>Спроси что угодно про английский: «в чём разница since и for», «когда -ing, а когда to», «зачем вообще артикли». ' +
+      'Ответ короткий и по делу: правило, примеры с озвучкой, ловушка и мнемоника — примерно 90 слов, чтобы не жечь токены.</p></div></div>' +
+      '<div class="tc-chips">' + TALK_TOPICS.map(function (t) {
+        return '<button type="button" class="tc-chip" data-tc="talk-chip" data-q="' + esc(t) + '">' + esc(t) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="tc-gen-row"><button type="button" class="tc-btn tc-btn-amber tc-btn-big" data-tc="talk">💬 Открыть чат' +
+      (S.talk.msgs.length ? ' (' + S.talk.msgs.length + ')' : '') + '</button></div>' +
+      '</div>';
+
+    h += '<div class="tc-grid">' + allLessons().map(function (l, i) {
       var rec = db.done[l.id];
       var stars = rec ? rec.stars : 0;
-      return '<button type="button" class="tc-lesson' + (rec ? ' is-done' : '') + '" data-tc="open" data-id="' + l.id + '">' +
+      var mine = custom.some(function (c) { return c.id === l.id; });
+      var card = '<button type="button" class="tc-lesson' + (rec ? ' is-done' : '') + (mine ? ' is-custom' : '') + '" data-tc="open" data-id="' + l.id + '">' +
         '<div class="tc-lesson-top"><span class="tc-lesson-emoji">' + l.emoji + '</span>' +
-        '<span class="tc-level tc-level-' + l.level.toLowerCase() + '">' + l.level + '</span></div>' +
-        '<div class="tc-lesson-no">Урок ' + (i + 1) + ' · ' + esc(l.tag) + ' · ~' + l.mins + ' мин</div>' +
+        '<span class="tc-level tc-level-' + String(l.level || 'A1').toLowerCase() + '">' + esc(l.level || 'A1') + '</span></div>' +
+        '<div class="tc-lesson-no">' + (mine ? '🤖 Свой урок' : 'Урок ' + (i + 1)) + ' · ' + esc(l.tag) + ' · ~' + (l.mins || 10) + ' мин</div>' +
         '<div class="tc-lesson-title">' + esc(l.title) + '</div>' +
         '<div class="tc-lesson-goal">' + esc(l.goal) + '</div>' +
         '<div class="tc-lesson-foot">' +
         '<span class="tc-stars">' + [1, 2, 3].map(function (n) { return n <= stars ? '⭐' : '<i>☆</i>'; }).join('') + '</span>' +
         '<span class="tc-lesson-cta">' + (rec ? 'Повторить →' : 'Начать →') + '</span>' +
         '</div></button>';
+      return mine ? '<div class="tc-lesson-wrap">' + card +
+        '<button type="button" class="tc-lesson-del" data-tc="gen-del" data-id="' + esc(l.id) + '" title="Удалить свой урок">🗑</button></div>' : card;
     }).join('') + '</div>';
 
     h += '<div class="tc-note">🔑 Без ключа уроки работают полностью: теория, озвучка, микрофон, диктанты и упражнения. Ключ DeepSeek добавляет кнопки «🤖 Объясни проще», «🤖 Свежие задания» и личный разбор в конце урока. Ключ вводится в «💾 Мой прогресс».</div>';
@@ -407,10 +462,12 @@
     var micOk = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
     var m = S.mic;
 
-    var h = '<div class="tc-h3">🔊 Слушаем слова</div><div class="tc-word-grid">' +
+    var h = '<div class="tc-h3">🔊 Слушаем слова</div>' +
+      (hasMorph(l) ? '<div class="tc-mf-legend">🟪 приставка &nbsp;·&nbsp; 🟩 суффикс или окончание — подсвечены прямо в слове</div>' : '') +
+      '<div class="tc-word-grid">' +
       (l.words || []).map(function (w) {
         return '<div class="tc-word-chip"><button type="button" class="tc-say tc-say-big" data-tc="say" data-text="' + esc(w.en) + '" title="Прослушать">🔊</button>' +
-          '<div class="tc-word-en">' + esc(w.en) + '</div><div class="tc-word-ru">' + esc(w.ru) + '</div></div>';
+          '<div class="tc-word-en">' + morphHtml(w.en, w.pre, w.suf) + '</div><div class="tc-word-ru">' + esc(w.ru) + '</div></div>';
       }).join('') + '</div>';
 
     h += '<div class="tc-h3" style="margin-top:18px;">🎤 Фразы для произношения</div>';
@@ -873,6 +930,7 @@
     root = document.getElementById('teacherRoot');
     if (!root) return;
     if (S.view === 'home') root.innerHTML = homeHtml();
+    else if (S.view === 'talk') root.innerHTML = talkHtml();
     else root.innerHTML = lessonHtml();
     bindInputs();
     // на мобильном степпер прокручивается — активная ступень должна быть видна
@@ -883,6 +941,21 @@
   }
 
   function bindInputs() {
+    var ti = document.getElementById('tcTopic');
+    if (ti) {
+      ti.addEventListener('input', function () { S.gen.topic = ti.value; });
+      ti.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); genLesson(); }
+      });
+    }
+    var talkIn = document.getElementById('tcTalkInput');
+    if (talkIn) {
+      talkIn.addEventListener('input', function () { S.talk.q = talkIn.value; });
+      talkIn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); talkAsk(''); }
+      });
+      try { talkIn.focus(); } catch (e) {}
+    }
     // значения полей храним в state без перерисовки (чтобы не терять фокус)
     var di = document.getElementById('tcDictInput');
     if (di) {
@@ -907,6 +980,288 @@
       });
       try { qi.focus(); } catch (e) {}
     }
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     МОРФЕМЫ НАГЛЯДНО: приставка 🟪 + корень + суффикс 🟩
+     ══════════════════════════════════════════════════════════════ */
+  var DICT_SET = null;
+  function dictSet() {
+    if (DICT_SET) return DICT_SET;
+    DICT_SET = {};
+    try {
+      (window.dictionary || []).forEach(function (d) {
+        if (d && d.eng) DICT_SET[String(d.eng).toLowerCase()] = 1;
+      });
+    } catch (e) {}
+    return DICT_SET;
+  }
+  // приставки и суффиксы, которые не жалко подсветить (без «in» в interesting и т. п.)
+  var PREF = ['under', 'inter', 'super', 'anti', 'over', 'post', 'non', 'pre', 'mis', 'dis', 're', 'un', 'im', 'il', 'ir', 'sub', 'co'];
+  var SUF = ['lessness', 'fulness', 'ation', 'ition', 'ness', 'ment', 'able', 'ible', 'ful', 'less', 'ous', 'ive', 'ity', 'tion', 'sion', 'ance', 'ence', 'ing', 'ed', 'er', 'est', 'ly', 'ize', 'ise'];
+  /** разбор слова по словарю: подсвечиваем приставку/суффикс только если остаток — известное слово */
+  function splitMorph(en) {
+    var w = String(en || '').toLowerCase();
+    if (!/^[a-z\-']{5,}$/.test(w)) return null;
+    var pre = '', suf = '', rest = w, i, j;
+    for (i = 0; i < PREF.length; i++) {
+      var pf = PREF[i];
+      if (rest.indexOf(pf) === 0) {
+        var tail = rest.slice(pf.length);
+        if (tail.length >= 4 && (dictSet()[tail] || dictSet()[tail.replace(/e$/, '')])) { pre = pf; rest = tail; break; }
+      }
+    }
+    for (j = 0; j < SUF.length; j++) {
+      var f = SUF[j];
+      if (rest.length - f.length >= 4 && rest.slice(-f.length) === f) { suf = f; rest = rest.slice(0, -f.length); break; }
+    }
+    if (!pre && !suf) return null;
+    return { pre: pre, suf: suf };
+  }
+  /** HTML слова с подсветкой: сначала верим полям pre/suf от ИИ, иначе — словарю */
+  function morphHtml(en, pre, suf) {
+    var src = String(en == null ? '' : en);
+    var lo = src.toLowerCase();
+    var p = String(pre || '').toLowerCase().trim();
+    var f = String(suf || '').toLowerCase().trim();
+    var sp = (p && lo.indexOf(p) === 0 && lo.length - p.length >= 2) ? src.slice(0, p.length) : '';
+    var sf = (f && lo.length - f.length >= 3 && lo.slice(-f.length) === f) ? src.slice(-f.length) : '';
+    if (!sp && !sf) {
+      var g = splitMorph(src);
+      if (g) { sp = g.pre ? src.slice(0, g.pre.length) : ''; sf = g.suf ? src.slice(-g.suf.length) : ''; }
+    }
+    if (!sp && !sf) return esc(src);
+    var mid = src.slice(sp.length, src.length - sf.length);
+    return (sp ? '<span class="tc-mf-p" title="приставка">' + esc(sp) + '</span>' : '') + esc(mid) +
+      (sf ? '<span class="tc-mf-s" title="суффикс / окончание">' + esc(sf) + '</span>' : '');
+  }
+  function hasMorph(l) {
+    return (l.words || []).some(function (w) {
+      return (w && (w.pre || w.suf)) || !!splitMorph(w && w.en);
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     ✏️ СВОЙ УРОК: нормализация ответа ИИ в схему «Лесенки»
+     ══════════════════════════════════════════════════════════════ */
+  function richText(x) {                       // разрешаем только <b> и <br>
+    var t = esc(x == null ? '' : x);
+    t = t.replace(/&lt;br\s*\/?&gt;/gi, '<br>')
+      .replace(/&lt;b&gt;/gi, '<b>').replace(/&lt;\/b&gt;/gi, '</b>')
+      .replace(/&lt;strong&gt;/gi, '<b>').replace(/&lt;\/strong&gt;/gi, '</b>')
+      .replace(/&lt;i&gt;/gi, '<i>').replace(/&lt;\/i&gt;/gi, '</i>');
+    t = t.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\s)\*(?!\s)([^*]{2,60})\*/g, '$1<i>$2</i>');
+    return t.trim();
+  }
+  function txt(x) { return plain(x); }
+
+  function normalizeGenerated(raw, topic) {
+    var o = (raw && typeof raw === 'object' && !raw.raw) ? raw : {};
+    var blocks = (Array.isArray(o.blocks) ? o.blocks : []).map(function (b) {
+      return { h: richText(b && (b.h || b.title)), p: richText(b && (b.p || b.body)) };
+    }).filter(function (b) { return b.h || b.p; }).slice(0, 4);
+
+    var table = null;
+    if (o.table && Array.isArray(o.table.head) && Array.isArray(o.table.rows) && o.table.head.length) {
+      var head = o.table.head.map(txt).filter(Boolean).slice(0, 5);
+      var rows = o.table.rows.filter(function (r) { return Array.isArray(r) && r.length; })
+        .map(function (r) { return r.map(richText).slice(0, head.length); }).slice(0, 6);
+      if (head.length && rows.length) table = { cap: txt(o.table.cap) || 'Таблица', head: head, rows: rows };
+    }
+
+    var words = (Array.isArray(o.words) ? o.words : []).map(function (w) {
+      return { en: txt(w && w.en), ru: txt(w && w.ru), pre: txt(w && w.pre), suf: txt(w && w.suf) };
+    }).filter(function (w) { return w.en; }).slice(0, 8);
+
+    var speak = (Array.isArray(o.speak) ? o.speak : []).map(function (x) {
+      return { en: txt(x && x.en), ru: txt(x && x.ru) };
+    }).filter(function (x) { return x.en; }).slice(0, 5);
+
+    var dict = (Array.isArray(o.dictation) ? o.dictation : []).map(txt).filter(Boolean).slice(0, 6);
+
+    var drills = (Array.isArray(o.drills) ? o.drills : []).map(function (d) {
+      if (!d || typeof d !== 'object') return null;
+      var why = txt(d.why);
+      if (d.k === 'choose' && Array.isArray(d.opts) && d.opts.length) {
+        var opts = d.opts.map(txt).filter(Boolean).slice(0, 4);
+        var ai = typeof d.a === 'number' ? d.a : parseInt(d.a, 10);
+        if (!opts.length || isNaN(ai)) return null;
+        return { k: 'choose', q: txt(d.q), opts: opts, a: Math.max(0, Math.min(opts.length - 1, ai)), why: why };
+      }
+      if (d.k === 'ruen') return { k: 'ruen', ru: txt(d.ru || d.q), a: txt(d.a), why: why };
+      if (d.a) return { k: 'fill', q: txt(d.q), a: txt(d.a), why: why };
+      return null;
+    }).filter(Boolean).slice(0, 6);
+
+    if (!blocks.length) throw new Error('ИИ не дал объяснения — попробуй сформулировать тему иначе');
+    if (!words.length) words = [{ en: '', ru: '' }].filter(function () { return false; });
+    if (!speak.length) speak = [];
+    if (!dict.length) dict = speak.map(function (x) { return x.en; }).filter(Boolean).slice(0, 5);
+    if (!dict.length) dict = [txt(o.title)].filter(Boolean);
+    if (!drills.length && words[0] && words[0].en) {
+      drills = [{ k: 'ruen', ru: words[0].ru || 'переведи', a: words[0].en, why: '', _ai: true }];
+    }
+    if (!drills.length) drills = [{ k: 'fill', q: 'Напиши пример по теме', a: '', why: '' }];
+
+    var id = 'gen-' + (hashStr(topic) + '-' + Date.now().toString(36)).slice(0, 14);
+    return {
+      id: id,
+      emoji: txt(o.emoji) || '🤖',
+      level: /^(A1|A2|B1|B2)$/.test(String(o.level || '').toUpperCase()) ? String(o.level).toUpperCase() : 'A2',
+      mins: Math.max(5, Math.min(25, parseInt(o.mins, 10) || 10)),
+      tag: txt(o.tag) || 'своя тема',
+      title: txt(o.title) || topic,
+      goal: txt(o.goal) || ('Разобрать тему «' + topic + '»'),
+      anchor: richText(o.anchor),
+      blocks: blocks,
+      table: table,
+      rules: (Array.isArray(o.rules) ? o.rules : []).map(richText).filter(Boolean).slice(0, 6),
+      traps: (Array.isArray(o.traps) ? o.traps : []).map(richText).filter(Boolean).slice(0, 4),
+      links: [],
+      words: words,
+      speak: speak,
+      dictation: dict,
+      drills: drills,
+      topic: topic,
+      made: new Date().toISOString()
+    };
+  }
+  function hashStr(s) {
+    var h = 5381, i = 0;
+    s = String(s || '');
+    for (; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
+  }
+
+  function genLesson() {
+    var inp = document.getElementById('tcTopic');
+    var topic = (inp ? inp.value : S.gen.topic) || S.gen.topic || '';
+    topic = String(topic).trim();
+    S.gen.topic = topic;
+    if (!topic) { S.gen.msg = 'Напиши тему — например «Present Perfect»'; S.gen.err = true; render(); return; }
+    if (!hasAI()) { aiNeed(); return; }
+    S.gen.busy = true; S.gen.msg = '⏳ ИИ собирает урок: объяснение, таблица, примеры, диктант и 5 заданий…'; S.gen.err = false;
+    render();
+    AI.genLadder(topic).then(function (raw) {
+      var l = normalizeGenerated(raw, topic);
+      // если такой урок уже есть — заменяем, чтобы не плодить дубли
+      custom = custom.filter(function (c) { return String(c.topic || '').toLowerCase() !== topic.toLowerCase(); });
+      custom.unshift(l);
+      custom = custom.slice(0, 20);              // держим не больше 20 своих уроков
+      saveCustom(custom);
+      S.gen.busy = false; S.gen.msg = '✅ Готово: «' + l.title + '» — открываю урок';
+      openLesson(l.id);
+    }).catch(function (e) {
+      S.gen.busy = false; S.gen.err = true;
+      S.gen.msg = '⚠ ' + ((e && e.message) || 'не получилось собрать урок');
+      render();
+    });
+  }
+
+  /* ══════════════════════════════════════════════════════════════
+     💬 СВОБОДНОЕ ОБЩЕНИЕ: короткие ответы по любой грамматике
+     ══════════════════════════════════════════════════════════════ */
+  function freeAnswerHtml(a) {
+    if (!a) return '';
+    if (a.raw) return '<div class="tc-talk-raw">' + esc(a.raw) + '</div>';
+    var h = '';
+    if (a.rule) h += '<div class="tc-talk-rule">' + esc(a.rule) + '</div>';
+    if (a.table && Array.isArray(a.table.head) && Array.isArray(a.table.rows) && a.table.rows.length) {
+      h += '<table class="ai-tbl"><thead><tr>' + a.table.head.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') +
+        '</tr></thead><tbody>' + a.table.rows.map(function (r) {
+          return '<tr>' + (r || []).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody></table>';
+    }
+    if (Array.isArray(a.examples) && a.examples.length) {
+      h += '<div class="tc-talk-ex">' + a.examples.map(function (x) {
+        var line = String(x || '');
+        var en = line.split('—')[0].trim();
+        return '<div class="tc-ex-line"><button type="button" class="tc-say" data-tc="say" data-text="' + esc(en) + '">🔊</button>' +
+          '<span>' + esc(line) + '</span></div>';
+      }).join('') + '</div>';
+    }
+    if (a.trap) h += '<div class="tc-talk-trap">⚠️ ' + esc(a.trap) + '</div>';
+    if (a.tip) h += '<div class="tc-talk-tip">💡 ' + esc(a.tip) + '</div>';
+    return h || '<div class="tc-talk-raw">ИИ не дал ответа — спроси иначе.</div>';
+  }
+
+  function talkAsk(q) {
+    var inp = document.getElementById('tcTalkInput');
+    var question = String(q || (inp ? inp.value : '') || S.talk.q || '').trim();
+    if (!question) return;
+    if (!hasAI()) { aiNeed(); return; }
+    S.talk.q = '';
+    var t = S.talk;
+    t.msgs.push({ role: 'q', text: question });
+    var lastPair = null;
+    for (var i = t.msgs.length - 1; i >= 0; i--) {
+      if (t.msgs[i].role === 'a') { lastPair = { a: (t.msgs[i].answer && t.msgs[i].answer.rule) || '', q: '' }; break; }
+    }
+    if (lastPair) {
+      for (var j = t.msgs.length - 1; j >= 0; j--) {
+        if (t.msgs[j].role === 'q') { lastPair.q = t.msgs[j].text; break; }
+      }
+    }
+    t.busy = true; t.err = '';
+    render();
+    AI.freeAsk(question, lastPair).then(function (d) {
+      t.busy = false;
+      var ans = (d && d.data) ? d.data : d;
+      t.msgs.push({ role: 'a', answer: ans || { raw: '' }, text: question });
+      saveArt('ai', 'Учитель: ' + question, (ans && (ans.rule || ans.raw)) || question);
+      render();
+      var list = root && root.querySelector('.tc-talk-list');
+      if (list) { try { list.lastElementChild.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+    }).catch(function (e) {
+      t.busy = false;
+      t.msgs.push({ role: 'a', answer: { raw: '⚠ ' + ((e && e.message) || 'ошибка') }, text: question });
+      render();
+    });
+  }
+
+  function talkHtml() {
+    var t = S.talk;
+    var h = '<div class="tc-talk">' +
+      '<div class="tc-talk-head">' +
+      '<button type="button" class="tc-btn tc-btn-ghost" data-tc="talk-back">← К урокам</button>' +
+      '<div class="tc-talk-ttl">💬 Свободное общение · ИИ-учитель</div>' +
+      (t.msgs.length ? '<button type="button" class="tc-btn tc-btn-ghost" data-tc="talk-clear">🧹 Очистить</button>' : '') +
+      '</div>' +
+      '<div class="tc-note">Спроси про любую грамматику — ответ будет коротким: правило → примеры → ловушка → мнемоника. ' +
+      'Каждый ответ ≈90 слов, повторный вопрос берётся из кэша и не тратит токены.</div>';
+
+    h += '<div class="tc-talk-list">';
+    if (!t.msgs.length) {
+      h += '<div class="tc-talk-empty">Пока пусто. Начни с одного из вопросов:</div>';
+      h += '<div class="tc-chips">' + TALK_TOPICS.map(function (q) {
+        return '<button type="button" class="tc-chip" data-tc="talk-chip" data-q="' + esc(q) + '">' + esc(q) + '</button>';
+      }).join('') + '</div>';
+    }
+    t.msgs.forEach(function (m, i) {
+      if (m.role === 'q') {
+        h += '<div class="tc-talk-q"><span>' + esc(m.text) + '</span></div>';
+      } else {
+        h += '<div class="tc-talk-a">' + freeAnswerHtml(m.answer) +
+          '<div class="tc-talk-actions">' +
+          (window.favButtonHtml ? favButtonHtml({
+            id: 'thtalk:' + hashStr(m.text), type: 'other', title: m.text,
+            subtitle: 'Свободное общение с учителем',
+            translation: ((m.answer && m.answer.rule) || '').slice(0, 200), speakText: '', note: 'teacher'
+          }) : '') +
+          '<button type="button" class="tc-btn tc-btn-ghost" data-tc="talk-save" data-i="' + i + '">💾 В наработки</button>' +
+          '</div></div>';
+      }
+    });
+    if (t.busy) h += '<div class="tc-talk-a tc-talk-wait">⏳ Учитель печатает…</div>';
+    h += '</div>';
+
+    h += '<div class="tc-gen-row">' +
+      '<input id="tcTalkInput" class="tc-input" type="text" placeholder="спроси что угодно: «в чём разница since и for»…" value="' + esc(t.q || '') + '">' +
+      '<button type="button" class="tc-btn tc-btn-primary tc-btn-big" data-tc="talk-ask"' + (t.busy ? ' disabled' : '') + '>' +
+      (t.busy ? '⏳…' : 'Спросить') + '</button></div>' +
+      (hasAI() ? '' : '<div class="tc-ai-hint">нужен ключ DeepSeek — 🛠 → «🔌 Подключение»</div>') +
+      '</div>';
+    return h;
   }
 
   function onClick(e) {
@@ -940,6 +1295,46 @@
       case 'final-retry': openLesson(S.lessonId); break;
       case 'final-save': saveLessonArt(); break;
       case 'ask': askTeacher(); break;
+      case 'gen': genLesson(); break;
+      case 'gen-chip': {
+        var chipQ = el.getAttribute('data-q') || '';
+        S.gen.topic = chipQ;
+        var ti = document.getElementById('tcTopic');
+        if (ti) ti.value = chipQ;
+        genLesson();
+        break;
+      }
+      case 'gen-del': {
+        var gid = el.getAttribute('data-id');
+        var gl = null;
+        custom.forEach(function (c) { if (c.id === gid) gl = c; });
+        if (!gl) break;
+        if (window.confirm('Удалить свой урок «' + gl.title + '»? Прогресс по нему тоже уйдёт.')) {
+          custom = custom.filter(function (c) { return c.id !== gid; });
+          saveCustom(custom);
+          try { delete db.done[gid]; saveDb(); } catch (e) {}
+          if (S.lessonId === gid) { S.view = 'home'; S.lessonId = null; }
+          render();
+        }
+        break;
+      }
+      case 'talk': S.view = 'talk'; render(); window.scrollTo({ top: 0 }); break;
+      case 'talk-back': S.view = 'home'; render(); window.scrollTo({ top: 0 }); break;
+      case 'talk-ask': talkAsk(''); break;
+      case 'talk-chip': talkAsk(el.getAttribute('data-q') || ''); break;
+      case 'talk-clear': S.talk.msgs = []; render(); break;
+      case 'talk-save': {
+        var mi = parseInt(el.getAttribute('data-i'), 10) || 0;
+        var mm = S.talk.msgs[mi] || {};
+        var aa = mm.answer || {};
+        var body3 = (aa.rule || aa.raw || '') +
+          (Array.isArray(aa.examples) && aa.examples.length ? '\n\n📝 ' + aa.examples.join('\n') : '') +
+          (aa.trap ? '\n\n⚠️ ' + aa.trap : '') + (aa.tip ? '\n\n💡 ' + aa.tip : '');
+        saveArt('ai', 'Учитель: ' + (mm.text || 'вопрос'), body3 || mm.text || '');
+        S.talk.savedMsg = '💾 Ответ в наработках — найдёшь поиском (Ctrl/⌘ + K)';
+        render();
+        break;
+      }
       case 'ask-save': {
         var an = S.ask.answer || {};
         var body2 = (an.short || an.raw || '') + (an.tip ? '\n\n💡 ' + an.tip : '');
@@ -996,7 +1391,10 @@
     open: function (id) { S.view = 'lesson'; S.lessonId = id || TEACHER_LESSONS[0].id; render(); },
     state: function () { return S; },
     db: function () { return db; },
-    lessons: TEACHER_LESSONS
+    lessons: allLessons(),
+    custom: function () { return custom; },
+    gen: function (t) { S.gen.topic = t || ''; genLesson(); },
+    talk: function (q) { S.view = 'talk'; if (q) talkAsk(q); else render(); }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
