@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T19:23:26.442Z",
+  "savedAt": "2026-12-25T19:24:56.709Z",
   "summary": {
-    "srs": 57,
-    "artifacts": 133,
+    "srs": 58,
+    "artifacts": 134,
     "myCards": 82,
-    "words": 22
+    "words": 23
   },
   "artifacts": [
+    {
+      "id": "ai:my3dqn4dhshr",
+      "type": "ai",
+      "title": "Новые слова: bet",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**bet** [bet] — ставка; держать пари · noun / verb\n- I bet you can't do it. — Держу пари, ты не сможешь.\n- 💡 Формы: bet — bet — bet; после bet часто that или on.\n- Родня: betting (ставки, пари), bettor (игрок, делающий ставки)",
+      "at": 1798226686093
+    },
     {
       "id": "ai:my3dnuajxylb",
       "type": "ai",
@@ -3780,6 +3789,13 @@
       "note": "Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "bet",
+      "ru": "ставка; держать пари",
+      "note": "Формы: bet — bet — bet; после bet часто that или on.",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -4568,6 +4584,24 @@
         "cat": "families",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:bet": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "bet",
+        "ru": "ставка; держать пари",
+        "note": "Формы: bet — bet — bet; после bet часто that или on.",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -4601,7 +4635,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 26
+      "2026-12-25": 27
     },
     "goal": 10,
     "reminder": {
