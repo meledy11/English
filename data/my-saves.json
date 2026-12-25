@@ -1,11 +1,11 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:40:54.865Z",
+  "savedAt": "2026-12-25T22:42:22.163Z",
   "summary": {
     "srs": 75,
     "artifacts": 146,
-    "myCards": 86,
+    "myCards": 87,
     "words": 40
   },
   "artifacts": [
@@ -3086,6 +3086,12 @@
     ],
     "core": [
       {
+        "en": "creature",
+        "ru": "существо, создание; тварь",
+        "mine": true,
+        "id": "my:core:my3kr36fc8s"
+      },
+      {
         "en": "outburst",
         "ru": "вспышка, взрыв (эмоций)",
         "mine": true,
@@ -5308,7 +5314,7 @@
       "en:creature": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 1,
+        "seen": 2,
         "ok": 0,
         "en": "creature",
         "ru": "существо, живое создание",
@@ -5356,7 +5362,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 4
+      "2026-12-26": 5
     },
     "goal": 10,
     "reminder": {
