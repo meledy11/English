@@ -1,11 +1,11 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T23:04:52.163Z",
+  "savedAt": "2026-12-25T23:07:12.885Z",
   "summary": {
     "srs": 77,
     "artifacts": 148,
-    "myCards": 88,
+    "myCards": 89,
     "words": 42
   },
   "artifacts": [
@@ -3160,6 +3160,12 @@
     ],
     "core": [
       {
+        "en": "create",
+        "ru": "создавать, творить",
+        "mine": true,
+        "id": "my:core:my3lnyzz50z"
+      },
+      {
         "en": "creature",
         "ru": "существо, создание; тварь",
         "mine": true,
@@ -5382,7 +5388,7 @@
       "en:create": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 1,
+        "seen": 3,
         "ok": 0,
         "en": "create",
         "ru": "создавать",
@@ -5397,7 +5403,8 @@
         ],
         "kind": "word",
         "at": "2026-12-26",
-        "fresh": true
+        "fresh": true,
+        "own": 1
       },
       "en:creature": {
         "b": 0,
@@ -5484,7 +5491,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 8
+      "2026-12-26": 10
     },
     "goal": 10,
     "reminder": {
