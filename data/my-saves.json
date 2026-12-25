@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T18:09:23.208Z",
+  "savedAt": "2026-12-25T18:10:53.167Z",
   "summary": {
     "srs": 49,
-    "artifacts": 114,
-    "myCards": 61,
+    "artifacts": 115,
+    "myCards": 62,
     "words": 17
   },
   "artifacts": [
+    {
+      "id": "ai:my3b3ddlkhxc",
+      "type": "ai",
+      "title": "Моя карточка · families: forgot",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** forget\n**emoji:** 🤔\n**Перевод:** забывать\n\n**Формы:**\n- **Слово:** forgot · **affix:** корень · **Перевод:** забыл (Past Simple) · **emoji:** 💭\n- **Слово:** forgotten · **affix:** суффикс -en · **Перевод:** забытый (Past Participle) · **emoji:** 🫥\n- **Слово:** forgetful · **affix:** суффикс -ful · **Перевод:** забывчивый · **emoji:** 🤦\n- **Слово:** forgetfulness · **affix:** суффикс -ness · **Перевод:** забывчивость · **emoji:** 🧠\n- **Слово:** unforgettable · **affix:** приставка un- + суффикс -able · **Перевод:** незабываемый · **emoji:** 🌟\n- **Слово:** forgettable · **affix:** суффикс -able · **Перевод:** забывающийся, невыразительный · **emoji:** 😐\n\n**examples:**\n- **Английский:** I forgot my keys at home. · **Перевод:** Я забыл ключи дома.\n- **Английский:** She has forgotten his name. · **Перевод:** Она забыла его имя.\n**tone:** c-lav",
+      "at": 1798222241145
+    },
     {
       "id": "ai:my3ayql0fmdh",
       "type": "ai",
@@ -1026,6 +1035,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "forget",
+        "emoji": "🤔",
+        "ru": "забывать",
+        "forms": [
+          {
+            "word": "forgot",
+            "affix": "корень",
+            "ru": "забыл (Past Simple)",
+            "emoji": "💭"
+          },
+          {
+            "word": "forgotten",
+            "affix": "суффикс -en",
+            "ru": "забытый (Past Participle)",
+            "emoji": "🫥"
+          },
+          {
+            "word": "forgetful",
+            "affix": "суффикс -ful",
+            "ru": "забывчивый",
+            "emoji": "🤦"
+          },
+          {
+            "word": "forgetfulness",
+            "affix": "суффикс -ness",
+            "ru": "забывчивость",
+            "emoji": "🧠"
+          },
+          {
+            "word": "unforgettable",
+            "affix": "приставка un- + суффикс -able",
+            "ru": "незабываемый",
+            "emoji": "🌟"
+          },
+          {
+            "word": "forgettable",
+            "affix": "суффикс -able",
+            "ru": "забывающийся, невыразительный",
+            "emoji": "😐"
+          }
+        ],
+        "examples": [
+          {
+            "en": "I forgot my keys at home.",
+            "ru": "Я забыл ключи дома."
+          },
+          {
+            "en": "She has forgotten his name.",
+            "ru": "Она забыла его имя."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3b3ddjyqk"
+      },
       {
         "base": "acquaint",
         "emoji": "🤝",
