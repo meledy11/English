@@ -2725,7 +2725,7 @@ window.renderPrefixNav = renderPrefixNav;
 function renderPrefixes() {
   if (typeof renderPrefixesRaw === 'function') renderPrefixesRaw();
   // ➕ «в повторение» у слов в разделах приставок и корней
-  try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(document.getElementById('prefixesContainer')); } catch (e) {}
+  try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(document.getElementById('prefixesContainer'), 'prefixes'); } catch (e) {}
 }
 function renderPrefixesRaw() {
   const container = document.getElementById('prefixesContainer');

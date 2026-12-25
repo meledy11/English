@@ -151,10 +151,10 @@
   function addWordsToMemory(list, note) {
     if (!window.Memory) return { added: 0, skipped: 0 };
     var prepared = (list || []).map(function (w) {
-      return { en: plain(w && w.en), ru: plain(w && w.ru), note: note || '' };
+      return { en: plain(w && w.en), ru: plain(w && w.ru), note: note || '', cat: 'ai' };
     }).filter(function (w) { return w.en; });
     if (!prepared.length) return { added: 0, skipped: 0 };
-    var r = Memory.addWords(prepared, { type: 'word', grade: 'new' });
+    var r = Memory.addWords(prepared, { type: 'word', grade: 'new', cat: 'ai' });
     try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
     try { if (window.Guard && Guard.toast) {
       Guard.toast(r.added

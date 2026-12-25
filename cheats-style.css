@@ -647,3 +647,21 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
   font-weight: 800; cursor: pointer; line-height: 1; }
 .addw-edit { opacity: .75; }
 .addw-edit:hover { opacity: 1; }
+
+/* ➕ раздел «Мои слова» (v98) */
+.ch-mine-wrap { min-height: 60px; }
+.ch-mine-bar { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: .9rem; color: #5f451f; }
+.ch-mine-bar .addw-clear { margin-left: auto; }
+.ch-mine-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.mine-chip { display: flex; align-items: center; gap: 6px; background: #fffdf8; border: 1px solid #e6dcc7;
+  border-radius: 12px; padding: 7px 9px; min-width: 0; }
+.mine-chip.is-edit { grid-column: 1 / -1; flex-wrap: wrap; background: #fffaf0; }
+.mine-say { border: 1px solid #d9c9a8; background: #fff6e8; border-radius: 8px; width: 26px; height: 26px;
+  cursor: pointer; font-size: .8rem; line-height: 1; flex: 0 0 auto; }
+.mine-en { font-weight: 800; color: #3d2b1a; font-size: .9rem; }
+.mine-ru { font-size: .78rem; color: #8b6946; flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mine-box { font-size: .7rem; color: #b09a72; flex: 0 0 auto; }
+.ch-mine-empty { background: #fff6e8; border: 1px dashed #d9c9a8; border-radius: 12px; padding: 14px;
+  color: #8b6946; font-size: .85rem; }
+.ch-sec-srs { font-size: .78rem; color: #2f7d4f; background: #eef9f1; border: 1px solid #cdebd8;
+  border-radius: 10px; padding: 6px 10px; margin: 0 0 8px; display: inline-block; }

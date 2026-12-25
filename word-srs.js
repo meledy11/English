@@ -26,23 +26,25 @@
   }
 
   /** HTML кнопки: ➕ если слова нет в повторении, ✓ если уже есть */
-  function btn(en, ru, cls) {
+  function btn(en, ru, cls, cat) {
     var w = String(en == null ? '' : en).trim();
     if (!w) return '';
     var k = known(w);
     return '<button type="button" class="wsr-btn' + (cls ? ' ' + cls : '') + (k ? ' is-in' : '') + '"' +
       ' data-wsr="1" data-en="' + esc(w) + '" data-ru="' + esc(ru || '') + '"' +
+      (cat ? ' data-cat="' + esc(cat) + '"' : '') +
       ' title="' + (k ? 'Уже в повторении' : 'Добавить в повторение') + '"' +
       ' aria-label="' + (k ? 'уже в повторении' : 'в повторение') + '">' + (k ? '✓' : '➕') + '</button>';
   }
 
   /** добавить слово в общую память (SRS) */
-  function add(en, ru, el) {
+  function add(en, ru, el, cat) {
     var w = String(en == null ? '' : en).trim();
     if (!w) return 0;
+    if (!cat && el && el.getAttribute) cat = el.getAttribute('data-cat') || '';
     var res = { added: 0, skipped: 0 };
     try {
-      if (window.Memory && Memory.addWords) res = Memory.addWords([{ en: w, ru: ru || '', type: 'word' }], { type: 'word', grade: 'new' });
+      if (window.Memory && Memory.addWords) res = Memory.addWords([{ en: w, ru: ru || '', type: 'word', cat: cat || '' }], { type: 'word', grade: 'new', cat: cat || '' });
     } catch (e) {}
     if (el) { el.classList.add('is-in'); el.textContent = '✓'; el.setAttribute('title', 'Уже в повторении'); }
     try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
@@ -139,7 +141,7 @@
   }
 
   /** добавить кнопки ➕ в списки слов внутри root; возвращает сколько добавили */
-  function decorate(root) {
+  function decorate(root, cat) {
     if (!root || !root.querySelectorAll) return 0;
     var n = 0, seen = [];
 
@@ -151,7 +153,7 @@
       if (!/[А-Яа-яЁё]/.test(all) || all.length > 300) return;    // без перевода или слишком длинно
       var en = enOf(row);
       if (!en || en.length < 2) return;
-      try { row.insertAdjacentHTML('beforeend', btn(en, ruOf(row), 'wsr-in-line')); n++; } catch (e) {}
+      try { row.insertAdjacentHTML('beforeend', btn(en, ruOf(row), 'wsr-in-line', cat)); n++; } catch (e) {}
     }
 
     // 1. строки-слова по классам

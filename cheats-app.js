@@ -943,7 +943,7 @@
         '<div class="ch-fam-body"><div class="ch-fam-word">' + esc(x.word) + '</div>' +
         '<div class="ch-fam-affix">' + esc(x.affix) + '</div>' +
         '<div class="ch-fam-ru ru">' + esc(x.ru) + '</div></div>' +
-        (window.WordSrs ? WordSrs.btn(x.word, x.ru, 'wsr-in-card') : '') + '</div>';
+        (window.WordSrs ? WordSrs.btn(x.word, x.ru, 'wsr-in-card', 'families') : '') + '</div>';
     });
     html += '</div>';
     if (f.examples && f.examples.length) {
@@ -986,7 +986,7 @@
         ' <span class="ch-plus">+</span> <span class="ch-fam-affix">' + esc(set.badge) + '</span>' +
         ' <span class="ch-plus">→</span> <b class="ch-part">' + esc(p.to) + '</b></div>' +
         '<div class="ch-row-ex ru">' + esc(p.ru) + '</div></div>' +
-        (window.WordSrs ? WordSrs.btn(p.to, p.ru, 'wsr-in-card') : '') + '</div>';
+        (window.WordSrs ? WordSrs.btn(p.to, p.ru, 'wsr-in-card', 'suffix') : '') + '</div>';
     });
     html += '</div></article>';
     return html;
@@ -1010,7 +1010,7 @@
         '<span class="ch-syn-num">•</span>' +
         '<div class="ch-syn-body"><div class="ch-syn-head"><b>' + esc(it.w) + '</b> <span class="ru">— ' + esc(it.ru) + '</span></div>' +
         (it.ex ? '<div class="ch-syn-ex">' + esc(it.ex) + '</div>' : '') +
-        '</div>' + (window.WordSrs ? WordSrs.btn(it.w, it.ru, 'wsr-in-card') : '') + '</div>';
+        '</div>' + (window.WordSrs ? WordSrs.btn(it.w, it.ru, 'wsr-in-card', 'synonyms') : '') + '</div>';
     });
     html += '</div></article>';
     return html;
@@ -1410,6 +1410,7 @@
   }
 
   function renderSection(id) {
+    if (id === 'mine') return '<div id="chMine" class="ch-mine-wrap"></div>';
     if (id === 'core' && typeof CORE_WORDS !== 'undefined') {
       var bands = (typeof CORE_BANDS !== 'undefined' && CORE_BANDS.length) ? CORE_BANDS
         : [{ n: 1, emoji: '⭐', title: 'Ядро', note: '' }];
@@ -1565,6 +1566,7 @@
     { id: 'phrasal', emoji: '📓', title: 'Фразовые' },
     { id: 'families', emoji: '🌱', title: 'Семьи слов' },
     { id: 'suffix', emoji: '🏷️', title: 'Словообразование' },
+    { id: 'mine', emoji: '➕', title: 'Мои слова' },
     { id: 'lab', emoji: '🧪', title: 'Лаборатория слова' },
     { id: 'synonyms', emoji: '🔁', title: 'Синонимы' },
     { id: 'false', emoji: '⚠️', title: 'Ложные друзья' },
@@ -1597,6 +1599,11 @@
           (state.q ? '' : ' hidden') + '>✕</button>' +
         '<span class="ch-search-info" id="chSearchInfo"></span>' +
         '</div>';
+    }
+    // сколько слов из открытого раздела уже ушло в повторение (не дублируем их в «Мои слова»)
+    if (state.view !== 'train' && state.section && state.section !== 'all' && state.section !== 'mine' && window.Memory && Memory.allCards) {
+      var inSrs = Memory.allCards().filter(function (c) { return c && c.cat === state.section; }).length;
+      if (inSrs) html += '<div class="ch-sec-srs">✓ Из этого раздела в повторении: <b>' + inSrs + '</b></div>';
     }
     html += '<div class="ch-viewbar">';
     if (state.view === 'train') {
@@ -1632,7 +1639,7 @@
     }
     root.innerHTML = html;
     // ➕ «в повторение» у всех строк со словами (примеры, формы, синонимы)
-    try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(root); } catch (e) {}
+    try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(root, state.section === 'all' ? '' : state.section); } catch (e) {}
 
     root.querySelectorAll('[data-ch-sec]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1669,9 +1676,104 @@
     applyCheatsFilter();
     bindActions();
     myCardWire();
+    fillMine();
     if (state.section === 'lab' || state.section === 'all') {
       if (state.section === 'lab') labWire();
     }
+  }
+
+  /* ── ➕ МОИ СЛОВА: то, что пришло из ИИ-ответов и добавлено руками ──
+     Слова, которые взяты ➕ прямо из шпаргалок, здесь НЕ дублируются:
+     у них в карточке уже стоит ✓. Здесь только то, чего в шпаргалках нет. */
+  var mine = { editId: null, msg: '', err: '' };
+
+  function mineList() {
+    if (!window.Memory || !Memory.allCards) return [];
+    return Memory.allCards().filter(function (c) {
+      if (!c || !c.en) return false;
+      return !c.cat || c.cat === 'ai';        // 'families'/'synonyms'/… — уже в шпаргалках
+    }).sort(function (a, b) { return String(a.en).localeCompare(String(b.en)); });
+  }
+
+  function mineChip(w) {
+    if (mine.editId === w.id) {
+      return '<div class="mine-chip is-edit">' +
+        '<input type="text" class="addw-in mine-in-en" value="' + esc(w.en) + '" spellcheck="false" placeholder="английский">' +
+        '<input type="text" class="addw-in mine-in-ru" value="' + esc(w.ru || '') + '" placeholder="перевод">' +
+        '<button type="button" class="addw-ok-btn" data-mine-save="' + esc(w.id) + '" title="Сохранить">✓</button>' +
+        '<button type="button" class="addw-del" data-mine-cancel="1" title="Отменить">✕</button></div>';
+    }
+    return '<div class="mine-chip">' +
+      '<button type="button" class="mine-say" data-mine-say="' + esc(w.en) + '" title="Прослушать">🔊</button>' +
+      '<b class="mine-en">' + esc(w.en) + '</b>' +
+      (w.ru ? '<span class="mine-ru ru">' + esc(w.ru) + '</span>' : '') +
+      '<span class="mine-box" title="Бокс повторения">' + (w.box != null ? 'b' + w.box : '') + '</span>' +
+      '<button type="button" class="addw-del addw-edit" data-mine-edit="' + esc(w.id) + '" title="Изменить слово или перевод">✏️</button>' +
+      '<button type="button" class="addw-del" data-mine-del="' + esc(w.id) + '" title="Убрать из повторения">🗑</button>' +
+      '</div>';
+  }
+
+  function mineHtml() {
+    var arr = mineList();
+    var h = sectionHead('➕', 'Мои слова', arr.length) +
+      '<div class="t-note">➕ <b>Слова из ответов ИИ, из «➕ в повторение» и добавленные руками.</b> ' +
+      'Те, что уже есть в шпаргалках, здесь не повторяются — у них просто ✓ в своей карточке. ' +
+      'Полный список вместе со шпаргалочными — в 🧪 Лаборатория слова → «📚 Мои слова».</div>';
+    if (mine.msg) h += '<div class="lab-saved-msg">✅ ' + esc(mine.msg) + '</div>';
+    if (mine.err) h += '<div class="lab-err">⚠ ' + esc(mine.err) + '</div>';
+    if (!arr.length) {
+      h += '<div class="ch-mine-empty">Пока пусто. Жми ➕ у любого слова в шпаргалках, ИИ-уроке или ответе учителя — оно появится здесь.</div>';
+      return h;
+    }
+    h += '<div class="ch-mine-bar"><b>' + arr.length + '</b> ' + (arr.length === 1 ? 'слово' : 'слов') +
+      '<button type="button" class="addw-clear" data-mine-clear="1">🧹 очистить всё</button></div>' +
+      '<div class="ch-mine-list">' + arr.map(mineChip).join('') + '</div>';
+    return h;
+  }
+
+  function fillMine() {
+    var box = document.getElementById('chMine');
+    if (!box) return;
+    box.innerHTML = mineHtml();
+    box.querySelectorAll('[data-mine-edit],[data-mine-save],[data-mine-cancel],[data-mine-del],[data-mine-clear],[data-mine-say]')
+      .forEach(function (b) {
+        if (b.getAttribute('data-bound') === '1') return;
+        b.setAttribute('data-bound', '1');
+        b.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var id;
+          if (b.hasAttribute('data-mine-say')) { try { speakText(b.getAttribute('data-mine-say')); } catch (err) {} return; }
+          if ((id = b.getAttribute('data-mine-edit'))) { mine.editId = id; mine.msg = ''; mine.err = ''; fillMine(); return; }
+          if (b.hasAttribute('data-mine-cancel')) { mine.editId = null; fillMine(); return; }
+          if ((id = b.getAttribute('data-mine-save'))) {
+            var row = b.closest('.mine-chip');
+            var en = row && row.querySelector('.mine-in-en') ? row.querySelector('.mine-in-en').value : '';
+            var ru = row && row.querySelector('.mine-in-ru') ? row.querySelector('.mine-in-ru').value : '';
+            var okS = window.Memory && Memory.update ? Memory.update(id, { en: en, ru: ru }) : false;
+            mine.editId = null;
+            if (okS) { mine.msg = 'Слово обновлено.'; mine.err = ''; }
+            else { mine.msg = ''; mine.err = 'Не сохранил: такое слово уже есть или английское поле пустое.'; }
+            fillMine(); return;
+          }
+          if ((id = b.getAttribute('data-mine-del'))) {
+            if (window.Memory) Memory.forget(id);
+            mine.msg = 'Слово убрано из повторения.';
+            fillMine();
+            try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (err2) {}
+            return;
+          }
+          if (b.hasAttribute('data-mine-clear')) {
+            if (window.confirm('Убрать из повторения все слова из этого списка (' + mineList().length + ')?')) {
+              var n = 0;
+              mineList().forEach(function (w) { if (window.Memory) { Memory.forget(w.id); n++; } });
+              mine.msg = 'Убрано: ' + n + '.';
+              fillMine();
+              try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (err3) {}
+            }
+            return;
+          }
+        });
+      });
   }
 
   /* ── поиск по шпаргалкам: прячем всё, что не совпало ──────────── */
