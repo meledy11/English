@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T03:06:23.295Z",
+  "savedAt": "2026-12-25T03:38:09.282Z",
   "summary": {
-    "artifacts": 69,
+    "artifacts": 70,
     "myCards": 26,
-    "words": 8
+    "words": 12
   },
   "artifacts": [
+    {
+      "id": "ai:my2fu617slkk",
+      "type": "ai",
+      "title": "Разбор ошибки",
+      "kind": "other",
+      "tab": "tab26",
+      "body": "1) Смысл не тот: «I'm good» — «я в порядке», а не «было вкусно». Плюс орфография: *delisios* → *delicious*.\n\n2) Правильно: **That was delicious!** — «Это было очень вкусно». Нужно прошедшее время *was* (о еде, которую только что съели) и указательное *that* — «то (блюдо)». *Delicious* — прилагательное о еде, а не о человеке.\n\n3) Подсказка: о вкусе говорят *It was / That was delicious*, а *I'm good* — только про себя («я в порядке»).",
+      "at": 1798169743627
+    },
     {
       "id": "ai:my2eobkggcqk",
       "type": "ai",
@@ -1436,6 +1445,13 @@
   },
   "words": [
     {
+      "en": "able",
+      "ru": "способный",
+      "note": "adjective",
+      "box": 2,
+      "due": "2026-12-28"
+    },
+    {
       "en": "I would like to go to China and learn Chinese. To enjoy delicious food. I love good food.",
       "ru": "Я хотела бы поехать в Китай и выучить китайский язык. Наслаждаться вкусными блюдами. Я люблю вкусно поесть.",
       "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
@@ -1490,6 +1506,27 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "absorbing",
+      "ru": "поглощающий внимание",
+      "note": "",
+      "box": 1,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "bright",
+      "ru": "способный",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "personally",
+      "ru": "лично я",
+      "note": "",
+      "box": 1,
+      "due": "2026-12-26"
     }
   ]
 }
