@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T19:16:06.585Z",
+  "savedAt": "2026-12-25T19:17:38.692Z",
   "summary": {
     "srs": 56,
-    "artifacts": 131,
-    "myCards": 81,
+    "artifacts": 132,
+    "myCards": 82,
     "words": 22
   },
   "artifacts": [
+    {
+      "id": "ai:my3dh99m7uxr",
+      "type": "ai",
+      "title": "Моя карточка · families: burst",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** burst\n**emoji:** 💥\n**Перевод:** лопаться; взрываться; внезапно появляться\n\n**Формы:**\n- **Слово:** burst · **affix:** корень · **Перевод:** лопаться; взрыв · **emoji:** 💥\n- **Слово:** bursting · **affix:** -ing · **Перевод:** лопающийся; переполненный · **emoji:** 🎈\n- **Слово:** bursts · **affix:** -s · **Перевод:** лопается; взрывы · **emoji:** 💥\n- **Слово:** outburst · **affix:** out- · **Перевод:** вспышка; всплеск эмоций · **emoji:** 😤\n- **Слово:** bursting point · **affix:** словосочетание · **Перевод:** точка разрыва · **emoji:** ⚠️\n- **Слово:** burst into tears · **affix:** словосочетание · **Перевод:** расплакаться · **emoji:** 😭\n**tone:** c-lav",
+      "at": 1798226248234
+    },
     {
       "id": "ai:my3de448n9t1",
       "type": "ai",
@@ -1179,6 +1188,52 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "burst",
+        "emoji": "💥",
+        "ru": "лопаться; взрываться; внезапно появляться",
+        "forms": [
+          {
+            "word": "burst",
+            "affix": "корень",
+            "ru": "лопаться; взрыв",
+            "emoji": "💥"
+          },
+          {
+            "word": "bursting",
+            "affix": "-ing",
+            "ru": "лопающийся; переполненный",
+            "emoji": "🎈"
+          },
+          {
+            "word": "bursts",
+            "affix": "-s",
+            "ru": "лопается; взрывы",
+            "emoji": "💥"
+          },
+          {
+            "word": "outburst",
+            "affix": "out-",
+            "ru": "вспышка; всплеск эмоций",
+            "emoji": "😤"
+          },
+          {
+            "word": "bursting point",
+            "affix": "словосочетание",
+            "ru": "точка разрыва",
+            "emoji": "⚠️"
+          },
+          {
+            "word": "burst into tears",
+            "affix": "словосочетание",
+            "ru": "расплакаться",
+            "emoji": "😭"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3dh99kwp4"
+      },
       {
         "base": "forget",
         "emoji": "🤔",
