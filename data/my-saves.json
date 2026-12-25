@@ -1,11 +1,11 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T05:03:27.340Z",
+  "savedAt": "2026-12-25T05:04:41.598Z",
   "summary": {
     "artifacts": 78,
     "myCards": 37,
-    "words": 0
+    "words": 1
   },
   "artifacts": [
     {
@@ -1720,5 +1720,13 @@
     "phrasal": [],
     "life": []
   },
-  "words": []
+  "words": [
+    {
+      "en": "I would like to go to China and learn Chinese. To enjoy delicious food. I love good food.",
+      "ru": "Я хотела бы поехать в Китай и выучить китайский язык. Наслаждаться вкусными блюдами. Я люблю вкусно поесть.",
+      "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
+      "box": 0,
+      "due": "2026-12-24"
+    }
+  ]
 }
