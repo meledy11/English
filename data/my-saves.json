@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:41:19.705Z",
+  "savedAt": "2026-12-25T06:42:01.968Z",
   "summary": {
     "srs": 47,
-    "artifacts": 105,
+    "artifacts": 106,
     "myCards": 56,
     "words": 15
   },
   "artifacts": [
+    {
+      "id": "ai:my2mgyza0cyu",
+      "type": "ai",
+      "title": "Синонимы «astonishing»: в чём разница",
+      "kind": "cheats",
+      "tab": "tab19",
+      "body": "1) astonishing — ядро: «поразительный, вызывающий изумление», сила средняя-высокая, нейтрально-книжное; *an astonishing result*.\namazing — сильное, но разговорное и общее, часто о хорошем; *an amazing view*.\nastounding — книжнее, оттенок невероятности, сильнее astonishing; *an astounding discovery*.\nstaggering — «ошеломляющий», обычно о цифрах, масштабе, потерях; *a staggering sum*.\nmind-blowing — разговорное, «сносящее крышу», сильное; *a mind-blowing experience*.\nincredible — «невероятный», шире по значению, часто о хорошем, сила средняя; *incredible luck*.\n\n2) Нейтрально: astonishing (или amazing в устной речи). В письме: astonishing, astounding; staggering — для цифр.\n\n3) Типичная ошибка: ставить incredible/amazing там, где нужен оттенок недоверия или масштаба (incredible вместо staggering о цифрах), и путать incredible с «невероятным» в смысле «сомнительный» — по-русски «невероятно» часто значит «вряд ли», а incredible обычно о положительном.",
+      "at": 1798180885270
+    },
     {
       "id": "ai:my2mghip6cez",
       "type": "ai",
