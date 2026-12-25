@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:31:56.070Z",
+  "savedAt": "2026-12-25T06:34:15.164Z",
   "summary": {
     "srs": 39,
-    "artifacts": 98,
-    "myCards": 49,
+    "artifacts": 100,
+    "myCards": 51,
     "words": 8
   },
   "artifacts": [
+    {
+      "id": "ai:my2m7e8nhcd2",
+      "type": "ai",
+      "title": "Моя карточка · families: Involvement",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** involve\n**emoji:** 🤝\n**Перевод:** вовлекать\n\n**Формы:**\n- **Слово:** involvement · **affix:** -ment · **Перевод:** вовлечённость, участие · **emoji:** 🙋\n- **Слово:** involved · **affix:** -ed · **Перевод:** вовлечённый · **emoji:** 👥\n- **Слово:** involving · **affix:** -ing · **Перевод:** вовлекающий · **emoji:** 🔄\n- **Слово:** involves · **affix:** -s · **Перевод:** вовлекает · **emoji:** ➡️\n- **Слово:** involve · **affix:** корень · **Перевод:** вовлекать · **emoji:** 🤝\n- **Слово:** uninvolved · **affix:** un- · **Перевод:** не вовлечённый · **emoji:** 🚫\n\n**examples:**\n- **Английский:** Parental involvement helps children learn. · **Перевод:** Участие родителей помогает детям учиться.\n- **Английский:** She is deeply involved in the project. · **Перевод:** Она глубоко вовлечена в проект.\n**tone:** c-lav",
+      "at": 1798180438487
+    },
+    {
+      "id": "ai:my2m6925t2s9",
+      "type": "ai",
+      "title": "Моя карточка · core: Involvement",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** involvement\n**Перевод:** участие; вовлечённость\n**emoji:** ✨\n**tone:** c-lav",
+      "at": 1798180385117
+    },
     {
       "id": "ai:my2m2wtky0hk",
       "type": "ai",
@@ -882,6 +900,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "involve",
+        "emoji": "🤝",
+        "ru": "вовлекать",
+        "forms": [
+          {
+            "word": "involvement",
+            "affix": "-ment",
+            "ru": "вовлечённость, участие",
+            "emoji": "🙋"
+          },
+          {
+            "word": "involved",
+            "affix": "-ed",
+            "ru": "вовлечённый",
+            "emoji": "👥"
+          },
+          {
+            "word": "involving",
+            "affix": "-ing",
+            "ru": "вовлекающий",
+            "emoji": "🔄"
+          },
+          {
+            "word": "involves",
+            "affix": "-s",
+            "ru": "вовлекает",
+            "emoji": "➡️"
+          },
+          {
+            "word": "involve",
+            "affix": "корень",
+            "ru": "вовлекать",
+            "emoji": "🤝"
+          },
+          {
+            "word": "uninvolved",
+            "affix": "un-",
+            "ru": "не вовлечённый",
+            "emoji": "🚫"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Parental involvement helps children learn.",
+            "ru": "Участие родителей помогает детям учиться."
+          },
+          {
+            "en": "She is deeply involved in the project.",
+            "ru": "Она глубоко вовлечена в проект."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my2m7e8mjy9"
+      },
       {
         "base": "wait",
         "emoji": "⏳",
@@ -2001,6 +2075,14 @@
     "linkers": [],
     "adjprep": [],
     "core": [
+      {
+        "en": "involvement",
+        "ru": "участие; вовлечённость",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:core:my2m6923vdb"
+      },
       {
         "en": "press",
         "ru": "пресса, печать; нажимать, давить",
