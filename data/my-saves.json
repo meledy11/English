@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:01:41.133Z",
+  "savedAt": "2026-12-25T06:05:46.213Z",
   "summary": {
     "srs": 34,
-    "artifacts": 80,
-    "myCards": 39,
+    "artifacts": 81,
+    "myCards": 40,
     "words": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my2l6mvbep8m",
+      "type": "ai",
+      "title": "Моя карточка · topics: dic",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Словарь: базовые слова\n**emoji:** 📖\n\n**items:**\n- **Английский:** dictionary · **Перевод:** словарь\n- **Английский:** word · **Перевод:** слово\n- **Английский:** meaning · **Перевод:** значение\n- **Английский:** translation · **Перевод:** перевод\n- **Английский:** example · **Перевод:** пример\n- **Английский:** sentence · **Перевод:** предложение\n- **Английский:** spelling · **Перевод:** написание\n- **Английский:** pronunciation · **Перевод:** произношение\n- **Английский:** definition · **Перевод:** определение\n- **Английский:** synonym · **Перевод:** синоним\n- **Английский:** antonym · **Перевод:** антоним\n- **Английский:** phrase · **Перевод:** фраза\n**tone:** c-lav",
+      "at": 1798178723399
+    },
     {
       "id": "ai:my2kzxxc94uk",
       "type": "ai",
@@ -1657,6 +1666,63 @@
       }
     ],
     "topics": [
+      {
+        "title": "Словарь: базовые слова",
+        "emoji": "📖",
+        "items": [
+          {
+            "en": "dictionary",
+            "ru": "словарь"
+          },
+          {
+            "en": "word",
+            "ru": "слово"
+          },
+          {
+            "en": "meaning",
+            "ru": "значение"
+          },
+          {
+            "en": "translation",
+            "ru": "перевод"
+          },
+          {
+            "en": "example",
+            "ru": "пример"
+          },
+          {
+            "en": "sentence",
+            "ru": "предложение"
+          },
+          {
+            "en": "spelling",
+            "ru": "написание"
+          },
+          {
+            "en": "pronunciation",
+            "ru": "произношение"
+          },
+          {
+            "en": "definition",
+            "ru": "определение"
+          },
+          {
+            "en": "synonym",
+            "ru": "синоним"
+          },
+          {
+            "en": "antonym",
+            "ru": "антоним"
+          },
+          {
+            "en": "phrase",
+            "ru": "фраза"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my2l6mva69t"
+      },
       {
         "title": "Словарь: базовые слова",
         "emoji": "📖",
