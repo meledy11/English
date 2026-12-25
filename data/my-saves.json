@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:12:56.329Z",
+  "savedAt": "2026-12-25T06:16:33.184Z",
   "summary": {
     "srs": 36,
-    "artifacts": 86,
-    "myCards": 43,
+    "artifacts": 87,
+    "myCards": 44,
     "words": 5
   },
   "artifacts": [
+    {
+      "id": "ai:my2ljjda2mq8",
+      "type": "ai",
+      "title": "Лаборатория слова: press",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** press\n**Часть речи:** существительное; глагол\n**Значение:** пресса, печать; нажимать, давить\n**Пример:** Press the button. — Нажми кнопку.\n**Почему:** Слово без приставки и суффикса, поэтому разбирать нечего: press — целая основа.\n\n**close:**\n- **Слово:** presses · **Перевод:** нажимает; прессы\n- **Слово:** pressure · **Перевод:** давление\n- **Слово:** express · **Перевод:** выражать; экспресс\n**Заметка:** press — и «нажимать», и «пресса»; часть речи задаёт контекст.",
+      "at": 1798179325390
+    },
     {
       "id": "ai:my2lfnobgg4p",
       "type": "ai",
@@ -1679,6 +1688,12 @@
     "adjprep": [],
     "core": [
       {
+        "en": "press",
+        "ru": "пресса, печать; нажимать, давить",
+        "mine": true,
+        "id": "my:core:my2ljqa7b4q"
+      },
+      {
         "en": "bellow",
         "ru": "реветь, орать",
         "emoji": "✨",
@@ -2076,6 +2091,20 @@
   },
   "words": [
     {
+      "en": "care",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Fire",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
       "en": "I would like to go to China and learn Chinese. To enjoy delicious food. I love good food.",
       "ru": "Я хотела бы поехать в Китай и выучить китайский язык. Наслаждаться вкусными блюдами. Я люблю вкусно поесть.",
       "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
@@ -2091,20 +2120,6 @@
     },
     {
       "en": "dic",
-      "ru": "",
-      "note": "",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
-      "en": "care",
-      "ru": "",
-      "note": "",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
-      "en": "Fire",
       "ru": "",
       "note": "",
       "box": 0,
@@ -2454,6 +2469,42 @@
         "type": "sentence",
         "at": "2026-12-24"
       },
+      "en:care": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "care",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "families",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:fire": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "Fire",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "own": 1,
+        "at": "2026-12-25",
+        "fresh": true
+      },
       "en:i-would-like-to-go-to-china-and-learn-chinese-to-enjoy-delicious-food-": {
         "b": 0,
         "d": "2026-12-24",
@@ -2482,42 +2533,6 @@
         "seen": 2,
         "ok": 0,
         "en": "dic",
-        "ru": "",
-        "note": "",
-        "type": "word",
-        "cat": "families",
-        "cats": [
-          "families"
-        ],
-        "own": 1,
-        "at": "2026-12-25",
-        "fresh": true
-      },
-      "en:care": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "care",
-        "ru": "",
-        "note": "",
-        "type": "word",
-        "cats": [
-          "families",
-          "core",
-          "topics"
-        ],
-        "kind": "word",
-        "cat": "families",
-        "at": "2026-12-25",
-        "fresh": true
-      },
-      "en:fire": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "Fire",
         "ru": "",
         "note": "",
         "type": "word",
