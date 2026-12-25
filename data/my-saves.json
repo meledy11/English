@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T17:52:31.140Z",
+  "savedAt": "2026-12-25T17:53:42.379Z",
   "summary": {
-    "srs": 47,
+    "srs": 48,
     "artifacts": 110,
     "myCards": 57,
-    "words": 15
+    "words": 16
   },
   "artifacts": [
     {
@@ -2923,6 +2923,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "acquaintanceship",
+      "ru": "знакомство (отношения)",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -3536,6 +3543,24 @@
         "cat": "synonyms",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:acquaintanceship": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "acquaintanceship",
+        "ru": "знакомство (отношения)",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "families",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -3569,7 +3594,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 15
+      "2026-12-25": 16
     },
     "goal": 10,
     "reminder": {
