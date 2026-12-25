@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T18:10:53.167Z",
+  "savedAt": "2026-12-25T18:12:23.049Z",
   "summary": {
     "srs": 49,
-    "artifacts": 115,
-    "myCards": 62,
+    "artifacts": 117,
+    "myCards": 64,
     "words": 17
   },
   "artifacts": [
+    {
+      "id": "ai:my3b4tx6vdnj",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: forgot",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** forgot\n**emoji:** 🤦\n**Перевод:** забыл\n\n**items:**\n- **w:** forgot · **Перевод:** нейтральное, основной вариант · **ex:** I forgot my keys at home.\n- **w:** forgot about · **Перевод:** забыл про что-то, не учёл · **ex:** I forgot about the meeting.\n- **w:** left behind · **Перевод:** оставил (забыл взять) · **ex:** I left my phone behind.\n- **w:** slipped my mind · **Перевод:** вылетело из головы · **ex:** Sorry, it completely slipped my mind.\n- **w:** overlooked · **Перевод:** упустил из виду, не заметил · **ex:** I overlooked that detail.\n**tone:** c-lav",
+      "at": 1798222309242
+    },
+    {
+      "id": "ai:my3b45z9t45j",
+      "type": "ai",
+      "title": "Моя карточка · suffix: forgot",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**badge:** -tion\n**emoji:** 📝\n**Тема:** глагол → существительное\n**Перевод:** суффикс -tion превращает глагол в существительное со значением действия или результата\n\n**pairs:**\n- **Из:** forget · **В:** forgettion · **Перевод:** —\n- **Из:** inform · **В:** information · **Перевод:** информация\n- **Из:** educate · **В:** education · **Перевод:** образование\n- **Из:** create · **В:** creation · **Перевод:** создание\n- **Из:** decide · **В:** decision · **Перевод:** решение\n- **Из:** describe · **В:** description · **Перевод:** описание\n- **Из:** attract · **В:** attraction · **Перевод:** привлечение\n**tone:** c-lav",
+      "at": 1798222278213
+    },
     {
       "id": "ai:my3b3ddlkhxc",
       "type": "ai",
@@ -2202,6 +2220,52 @@
     ],
     "suffix": [
       {
+        "badge": "-tion",
+        "emoji": "📝",
+        "title": "глагол → существительное",
+        "ru": "суффикс -tion превращает глагол в существительное со значением действия или результата",
+        "pairs": [
+          {
+            "from": "forget",
+            "to": "forgettion",
+            "ru": "—"
+          },
+          {
+            "from": "inform",
+            "to": "information",
+            "ru": "информация"
+          },
+          {
+            "from": "educate",
+            "to": "education",
+            "ru": "образование"
+          },
+          {
+            "from": "create",
+            "to": "creation",
+            "ru": "создание"
+          },
+          {
+            "from": "decide",
+            "to": "decision",
+            "ru": "решение"
+          },
+          {
+            "from": "describe",
+            "to": "description",
+            "ru": "описание"
+          },
+          {
+            "from": "attract",
+            "to": "attraction",
+            "ru": "привлечение"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:suffix:my3b45z7u51"
+      },
+      {
         "badge": "-ance/-ence",
         "emoji": "🧩",
         "title": "глагол → существительное",
@@ -2336,6 +2400,41 @@
       }
     ],
     "synonyms": [
+      {
+        "base": "forgot",
+        "emoji": "🤦",
+        "ru": "забыл",
+        "items": [
+          {
+            "w": "forgot",
+            "ru": "нейтральное, основной вариант",
+            "ex": "I forgot my keys at home."
+          },
+          {
+            "w": "forgot about",
+            "ru": "забыл про что-то, не учёл",
+            "ex": "I forgot about the meeting."
+          },
+          {
+            "w": "left behind",
+            "ru": "оставил (забыл взять)",
+            "ex": "I left my phone behind."
+          },
+          {
+            "w": "slipped my mind",
+            "ru": "вылетело из головы",
+            "ex": "Sorry, it completely slipped my mind."
+          },
+          {
+            "w": "overlooked",
+            "ru": "упустил из виду, не заметил",
+            "ex": "I overlooked that detail."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:synonyms:my3b4tx4ctk"
+      },
       {
         "base": "astonishing",
         "emoji": "😲",
