@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T02:18:03.227Z",
+  "savedAt": "2026-12-25T02:27:11.752Z",
   "summary": {
-    "artifacts": 66,
+    "artifacts": 67,
     "myCards": 26,
     "words": 5
   },
   "artifacts": [
+    {
+      "id": "ai:my2ddto2v7wd",
+      "type": "ai",
+      "title": "Слово: Hoper",
+      "kind": "cheats",
+      "tab": "tab13",
+      "body": "**Примеры:**\n1. Every Hoper knows the town floods in spring. — Каждый житель Хоупа знает, что весной город затапливает.\n2. He's a hoper, not a planner. — Он из тех, кто надеется, а не планирует.\n3. The Hopers filled the hall for the vote. — Жители Хоупа заполнили зал на голосовании.\n\n**Ошибка:** пишут «hoper» с заглавной в значении «надеющийся» — но заглавная нужна только для жителя Хоупа (Hoper); в общем смысле — hoper со строчной. Также путают с «hopper» (прыгун, бункер) — это другое слово.\n\n**Синоним:** optimist (для «надеющийся»); resident of Hope (для жителя).",
+      "at": 1798165621874
+    },
     {
       "id": "ai:my2cyzdnbua9",
       "type": "ai",
