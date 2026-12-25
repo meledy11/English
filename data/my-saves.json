@@ -1,13 +1,31 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T04:12:22.738Z",
+  "savedAt": "2026-12-25T04:15:47.091Z",
   "summary": {
-    "artifacts": 75,
-    "myCards": 31,
+    "artifacts": 77,
+    "myCards": 32,
     "words": 14
   },
   "artifacts": [
+    {
+      "id": "ai:my2h9g8rp0oa",
+      "type": "ai",
+      "title": "Лаборатория слова: qwait",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** нет\n**Верно:** wait\n**Часть речи:** глагол / существительное\n**Значение:** ждать; ожидание\n**Пример:** Wait for me, please. — Подожди меня, пожалуйста.\n**Почему:** Слова «qwait» в английском нет: буква q без u почти не встречается, а «wait» пишется через w. Приставок и суффиксов здесь нет.\n\n**close:**\n- **Слово:** wait · **Перевод:** ждать\n- **Слово:** quite · **Перевод:** довольно, вполне\n- **Слово:** quit · **Перевод:** бросать, уходить\n**Заметка:** wait — через w; q в английском почти всегда идёт с u (quick, question).",
+      "at": 1798172136315
+    },
+    {
+      "id": "ai:my2h6x2harxm",
+      "type": "ai",
+      "title": "Моя карточка · core: qwait",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** wait\n**Перевод:** ждать\n**emoji:** ✨\n**tone:** c-lav",
+      "at": 1798172018153
+    },
     {
       "id": "ai:my2gxow4cwtt",
       "type": "ai",
@@ -1419,6 +1437,14 @@
     "linkers": [],
     "adjprep": [],
     "core": [
+      {
+        "en": "wait",
+        "ru": "ждать",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:core:my2h6x2gq93"
+      },
       {
         "en": "distraction",
         "ru": "отвлечение, помеха; то, что отвлекает внимание",
