@@ -1638,6 +1638,7 @@
     if (id === 'dict') return '<div id="chDict" class="ch-dict-wrap"></div>';
     if (id === 'affixes') return '<div id="chAffixes" class="ch-aff-wrap"></div>';
     if (id === 'phrases') return '<div id="chPhrases" class="ch-mine-wrap"></div>';
+    if (id === 'quiz') return '<div id="chQuiz" class="ch-quiz-wrap"></div>';
     if (id === 'core' && typeof CORE_WORDS !== 'undefined') {
       var bands = (typeof CORE_BANDS !== 'undefined' && CORE_BANDS.length) ? CORE_BANDS
         : [{ n: 1, emoji: '⭐', title: 'Ядро', note: '' }];
@@ -1819,6 +1820,7 @@
     { id: 'dict', emoji: '📖', title: 'Все слова' },
     { id: 'mine', emoji: '➕', title: 'Мои слова' },
     { id: 'phrases', emoji: '💬', title: 'Фразы' },
+    { id: 'quiz', emoji: '🧩', title: 'Квизы и диктант' },
     { id: 'lab', emoji: '🧪', title: 'Лаборатория слова' }
   ];
 
@@ -1842,7 +1844,7 @@
       html += '<div class="filters ch-filters">';
       html += '<button type="button" class="filter-btn ' + (state.section === 'all' ? 'active' : '') + '" data-ch-sec="all">📚 Все</button>';
       SECTIONS.forEach(function (s) {
-        if (['dict', 'mine', 'lab'].indexOf(s.id) !== -1) return;
+        if (['dict', 'mine', 'lab', 'quiz'].indexOf(s.id) !== -1) return;
         html += '<button type="button" class="filter-btn ' + (state.section === s.id ? 'active' : '') + '" data-ch-sec="' + s.id + '">' + s.emoji + ' ' + s.title + '</button>';
       });
       html += '</div>';
@@ -1859,8 +1861,8 @@
       html += '<div class="filters ch-filters ch-goto-row">' +
         '<button type="button" class="filter-btn" data-ch-goto="trainer">🎯 Тренажёр аффиксов</button>' +
         '<button type="button" class="filter-btn" data-ch-goto="flipcards">🎴 Карточки</button>' +
-        '<button type="button" class="filter-btn" data-ch-goto="quizzes">🧩 Квизы</button>' +
-        '<button type="button" class="filter-btn" data-ch-goto="dictation">✍️ Диктант</button>' +
+        '<button type="button" class="filter-btn" data-quiz-mode="choice">🧩 Квиз по всем словам</button>' +
+        '<button type="button" class="filter-btn" data-quiz-mode="dictation">✍️ Диктант</button>' +
         '<button type="button" class="filter-btn" data-ch-goto="builder">🏗️ Конструктор слов</button>' +
         '<button type="button" class="filter-btn" data-ch-goto="lab">🧪 Лаборатория слова</button>' +
         '</div>';
@@ -1917,6 +1919,19 @@
       });
     });
 
+    // кнопки на полке «Тренажёры и разборы» → открывают квиз/диктант прямо здесь
+    root.querySelectorAll('[data-quiz-mode]').forEach(function (btn) {
+      if (btn.closest('#chQuiz')) return;         // внутренние кнопки привязаны в fillQuiz
+      if (btn.getAttribute('data-bound') === '1') return;
+      btn.setAttribute('data-bound', '1');
+      btn.addEventListener('click', function () {
+        quiz.mode = btn.getAttribute('data-quiz-mode');
+        quiz.items = [];
+        state.section = 'quiz';
+        render();
+      });
+    });
+
     root.querySelectorAll('[data-ch-goto]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var to = btn.getAttribute('data-ch-goto');
@@ -1964,6 +1979,7 @@
     fillDict();
     fillAffixes();
     fillPhrases();
+    fillQuiz();
     updateSecSrs();
     if (state.section === 'lab' || state.section === 'all') {
       if (state.section === 'lab') labWire();
@@ -2144,6 +2160,247 @@
         }
       });
     });
+  }
+
+  /* ── 🧩 КВИЗЫ И ДИКТАНТ: на объединённых данных (словарь + свои слова) ── */
+  var quiz = { mode: 'choice', items: [], i: 0, right: 0, done: false, picked: '', typed: '', feedback: '', seed: 0, total: 10 };
+
+  function quizPool() {
+    var out = [], seen = {};
+    function push(en, ru, cat, emoji) {
+      var e = String(en == null ? '' : en).trim(), r = String(ru == null ? '' : ru).trim();
+      if (!e || !r) return;
+      if (!/^[a-zA-Z][a-zA-Z'-]*$/.test(e)) return;      // только отдельные слова
+      if (r.length > 30) return;
+      var k = normWord(e);
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      out.push({ en: e, ru: r, cat: cat || '', emoji: emoji || '🔤' });
+    }
+    try { dictIndex().words.forEach(function (w) { push(w.en, w.ru, w.cat, (w.emojis || [w.emoji])[0]); }); } catch (e) {}
+    try { ownDictWords().forEach(function (w) { push(w.en, w.ru, w.cat, '➕'); }); } catch (e) {}
+    return out;
+  }
+
+  function pickN(arr, n, skip) {
+    var copy = arr.filter(function (x) { return x !== skip; }).slice();
+    for (var i = copy.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = copy[i]; copy[i] = copy[j]; copy[j] = t; }
+    return copy.slice(0, n);
+  }
+
+  function affixFacts() {
+    var out = [];
+    try {
+      (typeof prefixes !== 'undefined' ? prefixes : []).forEach(function (p) {
+        if (!p || !p.words || !p.words.length) return;
+        var mean = String(p.meaning || p.explanation || '').trim();
+        if (!mean) return;
+        out.push({ affix: String(p.affix || p.id), mean: mean, word: p.words[0].word, ru: p.words[0].trans || '' });
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  function linkerFacts() {
+    var out = [];
+    try {
+      linkerAll().forEach(function (g) {
+        (g.items || []).forEach(function (it) {
+          if (it.en && it.ru && String(it.en).split(' ').length === 1) out.push({ en: it.en, ru: it.ru });
+        });
+      });
+    } catch (e) {}
+    return out;
+  }
+
+  function buildQuiz(n) {
+    quiz.items = []; quiz.i = 0; quiz.right = 0; quiz.done = false; quiz.feedback = ''; quiz.picked = ''; quiz.typed = '';
+    var pool = quizPool();
+    if (pool.length < 8) return;
+    var affixesQ = affixFacts(), linkersQ = linkerFacts();
+    var used = {}, items = [], guard = 0;
+    while (items.length < n && guard++ < n * 12) {
+      var roll = items.length % 5;
+      if (roll === 3 && affixesQ.length > 3) {
+        var af = affixesQ[Math.floor(Math.random() * affixesQ.length)];
+        var wrongAf = pickN(affixesQ, 3, af).map(function (a) { return a.mean; });
+        items.push({
+          kind: 'affix', q: 'Что значит <b>' + esc(af.affix) + '</b>?',
+          options: [af.mean].concat(wrongAf), correct: af.mean,
+          hint: af.word ? af.word + ' — ' + af.ru : '', en: af.word || '', ru: af.ru || '', cat: 'prefixes'
+        });
+        continue;
+      }
+      if (roll === 1 && linkersQ.length > 3) {
+        var lk = linkersQ[Math.floor(Math.random() * linkersQ.length)];
+        if (used['l:' + lk.en]) continue;
+        used['l:' + lk.en] = 1;
+        items.push({
+          kind: 'linker', q: 'Какая связка значит «' + esc(lk.ru) + '»?',
+          options: [lk.en].concat(pickN(linkersQ, 3, lk).map(function (x) { return x.en; })), correct: lk.en,
+          hint: 'связка', en: lk.en, ru: lk.ru, cat: 'linkers'
+        });
+        continue;
+      }
+      var w = pool[Math.floor(Math.random() * pool.length)];
+      if (used['w:' + w.en]) continue;
+      used['w:' + w.en] = 1;
+      var ru2en = Math.random() < 0.35;
+      if (ru2en) {
+        items.push({
+          kind: 'ru2en', q: 'Как по-английски «<b>' + esc(w.ru) + '</b>»?',
+          options: [w.en].concat(pickN(pool, 3, w).map(function (x) { return x.en; })), correct: w.en,
+          hint: w.cat || 'слово', en: w.en, ru: w.ru, cat: w.cat
+        });
+      } else {
+        items.push({
+          kind: 'en2ru', q: 'Как переводится <b>' + esc(w.en) + '</b>?',
+          options: [w.ru].concat(pickN(pool, 3, w).map(function (x) { return x.ru; })), correct: w.ru,
+          hint: w.cat || 'слово', en: w.en, ru: w.ru, cat: w.cat
+        });
+      }
+    }
+    quiz.items = items.map(function (it) {
+      var opts = [];
+      it.options.forEach(function (o) { if (opts.indexOf(o) === -1) opts.push(o); });
+      it.options = opts.slice(0, 4);
+      if (it.options.indexOf(it.correct) === -1) it.options[0] = it.correct;
+      // перемешать
+      for (var i = it.options.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = it.options[i]; it.options[i] = it.options[j]; it.options[j] = t; }
+      return it;
+    });
+    if (quiz.mode === 'dictation') buildDictation();
+  }
+
+  function buildDictation() {
+    var pool = quizPool();
+    var items = [];
+    for (var k = 0; k < quiz.total && pool.length; k++) {
+      var w = pool[Math.floor(Math.random() * pool.length)];
+      if (items.some(function (x) { return x.en === w.en; })) { k--; if (items.length >= Math.min(quiz.total, pool.length)) break; continue; }
+      items.push({ kind: 'dictation', q: 'Напиши слово, которое слышишь', options: [], correct: w.en, hint: w.ru, en: w.en, ru: w.ru, cat: w.cat });
+    }
+    quiz.items = items;
+  }
+
+  function qzRecord(it, ok) {
+    try {
+      if (window.Memory && Memory.record && it.en) {
+        Memory.record({ en: it.en, ru: it.ru || '', type: 'word', cat: it.cat || '' }, ok ? 'ok' : 'bad');
+      }
+    } catch (e) {}
+  }
+
+  function qzHtml() {
+    var n = quiz.items.length;
+    var head = sectionHead('🧩', quiz.mode === 'dictation' ? 'Диктант по словам базы' : 'Квиз по словам базы', n) +
+      '<div class="t-note">🧩 <b>Вопросы собираются из общей базы:</b> словарь + семьи + синонимы + цепочки из ' +
+      'приставок + связки + ваши слова. Каждый ответ уходит в повторение (SRS), поэтому квиз работает как тренировка.</div>' +
+      '<div class="filters ch-filters">' +
+        '<button type="button" class="filter-btn' + (quiz.mode === 'choice' ? ' active' : '') + '" data-quiz-mode="choice">🧩 Выбор ответа</button>' +
+        '<button type="button" class="filter-btn' + (quiz.mode === 'dictation' ? ' active' : '') + '" data-quiz-mode="dictation">✍️ Диктант</button>' +
+        '<button type="button" class="filter-btn" data-quiz-new="1">🔄 Новая порция</button>' +
+      '</div>';
+
+    if (!n) return head + '<div class="ch-mine-empty">Собираю слова… открой раздел ещё раз через секунду.</div>';
+    if (quiz.done) {
+      return head + '<div class="lab-saved-msg">✅ Готово: <b>' + quiz.right + ' из ' + n + '</b> верно</div>' +
+        '<button type="button" class="lab-btn" data-quiz-new="1">🔄 Ещё ' + quiz.total + '</button>';
+    }
+    var it = quiz.items[quiz.i];
+    var h = head + '<div class="qz-card">' +
+      '<div class="qz-progress">Вопрос ' + (quiz.i + 1) + ' из ' + n + ' · верно ' + quiz.right + '</div>';
+    if (quiz.mode === 'dictation') {
+      h += '<div class="qz-q">✍️ ' + esc(it.q) + '</div>' +
+        '<div class="qz-dict">' +
+          '<button type="button" class="tz-say" data-quiz-say="' + esc(it.en) + '" title="Прослушать">🔊</button>' +
+          '<input type="text" id="qzInput" class="addw-in" autocomplete="off" spellcheck="false" placeholder="напиши по-английски" value="' + esc(quiz.typed) + '">' +
+          '<button type="button" class="lab-btn" data-quiz-check="1">Проверить</button>' +
+        '</div>' +
+        (quiz.feedback ? '<div class="qz-fb ' + (quiz.feedback === 'ok' ? 'ok' : 'bad') + '">' +
+          (quiz.feedback === 'ok' ? '✅ Верно!' : '❌ Правильно: <b>' + esc(it.en) + '</b>') +
+          ' <span class="ru">— ' + esc(it.ru) + '</span></div>' : '');
+    } else {
+      h += '<div class="qz-q">' + it.q + (it.hint ? ' <span class="qz-hint">(' + esc(it.hint) + ')</span>' : '') + '</div><div class="qz-opts">' +
+        it.options.map(function (o, idx) {
+          var cls = 'qz-opt';
+          if (quiz.picked) {
+            if (o === it.correct) cls += ' ok';
+            else if (o === quiz.picked) cls += ' bad';
+          }
+          return '<button type="button" class="' + cls + '" data-quiz-opt="' + idx + '">' + esc(o) + '</button>';
+        }).join('') + '</div>' +
+        (quiz.picked ? '<div class="qz-fb ' + (quiz.picked === it.correct ? 'ok' : 'bad') + '">' +
+          (quiz.picked === it.correct ? '✅ Верно!' : '❌ Правильный ответ: <b>' + esc(it.correct) + '</b>') + '</div>' : '');
+    }
+    if (quiz.picked || quiz.feedback) {
+      h += '<button type="button" class="lab-btn" data-quiz-next="1">' +
+        (quiz.i + 1 >= n ? 'Показать результат →' : 'Дальше →') + '</button>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  function fillQuiz() {
+    var box = document.getElementById('chQuiz');
+    if (!box) return;
+    if (!quiz.items.length) buildQuiz(quiz.total);
+    box.innerHTML = qzHtml();
+    box.querySelectorAll('[data-quiz-mode]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        quiz.mode = b.getAttribute('data-quiz-mode');
+        buildQuiz(quiz.total); fillQuiz();
+      });
+    });
+    box.querySelectorAll('[data-quiz-new]').forEach(function (b) {
+      b.addEventListener('click', function () { buildQuiz(quiz.total); fillQuiz(); });
+    });
+    box.querySelectorAll('[data-quiz-say]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); try { speakText(b.getAttribute('data-quiz-say')); } catch (err) {} });
+    });
+    box.querySelectorAll('[data-quiz-opt]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (quiz.picked) return;
+        var it = quiz.items[quiz.i];
+        var val = it.options[Number(b.getAttribute('data-quiz-opt'))];
+        quiz.picked = val;
+        if (val === it.correct) quiz.right++;
+        qzRecord(it, val === it.correct);
+        fillQuiz();
+      });
+    });
+    var inp = document.getElementById('qzInput');
+    if (inp) {
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = box.querySelector('[data-quiz-check]'); if (b) b.click(); } });
+    }
+    box.querySelectorAll('[data-quiz-check]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (quiz.feedback) return;
+        var it = quiz.items[quiz.i];
+        var el = document.getElementById('qzInput');
+        var typed = el ? el.value : '';
+        var okT = String(typed).trim().toLowerCase().replace(/[’']/g, "'") === String(it.en).toLowerCase();
+        quiz.feedback = okT ? 'ok' : 'bad';
+        if (okT) quiz.right++;
+        qzRecord(it, okT);
+        fillQuiz();
+      });
+    });
+    box.querySelectorAll('[data-quiz-next]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        quiz.picked = ''; quiz.feedback = ''; quiz.typed = '';
+        if (quiz.i + 1 >= quiz.items.length) quiz.done = true;
+        else quiz.i++;
+        fillQuiz();
+        try { if (quiz.mode === 'dictation' && !quiz.done) { var s = document.getElementById('chQuiz'); var say = s && s.querySelector('[data-quiz-say]'); if (say) say.click(); } } catch (e) {}
+      });
+    });
+    try {
+      if (quiz.mode === 'dictation' && !quiz.done && !quiz.feedback) {
+        var say2 = box.querySelector('[data-quiz-say]');
+        if (say2 && !box.getAttribute('data-said')) { box.setAttribute('data-said', '1'); }
+      }
+    } catch (e) {}
   }
 
   /* ── 📖 СЛОВАРЬ: все слова шпаргалок одним списком, по категориям ──
@@ -2634,6 +2891,8 @@
   } catch (e) {}
 
   window.Cheats = { dictWords: dictWordsAll,
+    quizDebug: function () { return { pool: quizPool().length, affixes: affixFacts().length, linkers: linkerFacts().length,
+      kinds: quiz.items.map(function (x) { return x.kind; }) }; },
     render: render,
     questions: function () { return buildQuestions(); },
     addWordsWithAI: addWordsWithAI,
