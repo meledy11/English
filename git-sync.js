@@ -419,10 +419,11 @@
         var cur = loc.srs[id];
         if (!cur) { loc.srs[id] = card; added++; stat.words++; return; }
         // что «дальше» по прогрессу, то и оставляем; пустые поля дозаполняем
+        if (!cur.family && card.family) cur.family = card.family;
         var better = (card.b || 0) > (cur.b || 0) ||
           ((card.b || 0) === (cur.b || 0) && String(card.d || '') > String(cur.d || ''));
         if (better) { loc.srs[id] = card; added++; stat.words++; return; }
-        ['ru', 'note', 'cat', 'cats', 'type', 'own', 'kind'].forEach(function (f) {
+        ['ru', 'note', 'cat', 'cats', 'type', 'own', 'kind', 'ex', 'exRu', 'affix', 'pos', 'ipa', 'emoji', 'section'].forEach(function (f) {
           if ((cur[f] == null || cur[f] === '' || (f === 'cats' && !(cur.cats || []).length)) && card[f] != null) cur[f] = card[f];
         });
       };

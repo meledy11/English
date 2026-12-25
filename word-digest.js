@@ -341,6 +341,10 @@
       where: where(w),
       inBase: false
     };
+    if (!out.examples.length && out.secs.length) {
+      var withEx = out.secs.filter(function (x) { return x.ex; })[0];
+      if (withEx) out.examples = [{ en: withEx.ex, ru: withEx.exru || '' }];
+    }
     out.inBase = !!(out.lesson || out.dict || out.verb || out.builder || out.chains.length ||
       out.linkers.length || out.pairs.length || out.cats.length || out.prefixWords.length ||
       out.roots.length || out.secs.length);
@@ -477,18 +481,20 @@
     if (d.secs && d.secs.length) {
       var bySec = {};
       d.secs.forEach(function (e) { (bySec[e.sec] = bySec[e.sec] || []).push(e); });
-      h += '<div class="wd-block"><div class="wd-cap">📚 Что есть в разделах</div>';
+      h += '<div class="wd-block"><div class="wd-cap">📚 Что есть в разделах</div>' +
+        '<table class="wd-table"><thead><tr><th>раздел</th><th>слово</th><th>перевод · правило · пример</th></tr></thead><tbody>';
       Object.keys(bySec).forEach(function (sec) {
         bySec[sec].slice(0, 3).forEach(function (e) {
-          h += '<div class="wd-sec-row"><span class="wd-sec-tag">' + esc(CAT_LABEL[sec] || sec) + '</span>' +
-            (e.en ? '<b class="wd-sec-en">' + esc(e.en) + '</b>' : '') +
-            (e.ru ? '<span class="wd-sec-ru">' + esc(e.ru) + '</span>' : '') +
-            (e.note ? '<span class="wd-sec-note">' + esc(e.note) + '</span>' : '') +
-            (e.ex ? '<span class="wd-sec-ex">' + esc(e.ex) + (e.exru ? ' — ' + esc(e.exru) : '') + '</span>' : '') +
-            '</div>';
+          h += '<tr>' +
+            '<td class="wd-td-sec">' + esc(CAT_LABEL[sec] || sec) + '</td>' +
+            '<td class="wd-td-en">' + esc(e.en || '—') + '</td>' +
+            '<td class="wd-td-ru">' + esc(e.ru || '') +
+              (e.note ? '<span class="wd-td-note">' + esc(e.note) + '</span>' : '') +
+              (e.ex ? '<span class="wd-td-ex">' + esc(e.ex) + (e.exru ? ' — ' + esc(e.exru) : '') + '</span>' : '') +
+            '</td></tr>';
         });
       });
-      h += '</div>';
+      h += '</tbody></table></div>';
     }
     /* 7.5 говорим прямо, куда слово уйдёт по умолчанию */
     if (d.word && !d.inBase) {

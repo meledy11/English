@@ -105,6 +105,16 @@
     card.en = en;
     card.ru = clean(item.ru || card.ru || '');
     card.note = clean(item.note || card.note || '');
+    // содержимое своей карточки: пример, часть речи, аффикс, родня — чтобы она
+    // выглядела как встроенная и не зависела от ключа ИИ после создания
+    ['ex', 'exRu', 'affix', 'pos', 'ipa', 'emoji', 'section'].forEach(function (f) {
+      if (item[f] != null && item[f] !== '') card[f] = typeof item[f] === 'string' ? clean(item[f]) : item[f];
+    });
+    if (item.family && item.family.length) {
+      card.family = item.family.slice(0, 24).map(function (x) {
+        return { word: clean(x.word || x.en || ''), ru: clean(x.ru || ''), affix: clean(x.affix || '') };
+      }).filter(function (x) { return x.word; });
+    }
     card.type = item.type || card.type || 'word';
     // 4. куда положить — решает локальный классификатор (0 токенов ИИ)
     if (!item.catLock && /^(word|new|phrase)$/.test(String(card.type)) && window.WordCat) {
@@ -236,6 +246,9 @@
         id: id, en: c.en, ru: c.ru, note: c.note, type: c.type, cat: c.cat || '',
         cats: (c.cats && c.cats.length) ? c.cats.slice() : (c.cat ? [c.cat] : []), own: c.own || 0,
         box: c.b, due: c.d, seen: c.seen || 0, ok: c.ok || 0,
+        // содержимое своей карточки — чтобы она выглядела как встроенная и без ключа ИИ
+        ex: c.ex || '', exRu: c.exRu || '', affix: c.affix || '', pos: c.pos || '',
+        ipa: c.ipa || '', emoji: c.emoji || '', family: (c.family || []).slice(),
         overdue: Math.max(0, daysBetween(c.d, day)),
         isDue: !c.d || c.d <= day
       };

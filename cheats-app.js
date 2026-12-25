@@ -285,6 +285,17 @@
     });
   }, true);
 
+  /* ✏️ у своей карточки: открыть её в «Мои слова» для правки */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-own-edit]') : null;
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    mine.editId = b.getAttribute('data-own-edit');
+    mine.msg = ''; mine.err = '';
+    if (Cheats.openSection) Cheats.openSection('mine');
+  }, true);
+
   /* переход из подсказки поиска в нужный раздел */
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('#chSearchInfo [data-gs-sec]') : null;
@@ -553,6 +564,36 @@
   }
   function normCat0(c) { c = String(c || '').trim(); return CAT_SET.indexOf(c) !== -1 ? c : ''; }
 
+  /* наполняем карточку тем, что знает база: перевод, пример, аффикс, родня.
+     После создания всё это хранится в самой карточке — ключ ИИ больше не нужен. */
+  function enrichCard(card) {
+    if (!card || !card.en) return card;
+    try {
+      if (!window.WordDigest) return card;
+      var d = WordDigest.get(card.en);
+      if (!d) return card;
+      if (!card.ru && d.ru) card.ru = d.ru;
+      if (!card.ex && d.examples && d.examples.length) {
+        card.ex = d.examples[0].en || '';
+        card.exRu = d.examples[0].ru || '';
+      }
+      if (!card.affix && d.affix) {
+        var sf = d.affix.suffix, pf = d.affix.prefix;
+        card.affix = (sf && sf.affix) || (pf && pf.affix) || '';
+      }
+      if (!card.pos && d.pos) card.pos = d.pos;
+      if ((!card.family || !card.family.length) && WordDigest.familyWords) {
+        var fam = WordDigest.familyWords(card.en).slice(0, 8);
+        if (fam.length) card.family = fam;
+      }
+      if (!card.note) {
+        var s0 = (d.secs && d.secs[0]) || null;
+        if (s0 && s0.note) card.note = s0.note;
+      }
+    } catch (e) {}
+    return card;
+  }
+
   function addWordRecord(w) {
     if (!window.Memory || !Memory.record) return null;
     var kind = (w.kind === 'phrase' || w.kind === 'text' || w.kind === 'word') ? (w.kind === 'text' ? 'phrase' : w.kind) : readWordKind(w.en);
@@ -571,7 +612,9 @@
     }
     var cat = manualCat || (cats && cats.length ? cats[0] : autoCat(w.en));
     Memory.record({
-      en: w.en, ru: w.ru || '', note: w.note || w.example || '',
+      en: w.en, ru: w.ru || '', note: w.note || '',
+      ex: w.ex || '', exRu: w.exRu || '', affix: w.affix || '', pos: w.pos || '',
+      ipa: w.ipa || '', emoji: w.emoji || '', family: w.family || [],
       type: kind, cat: cat, cats: cats, catsLock: catsLock, own: 1, catLock: !!normCat(w.cat), keepType: !!w.kind
     }, 'new');
     return w;
@@ -730,6 +773,7 @@
     addw.items = words.map(function (w) {
       var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [], kind: kind, cat: cat, all: all,
         cats: picked, catsLock: pickedAny };
+      enrichCard(card);
       addWordRecord(card);
       return card;
     });
@@ -844,7 +888,10 @@
       wordPlaces(en).cats.forEach(function (c) { if (c && c !== 'dict' && cats.indexOf(c) === -1) cats.push(c); });
     }
     if (window.Memory && Memory.record) {
+      var mcard = enrichCard({ en: en, ru: ru, cat: sec, cats: cats, family: [] });
       Memory.record({ en: en, ru: ru, type: kind === 'phrase' ? 'phrase' : 'word', cat: sec,
+        ex: mcard.ex || '', exRu: mcard.exRu || '', affix: mcard.affix || '', pos: mcard.pos || '',
+        family: mcard.family || [], note: mcard.note || '',
         catLock: true, cats: cats, own: 1, keepType: true }, 'new');
     }
     if (enEl) enEl.value = '';
@@ -1803,6 +1850,67 @@
     return 0;
   }
 
+  /* ── свои слова как настоящие карточки раздела (единый стиль) ───── */
+  var SEC_LOOK = {
+    core: { emoji: '⭐', tone: 'c-yellow', tag: 'ядро' },
+    topics: { emoji: '🗂', tone: 'c-blue', tag: 'тема' },
+    aux: { emoji: '🧩', tone: 'c-mint', tag: 'вспомогательный' },
+    hubs: { emoji: '🎁', tone: 'c-peach', tag: 'сочетание' },
+    phrasal: { emoji: '📓', tone: 'c-lav', tag: 'фразовый' },
+    families: { emoji: '🌱', tone: 'c-mint', tag: 'семья слов' },
+    suffix: { emoji: '🏷️', tone: 'c-blue', tag: 'словообразование' },
+    affixes: { emoji: '🧬', tone: 'c-lav', tag: 'приставка' },
+    synonyms: { emoji: '🔁', tone: 'c-blue', tag: 'синоним' },
+    false: { emoji: '⚠️', tone: 'c-peach', tag: 'ложный друг' },
+    life: { emoji: '🧠', tone: 'c-peach', tag: 'лайфхак' },
+    adjprep: { emoji: '🧲', tone: 'c-lav', tag: 'предлог + прил.' },
+    linkers: { emoji: '🔗', tone: 'c-mint', tag: 'связка' },
+    traps: { emoji: '🇷🇺', tone: 'c-peach', tag: 'русская ловушка' },
+    mine: { emoji: '➕', tone: 'c-mint', tag: 'моё слово' }
+  };
+  function secLook(id) { return SEC_LOOK[id] || SEC_LOOK.mine; }
+
+  /* одна своя карточка: тот же вид, что у встроенных */
+  function ownCard(sec, w) {
+    var look = secLook(sec);
+    var dg = null;
+    try { dg = (window.WordDigest ? WordDigest.get(w.en) : null); } catch (e) { dg = null; }
+    var emoji = w.emoji || look.emoji;
+    var ru = w.ru || (dg && dg.ru) || '';
+    var affix = w.affix || '';
+    if (!affix && dg && dg.affix) {
+      var sfx = dg.affix.suffix, pfx = dg.affix.prefix;
+      affix = (sfx && (sfx.affix || sfx.name)) || (pfx && (pfx.affix || pfx.name)) || '';
+    }
+    var ex = w.ex || (dg && dg.examples && dg.examples[0] ? dg.examples[0].en : '');
+    var exRu = w.exRu || (dg && dg.examples && dg.examples[0] ? dg.examples[0].ru : '');
+    var fam = (w.family && w.family.length) ? w.family
+      : (window.WordDigest && WordDigest.familyWords ? WordDigest.familyWords(w.en).slice(0, 6) : []);
+    var h = '<article class="ch-card my-card ch-own">';
+    h += '<div class="ch-head">' + sticker(emoji, look.tone) +
+      '<div class="ch-headtxt"><h3 class="ch-word">' + esc(w.en) + '</h3>' +
+      '<div class="ch-sub"><span class="ch-ru ru">' + esc(ru) + '</span>' +
+      (affix ? ' <span class="ch-tag">' + esc(affix) + '</span>' : '') +
+      ' <span class="ch-tag ch-tag-mine">' + esc(look.tag) + ' · моё</span></div></div>' +
+      '<div class="ch-headbtns">' +
+        say(w.en) +
+        '<button type="button" class="addw-del addw-edit" data-own-edit="' + esc(w.id) + '" title="Изменить перевод или раздел">✏️</button>' +
+        '<button type="button" class="ch-x" data-own-move="' + esc(w.id) + '" title="Убрать из этого раздела — останется в «Мои слова»">✕</button>' +
+      '</div></div>';
+    if (ex) {
+      h += '<div class="ch-ex"><div class="ch-ex-main"><span class="ch-en">' + esc(ex) + '</span>' +
+        (exRu ? '<span class="ch-ex-ru ru">' + esc(exRu) + '</span>' : '') + '</div>' + say(ex) + '</div>';
+    }
+    if (fam && fam.length) {
+      h += '<div class="ch-own-fam">🌱 ' + fam.map(function (f) {
+        return '<b>' + esc(f.word || f) + '</b>' + (f.ru ? ' — ' + esc(f.ru) : '');
+      }).join(' · ') + '</div>';
+    }
+    if (w.note) h += '<div class="ch-own-note">💡 ' + esc(w.note) + '</div>';
+    h += '</article>';
+    return h;
+  }
+
   function ownForCat(id) {
     if (!window.Memory || !Memory.allCards) return [];
     return Memory.allCards().filter(function (c) {
@@ -1817,16 +1925,8 @@
     if (!arr.length) return '';
     return '<div class="own-strip">' +
       sectionHead('➕', 'Мои слова в этом разделе', arr.length) +
-      '<div class="t-note">🎯 <b>Попали сюда сами:</b> приложение разобрало слово по смыслу и положило в подходящий раздел. ' +
-      'Нужно в другом месте — ✏️ категорию можно поменять в «➕ Мои слова».</div>' +
-      '<div class="ch-words">' + arr.map(function (w) {
-        return '<span class="ch-word my-word">' +
-          '<b class="ch-word-en">' + esc(w.en) + '</b>' +
-          '<span class="ch-word-ru">' + esc(w.ru || '') + '</span>' +
-          say(w.en) +
-          '<button type="button" class="my-del tiny" data-own-move="' + esc(w.id) + '" title="Убрать из этого раздела (останется в «Мои слова»)">✕</button>' +
-          '</span>';
-      }).join('') + '</div></div>';
+      '<div class="ch-grid ch-own-grid">' + arr.map(function (w) { return ownCard(id, w); }).join('') + '</div>' +
+      '</div>';
   }
   function renderSection(id) {
     var html = renderSectionRaw(id);
