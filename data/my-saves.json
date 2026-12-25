@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T23:03:00.314Z",
+  "savedAt": "2026-12-25T23:04:52.163Z",
   "summary": {
     "srs": 77,
-    "artifacts": 147,
+    "artifacts": 148,
     "myCards": 88,
     "words": 42
   },
   "artifacts": [
+    {
+      "id": "ai:my3lkgid815k",
+      "type": "ai",
+      "title": "Слово: create",
+      "kind": "cheats",
+      "tab": "tab19",
+      "body": "**Примеры:**\n1. She created a website in one evening. — Она создала сайт за один вечер.\n2. This app creates backups automatically. — Это приложение автоматически создаёт резервные копии.\n3. Don't create problems where there are none. — Не создавай проблем там, где их нет.\n\n**Типичная ошибка:** «create» — не про изготовление физических вещей. Русскоязычные говорят *I created a cake / a table*, но естественно: **I made a cake**, **I built a table**. «Create» — про новое, оригинальное: контент, проект, компанию, произведение.\n\n**Синоним:** **make** (нейтрально, про изготовление); ближе по смыслу — **build** (постепенно создавать).",
+      "at": 1798239834517
+    },
     {
       "id": "ai:my3kwfcpd4ec",
       "type": "ai",
