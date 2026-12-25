@@ -1,7 +1,7 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T19:25:46.092Z",
+  "savedAt": "2026-12-25T19:28:45.531Z",
   "summary": {
     "srs": 58,
     "artifacts": 134,
@@ -4553,18 +4553,31 @@
       "en:burst": {
         "b": 0,
         "d": "2026-12-25",
-        "seen": 1,
+        "seen": 2,
         "ok": 0,
         "en": "burst",
         "ru": "лопнуть, взорваться; вспышка",
         "note": "Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.",
         "type": "word",
         "cats": [
-          "mine"
+          "core",
+          "topics",
+          "aux",
+          "hubs",
+          "phrasal",
+          "families",
+          "suffix",
+          "affixes",
+          "synonyms",
+          "false",
+          "life",
+          "adjprep",
+          "linkers",
+          "traps"
         ],
         "kind": "word",
         "own": 1,
-        "cat": "mine",
+        "cat": "families",
         "at": "2026-12-25",
         "fresh": true
       },
@@ -4635,7 +4648,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 28
+      "2026-12-25": 29
     },
     "goal": 10,
     "reminder": {
