@@ -1476,10 +1476,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="word-cat.js"></script>
 <script src="core-data.js"></script>
 <script src="my-cards.js"></script>
-<script src="word-digest.js"></script>
-  <script src="cheats-app.js"></script>
-  <script src="global-search.js"></script>
-  <script src="safe.js"></script>
+<script src="cheats-app.js"></script>
 <script src="numbers-app.js"></script>
 <script src="constructions-data.js"></script>
 <script src="constructions-app.js"></script>
@@ -1879,12 +1876,7 @@ function renderVerbCards(filteredVerbs) {
   }
   container.innerHTML = '';
   if (filteredVerbs.length === 0) { container.innerHTML = '<div style="text-align:center;padding:40px;">😔 Ничего не найдено</div>'; return; }
-  // v128: не строим сразу 252 карточки — телефон не должен держать 9000 узлов.
-  // Показываем 60, остальные по кнопке (поиск и сортировка работают по всем).
-  const VERB_STEP = 60;
-  const verbLimit = (window.__verbShown || VERB_STEP);
-  const verbSlice = filteredVerbs.slice(0, verbLimit);
-  verbSlice.forEach(v => {
+  filteredVerbs.forEach(v => {
     const card = document.createElement('div');
     card.className = 'verb-card';
 
@@ -1947,16 +1939,6 @@ function renderVerbCards(filteredVerbs) {
 
     container.appendChild(card);
   });
-  if (filteredVerbs.length > verbLimit) {
-    const more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'speak-btn-small';
-    more.style.margin = '10px auto';
-    more.textContent = '＋ Показать ещё ' + (filteredVerbs.length - verbLimit) +
-      ' (всего ' + filteredVerbs.length + ')';
-    more.addEventListener('click', () => showMoreVerbCards());
-    container.appendChild(more);
-  }
 }
 function searchVerbs() {
   const query = document.getElementById('verbSearchInput').value.toLowerCase().trim();
@@ -2044,7 +2026,6 @@ function renderVerbsTable() {
   }
 }
 function showMoreVerbsTable() { verbsTableShown += VERBS_TABLE_STEP; renderVerbsTable(); }
-function showMoreVerbCards() { window.__verbShown = (window.__verbShown || 60) + 60; renderVerbCards(); }
 
 // ═══════════════════════════════════════════════════════════
 // ВРЕМЕНА
