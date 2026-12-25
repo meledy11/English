@@ -110,7 +110,9 @@
     if (!item.catLock && /^(word|new|phrase)$/.test(String(card.type)) && window.WordCat) {
       try {
         var guess = WordCat.classify(en);
+        var many = (guess.cats && guess.cats.length) ? guess.cats : [guess.cat];
         if (!item.cat && !card.cat) card.cat = guess.cat;
+        if (!card.cats || !card.cats.length) card.cats = many.slice(0, 6);
         if (guess.kind === 'phrase' || guess.kind === 'text') {
           if (card.type === 'word' || card.type === 'new') card.type = 'phrase';
         } else if (card.type === 'phrase' && item.type !== 'phrase' && guess.kind === 'word' && !item.keepType) {
@@ -122,7 +124,8 @@
       } catch (e) {}
     }
     if (item.cat && !card.cat) card.cat = String(item.cat).slice(0, 20);
-    if (item.cat && item.catLock) card.cat = String(item.cat).slice(0, 20);
+    if (item.cat && item.catLock) { card.cat = String(item.cat).slice(0, 20); card.cats = [card.cat]; }
+    if (item.cats && item.cats.length) card.cats = item.cats.slice(0, 6);
     if (item.own) card.own = 1;
     card.seen = (card.seen || 0) + 1;
     card.at = day;
@@ -217,7 +220,8 @@
     return Object.keys(db.srs).map(function (id) {
       var c = db.srs[id];
       return {
-        id: id, en: c.en, ru: c.ru, note: c.note, type: c.type, cat: c.cat || '', own: c.own || 0,
+        id: id, en: c.en, ru: c.ru, note: c.note, type: c.type, cat: c.cat || '',
+        cats: (c.cats && c.cats.length) ? c.cats.slice() : (c.cat ? [c.cat] : []), own: c.own || 0,
         box: c.b, due: c.d, seen: c.seen || 0, ok: c.ok || 0,
         overdue: Math.max(0, daysBetween(c.d, day)),
         isDue: !c.d || c.d <= day
@@ -257,7 +261,7 @@
     delete db.srs[id];
     it.en = en; it.ru = ru;
     if (patch.note != null) it.note = clean(patch.note);
-    if (patch.cat != null) it.cat = String(patch.cat).slice(0, 20);
+    if (patch.cat != null) { it.cat = String(patch.cat).slice(0, 20); it.cats = [it.cat]; }
     if (patch.type === 'word' || patch.type === 'phrase') it.type = patch.type;
     db.srs[newId] = it;
     save(); emit();

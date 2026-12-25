@@ -318,6 +318,7 @@
         '<label class="lab-lbl">Слово или фраза<input type="text" id="addWordEn" class="lab-input" autocomplete="off" spellcheck="false" placeholder="commute, take a nap, apply for"></label>' +
         '<label class="lab-lbl">Перевод (можно пусто)<input type="text" id="addWordRu" class="lab-input" autocomplete="off" placeholder="ездить на работу"></label>' +
       '</div>' +
+      '<div id="addWordInfo" class="lab-info">✍️ Начни вписывать слово — сразу проверю, есть ли оно в базе и куда его определить (без ключа и без ИИ).</div>' +
       '<div class="t-note" style="margin:6px 0 0;">🎯 <b>Выбирать не обязательно.</b> Приложение само разложит: ' +
         'одно слово → в 📖 Словарь, словосочетание и фраза → в 💬 Фразы, связка → в 🔗 Связки, ' +
         'фразовый глагол → в 📓 Фразовые. Свою категорию можно поставить вручную — она главнее.</div>' +
@@ -533,6 +534,43 @@
     next();
   }
 
+  /* проверка слова по базе приложения — без ключа и без ИИ */
+  function wordPlaces(en) {
+    if (!window.WordCat) return { found: false, cats: [], kind: 'word' };
+    var r = WordCat.exists(en);
+    var cats = r.cats.slice();
+    // словарь — это общее место, куда попадает всё
+    if (r.found) cats.push('dict');
+    return { found: r.found, cats: cats, kind: r.kind, why: r.why };
+  }
+  function updateAddWordInfo() {
+    var box = document.getElementById('addWordInfo');
+    if (!box) return;
+    var el = document.getElementById('addWordEn');
+    var raw = el ? String(el.value || '') : '';
+    var first = raw.split(/[,\n]/)[0].trim();
+    if (!first) {
+      box.className = 'lab-info';
+      box.innerHTML = '✍️ Начни вписывать слово — сразу проверю, есть ли оно в базе и куда его определить (без ключа и без ИИ).';
+      return;
+    }
+    var p = wordPlaces(first);
+    var inSrs = false;
+    try { inSrs = !!(window.Memory && Memory.knows && Memory.knows(first)); } catch (e) {}
+    if (p.found) {
+      box.className = 'lab-info ok';
+      box.innerHTML = '✅ <b>' + esc(first) + '</b> уже есть в базе — ' +
+        p.cats.map(function (c) { return esc(CAT_LABEL[c] || c); }).join(' · ') +
+        '.' + (inSrs ? ' <b>И уже в повторении ✓</b> — второй раз не добавится.' :
+          ' Добавим в повторение, дубля в разделах не будет.');
+    } else {
+      box.className = 'lab-info new';
+      box.innerHTML = '🆕 <b>' + esc(first) + '</b> в базе нет — это будет <b>ваше слово</b>: ' +
+        'положу в ➕ Мои слова и в 📖 Словарь' + (p.kind === 'phrase' ? ', а фразу — в 💬 Фразы' : '') +
+        '. Категорию можно выбрать ниже.';
+    }
+  }
+
   function addWordsManual() {
     var enEl = document.getElementById('addWordEn'), ruEl = document.getElementById('addWordRu');
     var words = normList(enEl && enEl.value);
@@ -546,8 +584,15 @@
       addWordRecord(card);
       return card;
     });
-    addw.msg = addw.items.length === 1 ? 'Слово добавлено в повторение.' : 'Добавлено слов: ' + addw.items.length + '.';
-    saveWordsArtifact(addw.items);
+    var places = [];
+    addw.items.forEach(function (c) {
+      var p = wordPlaces(c.en);
+      p.cats.forEach(function (cat) { if (cat !== 'dict' && places.indexOf(cat) === -1) places.push(cat); });
+    });
+    addw.msg = (addw.items.length === 1 ? 'Добавлено в повторение' : 'Добавлено слов: ' + addw.items.length) +
+      (places.length ? ' · ' + places.map(function (x) { return CAT_LABEL[x] || x; }).join(' · ') : '') + '.';
+    // «Наработки» — только для ответов ИИ, ручное добавление туда не пишем
+    if (kind !== 'phrase' && !cat) { /* ничего */ }
     if (enEl) enEl.value = '';
     if (ruEl) ruEl.value = '';
     addRenderOnly();
@@ -605,18 +650,49 @@
 
   function myCardBar(sec) {
     var n = myAll(sec).length;
-    return '<div class="my-add" data-my-sec="' + esc(sec) + '">' +
-      '<div class="my-add-head">➕ Своя карточка с ИИ' +
+    var hasKey = !!(window.AI && AI.hasKey && AI.hasKey());
+    var h = '<div class="my-add" data-my-sec="' + esc(sec) + '">' +
+      '<div class="my-add-head">➕ Своё слово в этот раздел' +
         (n ? ' <span class="my-add-count">своих: ' + n + '</span>' : '') + '</div>' +
       '<div class="my-add-row">' +
         '<input type="text" class="lab-input my-add-input" id="myAddInput_' + esc(sec) + '" autocomplete="off" ' +
           'placeholder="' + esc(MY_SECTION_HINT[sec] || 'слово или фраза') + '">' +
-        '<button type="button" class="lab-btn primary my-add-go" data-my-go="' + esc(sec) + '">🤖 Сделать карточку</button>' +
+        '<input type="text" class="lab-input my-add-input" id="myAddRu_' + esc(sec) + '" autocomplete="off" placeholder="перевод">' +
       '</div>' +
-      '<div class="my-addhint">' + esc(MY_SECTION_TIP[sec] || '') +
-        ' Появится здесь же, как встроенная, с 🤖, 🔊 и 💾. Удалить — крестиком «✕ моя».</div>' +
+      '<div class="my-add-row">' +
+        '<button type="button" class="lab-btn primary my-add-manual" data-my-manual="' + esc(sec) + '">📌 Добавить без ИИ</button>' +
+        (hasKey ? '<button type="button" class="lab-btn my-add-go" data-my-go="' + esc(sec) + '">🤖 Карточка с ИИ</button>' :
+          '<span class="my-addhint-inline">🤖 с примерами — после ключа</span>') +
+      '</div>' +
       '<div class="my-addmsg" data-my-msg="' + esc(sec) + '"></div>' +
       '</div>';
+    return h;
+  }
+
+  /* ручное добавление слова прямо в раздел — работает без ключа ИИ */
+  function myAddManual(sec) {
+    var enEl = document.getElementById('myAddInput_' + sec);
+    var ruEl = document.getElementById('myAddRu_' + sec);
+    var msg = document.querySelector('[data-my-msg="' + sec + '"]');
+    var en = enEl ? String(enEl.value || '').trim() : '';
+    var ru = ruEl ? String(ruEl.value || '').trim() : '';
+    if (!en) { if (msg) msg.innerHTML = '⚠ Напиши слово или фразу.'; return; }
+    var kind = 'word';
+    if (window.WordCat) { try { kind = WordCat.classify(en).kind; } catch (e) {} }
+    if (kind === 'text') kind = 'phrase';
+    if (window.Memory && Memory.record) {
+      Memory.record({ en: en, ru: ru, type: kind === 'phrase' ? 'phrase' : 'word', cat: sec,
+        catLock: true, cats: [sec], own: 1, keepType: true }, 'new');
+    }
+    if (enEl) enEl.value = '';
+    if (ruEl) ruEl.value = '';
+    if (msg) {
+      msg.innerHTML = '✅ «' + esc(en) + '» в повторении · ' + esc(CAT_LABEL[sec] || sec) +
+        ' · 📖 словарь' + (kind === 'phrase' ? ' · 💬 фразы' : '');
+    }
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+    render();
+    try { if (window.Guard && Guard.toast) Guard.toast('➕ «' + en + '» в повторении'); } catch (e) {}
   }
 
   var myBusy = {};
@@ -922,6 +998,17 @@
     if (awGo) awGo.addEventListener('click', addWordsWithAI);
     var awMan = document.getElementById('addWordManual');
     if (awMan) awMan.addEventListener('click', addWordsManual);
+    var awEn = document.getElementById('addWordEn');
+    if (awEn) {
+      var tmr = null;
+      awEn.addEventListener('input', function () {
+        if (tmr) clearTimeout(tmr);
+        tmr = setTimeout(updateAddWordInfo, 160);
+      });
+      updateAddWordInfo();
+    }
+    var awCat = document.getElementById('addWordCat');
+    if (awCat) awCat.addEventListener('change', updateAddWordInfo);
     var awList = document.getElementById('addWordList');
     if (awList) awList.addEventListener('click', function () { addw.list = !addw.list; addRenderOnly(); });
     var awEn = document.getElementById('addWordEn');
@@ -1544,7 +1631,9 @@
   function ownForCat(id) {
     if (!window.Memory || !Memory.allCards) return [];
     return Memory.allCards().filter(function (c) {
-      return c && c.en && c.cat === id;
+      if (!c || !c.en) return false;
+      var cats = c.cats && c.cats.length ? c.cats : [c.cat];
+      return cats.indexOf(id) !== -1;
     });
   }
   function ownCatStrip(id) {
@@ -2042,6 +2131,12 @@
         state.section = 'quiz';
         render();
       });
+    });
+
+    root.querySelectorAll('[data-my-manual]').forEach(function (btn) {
+      if (btn.getAttribute('data-bound') === '1') return;
+      btn.setAttribute('data-bound', '1');
+      btn.addEventListener('click', function () { myAddManual(btn.getAttribute('data-my-manual')); });
     });
 
     root.querySelectorAll('[data-check-go]').forEach(function (btn) {
@@ -2611,10 +2706,13 @@
 
   function ownDictWords() {
     if (!window.Memory || !Memory.allCards) return [];
+    var known = {};
+    try { dictIndex().words.forEach(function (w) { known[normWord(w.en)] = 1; }); } catch (e) {}
     return Memory.allCards()
       .filter(function (c) {
         if (!c || !c.en) return false;
         if (c.type === 'phrase' || /\s/.test(String(c.en).trim())) return false;
+        if (known[normWord(c.en)]) return false;      // уже есть в разделе — не дублируем
         return true;
       })
       .map(function (c) {
@@ -2747,7 +2845,8 @@
     families: '🌱 семьи', synonyms: '🔁 синонимы', linkers: '🔗 связки', core: '⭐ ядро',
     topics: '🗂 темы', phrasal: '📓 фразовые', hubs: '🎁 сочетания', suffix: '🏷️ словообразование',
     prefixes: '🧬 приставки', traps: '🇷🇺 ловушки', ai: '🎓 от ИИ', mine: '➕ моё',
-    sentences: '💬 предложение', text: '📄 текст', adjprep: '🧲 предлог + прил.', false: '⚠️ ложный друг'
+    sentences: '💬 предложение', text: '📄 текст', adjprep: '🧲 предлог + прил.', false: '⚠️ ложный друг',
+    dict: '📖 словарь', hubs: '🎁 сочетания'
   };
   function isOwn(c) { return !!(c && (c.own || c.cat === 'ai' || !c.cat)); }
 

@@ -193,6 +193,16 @@
     return '';
   }
 
+  /* все места, где слово уже есть в базе (для распределения сразу в несколько вкладок) */
+  function allCats(n, single) {
+    var order = single
+      ? ['linkers', 'false', 'traps', 'adjprep', 'synonyms', 'families', 'suffix', 'prefixes', 'phrasal', 'core', 'topics']
+      : ['linkers', 'traps', 'adjprep', 'phrasal', 'false', 'hubs', 'synonyms', 'families', 'suffix', 'prefixes', 'core', 'topics'];
+    var out = [];
+    order.forEach(function (k) { if (has(k, n)) out.push(k); });
+    return out;
+  }
+
   function classify(text, opts) {
     build();
     var raw = String(text == null ? '' : text).trim();
@@ -204,30 +214,31 @@
     var looksText = /\.\s+\S/.test(raw) || toks.length >= 12;
 
     if (words === 1) {
-      var single = ['linkers', 'false', 'traps', 'adjprep', 'synonyms', 'families', 'suffix',
-        'prefixes', 'phrasal', 'core', 'topics'];
-      for (var i = 0; i < single.length; i++) {
-        if (has(single[i], n)) return { kind: 'word', cat: single[i], why: RU_HINT[single[i]] };
-      }
+      var found = allCats(n, true);
+      if (found.length) return { kind: 'word', cat: found[0], cats: found, why: RU_HINT[found[0]] };
       var m = byMorphology(n);
-      if (m) return { kind: 'word', cat: m, why: RU_HINT[m] };
-      return { kind: 'word', cat: 'mine', why: RU_HINT.mine };
+      if (m) return { kind: 'word', cat: m, cats: [m], why: RU_HINT[m] };
+      return { kind: 'word', cat: 'mine', cats: ['mine'], why: RU_HINT.mine };
     }
 
     // несколько слов: сначала точные попадания в готовые данные
-    var multi = ['linkers', 'traps', 'adjprep', 'phrasal', 'false'];
-    for (var k = 0; k < multi.length; k++) {
-      if (has(multi[k], n)) return { kind: 'phrase', cat: multi[k], why: RU_HINT[multi[k]] };
-    }
-    if (looksText) return { kind: 'text', cat: 'text', why: RU_HINT.text };
-    if (looksSentence) return { kind: 'phrase', cat: 'sentences', why: RU_HINT.sentences };
+    var mfound = allCats(n, false).filter(function (k) { return k !== 'hubs'; });
+    if (mfound.length) return { kind: 'phrase', cat: mfound[0], cats: mfound, why: RU_HINT[mfound[0]] };
+    if (looksText) return { kind: 'text', cat: 'text', cats: ['text'], why: RU_HINT.text };
+    if (looksSentence) return { kind: 'phrase', cat: 'sentences', cats: ['sentences'], why: RU_HINT.sentences };
     // глагол + частица = фразовый глагол (give up, look after)
     if (words === 2 && VERBS_SET[toks[0]] && (PARTICLES_SET[toks[1]] || PARTICLES_SET[toks[0]])) {
-      return { kind: 'phrase', cat: 'phrasal', why: 'похоже на фразовый глагол' };
+      return { kind: 'phrase', cat: 'phrasal', cats: ['phrasal'], why: 'похоже на фразовый глагол' };
     }
-    // «a/an/the + существительное», «прил + сущ» и прочее короткое — сочетание
-    if (words <= 3) return { kind: 'phrase', cat: 'hubs', why: RU_HINT.hubs };
-    return { kind: 'phrase', cat: 'sentences', why: RU_HINT.sentences };
+    if (words <= 3) return { kind: 'phrase', cat: 'hubs', cats: ['hubs'], why: RU_HINT.hubs };
+    return { kind: 'phrase', cat: 'sentences', cats: ['sentences'], why: RU_HINT.sentences };
+  }
+
+  /* есть ли слово в базе приложения: {found, cats, kind, why} */
+  function exists(text) {
+    var r = classify(text);
+    var found = (r.cats || [r.cat]).filter(function (c) { return c !== 'mine'; });
+    return { found: found.length > 0, cats: found, kind: r.kind, why: found.length ? RU_HINT[found[0]] : 'в базе нет' };
   }
 
   /* карточка готова к сохранению: дозаполняем kind/cat, если не заданы */
@@ -241,5 +252,5 @@
   }
 
   var G = (typeof window !== 'undefined') ? window : (typeof globalThis !== 'undefined' ? globalThis : {});
-  G.WordCat = { classify: classify, fill: fill, build: build, hint: RU_HINT };
+  G.WordCat = { classify: classify, fill: fill, build: build, hint: RU_HINT, exists: exists, allCats: allCats };
 })();

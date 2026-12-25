@@ -800,3 +800,12 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 .ch-mine-fold > summary { cursor: pointer; list-style: none; }
 .ch-mine-fold > summary::-webkit-details-marker { display: none; }
 .pfx-mini { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+
+/* проверка слова в лаборатории без ИИ (v113) */
+.lab-info { margin: 8px 0 4px; padding: 8px 10px; border-radius: 10px; font-size: .84rem; line-height: 1.4;
+  background: #f4efe0; border: 1px dashed #cbb68c; color: #6d5730; }
+.lab-info.ok { background: #eaf5e4; border-color: #8fbf72; color: #33591f; }
+.lab-info.new { background: #fdf3e2; border-color: #d9b06a; color: #7a5417; }
+
+/* ручное добавление в раздел без ИИ (v113) */
+.my-addhint-inline { font-size: .74rem; color: #8a7350; align-self: center; }
