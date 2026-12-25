@@ -24,6 +24,7 @@
     viewId: null,
     checked: {},
     msg: '',
+    dupPreview: null,   // { ids: [...], n } — предпросмотр «убрать дубли»
     gitMsg: '',
     gitErr: false,
     limit: 50
@@ -119,6 +120,95 @@
       (kb > 3500 ? '<div class="sv-warn">⚠ Место в браузере почти закончилось. Выгрузи JSON (📥 Экспорт) и удали то, что уже не нужно — иначе новые сохранения могут не влезть.</div>' : '');
   }
 
+  /* ── 🧹 дубли: наработка, все слова которой уже есть в базе/связках/словаре ──
+     Смысл: эти тексты ничего не добавляют — слово уже лежит в своём разделе
+     (или в памяти/повторении). Письмо, разборы, диалоги и уроки не трогаем:
+     там уникальный разбор вашего текста, его нигде больше нет. */
+  var DUP_ALLOWED = { trans: 1, words: 1, cards: 1, cheats: 1 };
+  // разборы, письмо, диалоги, уроки, лаборатория и ручные записи не трогаем никогда
+  var STOP = ('the a an and or but if then than that this these those there here of to in on at by for with without from as is are was were be been being ' +
+    'do does did done have has had not no yes you your yours i me my mine we our us he she it its they them their his her ' +
+    'what which who whom whose when where why how all any some more most much many very can could will would shall should may might must ' +
+    'about into over under out up down off again also just only so such too both each other another one two three ' +
+    'значение значит перевод слово слова фраза формы форма пример примеры правило правила тема раздел разделы ' +
+    'англ anglais английский русский рус по-английски переводе употребление').split(/\s+/);
+  var STOP_SET = {}; STOP.forEach(function (w) { if (w) STOP_SET[w] = 1; });
+  var _existsCache = {};
+  function existsCached(w) {
+    if (_existsCache[w] != null) return _existsCache[w];
+    var res = false;
+    try { if (window.WordCat && WordCat.exists) res = !!WordCat.exists(w).found; } catch (e) {}
+    if (!res) { try { if (window.Memory && Memory.knows && Memory.knows(w)) res = true; } catch (e) {} }
+    _existsCache[w] = res;
+    return res;
+  }
+  // ключевые слова берём из заголовка после метки («Перевод: mother» → mother),
+  // а не из тела: в примерах полно служебных слов, которых в базе нет
+  function headOf(a) {
+    var t = String((a && a.title) || '');
+    var i = t.indexOf(':');
+    if (i === -1) i = t.indexOf('·');
+    return i >= 0 ? t.slice(i + 1) : t;
+  }
+  function wordsIn(a) {
+    var txt = headOf(a);
+    var found = txt.match(/[A-Za-z][A-Za-z'’\-]{2,}/g) || [];
+    var seen = {}, out = [];
+    for (var i = 0; i < found.length && out.length < 14; i++) {
+      var w = found[i].toLowerCase().replace(/[’]/g, "'");
+      if (STOP_SET[w]) continue;
+      if (seen[w]) continue;
+      seen[w] = 1;
+      if (existsCached(w)) out.push(w); else return null;   // есть слово вне базы → не дубль
+    }
+    return out;
+  }
+  function isDupe(a) {
+    if (!a || !a.id) return false;
+    if (!DUP_ALLOWED[kindOf(a)]) return false;
+    if (a.type === 'user') return false;
+    var w = wordsIn(a);
+    return !!(w && w.length);
+  }
+  function dupIds() {
+    var all = list();
+    if (all.length > 800) all = all.slice(0, 800);
+    var out = [];
+    all.forEach(function (a) { if (isDupe(a)) out.push(a.id); });
+    return out;
+  }
+  function dupPanelHtml() {
+    var p = state.dupPreview;
+    if (!p) return '';
+    if (!p.n) return '<div class="sv-dupbox ok">✅ Чистых дублей нет — все наработки содержат что-то своё.</div>' +
+      '<div class="sv-dupbox-acts"><button type="button" class="sv-btn" data-sv="dup-cancel">Понятно</button></div>';
+    return '<div class="sv-dupbox">🧹 <b>Дублей: ' + p.n + '</b> из ' + list().length + '. ' +
+      'Их слова уже есть в словаре, связках или разделах — сами тексты ничего не добавляют. ' +
+      'Письмо, разборы, диалоги, уроки и ваши ручные записи <b>не тронем</b>.' +
+      '<div class="sv-dupbox-acts">' +
+      '<button type="button" class="sv-btn danger" data-sv="dup-do">🗑 Удалить ' + p.n + '</button>' +
+      '<button type="button" class="sv-btn" data-sv="dup-cancel">Отмена</button>' +
+      '</div></div>';
+  }
+  function dupPreview() {
+    _existsCache = {};
+    var ids = dupIds();
+    state.dupPreview = { ids: ids, n: ids.length };
+    render();
+  }
+  function dupDo() {
+    var p = state.dupPreview;
+    if (!p || !p.ids.length) return;
+    try { if (window.AI && AI.removeArtifacts) AI.removeArtifacts(p.ids); } catch (e) {}
+    var n = p.ids.length;
+    state.dupPreview = null;
+    state.checked = {};
+    if (p.ids.indexOf(state.viewId) !== -1) { state.view = 'list'; state.viewId = null; }
+    if (p.ids.indexOf(state.editId) !== -1) { state.view = 'list'; state.editId = null; }
+    render();
+    toast('Убрано дублей: ' + n);
+  }
+
   /* ── панель инструментов ───────────────────────────────────────── */
   function toolsHtml() {
     var kc = kindCounts();
@@ -147,9 +237,10 @@
       '<button type="button" class="sv-btn" data-sv="git-pull" title="Забрать архив из GitHub">⬇️ Забрать</button>' +
       '<button type="button" class="sv-btn" data-sv="check-all">☑️ Выбрать все</button>' +
       '<button type="button" class="sv-btn danger" data-sv="delete-checked"' + (checkedCount ? '' : ' disabled') + '>🗑 Удалить выбранные' + (checkedCount ? ' (' + checkedCount + ')' : '') + '</button>' +
+      '<button type="button" class="sv-btn" data-sv="dup-preview" title="Удаляет только наработки, все слова которых уже есть в словаре, связках или разделах">🧹 Убрать дубли</button>' +
       '<button type="button" class="sv-btn danger ghost" data-sv="delete-all">🧨 Удалить всё</button>' +
       (state.msg ? '<span class="sv-msg">' + esc(state.msg) + '</span>' : '') +
-      '</div>';
+      '</div>' + dupPanelHtml();
     return h;
   }
 
@@ -408,6 +499,9 @@
         if (anyOff) all.forEach(function (a) { state.checked[a.id] = true; });
         render();
       }
+      else if (act === 'dup-preview') dupPreview();
+      else if (act === 'dup-cancel') { state.dupPreview = null; render(); }
+      else if (act === 'dup-do') dupDo();
       else if (act === 'delete-checked') delChecked();
       else if (act === 'delete-all') delAll();
       else if (act === 'save-edit') saveEdit();

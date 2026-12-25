@@ -166,3 +166,19 @@
 .sv-git-warn code { background: #fff; border: 1px solid #f0ccc2; border-radius: 5px; padding: 0 4px; }
 .sv-btn.git { background: #eef7f1; border-color: #c6e3d3; color: #2f6b4f; }
 .sv-btn.git:hover { background: #e3f2e9; }
+
+/* ═══ v114: 🧹 «Убрать дубли» — предпросмотр перед удалением ═══ */
+.sv-dupbox {
+  margin: 10px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid #d8e3f0;
+  border-left: 4px solid #e0a020;
+  border-radius: 12px;
+  background: #fffdf5;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #23303f;
+}
+.sv-dupbox.ok { border-left-color: #34a853; background: #f6fdf7; }
+.sv-dupbox-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sv-dupbox b { color: #1b2a38; }
