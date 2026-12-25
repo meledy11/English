@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T18:12:23.049Z",
+  "savedAt": "2026-12-25T18:13:55.083Z",
   "summary": {
-    "srs": 49,
-    "artifacts": 117,
-    "myCards": 64,
-    "words": 17
+    "srs": 52,
+    "artifacts": 119,
+    "myCards": 65,
+    "words": 18
   },
   "artifacts": [
+    {
+      "id": "ai:my3b7idv8t6o",
+      "type": "ai",
+      "title": "Моя карточка · false: forgot",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**w:** forgot\n**Перевод:** забыл (прош. вр. от forget)\n**Заметка:** Русский ждёт «forgot» = «забыл» — и это верно, но часто путают с «forget» (наст. вр.) и «forgotten» (причастие). «I forgot» — «я забыл», а не «я забываю».\n**emoji:** 🤦\n**ex:** I forgot your name.\n**exru:** Я забыл твоё имя.\n**tone:** c-lav",
+      "at": 1798222434259
+    },
+    {
+      "id": "ai:my3b6n3z6kmu",
+      "type": "ai",
+      "title": "Синонимы «forgot»: в чём разница",
+      "kind": "cheats",
+      "tab": "tab19",
+      "body": "1) **forgot** — нейтральное «забыл» (факт, имя, обещание); сила средняя; обычная речь. *I forgot your name.*\n**forgot about** — забыл про что-то, не учёл; чуть слабее по «вине», часто про планы/обязательства. *I forgot about the meeting.*\n**left behind** — оставил, забыл взять с собой (вещь); нейтрально-сильное, конкретно про предмет. *I left my keys behind.*\n**slipped my mind** — вылетело из головы, нечаянно; мягче, разговорное, снимает вину. *Sorry, it slipped my mind.*\n**overlooked** — упустил из виду, не заметил (деталь, ошибку); сильнее по «недосмотру», формальнее. *We overlooked a detail.*\n\n2) Нейтрально: **forgot**. В письме: **forgot** (нейтрально) или **overlooked** (если про недосмотр в работе); **slipped my mind** — только неформально.\n\n3) Типичная ошибка: «I forgot my keys at home» в значении «оставил» — по-английски это **I left my keys at home**; *forgot* тут звучит как «забыл про них», а не «не взял».",
+      "at": 1798222393727
+    },
     {
       "id": "ai:my3b4tx6vdnj",
       "type": "ai",
@@ -2576,7 +2594,19 @@
         "id": "my:synonyms:my1yi7xxb23"
       }
     ],
-    "false": [],
+    "false": [
+      {
+        "w": "forgot",
+        "ru": "забыл (прош. вр. от forget)",
+        "note": "Русский ждёт «forgot» = «забыл» — и это верно, но часто путают с «forget» (наст. вр.) и «forgotten» (причастие). «I forgot» — «я забыл», а не «я забываю».",
+        "emoji": "🤦",
+        "ex": "I forgot your name.",
+        "exru": "Я забыл твоё имя.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:false:my3b7idt2mf"
+      }
+    ],
     "traps": [],
     "linkers": [],
     "adjprep": [],
@@ -3354,6 +3384,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "overlooked",
+      "ru": "упустил из виду, не заметил",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -4001,6 +4038,58 @@
         "cat": "mine",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:left-behind": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "left behind",
+        "ru": "оставил (забыл взять)",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "synonyms",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:slipped-my-mind": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "slipped my mind",
+        "ru": "вылетело из головы",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "synonyms",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:overlooked": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "overlooked",
+        "ru": "упустил из виду, не заметил",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "synonyms",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -4034,7 +4123,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 17
+      "2026-12-25": 20
     },
     "goal": 10,
     "reminder": {
