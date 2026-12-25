@@ -1,7 +1,7 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:16:19.822Z",
+  "savedAt": "2026-12-25T22:16:39.626Z",
   "summary": {
     "srs": 71,
     "artifacts": 136,
@@ -3952,20 +3952,6 @@
       "due": "2026-12-25"
     },
     {
-      "en": "Нравиться",
-      "ru": "",
-      "note": "вернула из наработок",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
-      "en": "met",
-      "ru": "",
-      "note": "вернула из наработок",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
       "en": "Грустный",
       "ru": "",
       "note": "вернула из наработок",
@@ -4009,6 +3995,20 @@
     },
     {
       "en": "Quit",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Нравиться",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "met",
       "ru": "",
       "note": "вернула из наработок",
       "box": 0,
@@ -4687,23 +4687,6 @@
         "at": "2026-12-25",
         "fresh": true
       },
-      "en:burst-into-tears": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "burst into tears",
-        "ru": "расплакаться",
-        "note": "",
-        "type": "phrase",
-        "cats": [
-          "hubs"
-        ],
-        "kind": "phrase",
-        "cat": "families",
-        "at": "2026-12-25",
-        "fresh": true
-      },
       "en:bet": {
         "b": 0,
         "d": "2026-12-25",
@@ -4827,38 +4810,6 @@
         "cat": "suffix",
         "cats": [
           "suffix"
-        ],
-        "own": 1,
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "fresh": true
-      },
-      "en:нравиться": {
-        "en": "Нравиться",
-        "ru": "",
-        "note": "вернула из наработок",
-        "type": "word",
-        "cat": "hubs",
-        "cats": [
-          "hubs"
-        ],
-        "own": 1,
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "fresh": true
-      },
-      "en:met": {
-        "en": "met",
-        "ru": "",
-        "note": "вернула из наработок",
-        "type": "word",
-        "cat": "hubs",
-        "cats": [
-          "hubs"
         ],
         "own": 1,
         "b": 0,
@@ -5032,6 +4983,55 @@
         "kind": "phrase",
         "cat": "mine",
         "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:burst-into-tears": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "burst into tears",
+        "ru": "расплакаться",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "mine"
+        ],
+        "kind": "phrase",
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:нравиться": {
+        "en": "Нравиться",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:met": {
+        "en": "met",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
         "fresh": true
       }
     },
