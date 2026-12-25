@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T19:28:45.531Z",
+  "savedAt": "2026-12-25T19:40:23.402Z",
   "summary": {
-    "srs": 58,
+    "srs": 71,
     "artifacts": 134,
     "myCards": 82,
-    "words": 23
+    "words": 36
   },
   "artifacts": [
     {
@@ -3796,6 +3796,97 @@
       "note": "Формы: bet — bet — bet; после bet часто that или on.",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "forgive",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "astonishing",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Involvement",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Congratulation",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "bollow",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "qwait",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Quit",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "distraction",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Lessen",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Business",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Нравиться",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "met",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Грустный",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -4152,7 +4243,8 @@
         "type": "word",
         "cat": "families",
         "cats": [
-          "families"
+          "families",
+          "synonyms"
         ],
         "own": 1,
         "at": "2026-12-25",
@@ -4191,7 +4283,8 @@
         "type": "word",
         "cat": "families",
         "cats": [
-          "families"
+          "families",
+          "topics"
         ],
         "own": 1,
         "at": "2026-12-25",
@@ -4225,7 +4318,8 @@
         "note": "",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "kind": "word",
         "own": 1,
@@ -4243,7 +4337,8 @@
         "note": "",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "suffix"
         ],
         "kind": "word",
         "own": 1,
@@ -4261,7 +4356,8 @@
         "note": "",
         "type": "word",
         "cats": [
-          "suffix"
+          "suffix",
+          "core"
         ],
         "kind": "word",
         "cat": "families",
@@ -4403,7 +4499,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "suffix"
         ],
         "kind": "word",
         "own": 1,
@@ -4506,7 +4603,8 @@
         "note": "",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "linkers"
         ],
         "kind": "word",
         "own": 1,
@@ -4614,6 +4712,214 @@
         "own": 1,
         "cat": "mine",
         "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:forgive": {
+        "en": "forgive",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "life",
+        "cats": [
+          "life"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:astonishing": {
+        "en": "astonishing",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "synonyms",
+        "cats": [
+          "synonyms"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:involvement": {
+        "en": "Involvement",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:congratulation": {
+        "en": "Congratulation",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:bollow": {
+        "en": "bollow",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:qwait": {
+        "en": "qwait",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:quit": {
+        "en": "Quit",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "topics",
+        "cats": [
+          "topics"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:distraction": {
+        "en": "distraction",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:lessen": {
+        "en": "Lessen",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:business": {
+        "en": "Business",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:нравиться": {
+        "en": "Нравиться",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "hubs",
+        "cats": [
+          "hubs"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:met": {
+        "en": "met",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "hubs",
+        "cats": [
+          "hubs"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:грустный": {
+        "en": "Грустный",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "synonyms",
+        "cats": [
+          "synonyms"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
         "fresh": true
       }
     },
