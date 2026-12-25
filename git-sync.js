@@ -184,18 +184,23 @@
           .map(function (c) { return { en: c.en, ru: c.ru, note: c.note, box: c.box, due: c.due }; });
       }
     } catch (e) {}
+    var memory = null;
+    try { memory = JSON.parse(localStorage.getItem('enMemory:v1') || 'null'); } catch (e) { memory = null; }
+    if (!memory || typeof memory !== 'object') memory = {};
     return {
       app: 'english-cards',
       format: 'my-saves/v1',
       savedAt: new Date().toISOString(),
       summary: {
+        srs: Object.keys(memory.srs || {}).length,
         artifacts: artifacts.length,
         myCards: cards ? Object.keys(cards).reduce(function (n, k) { return n + (Array.isArray(cards[k]) ? cards[k].length : 0); }, 0) : 0,
         words: words.length
       },
       artifacts: artifacts,
       myCards: cards || {},
-      words: words
+      words: words,
+      memory: memory            // весь enMemory: SRS-карточки, ошибки, активность
     };
   }
 
@@ -341,7 +346,57 @@
       localStorage.setItem('enMyCards:v1', JSON.stringify(mine));
     } catch (e) {}
 
+    // 3. повторение и свои слова: весь enMemory (SRS, ошибки, активность)
+    try {
+      var MKEY = 'enMemory:v1';
+      var loc = null;
+      try { loc = JSON.parse(localStorage.getItem(MKEY) || 'null'); } catch (e) { loc = null; }
+      if (!loc || typeof loc !== 'object') loc = {};
+      loc.srs = loc.srs || {};
+      loc.mistakes = loc.mistakes || {};
+      loc.activity = loc.activity || {};
+      var rem = (remote.memory && typeof remote.memory === 'object') ? remote.memory : {};
+      var putCard = function (id, card) {
+        if (!id || !card || !card.en) return;
+        var cur = loc.srs[id];
+        if (!cur) { loc.srs[id] = card; added++; return; }
+        // что «дальше» по прогрессу, то и оставляем; пустые поля дозаполняем
+        var better = (card.b || 0) > (cur.b || 0) ||
+          ((card.b || 0) === (cur.b || 0) && String(card.d || '') > String(cur.d || ''));
+        if (better) { loc.srs[id] = card; added++; return; }
+        ['ru', 'note', 'cat', 'cats', 'type', 'own', 'kind'].forEach(function (f) {
+          if ((cur[f] == null || cur[f] === '' || (f === 'cats' && !(cur.cats || []).length)) && card[f] != null) cur[f] = card[f];
+        });
+      };
+      Object.keys(rem.srs || {}).forEach(function (id) { putCard(id, rem.srs[id]); });
+      // старые архивы знали только список слов — их тоже возвращаем в повторение
+      (Array.isArray(remote.words) ? remote.words : []).forEach(function (w) {
+        if (!w || !w.en) return;
+        var id = 'en:' + String(w.en).toLowerCase().replace(/[^a-zа-яё0-9]+/g, '-').replace(/^-+|-+$/g, '');
+        if (loc.srs[id]) return;
+        loc.srs[id] = { en: w.en, ru: w.ru || '', note: w.note || '', type: 'word',
+          b: typeof w.box === 'number' ? w.box : 0, d: w.due || '', seen: 1, ok: 0 };
+        added++;
+      });
+      // ошибки: берём большее число повторений; активность — максимум по дню
+      Object.keys(rem.mistakes || {}).forEach(function (id) {
+        var r = rem.mistakes[id], c = loc.mistakes[id];
+        if (!r) return;
+        if (!c) { loc.mistakes[id] = r; return; }
+        if ((r.count || 0) > (c.count || 0)) { loc.mistakes[id] = r; }
+      });
+      Object.keys(rem.activity || {}).forEach(function (day) {
+        var r = Number(rem.activity[day]) || 0;
+        if (r > (Number(loc.activity[day]) || 0)) loc.activity[day] = r;
+      });
+      if (typeof rem.goal === 'number' && !(loc.goal > 0)) loc.goal = rem.goal;
+      if (rem.reminder && !loc.reminder) loc.reminder = rem.reminder;
+      localStorage.setItem(MKEY, JSON.stringify(loc));
+      try { if (window.Memory && Memory.reload) Memory.reload(); } catch (e) {}
+    } catch (e) {}
+
     try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('en-memory-restored')); } catch (e) {}
     return added;
   }
 

@@ -416,7 +416,15 @@
   }
 
   /* ── экспорт ────────────────────────────────────────────────────── */
+  /* перечитать хранилище после восстановления из архива */
+  function reload() {
+    db = load();
+    try { listeners.forEach(function (f) { try { f(db); } catch (e) {} }); } catch (e) {}
+    return db;
+  }
+
   window.Memory = {
+    reload: reload,
     record: record,
     addWords: addWords,
     knows: knows,
