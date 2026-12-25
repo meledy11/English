@@ -902,7 +902,8 @@
         '<span class="ch-fam-emoji">' + (x.emoji || '•') + '</span>' +
         '<div class="ch-fam-body"><div class="ch-fam-word">' + esc(x.word) + '</div>' +
         '<div class="ch-fam-affix">' + esc(x.affix) + '</div>' +
-        '<div class="ch-fam-ru ru">' + esc(x.ru) + '</div></div></div>';
+        '<div class="ch-fam-ru ru">' + esc(x.ru) + '</div></div>' +
+        (window.WordSrs ? WordSrs.btn(x.word, x.ru, 'wsr-in-card') : '') + '</div>';
     });
     html += '</div>';
     if (f.examples && f.examples.length) {
@@ -944,7 +945,8 @@
         '<div class="ch-row-main"><div class="ch-row-head"><b>' + esc(p.from) + '</b>' +
         ' <span class="ch-plus">+</span> <span class="ch-fam-affix">' + esc(set.badge) + '</span>' +
         ' <span class="ch-plus">→</span> <b class="ch-part">' + esc(p.to) + '</b></div>' +
-        '<div class="ch-row-ex ru">' + esc(p.ru) + '</div></div></div>';
+        '<div class="ch-row-ex ru">' + esc(p.ru) + '</div></div>' +
+        (window.WordSrs ? WordSrs.btn(p.to, p.ru, 'wsr-in-card') : '') + '</div>';
     });
     html += '</div></article>';
     return html;
@@ -968,7 +970,7 @@
         '<span class="ch-syn-num">•</span>' +
         '<div class="ch-syn-body"><div class="ch-syn-head"><b>' + esc(it.w) + '</b> <span class="ru">— ' + esc(it.ru) + '</span></div>' +
         (it.ex ? '<div class="ch-syn-ex">' + esc(it.ex) + '</div>' : '') +
-        '</div></div>';
+        '</div>' + (window.WordSrs ? WordSrs.btn(it.w, it.ru, 'wsr-in-card') : '') + '</div>';
     });
     html += '</div></article>';
     return html;
@@ -1589,6 +1591,8 @@
       html += renderSection(state.section);
     }
     root.innerHTML = html;
+    // ➕ «в повторение» у всех строк со словами (примеры, формы, синонимы)
+    try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(root); } catch (e) {}
 
     root.querySelectorAll('[data-ch-sec]').forEach(function (btn) {
       btn.addEventListener('click', function () {

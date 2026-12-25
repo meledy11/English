@@ -543,6 +543,17 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 .progress-bar{height:10px;background:#fff6e8;border-radius:20px;overflow:hidden;margin-bottom:6px;}
 .progress-fill{height:100%;background:linear-gradient(90deg,#6b8e23,#a4c639);transition:width .3s;}
 </style>
+<style>
+/* ➕ «в повторение» — одна кнопка для всех разделов (word-srs.js) */
+.wsr-btn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 auto;
+  border:1px solid #e6dcc7;background:#fffdf8;color:#0a5c55;border-radius:8px;font-size:.82rem;font-weight:800;
+  cursor:pointer;line-height:1;padding:0;transition:background .15s,border-color .15s}
+.wsr-btn:hover{background:#e4f3f1;border-color:#0d7d74}
+.wsr-btn.is-in{color:#2f7d4f;border-color:#b7e0c5;background:#eef9f1;cursor:default}
+.wsr-in-card{margin-left:auto}
+.wsr-in-line{margin-left:6px}
+@media (max-width:520px){.wsr-btn{width:28px;height:28px}}
+</style>
 <link rel="stylesheet" href="tables-style.css">
 <link rel="stylesheet" href="cheats-style.css">
 <link rel="stylesheet" href="constructions-style.css">
@@ -1395,6 +1406,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="nav.js"></script>
 <script src="audio.js"></script>
 <script src="memory.js"></script>
+<script src="word-srs.js"></script>
 <script src="verbs.js"></script>
 <script src="tenses.js"></script>
 <script src="phrases.js"></script>
@@ -2711,6 +2723,11 @@ function renderPrefixNav() {
 window.renderPrefixNav = renderPrefixNav;
 
 function renderPrefixes() {
+  if (typeof renderPrefixesRaw === 'function') renderPrefixesRaw();
+  // ➕ «в повторение» у слов в разделах приставок и корней
+  try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(document.getElementById('prefixesContainer')); } catch (e) {}
+}
+function renderPrefixesRaw() {
   const container = document.getElementById('prefixesContainer');
   if (!container) return;
   if (typeof prefixes === 'undefined') {
@@ -2909,7 +2926,7 @@ function renderPrefixes() {
     return;
   }
 
-  let html = '<div class="t-note">🔤 <b>' + filtered.length + (currentPrefixType === 'prefix' ? ' приставок' : currentPrefixType === 'suffix' ? ' суффиксов' : ' аффиксов') + '</b> · нажми на пример, чтобы открыть разбор со всеми формами. 🔊 слушает, ☆ добавляет в избранное.</div>';
+  let html = '<div class="t-note">🔤 <b>' + filtered.length + (currentPrefixType === 'prefix' ? ' приставок' : currentPrefixType === 'suffix' ? ' суффиксов' : ' аффиксов') + '</b> · нажми на пример, чтобы открыть разбор со всеми формами. 🔊 слушает, ➕ отправляет слово в повторение, ☆ добавляет в избранное.</div>';
   filtered.forEach(p => {
     html += `<div class="t-affix">
       <div class="t-affix-top">

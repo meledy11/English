@@ -78,7 +78,7 @@ function renderWordFormation() {
         g.chains.forEach(c => {
             html += `<div class="tense-example" style="cursor:default;">
                 <div class="tense-example-text"><div class="tense-example-eng"><b>${c.from}</b> → <b>${c.to}</b></div><div class="tense-example-ru">${c.tr}</div></div>
-                <button class="speak-btn-small" onclick="event.stopPropagation();speakText('${c.from}, ${c.to}')">🔈</button>
+                ${(window.WordSrs ? WordSrs.btn(c.to, c.tr, 'wsr-in-line') : '')}<button class="speak-btn-small" onclick="event.stopPropagation();speakText('${c.from}, ${c.to}')">🔈</button>
             </div>`;
         });
         html += `</div>`;
@@ -90,7 +90,7 @@ function renderWordFormation() {
         g.chains.forEach(c => {
             html += `<div class="tense-example" style="cursor:default;">
                 <div class="tense-example-text"><div class="tense-example-eng"><b>${c.from}</b> → <b>${c.to}</b></div><div class="tense-example-ru">${c.tr}</div></div>
-                <button class="speak-btn-small" onclick="event.stopPropagation();speakText('${c.from}, ${c.to}')">🔈</button>
+                ${(window.WordSrs ? WordSrs.btn(c.to, c.tr, 'wsr-in-line') : '')}<button class="speak-btn-small" onclick="event.stopPropagation();speakText('${c.from}, ${c.to}')">🔈</button>
             </div>`;
         });
         html += `</div>`;
