@@ -1489,6 +1489,7 @@
   function renderSection(id) {
     if (id === 'mine') return '<div id="chMine" class="ch-mine-wrap"></div>';
     if (id === 'dict') return '<div id="chDict" class="ch-dict-wrap"></div>';
+    if (id === 'affixes') return '<div id="chAffixes" class="ch-aff-wrap"></div>';
     if (id === 'core' && typeof CORE_WORDS !== 'undefined') {
       var bands = (typeof CORE_BANDS !== 'undefined' && CORE_BANDS.length) ? CORE_BANDS
         : [{ n: 1, emoji: '⭐', title: 'Ядро', note: '' }];
@@ -1646,6 +1647,7 @@
     { id: 'phrasal', emoji: '📓', title: 'Фразовые' },
     { id: 'families', emoji: '🌱', title: 'Семьи слов' },
     { id: 'suffix', emoji: '🏷️', title: 'Словообразование' },
+    { id: 'affixes', emoji: '🧬', title: 'Приставки и корни' },
     { id: 'synonyms', emoji: '🔁', title: 'Синонимы' },
     { id: 'false', emoji: '⚠️', title: 'Ложные друзья' },
     { id: 'life', emoji: '🧠', title: 'Лайфхаки' },
@@ -1674,7 +1676,7 @@
         '<span class="ch-search-info" id="chSearchInfo"></span>' +
         '</div>';
       html += '<div class="ch-navhint">🔍 Поле выше ищет <b>сразу по всем разделам</b> — набираешь слово и попадаешь туда, где оно есть.</div>';
-      html += '<div class="ch-groupcap">Разделы учёбы</div>';
+      html += '<div class="ch-groupcap">Слова и лексика</div>';
       html += '<div class="filters ch-filters">';
       html += '<button type="button" class="filter-btn ' + (state.section === 'all' ? 'active' : '') + '" data-ch-sec="all">📚 Все</button>';
       SECTIONS.forEach(function (s) {
@@ -1684,13 +1686,22 @@
       html += '</div>';
       html += '<div class="ch-groupcap">Мои инструменты — сюда падает всё, что вы добавляете</div>';
       html += '<div class="filters ch-filters">';
-      ['dict', 'mine', 'lab'].forEach(function (id) {
+      ['dict', 'mine'].forEach(function (id) {
         var sec = SECTIONS.filter(function (x) { return x.id === id; })[0];
         if (!sec) return;
         html += '<button type="button" class="filter-btn' + (state.section === sec.id ? ' active' : '') + '" data-ch-sec="' + sec.id + '">' +
           sec.emoji + ' ' + sec.title + '</button>';
       });
       html += '</div>';
+      html += '<div class="ch-groupcap">Тренажёры и разборы — одна кнопка до практики</div>';
+      html += '<div class="filters ch-filters ch-goto-row">' +
+        '<button type="button" class="filter-btn" data-ch-goto="trainer">🎯 Тренажёр аффиксов</button>' +
+        '<button type="button" class="filter-btn" data-ch-goto="flipcards">🎴 Карточки</button>' +
+        '<button type="button" class="filter-btn" data-ch-goto="quizzes">🧩 Квизы</button>' +
+        '<button type="button" class="filter-btn" data-ch-goto="dictation">✍️ Диктант</button>' +
+        '<button type="button" class="filter-btn" data-ch-goto="builder">🏗️ Конструктор слов</button>' +
+        '<button type="button" class="filter-btn" data-ch-goto="lab">🧪 Лаборатория слова</button>' +
+        '</div>';
     }
     // сколько слов из открытого раздела уже ушло в повторение (не дублируем их в «Мои слова»)
     if (state.view !== 'train' && state.section !== 'mine') {
@@ -1733,6 +1744,14 @@
     // ➕ «в повторение» у всех строк со словами (примеры, формы, синонимы)
     try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(root, state.section === 'all' ? '' : state.section); } catch (e) {}
 
+    root.querySelectorAll('[data-ch-goto]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var to = btn.getAttribute('data-ch-goto');
+        if (to === 'lab') { state.section = 'lab'; state.view = 'list'; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        try { switchTab('tab9'); } catch (e) {}
+        setTimeout(function () { try { if (window.switchMegaTab) switchMegaTab(to); } catch (e2) {} }, 120);
+      });
+    });
     root.querySelectorAll('[data-ch-sec]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.section = btn.getAttribute('data-ch-sec');
@@ -1770,6 +1789,7 @@
     myCardWire();
     fillMine();
     fillDict();
+    fillAffixes();
     updateSecSrs();
     if (state.section === 'lab' || state.section === 'all') {
       if (state.section === 'lab') labWire();
@@ -1791,6 +1811,106 @@
       '<b>' + n + '</b> · такие слова здесь не дублируются';
   }
   document.addEventListener('en-progress-refresh', function () { try { updateSecSrs(); } catch (e) {} });
+
+  /* ── 🌱 ПРИСТАВКИ И КОРНИ: слова из вкладки «Приставки» — теперь и здесь ──
+     Берём ровно те же данные (prefixes + wordRoots), ничего не урезая:
+     приставки, суффиксы и латинские корни со словами, переводом и ➕. */
+  var affState = { tab: 'prefix', q: '' };
+
+  function affItems() {
+    var out = { prefix: [], suffix: [], root: [] };
+    try {
+      if (typeof prefixes !== 'undefined' && prefixes) {
+        prefixes.forEach(function (p) {
+          if (!p || !p.type) return;
+          (out[p.type === 'suffix' ? 'suffix' : 'prefix'] || out.prefix).push(p);
+        });
+      }
+    } catch (e) {}
+    try {
+      if (typeof wordRoots !== 'undefined' && wordRoots) out.root = wordRoots.slice();
+    } catch (e) {}
+    return out;
+  }
+
+  function affMatch(txt, q) { return !q || String(txt || '').toLowerCase().indexOf(q) !== -1; }
+
+  function affHtml() {
+    var data = affItems();
+    var q = affState.q.trim().toLowerCase();
+    var tab = affState.tab;
+    var list = data[tab] || [];
+    var total = (data.prefix.length + data.suffix.length + data.root.length);
+    var wordsCount = 0;
+    ['prefix', 'suffix', 'root'].forEach(function (k) {
+      (data[k] || []).forEach(function (x) { wordsCount += (x.words || []).length; });
+    });
+
+    var h = sectionHead('🧬', 'Приставки, суффиксы и корни — со словами', total) +
+      '<div class="t-note">🌱 <b>Те же слова, что во вкладке «🌱 Приставки», но в шпаргалках:</b> ' +
+      'приставки, суффиксы и латинские корни с переводом и примером. Жми ➕ у слова — оно уйдёт в повторение. ' +
+      'Всего здесь ' + wordsCount + ' слов.</div>';
+
+    h += '<div class="filters ch-filters">' +
+      [['prefix', '🔤 Приставки', data.prefix.length], ['suffix', '🏷️ Суффиксы', data.suffix.length], ['root', '🌿 Корни', data.root.length]]
+        .map(function (t) {
+          return '<button type="button" class="filter-btn' + (tab === t[0] ? ' active' : '') + '" data-aff-tab="' + t[0] + '">' +
+            t[1] + ' · ' + t[2] + '</button>';
+        }).join('') + '</div>';
+
+    h += '<div class="dict-tools"><input type="text" id="affSearch" class="dict-search" ' +
+      'placeholder="найти приставку, корень или слово" value="' + esc(affState.q) + '" autocomplete="off"></div>';
+
+    var shown = 0;
+    var body = '';
+    list.forEach(function (item) {
+      var head = tab === 'root' ? ('-' + (item.root || '') + '-') : (item.affix || '');
+      var mean = item.meaning || '';
+      var note = tab === 'root' ? (item.note || '') : (item.assoc || '');
+      var ws = (item.words || []).filter(function (w) {
+        return affMatch(w.word, q) || affMatch(w.trans, q) || affMatch(head, q) || affMatch(mean, q);
+      });
+      if (q && !ws.length && !affMatch(head, q) && !affMatch(mean, q) && !affMatch(note, q)) return;
+      shown++;
+      body += '<div class="aff-card">' +
+        '<div class="aff-head"><span class="aff-emoji">' + esc(item.emoji || (tab === 'root' ? '🌿' : '🔤')) + '</span>' +
+        '<div><b class="aff-title">' + esc(head) + '</b>' +
+        (mean ? ' <span class="aff-mean">' + esc(mean) + '</span>' : '') +
+        (note ? '<div class="aff-note">' + esc(note) + '</div>' : '') +
+        (item.explanation ? '<div class="aff-note">' + esc(item.explanation) + '</div>' : '') +
+        '</div></div>' +
+        '<div class="aff-words">' + ws.map(function (w) {
+          return '<span class="aff-word">' +
+            '<button type="button" class="aff-say" data-aff-say="' + esc(w.word) + '" title="Прослушать">🔊</button>' +
+            '<b>' + esc(w.word) + '</b>' +
+            (w.trans ? '<i class="ru">' + esc(w.trans) + '</i>' : '') +
+            (window.WordSrs ? WordSrs.btn(w.word, w.trans || '', 'wsr-in-line', 'prefixes') : '') +
+            '</span>';
+        }).join('') + '</div></div>';
+    });
+
+    if (!shown) h += '<div class="ch-mine-empty">Ничего не нашлось — попробуй другой корень или слово.</div>';
+    else h += body;
+    return h;
+  }
+
+  function fillAffixes() {
+    var box = document.getElementById('chAffixes');
+    if (!box) return;
+    box.innerHTML = affHtml();
+    var qEl = document.getElementById('affSearch');
+    if (qEl) qEl.addEventListener('input', function () {
+      affState.q = qEl.value; fillAffixes();
+      var again = document.getElementById('affSearch');
+      if (again) { again.focus(); try { again.setSelectionRange(again.value.length, again.value.length); } catch (e) {} }
+    });
+    box.querySelectorAll('[data-aff-tab]').forEach(function (b) {
+      b.addEventListener('click', function () { affState.tab = b.getAttribute('data-aff-tab'); fillAffixes(); });
+    });
+    box.querySelectorAll('[data-aff-say]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.stopPropagation(); try { speakText(b.getAttribute('data-aff-say')); } catch (err) {} });
+    });
+  }
 
   /* ── 📖 СЛОВАРЬ: все слова шпаргалок одним списком, по категориям ──
      Собираем слова из отрисованных разделов (тот же детектор, что у ➕),

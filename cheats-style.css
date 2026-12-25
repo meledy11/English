@@ -703,3 +703,19 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 
 /* мои слова в общем словаре (v104) */
 .dr-mine { background: #e4f3f1; color: #0a5c55; border-radius: 8px; padding: 2px 7px; font-size: .7rem; font-weight: 700; }
+
+/* 🌱 Приставки и корни в шпаргалках (v105) */
+.ch-aff-wrap { min-height: 60px; }
+.aff-card { background: #fffdf8; border: 1px solid #e6dcc7; border-radius: 12px; padding: 10px 11px; margin-bottom: 8px; }
+.aff-head { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+.aff-emoji { font-size: 1.15rem; line-height: 1.2; }
+.aff-title { font-size: .95rem; color: #3d2b1a; }
+.aff-mean { font-size: .76rem; color: #b4661c; text-transform: uppercase; letter-spacing: .02em; }
+.aff-note { font-size: .74rem; color: #8b6946; margin-top: 2px; line-height: 1.4; }
+.aff-words { display: flex; flex-wrap: wrap; gap: 6px; }
+.aff-word { display: inline-flex; align-items: center; gap: 5px; background: #fff6e8; border: 1px solid #eadfc8;
+  border-radius: 10px; padding: 4px 7px; }
+.aff-word b { font-size: .84rem; color: #3d2b1a; }
+.aff-word i { font-style: normal; font-size: .74rem; color: #8b6946; }
+.aff-say { border: 1px solid #d9c9a8; background: #fffdf8; border-radius: 7px; width: 22px; height: 22px;
+  cursor: pointer; font-size: .7rem; line-height: 1; padding: 0; }
