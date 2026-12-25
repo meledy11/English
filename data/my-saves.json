@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:37:16.982Z",
+  "savedAt": "2026-12-25T06:38:10.785Z",
   "summary": {
     "srs": 46,
-    "artifacts": 101,
-    "myCards": 52,
+    "artifacts": 102,
+    "myCards": 53,
     "words": 14
   },
   "artifacts": [
+    {
+      "id": "ai:my2mbryc1pi7",
+      "type": "ai",
+      "title": "Моя карточка · core: involved",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** involved\n**Перевод:** вовлечённый; причастный\n**emoji:** ✨\n**tone:** c-lav",
+      "at": 1798180642884
+    },
     {
       "id": "ai:my2m9siw8e9g",
       "type": "ai",
@@ -2119,6 +2128,14 @@
     "linkers": [],
     "adjprep": [],
     "core": [
+      {
+        "en": "involved",
+        "ru": "вовлечённый; причастный",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:core:my2mbryackv"
+      },
       {
         "en": "involvement",
         "ru": "участие; вовлечённость",
