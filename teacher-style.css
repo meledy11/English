@@ -436,3 +436,7 @@
 .tc-word-chip-mini { font-size: .8rem; }
 .tc-word-chip-mini.is-in-srs { border-color: #bfe3c9; background: #f6fcf8; color: var(--tc-green); }
 .tc-raw-p { white-space: pre-wrap; font-size: .9rem; line-height: 1.55; }
+
+/* ➕ слова из ответа учителя (v96) */
+.tc-ask-words { margin-top: 10px; }
+.tc-ask-words .tc-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }

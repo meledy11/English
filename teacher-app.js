@@ -391,6 +391,16 @@
         h += askTableHtml(r.table);
         if (r.example) h += '<div class="tc-ask-ex">📝 ' + esc(r.example) + '</div>';
         if (r.tip) h += '<div class="tc-ask-tip">💡 ' + esc(r.tip) + '</div>';
+        if ((r.words || []).length) {
+          h += '<div class="tc-ask-words"><div class="tc-h3">➕ Слова из ответа</div><div class="tc-chip-row">' +
+            r.words.map(function (w) {
+              var inSrs = wordKnown(w.en);
+              return '<button type="button" class="tc-chip tc-word-chip-mini' + (inSrs ? ' is-in-srs' : '') + '" ' +
+                'data-tc="word-srs" data-en="' + esc(w.en) + '" data-ru="' + esc(w.ru) + '" title="' +
+                (inSrs ? 'Уже в повторении' : 'Добавить в повторение') + '">' +
+                (inSrs ? '✓ ' : '➕ ') + esc(w.en) + (w.ru ? ' — ' + esc(w.ru) : '') + '</button>';
+            }).join('') + '</div></div>';
+        }
         h += '<div class="tc-ask-tools">' +
           (window.favButtonHtml ? favButtonHtml({
             id: 'thq:' + norm(a.q).slice(0, 40), type: 'other', title: a.q,
