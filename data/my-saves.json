@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T02:27:11.752Z",
+  "savedAt": "2026-12-25T02:40:16.183Z",
   "summary": {
-    "artifacts": 67,
+    "artifacts": 68,
     "myCards": 26,
     "words": 5
   },
   "artifacts": [
+    {
+      "id": "ai:my2dej13imey",
+      "type": "ai",
+      "title": "Слово: are",
+      "kind": "cheats",
+      "tab": "tab13",
+      "body": "**Примеры:**\n1. They are my parents. — Это мои родители.\n2. We are late again. — Мы опять опаздываем.\n3. You are right. — Ты прав.\n\n**Типичная ошибка:** пропуск глагола-связки по аналогии с русским: *They my parents* ❌ → *They **are** my parents* ✅. В русском «они — мои родители» связки нет, в английском она обязательна.\n\n**Синоним:** в значении «являться/находиться» — *exist* (They exist — редко, книжно); ближе по функции связки — *seem* (They seem tired — «кажутся»), но это не полный синоним. Строгого синонима у *are* нет: это форма *be*, и заменять её другим глаголом в большинстве контекстов нельзя.",
+      "at": 1798165654743
+    },
     {
       "id": "ai:my2ddto2v7wd",
       "type": "ai",
