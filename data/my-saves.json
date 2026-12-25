@@ -1,13 +1,76 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T01:27:28.346Z",
+  "savedAt": "2026-12-25T01:46:52.138Z",
   "summary": {
-    "artifacts": 57,
-    "myCards": 14,
-    "words": 2
+    "artifacts": 64,
+    "myCards": 26,
+    "words": 5
   },
   "artifacts": [
+    {
+      "id": "ai:my2bv7kgcbky",
+      "type": "ai",
+      "title": "Моя карточка · families: Lessen",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** lessen\n**emoji:** 📉\n**Перевод:** уменьшать(ся)\n\n**Формы:**\n- **Слово:** lessen · **affix:** корень · **Перевод:** уменьшать(ся) · **emoji:** 📉\n- **Слово:** less · **affix:** корень · **Перевод:** меньше; меньший · **emoji:** ➖\n- **Слово:** least · **affix:** корень · **Перевод:** наименьший; меньше всего · **emoji:** 🔻\n- **Слово:** lesser · **affix:** -er · **Перевод:** меньший, второстепенный · **emoji:** 🔽\n- **Слово:** lessening · **affix:** -ing · **Перевод:** уменьшение · **emoji:** 📊\n- **Слово:** unless · **affix:** un- · **Перевод:** если не · **emoji:** ❓\n\n**examples:**\n- **Английский:** The medicine will lessen the pain. · **Перевод:** Лекарство уменьшит боль.\n- **Английский:** Traffic noise lessened after midnight. · **Перевод:** Шум от транспорта уменьшился после полуночи.\n**tone:** c-lav",
+      "at": 1798163073808
+    },
+    {
+      "id": "ai:my2btsjc61ds",
+      "type": "ai",
+      "title": "Новые слова: Hoper",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**Hoper** [ˈhəʊpə] — житель Хоуп, надеющийся · существительное\n- A Hoper is someone from Hope, Arkansas. — Hoper — это житель города Хоуп, Арканзас.\n- 💡 Обычно пишется hoper; с заглавной — житель Хоупа.\n- Родня: hope (надежда, надеяться), hopeful (надеющийся, обнадёживающий), hopeless (безнадёжный)",
+      "at": 1798163007672
+    },
+    {
+      "id": "ai:my2bszj2tlnh",
+      "type": "ai",
+      "title": "Лаборатория слова: hoper",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** hoper\n**Часть речи:** существительное\n**Значение:** тот, кто надеется; мечтатель (редкое слово)\n**Пример:** He is a hoper, always expecting the best. — Он мечтатель, всегда ждёт лучшего.\n**Почему:** Суффикс -er от глагола hope даёт «тот, кто надеется». Слово реальное, но редкое и книжное.\n\n**close:**\n- **Слово:** hopper · **Перевод:** прыгун; бункер\n- **Слово:** hope · **Перевод:** надежда, надеяться\n- **Слово:** hopeful · **Перевод:** надеющийся, обнадёживающий\n**Заметка:** В быту чаще говорят hopeful person, а не hoper.",
+      "at": 1798162970078
+    },
+    {
+      "id": "ai:my2brdjxtzab",
+      "type": "ai",
+      "title": "Лаборатория слова: hope",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** hope\n**Часть речи:** существительное; глагол\n**Значение:** надежда; надеяться\n**Пример:** I hope you feel better soon. — Надеюсь, тебе скоро станет лучше.\n**Почему:** Слово без приставки и суффикса, корень hope. Ничего не добавлялось, поэтому и значение базовое.\n\n**close:**\n- **Слово:** hop · **Перевод:** прыжок; прыгать\n- **Слово:** hopeful · **Перевод:** надеющийся, обнадёживающий\n- **Слово:** hopeless · **Перевод:** безнадёжный\n**Заметка:** hope — и существительное, и глагол; с суффиксами: hopeful, hopeless.",
+      "at": 1798162894941
+    },
+    {
+      "id": "ai:my2bqf8lbg99",
+      "type": "ai",
+      "title": "Все превращения слова: Business",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**root:** busy (занятый) → business\n**Часть речи:** сущ\n**Значение:** бизнес, дело; занятость\n\n**family:**\n- **Слово:** busy · **Часть речи:** прил · **Перевод:** занятый · **affix:** -y (исходная основа, от которой образовано business)\n- **Слово:** businessman · **Часть речи:** сущ · **Перевод:** бизнесмен · **affix:** сложение: business + man\n- **Слово:** businesslike · **Часть речи:** прил · **Перевод:** деловой, практичный · **affix:** business + -like\n- **Слово:** businesswoman · **Часть речи:** сущ · **Перевод:** деловая женщина · **affix:** сложение: business + woman\n- **Слово:** businesses · **Часть речи:** сущ · **Перевод:** предприятия, фирмы (мн. ч.) · **affix:** -es (множественное число после -s)\n- **Слово:** business-related · **Часть речи:** прил · **Перевод:** связанный с бизнесом · **affix:** business + -related\n- **Слово:** unbusinesslike · **Часть речи:** прил · **Перевод:** неделовой · **affix:** un- + businesslike\n**Правило:** Business — уже существительное (busy + -ness, с упрощением y→i). Прилагательные от него образуются сложением (businesslike, business-related) или через -like; наречие — businesslike → businesslikely не говорят, вместо этого in a businesslike way. Глагола от business нет — используется to do business.\n**trap:** Business неисчисляемо в значении «бизнес/дело» (do business, no business), но исчисляемо в значении «фирма, предприятие» (a small business, many businesses). Также -ness здесь не «качество», а часть корня: business ≠ «занятость» в современном языке.",
+      "at": 1798162850469
+    },
+    {
+      "id": "ai:my2bmw3shype",
+      "type": "ai",
+      "title": "Лаборатория слова: business",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** business\n**Часть речи:** существительное\n**Значение:** бизнес, дело, коммерческая деятельность\n**Пример:** He runs a small business. — Он ведёт небольшой бизнес.\n**Почему:** Слово написано верно: приставки и суффикса нет, это целая основа business.\n\n**close:**\n- **Слово:** busyness · **Перевод:** занятость, деловитость\n- **Слово:** businessman · **Перевод:** бизнесмен\n**Заметка:** business — с двойной s и без суффикса; busyness — другое слово.",
+      "at": 1798162685704
+    },
+    {
+      "id": "ai:my2bk34u4193",
+      "type": "ai",
+      "title": "Моя карточка · suffix: Business",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**badge:** -tion\n**emoji:** 🏢\n**Тема:** глагол → существительное\n**Перевод:** суффикс -tion превращает глагол в существительное со значением действия или результата\n\n**pairs:**\n- **Из:** inform · **В:** information · **Перевод:** информировать → информация\n- **Из:** produce · **В:** production · **Перевод:** производить → производство\n- **Из:** organize · **В:** organization · **Перевод:** организовать → организация\n- **Из:** communicate · **В:** communication · **Перевод:** общаться → общение\n- **Из:** compete · **В:** competition · **Перевод:** конкурировать → конкуренция\n- **Из:** apply · **В:** application · **Перевод:** подавать заявку → заявка\n- **Из:** negotiate · **В:** negotiation · **Перевод:** вести переговоры → переговоры\n**tone:** c-lav",
+      "at": 1798162554846
+    },
     {
       "id": "ai:my2ataasu27c",
       "type": "ai",
@@ -512,6 +575,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "lessen",
+        "emoji": "📉",
+        "ru": "уменьшать(ся)",
+        "forms": [
+          {
+            "word": "lessen",
+            "affix": "корень",
+            "ru": "уменьшать(ся)",
+            "emoji": "📉"
+          },
+          {
+            "word": "less",
+            "affix": "корень",
+            "ru": "меньше; меньший",
+            "emoji": "➖"
+          },
+          {
+            "word": "least",
+            "affix": "корень",
+            "ru": "наименьший; меньше всего",
+            "emoji": "🔻"
+          },
+          {
+            "word": "lesser",
+            "affix": "-er",
+            "ru": "меньший, второстепенный",
+            "emoji": "🔽"
+          },
+          {
+            "word": "lessening",
+            "affix": "-ing",
+            "ru": "уменьшение",
+            "emoji": "📊"
+          },
+          {
+            "word": "unless",
+            "affix": "un-",
+            "ru": "если не",
+            "emoji": "❓"
+          }
+        ],
+        "examples": [
+          {
+            "en": "The medicine will lessen the pain.",
+            "ru": "Лекарство уменьшит боль."
+          },
+          {
+            "en": "Traffic noise lessened after midnight.",
+            "ru": "Шум от транспорта уменьшился после полуночи."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my2bv7kfhkj"
+      },
       {
         "base": "awake",
         "emoji": "⏰",
@@ -1055,7 +1174,54 @@
         "id": "my:families:my1prhcm4vw"
       }
     ],
-    "suffix": [],
+    "suffix": [
+      {
+        "badge": "-tion",
+        "emoji": "🏢",
+        "title": "глагол → существительное",
+        "ru": "суффикс -tion превращает глагол в существительное со значением действия или результата",
+        "pairs": [
+          {
+            "from": "inform",
+            "to": "information",
+            "ru": "информировать → информация"
+          },
+          {
+            "from": "produce",
+            "to": "production",
+            "ru": "производить → производство"
+          },
+          {
+            "from": "organize",
+            "to": "organization",
+            "ru": "организовать → организация"
+          },
+          {
+            "from": "communicate",
+            "to": "communication",
+            "ru": "общаться → общение"
+          },
+          {
+            "from": "compete",
+            "to": "competition",
+            "ru": "конкурировать → конкуренция"
+          },
+          {
+            "from": "apply",
+            "to": "application",
+            "ru": "подавать заявку → заявка"
+          },
+          {
+            "from": "negotiate",
+            "to": "negotiation",
+            "ru": "вести переговоры → переговоры"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:suffix:my2bk34tnmf"
+      }
+    ],
     "synonyms": [
       {
         "base": "sad",
@@ -1098,6 +1264,66 @@
     "linkers": [],
     "adjprep": [],
     "core": [
+      {
+        "en": "hoper",
+        "ru": "тот, кто надеется; мечтатель (редкое слово)",
+        "mine": true,
+        "id": "my:core:my2btyn7875"
+      },
+      {
+        "en": "hope",
+        "ru": "надежда; надеяться",
+        "mine": true,
+        "id": "my:core:my2brxw33ga"
+      },
+      {
+        "en": "unbusinesslike",
+        "ru": "неделовой",
+        "mine": true,
+        "id": "my:core:my2bqyllcyx"
+      },
+      {
+        "en": "business-related",
+        "ru": "связанный с бизнесом",
+        "mine": true,
+        "id": "my:core:my2bqxkmpkt"
+      },
+      {
+        "en": "businesses",
+        "ru": "предприятия, фирмы (мн. ч.)",
+        "mine": true,
+        "id": "my:core:my2bqx7q9y3"
+      },
+      {
+        "en": "businesswoman",
+        "ru": "деловая женщина",
+        "mine": true,
+        "id": "my:core:my2bqwdlee0"
+      },
+      {
+        "en": "businesslike",
+        "ru": "деловой, практичный",
+        "mine": true,
+        "id": "my:core:my2bqvijy09"
+      },
+      {
+        "en": "businessman",
+        "ru": "бизнесмен",
+        "mine": true,
+        "id": "my:core:my2bqutkfag"
+      },
+      {
+        "en": "busy",
+        "ru": "занятый",
+        "mine": true,
+        "id": "my:core:my2bqriaxt3"
+      },
+      {
+        "en": "business",
+        "ru": "бизнес, дело, коммерческая деятельность",
+        "mine": true,
+        "id": "my:core:my2bnc3663n"
+      },
       {
         "en": "imbalance",
         "ru": "дисбаланс, неуравновешенность",
@@ -1174,6 +1400,27 @@
     {
       "en": "read",
       "ru": "читать; чтение",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "business",
+      "ru": "бизнес",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Hoper",
+      "ru": "житель Хоуп, надеющийся",
+      "note": "Обычно пишется hoper; с заглавной — житель Хоупа.",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "lessen",
+      "ru": "уменьшать(ся)",
       "note": "",
       "box": 0,
       "due": "2026-12-25"
