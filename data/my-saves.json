@@ -1,13 +1,22 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T04:00:39.233Z",
+  "savedAt": "2026-12-25T04:01:26.878Z",
   "summary": {
-    "artifacts": 72,
-    "myCards": 28,
+    "artifacts": 73,
+    "myCards": 29,
     "words": 13
   },
   "artifacts": [
+    {
+      "id": "ai:my2gqebvqojb",
+      "type": "ai",
+      "title": "Моя карточка · families: distraction",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** distract\n**emoji:** 🎯\n**Перевод:** отвлекать\n\n**Формы:**\n- **Слово:** distraction · **affix:** -ion · **Перевод:** отвлечение; то, что отвлекает · **emoji:** 🌀\n- **Слово:** distracted · **affix:** -ed · **Перевод:** отвлёкшийся, рассеянный · **emoji:** 😵‍💫\n- **Слово:** distracting · **affix:** -ing · **Перевод:** отвлекающий · **emoji:** 📵\n- **Слово:** distractedly · **affix:** -ed + -ly · **Перевод:** рассеянно · **emoji:** 🙃\n- **Слово:** distractor · **affix:** -or · **Перевод:** отвлекающий фактор · **emoji:** 🧲\n- **Слово:** undistracted · **affix:** un- · **Перевод:** неотвлекаемый, сосредоточенный · **emoji:** 🧘\n\n**examples:**\n- **Английский:** Turn off notifications to avoid distraction. · **Перевод:** Выключи уведомления, чтобы не отвлекаться.\n- **Английский:** He was too distracted to answer. · **Перевод:** Он был слишком рассеян, чтобы ответить.\n**tone:** c-lav",
+      "at": 1798171247371
+    },
     {
       "id": "ai:my2gnvuwmicq",
       "type": "ai",
@@ -647,6 +656,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "distract",
+        "emoji": "🎯",
+        "ru": "отвлекать",
+        "forms": [
+          {
+            "word": "distraction",
+            "affix": "-ion",
+            "ru": "отвлечение; то, что отвлекает",
+            "emoji": "🌀"
+          },
+          {
+            "word": "distracted",
+            "affix": "-ed",
+            "ru": "отвлёкшийся, рассеянный",
+            "emoji": "😵‍💫"
+          },
+          {
+            "word": "distracting",
+            "affix": "-ing",
+            "ru": "отвлекающий",
+            "emoji": "📵"
+          },
+          {
+            "word": "distractedly",
+            "affix": "-ed + -ly",
+            "ru": "рассеянно",
+            "emoji": "🙃"
+          },
+          {
+            "word": "distractor",
+            "affix": "-or",
+            "ru": "отвлекающий фактор",
+            "emoji": "🧲"
+          },
+          {
+            "word": "undistracted",
+            "affix": "un-",
+            "ru": "неотвлекаемый, сосредоточенный",
+            "emoji": "🧘"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Turn off notifications to avoid distraction.",
+            "ru": "Выключи уведомления, чтобы не отвлекаться."
+          },
+          {
+            "en": "He was too distracted to answer.",
+            "ru": "Он был слишком рассеян, чтобы ответить."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my2gqebu1fy"
+      },
       {
         "base": "lessen",
         "emoji": "📉",
