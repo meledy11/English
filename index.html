@@ -3655,8 +3655,13 @@ function myDictWords() {
     if (!window.Memory || !Memory.allCards) return [];
     const base = new Set((typeof dictionary !== 'undefined' ? dictionary : []).map(w => normDictWord(w.eng)));
     return Memory.allCards()
-      .filter(c => c && c.en && !base.has(normDictWord(c.en)))
-      .map(c => ({ eng: c.en, ru: c.ru || '', tr: '', pos: 'mine', emoji: '➕', mine: true, cardId: c.id, note: c.note || '' }));
+      .filter(c => {
+        if (!c || !c.en) return false;
+        if (c.type === 'phrase') return false;                        // фразы — в раздел «💬 Фразы»
+        if (/\s/.test(String(c.en).trim())) return false;            // два слова и больше — тоже фраза
+        return !base.has(normDictWord(c.en));
+      })
+      .map(c => ({ eng: c.en, ru: c.ru || '', tr: '', pos: 'mine', emoji: '➕', mine: true, cardId: c.id, note: c.note || '', cat: c.cat || '' }));
   } catch (e) { return []; }
 }
 window.myDictWords = myDictWords;

@@ -107,6 +107,8 @@
     card.note = clean(item.note || card.note || '');
     card.type = item.type || card.type || 'word';
     if (item.cat && !card.cat) card.cat = String(item.cat).slice(0, 20);
+    if (item.cat && item.catLock) card.cat = String(item.cat).slice(0, 20);
+    if (item.own) card.own = 1;
     card.seen = (card.seen || 0) + 1;
     card.at = day;
     if (grade === 'ok') {
@@ -158,8 +160,9 @@
         en: en,
         ru: clean(w && typeof w === 'object' ? (w.ru || '') : ''),
         note: clean(w && typeof w === 'object' ? (w.note || w.example || '') : '') || clean(opts.note || ''),
-        type: opts.type || 'word',
-        cat: (w && typeof w === 'object' && w.cat) || opts.cat || ''
+        type: (w && typeof w === 'object' && w.type) || opts.type || 'word',
+        cat: (w && typeof w === 'object' && w.cat) || opts.cat || '',
+        own: (w && typeof w === 'object' && w.own) || opts.own || 0
       };
       var id = itemId(it);
       if (db.srs[id]) {
@@ -199,7 +202,7 @@
     return Object.keys(db.srs).map(function (id) {
       var c = db.srs[id];
       return {
-        id: id, en: c.en, ru: c.ru, note: c.note, type: c.type, cat: c.cat || '',
+        id: id, en: c.en, ru: c.ru, note: c.note, type: c.type, cat: c.cat || '', own: c.own || 0,
         box: c.b, due: c.d, seen: c.seen || 0, ok: c.ok || 0,
         overdue: Math.max(0, daysBetween(c.d, day)),
         isDue: !c.d || c.d <= day
@@ -239,6 +242,8 @@
     delete db.srs[id];
     it.en = en; it.ru = ru;
     if (patch.note != null) it.note = clean(patch.note);
+    if (patch.cat != null) it.cat = String(patch.cat).slice(0, 20);
+    if (patch.type === 'word' || patch.type === 'phrase') it.type = patch.type;
     db.srs[newId] = it;
     save(); emit();
     return true;

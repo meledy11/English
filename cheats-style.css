@@ -719,3 +719,7 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 .aff-word i { font-style: normal; font-size: .74rem; color: #8b6946; }
 .aff-say { border: 1px solid #d9c9a8; background: #fffdf8; border-radius: 7px; width: 22px; height: 22px;
   cursor: pointer; font-size: .7rem; line-height: 1; padding: 0; }
+
+/* категория у своих слов и фразы (v106) */
+.mine-cat { font-size: .68rem; color: #0a5c55; background: #e4f3f1; border-radius: 7px; padding: 2px 6px; flex: 0 0 auto; }
+.mine-in-cat { flex: 0 0 auto; max-width: 46%; }
