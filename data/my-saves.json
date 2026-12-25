@@ -1,7 +1,7 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:16:39.626Z",
+  "savedAt": "2026-12-25T22:17:21.767Z",
   "summary": {
     "srs": 71,
     "artifacts": 136,
@@ -3791,13 +3791,6 @@
       "due": "2026-12-25"
     },
     {
-      "en": "grade",
-      "ru": "оценка, класс",
-      "note": "",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
       "en": "waitress",
       "ru": "официантка",
       "note": "",
@@ -3896,13 +3889,6 @@
       "due": "2026-12-25"
     },
     {
-      "en": "bet",
-      "ru": "ставка; держать пари",
-      "note": "Формы: bet — bet — bet; после bet часто that или on.",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
       "en": "forgive",
       "ru": "",
       "note": "вернула из наработок",
@@ -3924,21 +3910,7 @@
       "due": "2026-12-25"
     },
     {
-      "en": "Congratulation",
-      "ru": "",
-      "note": "вернула из наработок",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
       "en": "distraction",
-      "ru": "",
-      "note": "вернула из наработок",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
-      "en": "Lessen",
       "ru": "",
       "note": "вернула из наработок",
       "box": 0,
@@ -4011,6 +3983,34 @@
       "en": "met",
       "ru": "",
       "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Congratulation",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "grade",
+      "ru": "оценка, класс",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Lessen",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "bet",
+      "ru": "ставка; держать пари",
+      "note": "Формы: bet — bet — bet; после bet часто that или on.",
       "box": 0,
       "due": "2026-12-25"
     }
@@ -4416,25 +4416,6 @@
         "at": "2026-12-25",
         "fresh": true
       },
-      "en:grade": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "grade",
-        "ru": "оценка, класс",
-        "note": "",
-        "type": "word",
-        "cats": [
-          "mine",
-          "families"
-        ],
-        "kind": "word",
-        "own": 1,
-        "cat": "families",
-        "at": "2026-12-25",
-        "fresh": true
-      },
       "en:waitress": {
         "b": 0,
         "d": "2026-12-25",
@@ -4687,25 +4668,6 @@
         "at": "2026-12-25",
         "fresh": true
       },
-      "en:bet": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 2,
-        "ok": 0,
-        "en": "bet",
-        "ru": "ставка; держать пари",
-        "note": "Формы: bet — bet — bet; после bet часто that или on.",
-        "type": "word",
-        "cats": [
-          "mine",
-          "families"
-        ],
-        "kind": "word",
-        "own": 1,
-        "cat": "mine",
-        "at": "2026-12-25",
-        "fresh": true
-      },
       "en:forgive": {
         "en": "forgive",
         "ru": "",
@@ -4754,40 +4716,8 @@
         "ok": 0,
         "fresh": true
       },
-      "en:congratulation": {
-        "en": "Congratulation",
-        "ru": "",
-        "note": "вернула из наработок",
-        "type": "word",
-        "cat": "families",
-        "cats": [
-          "families"
-        ],
-        "own": 1,
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "fresh": true
-      },
       "en:distraction": {
         "en": "distraction",
-        "ru": "",
-        "note": "вернула из наработок",
-        "type": "word",
-        "cat": "families",
-        "cats": [
-          "families"
-        ],
-        "own": 1,
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "fresh": true
-      },
-      "en:lessen": {
-        "en": "Lessen",
         "ru": "",
         "note": "вернула из наработок",
         "type": "word",
@@ -5032,6 +4962,74 @@
         "d": "2026-12-25",
         "seen": 1,
         "ok": 0,
+        "fresh": true
+      },
+      "en:congratulation": {
+        "en": "Congratulation",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:grade": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "grade",
+        "ru": "оценка, класс",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:lessen": {
+        "en": "Lessen",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:bet": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 0,
+        "en": "bet",
+        "ru": "ставка; держать пари",
+        "note": "Формы: bet — bet — bet; после bet часто that или on.",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-25",
         "fresh": true
       }
     },
