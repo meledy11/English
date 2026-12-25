@@ -285,6 +285,16 @@
     });
   }, true);
 
+  /* «показать все» свои карточки раздела */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-own-more]') : null;
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    ownExpanded[b.getAttribute('data-own-more')] = 1;
+    render();
+  }, true);
+
   /* ✏️ у своей карточки: открыть её в «Мои слова» для правки */
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('[data-own-edit]') : null;
@@ -1869,8 +1879,25 @@
     mine: { emoji: '➕', tone: 'c-mint', tag: 'моё слово' }
   };
   function secLook(id) { return SEC_LOOK[id] || SEC_LOOK.mine; }
+  document.addEventListener('en-memory-restored', function () { OWN_CACHE = {}; });
+  document.addEventListener('en-progress-refresh', function () { OWN_CACHE = {}; });
 
   /* одна своя карточка: тот же вид, что у встроенных */
+  var OWN_CACHE = {};
+  var OWN_SHOW = 30;              // сколько своих карточек рисуем сразу (остальные — по кнопке)
+  var ownExpanded = {};
+  function ownCacheKey(sec, w) {
+    return sec + '|' + w.id + '|' + (w.en || '') + '|' + (w.ru || '') + '|' + (w.ex || '') +
+      '|' + (w.note || '') + '|' + (w.affix || '') + '|' + ((w.family || []).length);
+  }
+  function ownCardCached(sec, w) {
+    var k = ownCacheKey(sec, w);
+    if (OWN_CACHE[k]) return OWN_CACHE[k];
+    var out = ownCard(sec, w);
+    if (Object.keys(OWN_CACHE).length > 400) OWN_CACHE = {};
+    OWN_CACHE[k] = out;
+    return out;
+  }
   function ownCard(sec, w) {
     var look = secLook(sec);
     var dg = null;
@@ -1925,7 +1952,12 @@
     if (!arr.length) return '';
     return '<div class="own-strip">' +
       sectionHead('➕', 'Мои слова в этом разделе', arr.length) +
-      '<div class="ch-grid ch-own-grid">' + arr.map(function (w) { return ownCard(id, w); }).join('') + '</div>' +
+      '<div class="ch-grid ch-own-grid">' +
+        arr.slice(0, ownExpanded[id] ? arr.length : OWN_SHOW).map(function (w) { return ownCardCached(id, w); }).join('') +
+      '</div>' +
+      (arr.length > OWN_SHOW && !ownExpanded[id]
+        ? '<button type="button" class="my-more" data-own-more="' + esc(id) + '">показать все ' + arr.length + '</button>'
+        : '') +
       '</div>';
   }
   function renderSection(id) {

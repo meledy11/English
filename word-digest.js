@@ -283,9 +283,11 @@
     return idx;
   }
   /* совпадения по слову (для выжимки и для поиска) */
+  var SEC_CACHE = {};
   function secCards(word) {
     var w = norm(word);
     if (!w) return [];
+    if (SEC_CACHE[w]) return SEC_CACHE[w];
     var re = new RegExp('(^|[^a-z])' + w.replace(/[^a-z\- ]/g, '') + '([^a-z]|$)', 'i');
     var out = [];
     buildSecIndex().forEach(function (e) {
@@ -294,6 +296,8 @@
       var hit = norm(e.en) === w || parts.indexOf(w) !== -1 || re.test(hay);
       if (hit) out.push(e);
     });
+    if (Object.keys(SEC_CACHE).length > 500) SEC_CACHE = {};
+    SEC_CACHE[w] = out;
     return out;
   }
 

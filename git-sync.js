@@ -263,12 +263,12 @@
       .then(function (file) {
         var sha = file ? file.sha : null;
         if (file && file.text) {
-          try { merge(JSON.parse(file.text)); } catch (e) {}
+          try { merge(JSON.parse(file.text), { quiet: true }); } catch (e) {}
           try { remoteHash = hashOf(canon(JSON.parse(file.text))); } catch (e) {}
         }
         if (file) return sha;
         return ghGet(PATH, token, BRANCH_FALLBACK).then(function (old) {
-          if (old && old.text) { try { merge(JSON.parse(old.text)); } catch (e) {} }
+          if (old && old.text) { try { merge(JSON.parse(old.text), { quiet: true }); } catch (e) {} }
           return null;                     // в saves файла ещё нет → sha не нужен
         });
       })
@@ -349,6 +349,10 @@
       // заодно прогресс (стрик, шаги курса, избранное): «⬇️ Забрать» = одно нажатие на новом устройстве
       .then(function (res) {
         if (!(window.Progress && window.Progress.restoreFromGit)) { res.progress = 0; return res; }
+        var lastP = 0;
+        try { lastP = Date.parse(readState().lastProgressPull || '') || 0; } catch (e2) { lastP = 0; }
+        if (lastP && (Date.now() - lastP) < 6 * 3600 * 1000) { res.progress = 0; return res; }
+        writeState({ lastProgressPull: new Date().toISOString() });
         return window.Progress.restoreFromGit(token).then(function (p) {
           res.progress = (p && p.applied) || 0;
           return res;
@@ -367,7 +371,8 @@
 
   // объединяем: одинаковые id — берём более свежую версию, остальное добавляем
   var mergeLast = { artifacts: 0, cards: 0, words: 0 };
-  function merge(remote) {
+  function merge(remote, opts) {
+    opts = opts || {};
     var added = 0;
     var stat = { artifacts: 0, cards: 0, words: 0 };
 
@@ -454,9 +459,13 @@
       try { if (window.Memory && Memory.reload) Memory.reload(); } catch (e) {}
     } catch (e) {}
 
-    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
-    try { document.dispatchEvent(new CustomEvent('en-memory-restored')); } catch (e) {}
     mergeLast = stat;
+    // события — только когда действительно что-то пришло и только если не «тихий» режим.
+    // Иначе получался вечный цикл: merge → refresh → авто-отправка → merge → …
+    if (added > 0 && !opts.quiet) {
+      try { document.dispatchEvent(new CustomEvent('en-progress-refresh', { detail: { fromPull: true } })); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('en-memory-restored')); } catch (e) {}
+    }
     return added;
   }
 
@@ -466,9 +475,12 @@
   // успевали остаться только в телефоне.
   var AUTO_MIN_MS = 90 * 1000;
   var lastAutoMs = 0;
+  var dirty = false;            // есть ли неотправленные изменения
+  function markDirty() { dirty = true; }
   function schedule() {
     var s = readState();
     if (!s.auto || !getToken()) return;
+    if (busy) return;            // идёт обмен — не наслаиваем
     if (timer) clearTimeout(timer);
     var wait = 9000;
     if (lastAutoMs) {
@@ -477,18 +489,23 @@
     }
     timer = setTimeout(function () {
       timer = null;
+      if (busy || !dirty) return;       // нечего отправлять — не дёргаем сеть
       lastAutoMs = Date.now();
-      push().then(function () {});
+      push().then(function (r) { if (r && r.ok) dirty = false; });
     }, wait);
   }
 
-  document.addEventListener('en-progress-refresh', schedule);
-  document.addEventListener('en-my-cards', schedule);
+  document.addEventListener('en-progress-refresh', function (e) {
+    if (e && e.detail && e.detail.fromPull) return;   // это не наше изменение
+    markDirty(); schedule();
+  });
+  document.addEventListener('en-my-cards', function () { markDirty(); schedule(); });
   window.addEventListener('online', function () { if (readState().auto && getToken()) schedule(); });
   // уходим из приложения (свернули, закрыли, переключили вкладку) — сразу отправляем,
   // чтобы наработки не жили только в этом браузере
   function pushNow() {
     if (!readState().auto || !getToken() || busy) return;
+    if (!dirty) return;
     lastAutoMs = Date.now();
     push().then(function () {});
   }
@@ -515,18 +532,12 @@
     // тянем всегда, когда есть токен: архив — источник правды, а слова не должны
     // пропадать ни на новом устройстве, ни после обновления
     // не чаще раза в 15 минут за сессию
+    if (busy) return;
     var last = 0;
-    try { last = Number(sessionStorage.getItem(PULL_KEY) || 0); } catch (e) {}
-    if (Date.now() - last < 15 * 60 * 1000) return;
-    try { sessionStorage.setItem(PULL_KEY, String(Date.now())); } catch (e) {}
+    try { last = Number(localStorage.getItem(PULL_KEY) || sessionStorage.getItem(PULL_KEY) || 0); } catch (e) {}
+    if (Date.now() - last < 60 * 60 * 1000) return;   // тяжёлый приём — не чаще раза в час
+    try { localStorage.setItem(PULL_KEY, String(Date.now())); sessionStorage.setItem(PULL_KEY, String(Date.now())); } catch (e) {}
     pull().then(function (r) {
-      // заодно поднимаем свои карточки из наработок (если они откуда-то выпали)
-      try {
-        if (window.Memory && Memory.restoreFromArtifacts) {
-          var back = Memory.restoreFromArtifacts();
-          if (back && r) { r.added = (r.added || 0) + back; r.back = back; }
-        }
-      } catch (e) {}
       if (!r.ok || !r.added) return;
       if (window.Guard && Guard.toast) {
         Guard.toast('☁️ Из архива git добавлено: ' + r.added, { action: 'Открыть сохранения',

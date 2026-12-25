@@ -934,3 +934,11 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 .wd-td-ru { color: #4b6076; }
 .wd-td-note { display: block; color: #7d8fa0; font-size: 12px; }
 .wd-td-ex { display: block; color: #3d5566; font-size: 12px; font-style: italic; }
+
+/* v127: много своих карточек — сначала 30, остальные по кнопке */
+.my-more {
+  display: block; width: 100%; margin-top: 8px; padding: 7px 10px; cursor: pointer;
+  border: 1px dashed #d8c6a6; background: #fffdf7; border-radius: 12px;
+  color: #7a5a2e; font-family: inherit; font-size: 13px;
+}
+.my-more:hover { background: #fdf6e6; }
