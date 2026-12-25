@@ -302,7 +302,8 @@
       toast('☁️ Место в браузере на ' + u.pct + '% — архив обновлён в git (' + r.count + ' наработок)', { ms: 9000 });
     });
   }
-  document.addEventListener('en-progress-refresh', function () {
+  document.addEventListener('en-progress-refresh', function (e) {
+    if (e && e.detail && e.detail.fromPull) return;   // пришло из архива — не наша запись
     clearTimeout(spillTimer);
     spillTimer = setTimeout(guardSpace, 6000);
   });

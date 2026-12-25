@@ -321,10 +321,10 @@
     count: function () { return list().length; }
   };
 
-  /* v131: тяжёлую вкладку строим при открытии */
-  var _bootLazy = function () {
+  /* v130: идиомы строим только при открытии вкладки */
+  var _bootI = function () {
     if (window.whenTab) window.whenTab('tab34', boot); else boot();
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _bootLazy);
-  else _bootLazy();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _bootI);
+  else _bootI();
 })();

@@ -105,6 +105,16 @@
     card.en = en;
     card.ru = clean(item.ru || card.ru || '');
     card.note = clean(item.note || card.note || '');
+    // содержимое своей карточки: пример, часть речи, аффикс, родня — чтобы она
+    // выглядела как встроенная и не зависела от ключа ИИ после создания
+    ['ex', 'exRu', 'affix', 'pos', 'ipa', 'emoji', 'section'].forEach(function (f) {
+      if (item[f] != null && item[f] !== '') card[f] = typeof item[f] === 'string' ? clean(item[f]) : item[f];
+    });
+    if (item.family && item.family.length) {
+      card.family = item.family.slice(0, 24).map(function (x) {
+        return { word: clean(x.word || x.en || ''), ru: clean(x.ru || ''), affix: clean(x.affix || '') };
+      }).filter(function (x) { return x.word; });
+    }
     card.type = item.type || card.type || 'word';
     // 4. куда положить — решает локальный классификатор (0 токенов ИИ)
     if (!item.catLock && /^(word|new|phrase)$/.test(String(card.type)) && window.WordCat) {
@@ -125,7 +135,20 @@
     }
     if (item.cat && !card.cat) card.cat = String(item.cat).slice(0, 20);
     if (item.cat && item.catLock) { card.cat = String(item.cat).slice(0, 20); card.cats = [card.cat]; }
-    if (item.cats && item.cats.length) card.cats = item.cats.slice(0, 6);
+    if (item.cats && item.cats.length) card.cats = item.cats.slice(0, 20);
+    // пользователь сам выбрал разделы (в т.ч. «никуда») — авто-раскладку не применяем
+    if (item.catsLock) {
+      if (item.cat) card.cat = String(item.cat).slice(0, 20);
+      card.cats = (item.cats || []).slice(0, 20);
+      if (!card.cats.length) {          // «никуда» — только мои слова, повторение и словарь
+        card.cat = 'mine';
+        card.cats = ['mine'];
+        card.own = 1;
+      }
+    }
+    // раздел «Приставки и корни» в шпаргалках называется affixes
+    if (card.cat === 'prefixes') card.cat = 'affixes';
+    if (card.cats) card.cats = card.cats.map(function (c) { return c === 'prefixes' ? 'affixes' : c; });
     if (item.own) card.own = 1;
     card.seen = (card.seen || 0) + 1;
     card.at = day;
@@ -223,6 +246,9 @@
         id: id, en: c.en, ru: c.ru, note: c.note, type: c.type, cat: c.cat || '',
         cats: (c.cats && c.cats.length) ? c.cats.slice() : (c.cat ? [c.cat] : []), own: c.own || 0,
         box: c.b, due: c.d, seen: c.seen || 0, ok: c.ok || 0,
+        // содержимое своей карточки — чтобы она выглядела как встроенная и без ключа ИИ
+        ex: c.ex || '', exRu: c.exRu || '', affix: c.affix || '', pos: c.pos || '',
+        ipa: c.ipa || '', emoji: c.emoji || '', family: (c.family || []).slice(),
         overdue: Math.max(0, daysBetween(c.d, day)),
         isDue: !c.d || c.d <= day
       };
@@ -268,6 +294,99 @@
     return true;
   }
   /* убрать из повторения сразу все слова/фразы */
+
+  /* ═══ 🛟 вернуть слова из наработок ═══════════════════════════════
+     Каждая своя карточка из раздела оставляет наработку
+     «Моя карточка · <раздел>: <слово>». Даже если карточка почему-то
+     исчезла из повторения (новая версия, чистка, другое устройство),
+     слово можно поднять обратно — ровно в свой раздел. */
+  var SEC_BY_NAME = {
+    core: 'core', topics: 'topics', aux: 'aux', hubs: 'hubs', phrasal: 'phrasal',
+    families: 'families', suffix: 'suffix', affixes: 'affixes', prefixes: 'affixes',
+    synonyms: 'synonyms', false: 'false', life: 'life', adjprep: 'adjprep',
+    linkers: 'linkers', traps: 'traps', mine: 'mine', dict: 'mine'
+  };
+  /* слово из раздела → в свой раздел по смыслу (0 токенов ИИ) */
+  function autoSection(en) {
+    try {
+      if (window.WordCat && WordCat.classify) {
+        var r = WordCat.classify(en) || {};
+        var c = r.cat || (r.cats && r.cats[0]) || '';
+        if (c) return { cat: c, cats: (r.cats && r.cats.length ? r.cats : [c]) };
+      }
+    } catch (e) {}
+    return { cat: 'mine', cats: ['mine'] };
+  }
+  /* из тела урока: раздел «## Слова» / «## Фразы вслух» → пары «слово — перевод» */
+  function lessonWordsFromBody(body) {
+    var out = [];
+    var inWords = false;
+    String(body || '').split('\n').forEach(function (ln) {
+      var t = String(ln).trim();
+      if (/^##\s/.test(t)) { inWords = /^##\s*(слова|фразы вслух)/i.test(t); return; }
+      if (!inWords) return;
+      var m = t.match(/^[-•*]\s*(.+?)\s+[—–-]\s+(.+)$/);
+      if (!m) return;
+      var en = m[1].replace(/[*_]/g, '').trim();
+      var ru = m[2].replace(/[*_]/g, '').trim();
+      if (!/^[a-zA-Z][a-zA-Z'’\- \/]{1,40}$/.test(en)) return;
+      out.push({ en: en, ru: ru });
+    });
+    return out;
+  }
+  function restoreFromArtifacts() {
+    var arts = [];
+    try {
+      if (window.AI && AI.artifacts) arts = AI.artifacts() || [];
+      else arts = JSON.parse(localStorage.getItem('enAI:saved:v1') || '[]');
+    } catch (e) { arts = []; }
+    if (!Array.isArray(arts)) arts = [];
+    db.srs = db.srs || {};
+    var n = 0, seen = {};
+
+    function put(en, ru, sec, cats, note) {
+      en = String(en || '').replace(/\s+/g, ' ').trim();
+      if (!en) return;
+      var id = itemId({ en: en, type: 'word' });
+      if (seen[id]) return;
+      seen[id] = 1;
+      var cur = db.srs[id];
+      if (cur) {
+        cur.cats = cur.cats || [];
+        var add = (cats && cats.length ? cats : [sec]).filter(function (c) { return c && cur.cats.indexOf(c) === -1; });
+        if (add.length) { cur.cats = cur.cats.concat(add); cur.cat = cur.cat || sec; n++; }
+        if (!cur.ru && ru) cur.ru = clean(ru);
+        return;
+      }
+      db.srs[id] = {
+        en: en, ru: clean(ru || ''), note: note || 'вернула из наработок', type: 'word',
+        cat: sec, cats: (cats && cats.length) ? cats.slice() : [sec], own: 1,
+        b: 0, d: todayStr(), seen: 1, ok: 0, fresh: true
+      };
+      n++;
+    }
+
+    arts.forEach(function (a) {
+      var t = String((a && a.title) || '');
+      /* 1. карточка, созданная в разделе: «Моя карточка · связки: however» */
+      var m = t.match(/Моя карточка\s*[·:]\s*([\wа-яё\-]+)\s*:\s*(.+)$/i);
+      if (m) {
+        var sec = SEC_BY_NAME[String(m[1]).toLowerCase()] || 'mine';
+        put(String(m[2]).trim(), '', sec, [sec]);
+        return;
+      }
+      /* 2. урок/ответ ИИ: слова из «## Слова», «## Фразы вслух» → настоящие карточки */
+      if (/^(Урок|Слова урока|Новые слова|Учитель|Примеры|Проще|Разбор урока)/i.test(t)) {
+        lessonWordsFromBody(a && a.body).forEach(function (w) {
+          var s2 = autoSection(w.en);
+          put(w.en, w.ru, s2.cat, s2.cats, 'вернула из урока: ' + t.slice(0, 56));
+        });
+      }
+    });
+    if (n) save();
+    return n;
+  }
+
   function clearWords() {
     var n = 0;
     Object.keys(db.srs).forEach(function (id) {
@@ -439,6 +558,7 @@
     forget: forget,
     update: update,
     clearWords: clearWords,
+    restoreFromArtifacts: restoreFromArtifacts,
     // стрик и цель
     streak: streak,
     bestStreak: bestStreak,

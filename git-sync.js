@@ -263,12 +263,12 @@
       .then(function (file) {
         var sha = file ? file.sha : null;
         if (file && file.text) {
-          try { merge(JSON.parse(file.text)); } catch (e) {}
+          try { merge(JSON.parse(file.text), { quiet: true }); } catch (e) {}
           try { remoteHash = hashOf(canon(JSON.parse(file.text))); } catch (e) {}
         }
         if (file) return sha;
         return ghGet(PATH, token, BRANCH_FALLBACK).then(function (old) {
-          if (old && old.text) { try { merge(JSON.parse(old.text)); } catch (e) {} }
+          if (old && old.text) { try { merge(JSON.parse(old.text), { quiet: true }); } catch (e) {} }
           return null;                     // в saves файла ещё нет → sha не нужен
         });
       })
@@ -329,6 +329,18 @@
     }, function () { return false; });
   }
 
+  /* отложенное обновление интерфейса: не в тот же кадр, что и приём */
+  var refreshTimer = null;
+  function refreshSoon(detail) {
+    if (refreshTimer) clearTimeout(refreshTimer);
+    var run = function () {
+      refreshTimer = null;
+      try { document.dispatchEvent(new CustomEvent('en-progress-refresh', { detail: detail || { fromPull: true } })); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('en-memory-restored')); } catch (e) {}
+    };
+    refreshTimer = setTimeout(run, 250);
+  }
+
   /* ── приём и объединение ───────────────────────────────────────── */
   function pull() {
     var token = getToken();
@@ -343,12 +355,16 @@
         writeState({ remote: { artifacts: (remote.artifacts || []).length,
           myCards: remote.summary ? remote.summary.myCards || 0 : 0,
           at: remote.savedAt || '' } });
-        var n = merge(remote);
+        var n = merge(remote, { quiet: true });
         return { ok: true, added: n, broke: mergeLast };
       })
       // заодно прогресс (стрик, шаги курса, избранное): «⬇️ Забрать» = одно нажатие на новом устройстве
       .then(function (res) {
         if (!(window.Progress && window.Progress.restoreFromGit)) { res.progress = 0; return res; }
+        var lastP = 0;
+        try { lastP = Date.parse(readState().lastProgressPull || '') || 0; } catch (e2) { lastP = 0; }
+        if (lastP && (Date.now() - lastP) < 6 * 3600 * 1000) { res.progress = 0; return res; }
+        writeState({ lastProgressPull: new Date().toISOString() });
         return window.Progress.restoreFromGit(token).then(function (p) {
           res.progress = (p && p.applied) || 0;
           return res;
@@ -357,6 +373,7 @@
       .then(function (res) {
         busy = false;
         writeState({ lastPull: new Date().toISOString() });
+        if (res && res.added) refreshSoon({ fromPull: true });   // один раз и в простое
         return res;
       })
       .catch(function (e) {
@@ -367,8 +384,14 @@
 
   // объединяем: одинаковые id — берём более свежую версию, остальное добавляем
   var mergeLast = { artifacts: 0, cards: 0, words: 0 };
-  function merge(remote) {
+  function merge(remote, opts) {
+    opts = opts || {};
     var added = 0;
+    try {                                   // страховочная копия памяти перед слиянием
+      if (!localStorage.getItem('enMemory:beforeMerge')) {
+        localStorage.setItem('enMemory:beforeMerge', localStorage.getItem('enMemory:v1') || '{}');
+      }
+    } catch (e) {}
     var stat = { artifacts: 0, cards: 0, words: 0 };
 
     // 1. наработки
@@ -419,10 +442,11 @@
         var cur = loc.srs[id];
         if (!cur) { loc.srs[id] = card; added++; stat.words++; return; }
         // что «дальше» по прогрессу, то и оставляем; пустые поля дозаполняем
+        if (!cur.family && card.family) cur.family = card.family;
         var better = (card.b || 0) > (cur.b || 0) ||
           ((card.b || 0) === (cur.b || 0) && String(card.d || '') > String(cur.d || ''));
         if (better) { loc.srs[id] = card; added++; stat.words++; return; }
-        ['ru', 'note', 'cat', 'cats', 'type', 'own', 'kind'].forEach(function (f) {
+        ['ru', 'note', 'cat', 'cats', 'type', 'own', 'kind', 'ex', 'exRu', 'affix', 'pos', 'ipa', 'emoji', 'section'].forEach(function (f) {
           if ((cur[f] == null || cur[f] === '' || (f === 'cats' && !(cur.cats || []).length)) && card[f] != null) cur[f] = card[f];
         });
       };
@@ -453,9 +477,13 @@
       try { if (window.Memory && Memory.reload) Memory.reload(); } catch (e) {}
     } catch (e) {}
 
-    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
-    try { document.dispatchEvent(new CustomEvent('en-memory-restored')); } catch (e) {}
     mergeLast = stat;
+    // события — только когда действительно что-то пришло и только если не «тихий» режим.
+    // Иначе получался вечный цикл: merge → refresh → авто-отправка → merge → …
+    if (added > 0 && !opts.quiet) {
+      try { document.dispatchEvent(new CustomEvent('en-progress-refresh', { detail: { fromPull: true } })); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('en-memory-restored')); } catch (e) {}
+    }
     return added;
   }
 
@@ -465,9 +493,12 @@
   // успевали остаться только в телефоне.
   var AUTO_MIN_MS = 90 * 1000;
   var lastAutoMs = 0;
+  var dirty = false;            // есть ли неотправленные изменения
+  function markDirty() { dirty = true; }
   function schedule() {
     var s = readState();
     if (!s.auto || !getToken()) return;
+    if (busy) return;            // идёт обмен — не наслаиваем
     if (timer) clearTimeout(timer);
     var wait = 9000;
     if (lastAutoMs) {
@@ -476,18 +507,23 @@
     }
     timer = setTimeout(function () {
       timer = null;
+      if (busy || !dirty) return;       // нечего отправлять — не дёргаем сеть
       lastAutoMs = Date.now();
-      push().then(function () {});
+      push().then(function (r) { if (r && r.ok) dirty = false; });
     }, wait);
   }
 
-  document.addEventListener('en-progress-refresh', schedule);
-  document.addEventListener('en-my-cards', schedule);
+  document.addEventListener('en-progress-refresh', function (e) {
+    if (e && e.detail && e.detail.fromPull) return;   // это не наше изменение
+    markDirty(); schedule();
+  });
+  document.addEventListener('en-my-cards', function () { markDirty(); schedule(); });
   window.addEventListener('online', function () { if (readState().auto && getToken()) schedule(); });
   // уходим из приложения (свернули, закрыли, переключили вкладку) — сразу отправляем,
   // чтобы наработки не жили только в этом браузере
   function pushNow() {
     if (!readState().auto || !getToken() || busy) return;
+    if (!dirty) return;
     lastAutoMs = Date.now();
     push().then(function () {});
   }
@@ -511,13 +547,14 @@
     var s = readState();
     var localCount = 0;
     try { localCount = (window.AI && AI.artifacts) ? AI.artifacts().length : 0; } catch (e) {}
-    // тянем, если включено авто ИЛИ локально пусто (значит, устройство новое)
-    if (!s.auto && localCount > 0) return;
-    // не чаще раза в 6 часов за сессию
+    // тянем всегда, когда есть токен: архив — источник правды, а слова не должны
+    // пропадать ни на новом устройстве, ни после обновления
+    // не чаще раза в 15 минут за сессию
+    if (busy) return;
     var last = 0;
-    try { last = Number(sessionStorage.getItem(PULL_KEY) || 0); } catch (e) {}
-    if (Date.now() - last < 6 * 3600 * 1000) return;
-    try { sessionStorage.setItem(PULL_KEY, String(Date.now())); } catch (e) {}
+    try { last = Number(localStorage.getItem(PULL_KEY) || sessionStorage.getItem(PULL_KEY) || 0); } catch (e) {}
+    if (Date.now() - last < 60 * 60 * 1000) return;   // тяжёлый приём — не чаще раза в час
+    try { localStorage.setItem(PULL_KEY, String(Date.now())); sessionStorage.setItem(PULL_KEY, String(Date.now())); } catch (e) {}
     pull().then(function (r) {
       if (!r.ok || !r.added) return;
       if (window.Guard && Guard.toast) {

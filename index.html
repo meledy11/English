@@ -1476,7 +1476,10 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <script src="word-cat.js"></script>
 <script src="core-data.js"></script>
 <script src="my-cards.js"></script>
-<script src="cheats-app.js"></script>
+<script src="word-digest.js"></script>
+  <script src="cheats-app.js"></script>
+  <script src="global-search.js"></script>
+  <script src="safe.js"></script>
 <script src="numbers-app.js"></script>
 <script src="constructions-data.js"></script>
 <script src="constructions-app.js"></script>
@@ -1513,7 +1516,8 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
     var h = document.documentElement;
     return (h.scrollTop + window.innerHeight) >= (h.scrollHeight - 80);
   }
-  // v131: не чаще одного раза за кадр — раньше читали scrollHeight на каждый пиксель прокрутки
+  // v130: дёргаем не чаще одного раза за кадр — раньше обработчик читал
+  // scrollHeight на каждый пиксель прокрутки и заметно грел телефон
   var syncQueued = 0;
   function syncNow() {
     syncQueued = 0;
@@ -1683,8 +1687,8 @@ function openFirstCard(tabEl) {
   const icon = firstCard.querySelector('.expand-icon');
   if (body && !body.classList.contains('open')) { body.classList.add('open'); if (icon) icon.style.transform = 'rotate(180deg)'; }
 }
-/* v131 (поверх v120): тяжёлые разделы строим только когда вкладку реально открыли —
-   иначе телефон держит десятки тысяч узлов DOM и греется */
+/* v130: тяжёлые разделы строим только когда вкладку реально открыли —
+   иначе телефон держит десятки тысяч узлов и греется */
 window.__tabInitQ = window.__tabInitQ || {};
 window.__tabInited = window.__tabInited || {};
 window.whenTab = function (id, fn) {
@@ -1701,7 +1705,6 @@ function switchTab(tabId, opts) {
   opts = opts || {};
   const target = document.getElementById(tabId);
   if (!target) return;
-  if (window.runTabInit) window.runTabInit(tabId);
   const _curActive = document.querySelector('.tab-content.active');
   if (!opts.fromBack && _curActive && _curActive.id !== tabId) {
     window.__tabStack.push(_curActive.id);
@@ -1710,6 +1713,7 @@ function switchTab(tabId, opts) {
   if (window.Nav && !opts.fromNav) Nav.record(tabId);
   tabs.forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
   contents.forEach(c => c.classList.toggle('active', c.id === tabId));
+  if (window.runTabInit) window.runTabInit(tabId);
   if (tabId === 'tab2') { var _vin = document.getElementById('verbSearchInput'); if (_vin && _vin.value) searchVerbs(); else if (typeof allVerbs !== 'undefined') renderVerbCards(allVerbs); }
   if (tabId === 'tab4') { renderStories300Filters(); renderStories300(); }
   if (tabId === 'tab6') renderVerbsTable();
@@ -1902,7 +1906,12 @@ function renderVerbCards(filteredVerbs) {
   }
   container.innerHTML = '';
   if (filteredVerbs.length === 0) { container.innerHTML = '<div style="text-align:center;padding:40px;">😔 Ничего не найдено</div>'; return; }
-  filteredVerbs.forEach(v => {
+  // v128: не строим сразу 252 карточки — телефон не должен держать 9000 узлов.
+  // Показываем 60, остальные по кнопке (поиск и сортировка работают по всем).
+  const VERB_STEP = 10;
+  const verbLimit = (window.__verbShown || VERB_STEP);
+  const verbSlice = filteredVerbs.slice(0, verbLimit);
+  verbSlice.forEach(v => {
     const card = document.createElement('div');
     card.className = 'verb-card';
 
@@ -1965,6 +1974,16 @@ function renderVerbCards(filteredVerbs) {
 
     container.appendChild(card);
   });
+  if (filteredVerbs.length > verbLimit) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'speak-btn-small';
+    more.style.margin = '10px auto';
+    more.textContent = '＋ Ещё ' + Math.min(10, filteredVerbs.length - verbLimit) +
+      ' · показано ' + verbLimit + ' из ' + filteredVerbs.length;
+    more.addEventListener('click', () => showMoreVerbCards());
+    container.appendChild(more);
+  }
 }
 function searchVerbs() {
   const query = document.getElementById('verbSearchInput').value.toLowerCase().trim();
@@ -2052,6 +2071,7 @@ function renderVerbsTable() {
   }
 }
 function showMoreVerbsTable() { verbsTableShown += VERBS_TABLE_STEP; renderVerbsTable(); }
+function showMoreVerbCards() { window.__verbShown = (window.__verbShown || 10) + 10; renderVerbCards(); }
 
 // ═══════════════════════════════════════════════════════════
 // ВРЕМЕНА
@@ -3710,25 +3730,27 @@ function myDictWords() {
 window.myDictWords = myDictWords;
 
 let _cheatWords = null;          // кэш: слова из шпаргалок (синонимы, семьи, цепочки, фразовые, связки)
-/* v131: словарь шпаргалок достраивается в простое → обновляем открытую вкладку словаря,
-   но только если пользователь ничего не печатает (иначе перерисовка сотрёт ввод) */
+/* v130: словарь шпаргалок достраивается в простое → кэш сбрасываем и, если открыта
+   вкладка «📚 Словарь», перерисовываем её, чтобы слова появились без перезагрузки */
 try {
   window.addEventListener('cheatsDictReady', function () {
     try {
       _cheatWords = null;
-      var a = document.activeElement;
-      var typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
-      if (typing) return;
-      var typed = ['dictSearchInput', 'addWordEn', 'chSearch'].some(function (id) {
-        var el = document.getElementById(id); return el && el.value;
-      });
-      if (typed) return;
       var d13 = document.getElementById('tab13');
       if (d13 && d13.classList.contains('active')) { renderDictFiltersAndLevels(); renderDictionary(); }
+      // шпаргалки перерисовываем только если пользователь ничего не печатает —
+      // иначе перерисовка стирает уже введённое слово в лаборатории/поиске
+      var a = document.activeElement;
+      var typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+      var typed = ['addWordEn', 'addWordRu', 'chSearch', 'dictSearchInput'].some(function (id) {
+        var el = document.getElementById(id);
+        return el && el.value;
+      });
+      var d19 = document.getElementById('tab19');
+      if (!typing && !typed && d19 && window.Cheats && Cheats.render && d19.classList.contains('active')) Cheats.render();
     } catch (e) {}
   });
 } catch (e) {}
-
 function cheatsDictWords() {
   if (_cheatWords) return _cheatWords;
   try {
@@ -4475,43 +4497,55 @@ function init() {
 
 // Старт: не зависим от загрузчика префиксов (раньше init() вызывал только он —
 // если prefixes-скрипты падали, остальное не запускалось вообще)
-// v131: если init() упадёт на конкретном телефоне, экран не должен остаться пустым
-function bootNote(id) {
-  return '<div style="margin:16px 14px;padding:14px 16px;border-radius:14px;background:#fff7e6;'
-    + 'border:1px solid #f0d9a8;color:#5b4a20;font-size:.95rem;line-height:1.45">'
-    + '<b>' + (id === 'boot' ? 'Загрузка не завершилась.' : 'Эта вкладка не отрисовалась.') + '</b><br>'
-    + 'Данные не потеряны — они в сохранёнках и в git.<br>'
-    + '<button class="btn" style="margin-top:10px" onclick="location.reload()">🔄 Перезагрузить</button> '
-    + '<button class="btn" style="margin-top:10px" onclick="switchTab(&quot;tab0&quot;)">🏠 На главную</button>'
-    + '</div>';
-}
+// v130: если init() упадёт на конкретном телефоне, экран не должен остаться пустым
 function bootApp() {
   try {
     init();
   } catch (e) {
+    try { if (window.Safe && Safe.log) Safe.log('boot', (e && e.message) || e); } catch (_) {}
     try { console.error('[boot] init упал:', e); } catch (_) {}
     document.body.classList.add('boot-failed');
+    // минимальная главная: заголовок + кнопки вкладок уже видны, даём сообщение и кнопки
     var box = document.getElementById('tab0');
-    if (box && !(box.innerText || '').trim()) box.innerHTML = bootNote('boot');
+    if (box && !(box.innerText || '').trim()) {
+      box.innerHTML = '<div class="boot-fail-note" style="margin:16px 14px;padding:14px 16px;border-radius:14px;'
+        + 'background:#fff7e6;border:1px solid #f0d9a8;color:#5b4a20;font-size:.95rem;line-height:1.45">'
+        + '<b>Загрузка не завершилась.</b><br>Данные не потеряны — они в сохранёнках и в git.<br>'
+        + 'Попробуйте: <button class="btn" style="margin-top:10px" onclick="location.reload()">🔄 Перезагрузить</button> '
+        + (window.Safe && Safe.recover ? '<button class="btn" style="margin-top:10px" onclick="Safe.recover()">🛟 Восстановить</button>' : '')
+        + '</div>';
+      try { window.scrollTo(0, 0); } catch (_) {}
+    }
   }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootApp);
 else bootApp();
 
-// v131: сторож пустого экрана — так выглядел баг «белый экран под таббаром»
-setTimeout(function () {
-  try {
-    if (document.body.classList.contains('boot-failed')) return;
-    var box = document.querySelector('.tab-content.active');
-    if (!box) return;
-    if ((box.innerText || '').trim().length >= 20 || box.querySelectorAll('*').length >= 8) return;
-    document.body.classList.add('boot-failed');
-    box.innerHTML = bootNote(box.id);
-  } catch (e) {}
-}, 6000);
+// v130: сторож пустого экрана. Если через 6 с открытая вкладка пустая
+// (так выглядел баг «белый экран под таббаром»), показываем объяснение и пишем
+// причину в журнал enErrors:v1 — тогда её видно в 💾/Diag с телефона.
+(function emptyScreenWatchdog() {
+  setTimeout(function () {
+    try {
+      if (document.body.classList.contains('boot-failed')) return;
+      var box = document.querySelector('.tab-content.active');
+      if (!box) return;
+      var txt = (box.innerText || '').trim();
+      if (txt.length >= 20 || box.querySelectorAll('*').length >= 8) return;
+      document.body.classList.add('boot-failed');
+      try { if (window.Safe && Safe.log) Safe.log('empty', 'пустая вкладка ' + box.id + ' после загрузки'); } catch (e) {}
+      box.innerHTML = '<div class="boot-fail-note" style="margin:16px 14px;padding:14px 16px;border-radius:14px;'
+        + 'background:#fff7e6;border:1px solid #f0d9a8;color:#5b4a20;font-size:.95rem;line-height:1.45">'
+        + '<b>Эта вкладка не отрисовалась.</b><br>Данные целы — они в сохранёнках и в git.<br>'
+        + '<button class="btn" style="margin-top:10px" onclick="location.reload()">🔄 Перезагрузить</button> '
+        + '<button class="btn" style="margin-top:10px" onclick="switchTab(\'tab0\')">🏠 На главную</button>'
+        + '</div>';
+    } catch (e) {}
+  }, 6000);
+})();
 // Когда prefixes-модули догрузятся — перерисуем их вкладку актуальным рендером
 function onPrefixesReady() {
-  // v131: вкладку приставок (≈5 тыс. узлов) строим при открытии, а не на старте
+  // v130: не строим вкладку приставок (≈5 тыс. узлов) до её открытия
   if (window.whenTab) {
     window.whenTab('tab9', function () {
       try { renderPrefixNav(); } catch (e) {}
@@ -4523,7 +4557,6 @@ function onPrefixesReady() {
   if (typeof renderPrefixes === 'function') renderPrefixes();
 }
 window.addEventListener('prefixesReady', onPrefixesReady);   // loader шлёт событие в window
-document.addEventListener('prefixesReady', onPrefixesReady);  // на всякий случай
 
 </script>
 </body>
