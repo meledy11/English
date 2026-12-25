@@ -484,7 +484,9 @@
       '</div>' +
       '<div class="lab-btns">' +
         '<button type="button" class="lab-btn primary" id="addWordGo"' + (addw.busy ? ' disabled' : '') + '>' +
-          (addw.busy ? '⏳ Добавляю…' : '🤖 Разобрать с ИИ и добавить') + '</button>' +
+          (addw.busy ? '⏳ Добавляю…'
+            : ((window.AI && AI.hasKey && AI.hasKey()) ? '🤖 Разобрать с ИИ и добавить'
+              : '➕ Добавить слово в повторение и разделы')) + '</button>' +
         '<button type="button" class="lab-btn" id="addWordManual">📌 Добавить без ИИ</button>' +
         '<button type="button" class="lab-btn ghost" id="addWordList">📚 Мои слова: ' + n + '</button>' +
       '</div>' +
@@ -651,9 +653,14 @@
     addw.err = ''; addw.msg = '';
     if (!words.length) { addw.err = 'Напиши слово или фразу — можно несколько через запятую.'; addRenderOnly(); return; }
     if (!(window.AI && AI.hasKey && AI.hasKey())) {
-      addw.err = 'Без ключа ИИ не разберёт слово — нажми «📌 Добавить без ИИ» и впиши перевод, или вставь ключ в «🤖 ИИ».';
+      // Раньше кнопка просто ничего не делала — выглядело как «лаборатория не работает».
+      // Теперь без ключа сразу создаём карточку локально (перевод, пример, аффикс, родня из базы).
+      addWordsManual();
+      addw.msg = (addw.msg || 'Слово добавлено') +
+        ' Ключа ИИ нет — всё сделано без него: слово в повторении и в выбранных разделах.' +
+        ' С ключом добавятся ещё примеры и родня от ИИ.';
+      addw.err = '';
       addRenderOnly();
-      try { if (AI.askKey) AI.askKey(); } catch (e) {}
       return;
     }
     addw.busy = true; addw.items = []; addRenderOnly();
@@ -1884,7 +1891,7 @@
 
   /* одна своя карточка: тот же вид, что у встроенных */
   var OWN_CACHE = {};
-  var OWN_SHOW = 30;              // сколько своих карточек рисуем сразу (остальные — по кнопке)
+  var OWN_SHOW = 10;              // свои карточки — по 10, дальше кнопкой
   var ownExpanded = {};
   function ownCacheKey(sec, w) {
     return sec + '|' + w.id + '|' + (w.en || '') + '|' + (w.ru || '') + '|' + (w.ex || '') +
@@ -1956,7 +1963,8 @@
         arr.slice(0, ownExpanded[id] ? arr.length : OWN_SHOW).map(function (w) { return ownCardCached(id, w); }).join('') +
       '</div>' +
       (arr.length > OWN_SHOW && !ownExpanded[id]
-        ? '<button type="button" class="my-more" data-own-more="' + esc(id) + '">показать все ' + arr.length + '</button>'
+        ? '<button type="button" class="my-more" data-own-more="' + esc(id) + '">＋ ещё ' +
+          Math.min(OWN_SHOW, arr.length - OWN_SHOW) + ' своих · показано ' + OWN_SHOW + ' из ' + arr.length + '</button>'
         : '') +
       '</div>';
   }
@@ -2367,6 +2375,36 @@
     });
   }
 
+  /* ── по 10 карточек за раз: «＋ ещё 10» вместо простыни ─────────── */
+  var PAGE_STEP = 10;
+  var pageShown = {};
+  function pagingKey() { return state.section + '|' + (state.q || ''); }
+  function applyPaging() {
+    if (!root) return;
+    root.querySelectorAll('.ch-page-more').forEach(function (b) { b.remove(); });
+    var cards = Array.prototype.slice.call(root.querySelectorAll('.ch-card'));
+    if (!cards.length) return;
+    if (String(state.q || '').trim()) {          // при поиске показываем всё найденное
+      cards.forEach(function (c) { c.classList.remove('ch-page-hidden'); });
+      return;
+    }
+    var k = pagingKey();
+    var limit = pageShown[k] || PAGE_STEP;
+    cards.forEach(function (c, i) { c.classList.toggle('ch-page-hidden', i >= limit); });
+    if (cards.length > limit) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ch-page-more';
+      btn.textContent = '＋ Ещё ' + Math.min(PAGE_STEP, cards.length - limit) + ' · показано ' +
+        limit + ' из ' + cards.length;
+      btn.addEventListener('click', function () {
+        pageShown[k] = (pageShown[k] || PAGE_STEP) + PAGE_STEP;
+        applyPaging();
+      });
+      (root.querySelector('.ch-grid') || root).appendChild(btn);
+    }
+  }
+
   /* оглавление вместо всех разделов подряд */
   function sectionIndexHtml() {
     var h = '<div class="ch-secindex"><div class="ch-secindex-cap">📚 Все разделы — нажмите, чтобы открыть</div><div class="ch-secindex-grid">';
@@ -2421,6 +2459,7 @@
     try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(root, state.section === 'all' ? '' : state.section); } catch (e) {}
 
     try { wrapNotes(root); } catch (e) {}
+    try { applyPaging(); } catch (e) {}
 
     root.querySelectorAll('.ch-shelf').forEach(function (d) {
       d.addEventListener('toggle', function () { setShelf(d.getAttribute('data-shelf'), d.open); });
@@ -3307,6 +3346,7 @@
     if (clearBtn) clearBtn.hidden = !q;
     root.querySelectorAll('.ch-hide').forEach(function (el) { el.classList.remove('ch-hide'); });
     if (!q) {
+      try { applyPaging(); } catch (e) {}
       if (info) { info.textContent = ''; info.classList.remove('none'); }
       return;
     }

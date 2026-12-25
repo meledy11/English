@@ -1881,7 +1881,7 @@ function renderVerbCards(filteredVerbs) {
   if (filteredVerbs.length === 0) { container.innerHTML = '<div style="text-align:center;padding:40px;">😔 Ничего не найдено</div>'; return; }
   // v128: не строим сразу 252 карточки — телефон не должен держать 9000 узлов.
   // Показываем 60, остальные по кнопке (поиск и сортировка работают по всем).
-  const VERB_STEP = 60;
+  const VERB_STEP = 10;
   const verbLimit = (window.__verbShown || VERB_STEP);
   const verbSlice = filteredVerbs.slice(0, verbLimit);
   verbSlice.forEach(v => {
@@ -1952,8 +1952,8 @@ function renderVerbCards(filteredVerbs) {
     more.type = 'button';
     more.className = 'speak-btn-small';
     more.style.margin = '10px auto';
-    more.textContent = '＋ Показать ещё ' + (filteredVerbs.length - verbLimit) +
-      ' (всего ' + filteredVerbs.length + ')';
+    more.textContent = '＋ Ещё ' + Math.min(10, filteredVerbs.length - verbLimit) +
+      ' · показано ' + verbLimit + ' из ' + filteredVerbs.length;
     more.addEventListener('click', () => showMoreVerbCards());
     container.appendChild(more);
   }
@@ -2044,7 +2044,7 @@ function renderVerbsTable() {
   }
 }
 function showMoreVerbsTable() { verbsTableShown += VERBS_TABLE_STEP; renderVerbsTable(); }
-function showMoreVerbCards() { window.__verbShown = (window.__verbShown || 60) + 60; renderVerbCards(); }
+function showMoreVerbCards() { window.__verbShown = (window.__verbShown || 10) + 10; renderVerbCards(); }
 
 // ═══════════════════════════════════════════════════════════
 // ВРЕМЕНА
