@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T17:56:43.806Z",
+  "savedAt": "2026-12-25T17:58:12.785Z",
   "summary": {
     "srs": 49,
-    "artifacts": 112,
+    "artifacts": 113,
     "myCards": 59,
     "words": 17
   },
   "artifacts": [
+    {
+      "id": "ai:my3alvhbdf9f",
+      "type": "ai",
+      "title": "Слово: acquaintance",
+      "kind": "cheats",
+      "tab": "tab13",
+      "body": "**Примеры:**\n1. He's just an acquaintance — we met at a conference. — Он просто знакомый — мы познакомились на конференции.\n2. I made her acquaintance at work. — Я познакомился с ней на работе.\n3. We're acquaintances, not friends. — Мы знакомые, а не друзья.\n\n**Ошибка:** говорят *\"my acquaintance\"* о человеке, имея в виду «мой знакомый» — звучит неестественно. Лучше: *\"a friend of mine\"* или *\"someone I know\"*. Также путают с *\"familiar\"* (это прилагательное, не существительное).\n\n**Синоним:** *acquaintance* (человек) ≈ *contact* — в деловом контексте: *\"a business contact\"*.",
+      "at": 1798221424799
+    },
     {
       "id": "ai:my3akeuww1v4",
       "type": "ai",
