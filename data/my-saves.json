@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:45:53.208Z",
+  "savedAt": "2026-12-25T06:47:54.952Z",
   "summary": {
     "srs": 47,
-    "artifacts": 107,
+    "artifacts": 109,
     "myCards": 56,
     "words": 15
   },
   "artifacts": [
+    {
+      "id": "ai:my2moou9c9ji",
+      "type": "ai",
+      "title": "Учитель: used to — как работает?",
+      "kind": "other",
+      "tab": "tab33",
+      "body": "used to + инфинитив — привычка или состояние в прошлом, которого сейчас нет. В вопросах и отрицаниях — did you use to / didn't use to (без -d).\n\n📝 I used to live in Paris. — Раньше я жил в Париже.\nShe didn't use to drink coffee. — Раньше она не пила кофе.\nDid you use to play football? — Ты раньше играл в футбол?\n\n⚠️ Пишут «did you used to» — после did всегда use без -d. И путают used to с be used to (+ -ing).\n\n💡 did → use без d; be used to + ing = привык.",
+      "at": 1798181245377
+    },
+    {
+      "id": "ai:my2mobfng0ii",
+      "type": "ai",
+      "title": "Учитель: used to — как работает?",
+      "kind": "other",
+      "tab": "tab33",
+      "body": "used to + инфинитив — привычка или состояние в прошлом, которого сейчас нет. В вопросах и отрицаниях — did you use to / didn't use to (без -d).",
+      "at": 1798181228003
+    },
     {
       "id": "ai:my2mm76rb5pj",
       "type": "ai",
