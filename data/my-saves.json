@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T23:26:23.730Z",
+  "savedAt": "2026-12-25T23:27:15.760Z",
   "summary": {
-    "srs": 81,
+    "srs": 82,
     "artifacts": 149,
     "myCards": 89,
-    "words": 46
+    "words": 47
   },
   "artifacts": [
     {
@@ -4359,6 +4359,13 @@
       "note": "родня к «leader»",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "leader",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -5568,6 +5575,24 @@
         "own": 1,
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:leader": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "leader",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "families",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -5602,7 +5627,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 14
+      "2026-12-26": 15
     },
     "goal": 10,
     "reminder": {
