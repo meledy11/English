@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:16:33.184Z",
+  "savedAt": "2026-12-25T06:18:22.413Z",
   "summary": {
-    "srs": 36,
-    "artifacts": 87,
+    "srs": 37,
+    "artifacts": 88,
     "myCards": 44,
-    "words": 5
+    "words": 6
   },
   "artifacts": [
+    {
+      "id": "ai:my2llyrefofv",
+      "type": "ai",
+      "title": "Новые слова: marvelous",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**marvelous** [ˈmɑːrvələs] — изумительный, чудесный · прилагательное\n- The view from the hill was marvelous. — Вид с холма был изумительный.\n- 💡 Брит. написание — marvellous, с двумя l.\n- Родня: marvel (чудо; восхищаться), marvelously (изумительно), marvelousness (изумительность)",
+      "at": 1798179438650
+    },
     {
       "id": "ai:my2ljjda2mq8",
       "type": "ai",
@@ -2124,6 +2133,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "marvelous",
+      "ru": "изумительный, чудесный",
+      "note": "Брит. написание — marvellous, с двумя l.",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -2543,6 +2559,24 @@
         "own": 1,
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:marvelous": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "marvelous",
+        "ru": "изумительный, чудесный",
+        "note": "Брит. написание — marvellous, с двумя l.",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -2576,7 +2610,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 4
+      "2026-12-25": 5
     },
     "goal": 10,
     "reminder": {
