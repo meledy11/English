@@ -227,6 +227,52 @@
     }).join('');
   }
 
+  /* ➕ из выжимки: добавить всю родню сразу */
+  function addFamily(word) {
+    if (!window.WordDigest || !window.Memory) return;
+    var list = WordDigest.familyWords(word);
+    if (!list.length) return;
+    var added = 0, skipped = 0, places = [];
+    list.forEach(function (x) {
+      if (Memory.knows && Memory.knows(x.word)) { skipped++; return; }
+      var cats = wordPlaces(x.word).cats.filter(function (c) { return c && c !== 'dict'; });
+      Memory.record({
+        en: x.word, ru: x.ru || '', type: 'word', cats: cats.length ? cats : null,
+        own: 1, keepType: true, note: 'родня к «' + word + '»'
+      }, 'new');
+      added++;
+      cats.forEach(function (c) { if (places.indexOf(c) === -1) places.push(c); });
+    });
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+    render();
+    var msg = '✅ Добавлено: ' + added + (skipped ? ' · уже было: ' + skipped : '') +
+      (places.length ? ' · ' + places.map(function (c) { return CAT_LABEL[c] || c; }).join(' · ') : '');
+    try { if (window.Guard && Guard.toast) Guard.toast(msg); } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-wd-fam]') : null;
+    if (!t) return;
+    e.preventDefault();
+    e.stopPropagation();
+    addFamily(t.getAttribute('data-wd-fam'));
+  }, true);
+
+  /* 📋 выжимка по слову — локально, без ключа ИИ */
+  function digestHtml(word) {
+    if (!window.WordDigest) return '';
+    try { return WordDigest.html(word); } catch (e) { return ''; }
+  }
+  function digestInto(id, word) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    box.innerHTML = digestHtml(word);
+  }
+  var digestTimer = null;
+  function digestSoon(id, word) {
+    if (digestTimer) clearTimeout(digestTimer);
+    digestTimer = setTimeout(function () { digestInto(id, word); }, 140);
+  }
+
   function labResultHtml() {
     if (lab.err) return '<div class="lab-err">⚠ ' + esc(lab.err) + '</div>';
     var out = '';
@@ -319,6 +365,9 @@
         '<label class="lab-lbl">Перевод (можно пусто)<input type="text" id="addWordRu" class="lab-input" autocomplete="off" placeholder="ездить на работу"></label>' +
       '</div>' +
       '<div id="addWordInfo" class="lab-info">✍️ Начни вписывать слово — сразу проверю, есть ли оно в базе и куда его определить (без ключа и без ИИ).</div>' +
+      '<label class="lab-addall"><input type="checkbox" id="addWordAll" checked> ' +
+        '<b>сразу во все подходящие разделы</b> — связки, синонимы, темы словаря, семьи… (можно снять и выбрать свой ниже)</label>' +
+      '<div class="lab-digest" id="addWordDigest">' + digestHtml('') + '</div>' +
       '<div class="t-note" style="margin:6px 0 0;">🎯 <b>Выбирать не обязательно.</b> Приложение само разложит: ' +
         'одно слово → в 📖 Словарь, словосочетание и фраза → в 💬 Фразы, связка → в 🔗 Связки, ' +
         'фразовый глагол → в 📓 Фразовые. Свою категорию можно поставить вручную — она главнее.</div>' +
@@ -435,9 +484,14 @@
     if (!window.Memory || !Memory.record) return null;
     var kind = (w.kind === 'phrase' || w.kind === 'text' || w.kind === 'word') ? (w.kind === 'text' ? 'phrase' : w.kind) : readWordKind(w.en);
     var cat = normCat(w.cat) || autoCat(w.en);
+    var cats = null;
+    if (w.all) {                              // «сразу во все подходящие разделы»
+      cats = wordPlaces(w.en).cats.filter(function (c) { return c && c !== 'dict'; });
+      if (cat && cats.indexOf(cat) === -1) cats.unshift(cat);
+    }
     Memory.record({
       en: w.en, ru: w.ru || '', note: w.note || w.example || '',
-      type: kind, cat: cat, own: 1, catLock: !!normCat(w.cat), keepType: !!w.kind
+      type: kind, cat: cat, cats: cats, own: 1, catLock: !!normCat(w.cat), keepType: !!w.kind
     }, 'new');
     return w;
   }
@@ -554,6 +608,7 @@
       box.innerHTML = '✍️ Начни вписывать слово — сразу проверю, есть ли оно в базе и куда его определить (без ключа и без ИИ).';
       return;
     }
+    digestSoon('addWordDigest', first);
     var p = wordPlaces(first);
     var inSrs = false;
     try { inSrs = !!(window.Memory && Memory.knows && Memory.knows(first)); } catch (e) {}
@@ -579,8 +634,10 @@
     if (!words.length) { addw.err = 'Напиши слово или фразу.'; addRenderOnly(); return; }
     var kind = readWordKind(words[0]);
     var cat = (document.getElementById('addWordCat') || {}).value || '';
+    var allEl = document.getElementById('addWordAll');
+    var all = allEl ? !!allEl.checked : true;
     addw.items = words.map(function (w) {
-      var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [], kind: kind, cat: cat };
+      var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [], kind: kind, cat: cat, all: all };
       addWordRecord(card);
       return card;
     });
@@ -659,6 +716,7 @@
           'placeholder="' + esc(MY_SECTION_HINT[sec] || 'слово или фраза') + '">' +
         '<input type="text" class="lab-input my-add-input" id="myAddRu_' + esc(sec) + '" autocomplete="off" placeholder="перевод">' +
       '</div>' +
+      '<label class="my-addall"><input type="checkbox" id="myAddAll_' + esc(sec) + '" checked> сразу во все подходящие разделы</label>' +
       '<div class="my-add-row">' +
         '<button type="button" class="lab-btn primary my-add-manual" data-my-manual="' + esc(sec) + '">📌 Добавить без ИИ</button>' +
         (hasKey ? '<button type="button" class="lab-btn my-add-go" data-my-go="' + esc(sec) + '">🤖 Карточка с ИИ</button>' :
@@ -680,14 +738,20 @@
     var kind = 'word';
     if (window.WordCat) { try { kind = WordCat.classify(en).kind; } catch (e) {} }
     if (kind === 'text') kind = 'phrase';
+    var allEl = document.getElementById('myAddAll_' + sec);
+    var cats = [sec];
+    if (!allEl || allEl.checked) {
+      wordPlaces(en).cats.forEach(function (c) { if (c && c !== 'dict' && cats.indexOf(c) === -1) cats.push(c); });
+    }
     if (window.Memory && Memory.record) {
       Memory.record({ en: en, ru: ru, type: kind === 'phrase' ? 'phrase' : 'word', cat: sec,
-        catLock: true, cats: [sec], own: 1, keepType: true }, 'new');
+        catLock: true, cats: cats, own: 1, keepType: true }, 'new');
     }
     if (enEl) enEl.value = '';
     if (ruEl) ruEl.value = '';
     if (msg) {
-      msg.innerHTML = '✅ «' + esc(en) + '» в повторении · ' + esc(CAT_LABEL[sec] || sec) +
+      msg.innerHTML = '✅ «' + esc(en) + '» в повторении · ' +
+        cats.map(function (c) { return esc(CAT_LABEL[c] || c); }).join(' · ') +
         ' · 📖 словарь' + (kind === 'phrase' ? ' · 💬 фразы' : '');
     }
     try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
@@ -881,6 +945,11 @@
 
     h += addWordHtml();
 
+    h += '<div class="lab-card lab-digest-card">' +
+      '<div class="lab-card-title">📋 Выжимка по слову <span class="lab-digest-tag">без ключа и без ИИ</span></div>' +
+      '<div class="t-note">Всё, что приложение знает о слове: перевод, формы, родня, разбор по частям, ' +
+      'в какие разделы попадёт и где уже лежит.</div>' +
+      '<div class="lab-digest" id="labDigest">' + digestHtml(prev || lab.base) + '</div></div>';
     h += '<div class="lab-result" id="labResult">' + labResultHtml() + '</div>';
 
     // офлайн-шпаргалка: что делает каждый суффикс — работает без ключа
@@ -969,7 +1038,11 @@
   function labWire() {
     var inp = document.getElementById('labBase');
     if (inp) {
-      inp.addEventListener('input', function () { lab.base = inp.value; labRenderResult(); });
+      inp.addEventListener('input', function () {
+        lab.base = inp.value;
+        digestSoon('labDigest', labPreview() || lab.base);
+        labRenderResult();
+      });
       inp.addEventListener('keydown', function (e) {
         if (e.key === 'Enter') { e.preventDefault(); labCheck(); }
       });
@@ -978,6 +1051,7 @@
       b.addEventListener('click', function () {
         var a = b.getAttribute('data-lab-p');
         lab.prefix = lab.prefix === a ? '' : a;
+        digestSoon('labDigest', labPreview() || lab.base);
         labRenderResult();
         document.querySelectorAll('[data-lab-p]').forEach(function (x) {
           x.classList.toggle('on', x.getAttribute('data-lab-p') === lab.prefix);
@@ -988,6 +1062,7 @@
       b.addEventListener('click', function () {
         var a = b.getAttribute('data-lab-s');
         lab.suffix = lab.suffix === a ? '' : a;
+        digestSoon('labDigest', labPreview() || lab.base);
         labRenderResult();
         document.querySelectorAll('[data-lab-s]').forEach(function (x) {
           x.classList.toggle('on', x.getAttribute('data-lab-s') === lab.suffix);

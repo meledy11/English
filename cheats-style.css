@@ -809,3 +809,44 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 
 /* ручное добавление в раздел без ИИ (v113) */
 .my-addhint-inline { font-size: .74rem; color: #8a7350; align-self: center; }
+
+/* ═══ v121: 📋 выжимка по слову + галочка «во все разделы» ═══ */
+.lab-digest-card { margin-top: 12px; }
+.lab-digest-tag {
+  font-size: 12px; font-weight: 500; color: #6b7f95; background: #eef4fb;
+  border-radius: 8px; padding: 1px 7px; margin-left: 6px;
+}
+.wd { display: flex; flex-direction: column; gap: 8px; }
+.wd-empty { color: #6b7f95; font-size: 13px; padding: 6px 2px; }
+.wd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.wd-word { font-size: 20px; color: #1b2a38; }
+.wd-tr { font-size: 13px; color: #7a8b9c; }
+.wd-ru { font-size: 15px; color: #2b3f52; }
+.wd-pos { font-size: 12px; color: #6b7f95; background: #f1f5fa; border-radius: 8px; padding: 1px 7px; }
+.wd-note { font-size: 13px; background: #fff8e8; border-radius: 10px; padding: 8px 10px; color: #6b5320; }
+.wd-block { border: 1px solid #eceff3; border-radius: 12px; padding: 8px 10px; background: #fcfdfe; }
+.wd-cap { font-size: 12px; font-weight: 700; color: #6b7f95; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 6px; }
+.wd-forms { display: flex; flex-wrap: wrap; gap: 6px; }
+.wd-form { display: flex; flex-direction: column; align-items: center; min-width: 76px; padding: 6px 8px; border-radius: 10px; background: #f4f7fb; }
+.wd-form span { font-size: 11px; color: #8b9bab; }
+.wd-form b { font-size: 14px; color: #22303d; }
+.wd-form.on { background: #e8f3e6; outline: 1px solid #b9d9b4; }
+.wd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.wd-chip { font-size: 13px; background: #f4f7fb; border-radius: 9px; padding: 3px 8px; color: #2b3f52; }
+.wd-chip i { color: #7a8b9c; font-style: normal; }
+.wd-cat { background: #eef6ff; }
+.wd-have-chip { background: #eefaf0; }
+.wd-chain { font-size: 13px; color: #2b3f52; margin-bottom: 4px; }
+.wd-chain .wd-on { font-weight: 700; color: #1b6b3a; }
+.wd-sub { font-size: 12px; color: #7a8b9c; }
+.wd-ex { font-size: 13px; color: #22303d; margin-bottom: 4px; }
+.wd-ex span { display: block; font-size: 12px; color: #7a8b9c; }
+.wd-q { color: #3a4a5a; }
+.lab-addall, .my-addall {
+  display: flex; align-items: center; gap: 8px; margin: 8px 0 4px;
+  font-size: 13px; color: #33475b; background: #f4f9f4; border-radius: 10px; padding: 7px 9px;
+}
+.lab-addall input, .my-addall input { width: 18px; height: 18px; accent-color: #4c9a44; }
+
+/* v122: кнопка «добавить родню» из выжимки */
+.wd-fambtn { margin-top: 8px; }
