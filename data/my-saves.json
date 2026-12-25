@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:39:40.007Z",
+  "savedAt": "2026-12-25T06:41:19.705Z",
   "summary": {
-    "srs": 46,
-    "artifacts": 103,
-    "myCards": 54,
-    "words": 14
+    "srs": 47,
+    "artifacts": 105,
+    "myCards": 56,
+    "words": 15
   },
   "artifacts": [
+    {
+      "id": "ai:my2mghip6cez",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: astonishing",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** astonishing\n**emoji:** 😲\n**Перевод:** поразительный, изумительный\n\n**items:**\n- **w:** amazing · **Перевод:** сильный, но более разговорный и общий · **ex:** The view from the top was amazing.\n- **w:** astounding · **Перевод:** более книжное, с оттенком невероятности · **ex:** The team made astounding progress in a month.\n- **w:** staggering · **Перевод:** ошеломляющий, часто о цифрах и масштабе · **ex:** The cost of the project was staggering.\n- **w:** mind-blowing · **Перевод:** разговорное, «сносящее крышу» · **ex:** The documentary was mind-blowing.\n- **w:** incredible · **Перевод:** невероятный; шире по значению, часто о хорошем · **ex:** She has an incredible memory for names.\n**tone:** c-lav",
+      "at": 1798180862641
+    },
+    {
+      "id": "ai:my2mewxymiyr",
+      "type": "ai",
+      "title": "Моя карточка · families: astonishing",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** astonish\n**emoji:** 😲\n**Перевод:** удивить, поразить\n\n**Формы:**\n- **Слово:** astonishing · **affix:** -ing · **Перевод:** удивительный, поразительный · **emoji:** 🤯\n- **Слово:** astonished · **affix:** -ed · **Перевод:** удивлённый, поражённый · **emoji:** 😮\n- **Слово:** astonishment · **affix:** -ment · **Перевод:** изумление, удивление · **emoji:** 😯\n- **Слово:** astonishingly · **affix:** -ing + -ly · **Перевод:** удивительно, поразительно · **emoji:** 😱\n\n**examples:**\n- **Английский:** The news was astonishing. · **Перевод:** Новость была поразительной.\n- **Английский:** She looked at him in astonishment. · **Перевод:** Она посмотрела на него с изумлением.\n**tone:** c-lav",
+      "at": 1798180789318
+    },
     {
       "id": "ai:my2mdncqs911",
       "type": "ai",
@@ -927,6 +945,50 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "astonish",
+        "emoji": "😲",
+        "ru": "удивить, поразить",
+        "forms": [
+          {
+            "word": "astonishing",
+            "affix": "-ing",
+            "ru": "удивительный, поразительный",
+            "emoji": "🤯"
+          },
+          {
+            "word": "astonished",
+            "affix": "-ed",
+            "ru": "удивлённый, поражённый",
+            "emoji": "😮"
+          },
+          {
+            "word": "astonishment",
+            "affix": "-ment",
+            "ru": "изумление, удивление",
+            "emoji": "😯"
+          },
+          {
+            "word": "astonishingly",
+            "affix": "-ing + -ly",
+            "ru": "удивительно, поразительно",
+            "emoji": "😱"
+          }
+        ],
+        "examples": [
+          {
+            "en": "The news was astonishing.",
+            "ru": "Новость была поразительной."
+          },
+          {
+            "en": "She looked at him in astonishment.",
+            "ru": "Она посмотрела на него с изумлением."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my2mewxv2ar"
+      },
       {
         "base": "involve",
         "emoji": "🤝",
@@ -2027,6 +2089,41 @@
     ],
     "synonyms": [
       {
+        "base": "astonishing",
+        "emoji": "😲",
+        "ru": "поразительный, изумительный",
+        "items": [
+          {
+            "w": "amazing",
+            "ru": "сильный, но более разговорный и общий",
+            "ex": "The view from the top was amazing."
+          },
+          {
+            "w": "astounding",
+            "ru": "более книжное, с оттенком невероятности",
+            "ex": "The team made astounding progress in a month."
+          },
+          {
+            "w": "staggering",
+            "ru": "ошеломляющий, часто о цифрах и масштабе",
+            "ex": "The cost of the project was staggering."
+          },
+          {
+            "w": "mind-blowing",
+            "ru": "разговорное, «сносящее крышу»",
+            "ex": "The documentary was mind-blowing."
+          },
+          {
+            "w": "incredible",
+            "ru": "невероятный; шире по значению, часто о хорошем",
+            "ex": "She has an incredible memory for names."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:synonyms:my2mghima2m"
+      },
+      {
         "base": "involved",
         "emoji": "🤝",
         "ru": "вовлечённый; причастный",
@@ -2718,6 +2815,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "amazing",
+      "ru": "сильный, но более разговорный и общий",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -3314,6 +3418,23 @@
         "cat": "families",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:amazing": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "amazing",
+        "ru": "сильный, но более разговорный и общий",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "synonyms",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -3347,7 +3468,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 14
+      "2026-12-25": 15
     },
     "goal": 10,
     "reminder": {
