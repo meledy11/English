@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:17:21.767Z",
+  "savedAt": "2026-12-25T22:22:43.360Z",
   "summary": {
-    "srs": 71,
-    "artifacts": 136,
-    "myCards": 84,
-    "words": 36
+    "srs": 72,
+    "artifacts": 137,
+    "myCards": 85,
+    "words": 37
   },
   "artifacts": [
+    {
+      "id": "ai:my3k31ks0o4g",
+      "type": "ai",
+      "title": "Моя карточка · hubs: fire",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** fire\n**emoji:** 🔥\n\n**items:**\n- **w:** catch fire · **Перевод:** загореться · **ex:** The dry grass caught fire quickly.\n- **w:** set fire to · **Перевод:** поджечь · **ex:** They set fire to the old barn.\n- **w:** on fire · **Перевод:** в огне, горит · **ex:** The whole building was on fire.\n- **w:** open fire · **Перевод:** открыть огонь · **ex:** The soldiers opened fire at dawn.\n- **w:** fire away · **Перевод:** валяй, спрашивай · **ex:** If you have questions, fire away.\n- **w:** under fire · **Перевод:** под обстрелом; под критикой · **ex:** The plan came under fire from the press.\n**tone:** c-lav",
+      "at": 1798237342396
+    },
     {
       "id": "ai:my3eejk4ixj3",
       "type": "ai",
@@ -3621,6 +3630,45 @@
     "aux": [],
     "hubs": [
       {
+        "title_en": "fire",
+        "emoji": "🔥",
+        "items": [
+          {
+            "w": "catch fire",
+            "ru": "загореться",
+            "ex": "The dry grass caught fire quickly."
+          },
+          {
+            "w": "set fire to",
+            "ru": "поджечь",
+            "ex": "They set fire to the old barn."
+          },
+          {
+            "w": "on fire",
+            "ru": "в огне, горит",
+            "ex": "The whole building was on fire."
+          },
+          {
+            "w": "open fire",
+            "ru": "открыть огонь",
+            "ex": "The soldiers opened fire at dawn."
+          },
+          {
+            "w": "fire away",
+            "ru": "валяй, спрашивай",
+            "ex": "If you have questions, fire away."
+          },
+          {
+            "w": "under fire",
+            "ru": "под обстрелом; под критикой",
+            "ex": "The plan came under fire from the press."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my3k31ksqkz"
+      },
+      {
         "title_en": "forgive",
         "emoji": "🤝",
         "items": [
@@ -4013,6 +4061,13 @@
       "note": "Формы: bet — bet — bet; после bet часто that или on.",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "look",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -5031,6 +5086,26 @@
         "cat": "mine",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:look": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "look",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "synonyms",
+          "phrasal",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "hubs",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -5064,7 +5139,8 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 29
+      "2026-12-25": 29,
+      "2026-12-26": 1
     },
     "goal": 10,
     "reminder": {
