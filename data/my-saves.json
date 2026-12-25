@@ -1,11 +1,11 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T02:40:16.183Z",
+  "savedAt": "2026-12-25T02:51:20.718Z",
   "summary": {
     "artifacts": 68,
     "myCards": 26,
-    "words": 5
+    "words": 7
   },
   "artifacts": [
     {
@@ -1457,6 +1457,20 @@
     {
       "en": "lessen",
       "ru": "уменьшать(ся)",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "unhappy",
+      "ru": "несчастный",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "happily",
+      "ru": "счастливо",
       "note": "",
       "box": 0,
       "due": "2026-12-25"
