@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:59:29.536Z",
+  "savedAt": "2026-12-25T23:03:00.314Z",
   "summary": {
-    "srs": 75,
+    "srs": 77,
     "artifacts": 147,
     "myCards": 88,
-    "words": 40
+    "words": 42
   },
   "artifacts": [
     {
@@ -4293,6 +4293,20 @@
       "note": "Исчисляемое: a creature, creatures; не путать с create (создавать).",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "creative",
+      "ru": "творческий",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "creation",
+      "ru": "создание",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -5393,6 +5407,40 @@
         "cat": "mine",
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:creative": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "creative",
+        "ru": "творческий",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:creation": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "creation",
+        "ru": "создание",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -5427,7 +5475,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 6
+      "2026-12-26": 8
     },
     "goal": 10,
     "reminder": {
