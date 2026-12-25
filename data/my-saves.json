@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:10:27.584Z",
+  "savedAt": "2026-12-25T06:12:56.329Z",
   "summary": {
     "srs": 36,
-    "artifacts": 85,
+    "artifacts": 86,
     "myCards": 43,
     "words": 5
   },
   "artifacts": [
+    {
+      "id": "ai:my2lfnobgg4p",
+      "type": "ai",
+      "title": "Слово: dic",
+      "kind": "cheats",
+      "tab": "tab13",
+      "body": "\"Dic\" — не стандартное английское слово. Есть сленговое dic (вариант dick, вульг.) и dic как сокращение (dictionary, dicot). Уточни, что имеешь в виду.\n\nПримеры (сленг, вульг.):\n1. He's acting like a dic. — Он ведёт себя как придурок.\n2. Don't be a dic about it. — Не будь мудаком из-за этого.\n3. That was a dic move. — Это был подлый поступок.\n\nОшибка: русскоязычные пишут \"dic\" вместо \"dick\" или путают с \"dictionary\" — в формальном тексте это неуместно и непонятно.\n\nСиноним: jerk (груб., но мягче).",
+      "at": 1798179144347
+    },
     {
       "id": "ai:my2lcnd3rg0j",
       "type": "ai",
