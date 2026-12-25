@@ -273,6 +273,7 @@
       '<button type="button" class="sv-btn" data-sv="import" title="Загрузить архив файлом — работает без токена и без Vercel">📤 Импорт JSON</button>' +
       '<button type="button" class="sv-btn git" data-sv="git-push" title="Отправить сохранения в архив на GitHub">⬆️ Отправить в git</button>' +
       '<button type="button" class="sv-btn" data-sv="git-pull" title="Забрать архив из GitHub">⬇️ Забрать</button>' +
+      '<button type="button" class="sv-btn" data-sv="restore-cards" title="Найти свои карточки в наработках и вернуть их в разделы и в повторение">🛟 Вернуть слова из наработок</button>' +
       '<button type="button" class="sv-btn" data-sv="check-all">☑️ Выбрать все</button>' +
       '<button type="button" class="sv-btn danger" data-sv="delete-checked"' + (checkedCount ? '' : ' disabled') + '>🗑 Удалить выбранные' + (checkedCount ? ' (' + checkedCount + ')' : '') + '</button>' +
       '<button type="button" class="sv-btn" data-sv="dup-preview" title="Удаляет только наработки, все слова которых уже есть в словаре, связках или разделах">🧹 Убрать дубли</button>' +
@@ -435,6 +436,17 @@
     render();
     toast('Все сохранения удалены');
   }
+  /* 🛟 слова из наработок: своя карточка исчезла из раздела, а запись осталась */
+  function restoreCards() {
+    if (!window.Memory || !Memory.restoreFromArtifacts) { state.msg = 'модуль памяти не загружен'; render(); return; }
+    var n = Memory.restoreFromArtifacts();
+    state.msg = n
+      ? '✅ вернул ' + n + ' слов из наработок — они снова в повторении и в своих разделах'
+      : '✅ всё на месте: все слова из наработок уже есть в повторении';
+    render();
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+  }
+
   /* ☁️ архив: одна кнопка, без вопросов */
   function gitPush() {
     if (!window.GitSync) { state.msg = 'модуль архива не загружен'; render(); return; }
@@ -469,6 +481,10 @@
       if (!r.ok) { state.msg = '⚠ ' + r.error; render(); return; }
       var br = r.broke || {};
       var parts = [];
+      try { if (window.Memory && Memory.restoreFromArtifacts && br.artifacts) {
+        var back = Memory.restoreFromArtifacts();
+        if (back) parts.push('слов из наработок +' + back);
+      } } catch (e) {}
       if (br.artifacts) parts.push('наработок +' + br.artifacts);
       if (br.cards) parts.push('своих карточек +' + br.cards);
       if (br.words) parts.push('слов в повторение +' + br.words);
@@ -567,6 +583,7 @@
       if (act === 'new') newRecord();
       if (act === 'git-push') gitPush();
       if (act === 'git-pull') gitPull();
+      if (act === 'restore-cards') restoreCards();
       else if (act === 'check-all') {
         var all = filtered();
         var anyOff = all.some(function (a) { return !state.checked[a.id]; });

@@ -222,7 +222,90 @@
     return res;
   }
 
+  /* ═══ что об этом слове есть в самих разделах шпаргалок ═══════════
+     Раньше выжимка смотрела только темы и сноски — из-за этого связки,
+     лайфхаки, предлог+прил., ложные друзья в неё не попадали. */
+  var SEC_INDEX = null;
+  function buildSecIndex() {
+    if (SEC_INDEX) return SEC_INDEX;
+    var idx = [];
+    function push(sec, en, ru, note, ex, exru, extra) {
+      if (!en && !note) return;
+      idx.push({ sec: sec, en: String(en || ''), ru: ru || '', note: note || '', ex: ex || '', exru: exru || '', extra: extra || '' });
+    }
+    (data('LINKERS') || []).forEach(function (g) {
+      (g.items || []).forEach(function (it) {
+        push('linkers', it.en, it.ru, (g.fn || '') + (it.note ? ' · ' + it.note : ''), it.ex, it.exru);
+      });
+    });
+    (data('ADJ_PREP') || []).forEach(function (g) {
+      (g.items || []).forEach(function (it) {
+        push('adjprep', it.adj, it.ru, 'предлог ' + g.prep, it.ex, it.exru);
+      });
+    });
+    (data('PHRASAL_NOTE') || []).forEach(function (g) {
+      (g.items || []).forEach(function (it) {
+        push('phrasal', it.pv, it.ru, 'от ' + g.verb, it.ex, it.exru);
+      });
+    });
+    (data('SYNONYM_SETS') || []).forEach(function (g) {
+      (g.items || []).forEach(function (it) {
+        push('synonyms', it.w, it.ru, 'синоним к «' + g.base + '»', it.ex, '');
+      });
+    });
+    (data('WORD_FAMILIES') || []).forEach(function (g) {
+      (g.forms || []).forEach(function (f) {
+        push('families', f.word, f.ru, (f.affix ? f.affix + ' от ' : 'от ') + g.base, '', '', g.base);
+      });
+    });
+    (data('SUFFIX_SETS') || []).forEach(function (g) {
+      (g.pairs || []).forEach(function (pr) {
+        push('suffix', pr.to, pr.ru, (g.badge || '') + ' · ' + (g.title || ''), '', '', pr.from);
+      });
+    });
+    (data('FALSE_FRIENDS') || []).forEach(function (f) {
+      push('false', f.w, f.ru, f.note, f.ex, f.exru);
+    });
+    (data('AUX_CHEATS') || []).forEach(function (a) {
+      var ex0 = (a.examples && a.examples[0]) || {};
+      push('aux', a.aux, a.sense, a.whoRu, ex0.h || '', ex0.ru || '');
+    });
+    (data('LIFEHACKS') || []).forEach(function (h) {
+      push('life', h.ex || h.title || '', h.text || '', h.title || '', h.ex || '', '', h.tag || '');
+    });
+    (data('RU_TRAPS') || []).forEach(function (t) {
+      push('traps', t.right || '', t.ru || '', t.why || '', t.wrong || '', '', '');
+    });
+    (data('PHRASAL100') || []).forEach(function (x) {
+      if (x && x.w) push('phrasal', x.w, x.ru || '', '', x.ex || '', x.exru || '');
+    });
+    SEC_INDEX = idx;
+    return idx;
+  }
+  /* совпадения по слову (для выжимки и для поиска) */
+  function secCards(word) {
+    var w = norm(word);
+    if (!w) return [];
+    var re = new RegExp('(^|[^a-z])' + w.replace(/[^a-z\- ]/g, '') + '([^a-z]|$)', 'i');
+    var out = [];
+    buildSecIndex().forEach(function (e) {
+      var hay = norm(e.en) + ' ' + norm(e.note) + ' ' + norm(e.ex) + ' ' + norm(e.extra);
+      var parts = norm(e.en).split(/[\s\/,]+/);
+      var hit = norm(e.en) === w || parts.indexOf(w) !== -1 || re.test(hay);
+      if (hit) out.push(e);
+    });
+    return out;
+  }
+
   /* ── сборка ────────────────────────────────────────────────────── */
+  function mergeCats(list, w) {
+    var out = (list || []).slice();
+    secCards(w).forEach(function (e) {
+      if (out.indexOf(e.sec) === -1) out.push(e.sec);
+    });
+    return out;
+  }
+
   function get(word) {
     var w = norm(word);
     if (!w) return null;
@@ -253,12 +336,14 @@
       linkers: linkers(w),
       pairs: pairs(w),
       // у формы слова (forgot) своих разделов нет — показываем разделы базового (forget)
-      cats: (cats(w).length ? cats(w) : (base !== w ? cats(base) : [])),
+      cats: mergeCats((cats(w).length ? cats(w) : (base !== w ? cats(base) : [])), w),
+      secs: secCards(w),
       where: where(w),
       inBase: false
     };
     out.inBase = !!(out.lesson || out.dict || out.verb || out.builder || out.chains.length ||
-      out.linkers.length || out.pairs.length || out.cats.length || out.prefixWords.length || out.roots.length);
+      out.linkers.length || out.pairs.length || out.cats.length || out.prefixWords.length ||
+      out.roots.length || out.secs.length);
     return out;
   }
 
@@ -388,6 +473,23 @@
         '</div>';
     }
 
+    /* 6.5 что об этом слове есть в самих разделах */
+    if (d.secs && d.secs.length) {
+      var bySec = {};
+      d.secs.forEach(function (e) { (bySec[e.sec] = bySec[e.sec] || []).push(e); });
+      h += '<div class="wd-block"><div class="wd-cap">📚 Что есть в разделах</div>';
+      Object.keys(bySec).forEach(function (sec) {
+        bySec[sec].slice(0, 3).forEach(function (e) {
+          h += '<div class="wd-sec-row"><span class="wd-sec-tag">' + esc(CAT_LABEL[sec] || sec) + '</span>' +
+            (e.en ? '<b class="wd-sec-en">' + esc(e.en) + '</b>' : '') +
+            (e.ru ? '<span class="wd-sec-ru">' + esc(e.ru) + '</span>' : '') +
+            (e.note ? '<span class="wd-sec-note">' + esc(e.note) + '</span>' : '') +
+            (e.ex ? '<span class="wd-sec-ex">' + esc(e.ex) + (e.exru ? ' — ' + esc(e.exru) : '') + '</span>' : '') +
+            '</div>';
+        });
+      });
+      h += '</div>';
+    }
     /* 7.5 говорим прямо, куда слово уйдёт по умолчанию */
     if (d.word && !d.inBase) {
       h += '<div class="wd-warn">⚠️ <b>В базе приложения такого слова нет</b> — своих разделов у него нет, ' +
@@ -433,5 +535,6 @@
     return h;
   }
 
-  window.WordDigest = { get: get, html: html, cats: cats, familyWords: familyWords, CAT_LABEL: CAT_LABEL };
+  window.WordDigest = { get: get, html: html, cats: cats, familyWords: familyWords, CAT_LABEL: CAT_LABEL,
+    secCards: secCards, secIndex: buildSecIndex };
 })();

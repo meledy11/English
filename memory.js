@@ -281,6 +281,55 @@
     return true;
   }
   /* убрать из повторения сразу все слова/фразы */
+
+  /* ═══ 🛟 вернуть слова из наработок ═══════════════════════════════
+     Каждая своя карточка из раздела оставляет наработку
+     «Моя карточка · <раздел>: <слово>». Даже если карточка почему-то
+     исчезла из повторения (новая версия, чистка, другое устройство),
+     слово можно поднять обратно — ровно в свой раздел. */
+  var SEC_BY_NAME = {
+    core: 'core', topics: 'topics', aux: 'aux', hubs: 'hubs', phrasal: 'phrasal',
+    families: 'families', suffix: 'suffix', affixes: 'affixes', prefixes: 'affixes',
+    synonyms: 'synonyms', false: 'false', life: 'life', adjprep: 'adjprep',
+    linkers: 'linkers', traps: 'traps', mine: 'mine', dict: 'mine'
+  };
+  function restoreFromArtifacts() {
+    var arts = [];
+    try {
+      if (window.AI && AI.artifacts) arts = AI.artifacts() || [];
+      else arts = JSON.parse(localStorage.getItem('enAI:saved:v1') || '[]');
+    } catch (e) { arts = []; }
+    if (!Array.isArray(arts)) arts = [];
+    db.srs = db.srs || {};
+    var n = 0, seen = {};
+    arts.forEach(function (a) {
+      var t = String((a && a.title) || '');
+      var m = t.match(/Моя карточка\s*[·:]\s*([\wа-яё\-]+)\s*:\s*(.+)$/i);
+      if (!m) return;
+      var rawSec = String(m[1]).toLowerCase();
+      var sec = SEC_BY_NAME[rawSec];
+      if (!sec) sec = 'mine';            // раздел не узнали — не теряем слово, кладём в «Мои слова»
+      var en = String(m[2]).trim();
+      if (!en) return;
+      var id = itemId({ en: en, type: 'word' });
+      if (seen[id]) return;
+      seen[id] = 1;
+      var cur = db.srs[id];
+      if (cur) {
+        if (!(cur.cats || []).length) { cur.cats = [sec]; cur.cat = cur.cat || sec; n++; }
+        else if (cur.cats.indexOf(sec) === -1) { cur.cats.push(sec); n++; }
+        return;
+      }
+      db.srs[id] = {
+        en: en, ru: '', note: 'вернула из наработок', type: 'word',
+        cat: sec, cats: [sec], own: 1, b: 0, d: todayStr(), seen: 1, ok: 0, fresh: true
+      };
+      n++;
+    });
+    if (n) save();
+    return n;
+  }
+
   function clearWords() {
     var n = 0;
     Object.keys(db.srs).forEach(function (id) {
@@ -452,6 +501,7 @@
     forget: forget,
     update: update,
     clearWords: clearWords,
+    restoreFromArtifacts: restoreFromArtifacts,
     // стрик и цель
     streak: streak,
     bestStreak: bestStreak,

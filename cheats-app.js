@@ -285,6 +285,16 @@
     });
   }, true);
 
+  /* переход из подсказки поиска в нужный раздел */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#chSearchInfo [data-gs-sec]') : null;
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var sec = b.getAttribute('data-gs-sec');
+    if (sec && Cheats.openSection) Cheats.openSection(sec);
+  }, true);
+
   /* включить/выключить раздел прямо в выжимке */
   document.addEventListener('click', function (e) {
     var c = e.target && e.target.closest ? e.target.closest('#addWordDigest [data-wd-cat]') : null;
@@ -295,6 +305,33 @@
     c.classList.toggle('on', !wasOn);
     c.classList.toggle('wd-cat-off', wasOn);
   }, true);
+  /* выбранные разделы запоминаются: настроила один раз — дальше все слова туда */
+  var CATS_KEY = 'enAddWordCats:v1';
+  function savedCats() {
+    try {
+      var raw = localStorage.getItem(CATS_KEY);
+      if (!raw) return null;
+      var v = JSON.parse(raw);
+      return (v && v.lock) ? v : null;
+    } catch (e) { return null; }
+  }
+  function saveCats(cats) {
+    try { localStorage.setItem(CATS_KEY, JSON.stringify({ lock: true, cats: cats || [] })); } catch (e) {}
+  }
+  function applySavedCats() {
+    var saved = savedCats();
+    var box = document.getElementById('addWordDigest');
+    if (!saved || !box) return;
+    box.querySelectorAll('.wd-cat[data-wd-cat]').forEach(function (c) {
+      var id = c.getAttribute('data-wd-cat');
+      // запомненный набор ДОБАВЛЯЕТСЯ к подходящим по базе, а не заменяет их
+      if (saved.cats.indexOf(id) !== -1) {
+        c.classList.add('on');
+        c.classList.remove('wd-cat-off');
+      }
+    });
+  }
+
   /* какие разделы выбраны в выжимке (пусто → авто) */
   function pickedCats() {
     var out = [];
@@ -637,6 +674,12 @@
     if (!window.WordCat) return { found: false, cats: [], kind: 'word' };
     var r = WordCat.exists(en);
     var cats = r.cats.slice();
+    // плюс разделы, в которых слово реально есть (связки, лайфхаки, предлог+прил. …)
+    try {
+      if (window.WordDigest && WordDigest.secCards) {
+        WordDigest.secCards(en).forEach(function (e) { if (cats.indexOf(e.sec) === -1) cats.push(e.sec); });
+      }
+    } catch (e2) {}
     // словарь — это общее место, куда попадает всё
     if (r.found) cats.push('dict');
     return { found: r.found, cats: cats, kind: r.kind, why: r.why };
@@ -653,6 +696,7 @@
       return;
     }
     digestSoon('addWordDigest', first, true);
+    setTimeout(applySavedCats, 200);
     var p = wordPlaces(first);
     var inSrs = false;
     try { inSrs = !!(window.Memory && Memory.knows && Memory.knows(first)); } catch (e) {}
@@ -682,6 +726,7 @@
     var all = allEl ? !!allEl.checked : true;
     var picked = pickedCats();
     var pickedAny = document.querySelectorAll('#addWordDigest .wd-cat[data-wd-cat]').length > 0;
+    if (pickedAny) saveCats(picked);   // запомнили набор для следующих слов
     addw.items = words.map(function (w) {
       var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [], kind: kind, cat: cat, all: all,
         cats: picked, catsLock: pickedAny };
@@ -3117,6 +3162,22 @@
     }
     var found = 0;
     function shown(el) { return !el.closest('.ch-hide'); }   // учитываем и скрытых родителей
+
+    /* поиск не ограничивается открытым разделом: подсказываем, где ещё есть */
+    try {
+      if (window.GlobalSearch && info) {
+        var secs = GlobalSearch.where(q).filter(function (x) { return x !== state.section && x !== 'dict'; });
+        if (secs.length) {
+          var extra = secs.slice(0, 4).map(function (x) {
+            return '<button type="button" class="ch-search-jump" data-gs-sec="' + esc(x) + '">' +
+              esc(GlobalSearch.label(x)) + '</button>';
+          }).join(' ');
+          info.innerHTML = ' · есть ещё в: ' + extra;
+        } else {
+          info.innerHTML = '';
+        }
+      }
+    } catch (err) {}
 
     // длинные пояснения и панельки «➕ своя карточка» при поиске прячем — они мешают
     root.querySelectorAll('.t-note, .my-add, .ch-lab-wrap').forEach(function (n) { n.classList.add('ch-hide'); });

@@ -511,14 +511,21 @@
     var s = readState();
     var localCount = 0;
     try { localCount = (window.AI && AI.artifacts) ? AI.artifacts().length : 0; } catch (e) {}
-    // тянем, если включено авто ИЛИ локально пусто (значит, устройство новое)
-    if (!s.auto && localCount > 0) return;
-    // не чаще раза в 6 часов за сессию
+    // тянем всегда, когда есть токен: архив — источник правды, а слова не должны
+    // пропадать ни на новом устройстве, ни после обновления
+    // не чаще раза в 15 минут за сессию
     var last = 0;
     try { last = Number(sessionStorage.getItem(PULL_KEY) || 0); } catch (e) {}
-    if (Date.now() - last < 6 * 3600 * 1000) return;
+    if (Date.now() - last < 15 * 60 * 1000) return;
     try { sessionStorage.setItem(PULL_KEY, String(Date.now())); } catch (e) {}
     pull().then(function (r) {
+      // заодно поднимаем свои карточки из наработок (если они откуда-то выпали)
+      try {
+        if (window.Memory && Memory.restoreFromArtifacts) {
+          var back = Memory.restoreFromArtifacts();
+          if (back && r) { r.added = (r.added || 0) + back; r.back = back; }
+        }
+      } catch (e) {}
       if (!r.ok || !r.added) return;
       if (window.Guard && Guard.toast) {
         Guard.toast('☁️ Из архива git добавлено: ' + r.added, { action: 'Открыть сохранения',
