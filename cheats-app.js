@@ -1494,6 +1494,8 @@
         : [{ n: 1, emoji: '⭐', title: 'Ядро', note: '' }];
       var myCore = myAll('core');
       var html = sectionHead('⭐', 'Частотное ядро — 1000 слов', CORE_WORDS.length + myCore.length) +
+        '<div class="ch-whereto">📍 Это <b>часть словаря</b>: те же слова лежат в «📖 Все слова» вместе с остальными. ' +
+        'Ищешь одно конкретное слово — 🔍 поиск сверху или 📖 Все слова.</div>' +
         '<div class="t-note">⭐ <b>Сначала — эти 1000 слов, а не случайные из списка.</b> ' +
         'Пять групп по 200: от служебных (<b>the, be, of</b>) до абстракций (<b>knowledge, experience, freedom</b>). ' +
         'Ядро покрывает примерно 80% бытовой речи — остальное добирается темами ниже.</div>' +
@@ -1637,7 +1639,7 @@
   }
 
   var SECTIONS = [
-    { id: 'core', emoji: '⭐', title: 'Ядро 1000' },
+    { id: 'core', emoji: '⭐', title: 'Ядро: 1000 частых' },
     { id: 'topics', emoji: '🗂', title: 'Темы словаря' },
     { id: 'aux', emoji: '🧩', title: 'Вспомогательные' },
     { id: 'hubs', emoji: '🎁', title: 'Сочетания' },
@@ -1651,7 +1653,7 @@
     { id: 'linkers', emoji: '🔗', title: 'Связки' },
     { id: 'traps', emoji: '🇷🇺', title: 'Русские ловушки' },
     /* полка «мои инструменты» — всегда в конце, чтобы не искать */
-    { id: 'dict', emoji: '📖', title: 'Словарь' },
+    { id: 'dict', emoji: '📖', title: 'Все слова' },
     { id: 'mine', emoji: '➕', title: 'Мои слова' },
     { id: 'lab', emoji: '🧪', title: 'Лаборатория слова' }
   ];
@@ -1662,17 +1664,7 @@
       '<div class="ch-hero-txt"><h2>Шпаргалки</h2>' +
       '<p>Короткие таблицы с переводом на русский: кто с кем дружит, что за чем идёт и что это значит. Всё в карточках, с озвучкой и ☆.</p></div></div>';
     if (state.view !== 'train') {
-      html += '<div class="filters ch-filters">';
-      html += '<button type="button" class="filter-btn ' + (state.section === 'all' ? 'active' : '') + '" data-ch-sec="all">📚 Все</button>';
-      SECTIONS.forEach(function (s) {
-        html += '<button type="button" class="filter-btn ' + (state.section === s.id ? 'active' : '') + '" data-ch-sec="' + s.id + '">' + s.emoji + ' ' + s.title + '</button>';
-      });
-      html += '</div>';
-      html += '<div class="ch-navhint">👇 Выбери раздел · 🔍 поиск ниже ищет сразу по всем разделам · ' +
-        '📖 Словарь — все слова одним списком по категориям · ➕ Мои слова — то, что вы добавили</div>';
-    }
-    if (state.view !== 'train') {
-      html += '<div class="ch-searchbar">' +
+      html += '<div class="ch-searchbar ch-searchbar-top">' +
         '<span class="ch-search-ico" aria-hidden="true">🔍</span>' +
         '<input type="text" id="chSearch" class="ch-search" autocomplete="off" spellcheck="false" ' +
           'placeholder="Найти по шпаргалкам: press, давление, -ness, magazine, worry about…" ' +
@@ -1681,6 +1673,24 @@
           (state.q ? '' : ' hidden') + '>✕</button>' +
         '<span class="ch-search-info" id="chSearchInfo"></span>' +
         '</div>';
+      html += '<div class="ch-navhint">🔍 Поле выше ищет <b>сразу по всем разделам</b> — набираешь слово и попадаешь туда, где оно есть.</div>';
+      html += '<div class="ch-groupcap">Разделы учёбы</div>';
+      html += '<div class="filters ch-filters">';
+      html += '<button type="button" class="filter-btn ' + (state.section === 'all' ? 'active' : '') + '" data-ch-sec="all">📚 Все</button>';
+      SECTIONS.forEach(function (s) {
+        if (['dict', 'mine', 'lab'].indexOf(s.id) !== -1) return;
+        html += '<button type="button" class="filter-btn ' + (state.section === s.id ? 'active' : '') + '" data-ch-sec="' + s.id + '">' + s.emoji + ' ' + s.title + '</button>';
+      });
+      html += '</div>';
+      html += '<div class="ch-groupcap">Мои инструменты — сюда падает всё, что вы добавляете</div>';
+      html += '<div class="filters ch-filters">';
+      ['dict', 'mine', 'lab'].forEach(function (id) {
+        var sec = SECTIONS.filter(function (x) { return x.id === id; })[0];
+        if (!sec) return;
+        html += '<button type="button" class="filter-btn' + (state.section === sec.id ? ' active' : '') + '" data-ch-sec="' + sec.id + '">' +
+          sec.emoji + ' ' + sec.title + '</button>';
+      });
+      html += '</div>';
     }
     // сколько слов из открытого раздела уже ушло в повторение (не дублируем их в «Мои слова»)
     if (state.view !== 'train' && state.section !== 'mine') {
@@ -1866,9 +1876,9 @@
     var per = 150;
     var shown = list.slice(0, (dictState.page + 1) * per);
     var h = sectionHead('📖', 'Словарь шпаргалок', d.words.length) +
-      '<div class="t-note">📖 <b>Все слова из всех разделов — одним списком.</b> Выбери категорию или букву, ' +
-      'отсортируй и жми ➕, чтобы отправить слово в повторение. Это тот же словарь, что в карточках разделов, ' +
-      'только собранный вместе.</div>';
+      '<div class="t-note">📖 <b>Все слова из всех разделов — одним списком.</b> Здесь же и «⭐ Ядро: 1000 частых», ' +
+      'и семьи, и синонимы, и сочетания. Выбери категорию или букву, отсортируй и жми ➕, чтобы отправить слово ' +
+      'в повторение.</div>';
 
     // категории
     h += '<div class="dict-cats">' +

@@ -693,3 +693,10 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
   border-radius: 11px; border: 1px dashed #c7b393; background: #fff6e8; color: #5f451f; cursor: pointer; }
 .dict-more:hover { background: #ffefd9; }
 .ch-navhint { font-size: .74rem; color: #8b6946; line-height: 1.45; margin: -4px 0 10px; }
+
+/* понятная навигация и поиск сверху (v103) */
+.ch-searchbar-top { margin-top: 2px; }
+.ch-groupcap { font-size: .72rem; font-weight: 700; color: #8b6946; letter-spacing: .02em;
+  text-transform: uppercase; margin: 10px 0 6px; }
+.ch-whereto { font-size: .8rem; color: #0a5c55; background: #e4f3f1; border: 1px solid #bfe0dc;
+  border-radius: 10px; padding: 8px 11px; margin-bottom: 8px; line-height: 1.45; }
