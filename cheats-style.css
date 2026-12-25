@@ -777,3 +777,26 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 .ck-pct { font-size: .95rem; color: #6d5730; margin-bottom: 6px; }
 .ck-note { font-size: .86rem; color: #7a6440; margin-bottom: 10px; }
 .ck-empty { text-align: center; color: #8a7350; padding: 18px 6px; }
+
+/* сворачиваемые полки, пояснения и мини-панель (v112) */
+.ch-shelf { margin: 2px 0 8px; }
+.ch-shelf > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px;
+  font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; color: #8a7350; padding: 6px 2px; }
+.ch-shelf > summary::-webkit-details-marker { display: none; }
+.ch-shelf > summary::before { content: '▸'; font-size: .8rem; color: #b08a4c; }
+.ch-shelf[open] > summary::before { content: '▾'; }
+.ch-shelf-t { font-weight: 600; }
+.ch-shelf-i { font-size: .68rem; color: #a08a63; text-transform: none; }
+.ch-toolbar-mini { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.ch-mini-btn { background: #fff6e8; border: 1px solid #d8c49b; border-radius: 8px; padding: 5px 9px;
+  font-size: .76rem; color: #5f451f; cursor: pointer; font-family: inherit; }
+.ch-mini-btn:hover { border-color: #b08a4c; }
+.ch-note { margin: 6px 0 10px; background: #f7f3e6; border: 1px dashed #c8b17a; border-radius: 10px; padding: 6px 10px; }
+.ch-note > summary { cursor: pointer; font-size: .82rem; color: #6d5730; list-style: none; }
+.ch-note > summary::-webkit-details-marker { display: none; }
+.ch-note > summary::before { content: '▸ '; color: #b08a4c; }
+.ch-note[open] > summary::before { content: '▾ '; }
+.ch-note-body { font-size: .86rem; line-height: 1.45; color: #5f451f; padding-top: 4px; }
+.ch-mine-fold > summary { cursor: pointer; list-style: none; }
+.ch-mine-fold > summary::-webkit-details-marker { display: none; }
+.pfx-mini { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }

@@ -1522,6 +1522,20 @@
   /* ── секции ─────────────────────────────────────────────────────── */
   /* ➕ свои слова, которым классификатор назначил этот раздел */
   var OWN_SKIP = { mine: 1, phrases: 1, dict: 1, affixes: 1, lab: 1, all: 1 };
+  var CHECK_TOPIC = {
+    linkers: 'linkers', affixes: 'affixes', false: 'falseFriends', traps: 'traps',
+    dict: 'dict', mine: 'mine', core: 'dict', topics: 'dict', phrases: 'cheats',
+    suffix: 'cheats', families: 'cheats', synonyms: 'cheats', phrasal: 'cheats',
+    hubs: 'cheats', aux: 'cheats', adjprep: 'cheats', life: 'cheats'
+  };
+  function openCheckFor(sectionId) {
+    var topic = CHECK_TOPIC[sectionId] || 'cheats';
+    try {
+      if (typeof switchTab === 'function') switchTab('tab39');
+      if (window.Check) Check.start('quiz', topic);
+    } catch (e) {}
+  }
+
   function countsAll() {
     try { if (window.Check && Check.counts) return Check.counts().all || 0; } catch (e) {}
     return 0;
@@ -1853,13 +1867,14 @@
         '<span class="ch-search-ico" aria-hidden="true">🔍</span>' +
         '<input type="text" id="chSearch" class="ch-search" autocomplete="off" spellcheck="false" ' +
           'placeholder="Найти по шпаргалкам: press, давление, -ness, magazine, worry about…" ' +
-          'aria-label="Поиск по шпаргалкам" value="' + esc(state.q || '') + '">' +
+          'aria-label="Поиск по шпаргалкам" title="Ищет сразу по всем разделам: набери слово и попадёшь туда, где оно есть" value="' + esc(state.q || '') + '">' +
         '<button type="button" class="ch-search-clear" data-ch-qclear="1" title="Очистить" aria-label="Очистить поиск"' +
           (state.q ? '' : ' hidden') + '>✕</button>' +
         '<span class="ch-search-info" id="chSearchInfo"></span>' +
         '</div>';
-      html += '<div class="ch-navhint">🔍 Поле выше ищет <b>сразу по всем разделам</b> — набираешь слово и попадаешь туда, где оно есть.</div>';
-      html += '<div class="ch-groupcap">Слова и лексика</div>';
+      // подсказка о поиске живёт в title поля, а не отдельной строкой (не занимает место)
+      html += '<details class="ch-shelf" data-shelf="words"' + (shelfOpen('words') ? ' open' : '') + '>' +
+        '<summary><span class="ch-shelf-t">Слова и лексика</span>' + shelfHint('words') + '</summary>';
       html += '<div class="filters ch-filters">';
       html += '<button type="button" class="filter-btn ' + (state.section === 'all' ? 'active' : '') + '" data-ch-sec="all">📚 Все</button>';
       SECTIONS.forEach(function (s) {
@@ -1867,7 +1882,9 @@
         html += '<button type="button" class="filter-btn ' + (state.section === s.id ? 'active' : '') + '" data-ch-sec="' + s.id + '">' + s.emoji + ' ' + s.title + '</button>';
       });
       html += '</div>';
-      html += '<div class="ch-groupcap">Мои инструменты — сюда падает всё, что вы добавляете</div>';
+      html += '</details>';
+      html += '<details class="ch-shelf" data-shelf="tools"' + (shelfOpen('tools') ? ' open' : '') + '>' +
+        '<summary><span class="ch-shelf-t">Мои инструменты</span>' + shelfHint('tools') + '</summary>';
       html += '<div class="filters ch-filters">';
       ['dict', 'mine'].forEach(function (id) {
         var sec = SECTIONS.filter(function (x) { return x.id === id; })[0];
@@ -1876,13 +1893,22 @@
           sec.emoji + ' ' + sec.title + '</button>';
       });
       html += '</div>';
-      html += '<div class="ch-groupcap">Тренажёры и разборы — одна кнопка до практики</div>';
+      html += '</details>';
+      html += '<details class="ch-shelf" data-shelf="practice"' + (shelfOpen('practice') ? ' open' : '') + '>' +
+        '<summary><span class="ch-shelf-t">Тренажёры и разборы</span>' + shelfHint('practice') + '</summary>';
       html += '<div class="filters ch-filters ch-goto-row">' +
         '<button type="button" class="filter-btn" data-ch-goto="trainer">🎯 Тренажёр аффиксов</button>' +
         '<button type="button" class="filter-btn" data-ch-goto="flipcards">🎴 Карточки</button>' +
         '<button type="button" class="filter-btn" data-check-go="quiz">🧩 Проверка знаний</button>' +
         '<button type="button" class="filter-btn" data-check-go="dictation">✍️ Диктант</button>' +
         '<button type="button" class="filter-btn" data-ch-goto="lab">🧪 Лаборатория слова</button>' +
+        '</div></details>';
+      html += '<div class="ch-toolbar-mini">' +
+        '<button type="button" class="ch-mini-btn" data-shelf-all="open">▾ Развернуть всё</button>' +
+        '<button type="button" class="ch-mini-btn" data-shelf-all="close">▸ Свернуть всё</button>' +
+        '<button type="button" class="ch-mini-btn" data-notes-all="open">ℹ️ Показать пояснения</button>' +
+        '<button type="button" class="ch-mini-btn" data-notes-all="close">ℹ️ Скрыть пояснения</button>' +
+        '<button type="button" class="ch-mini-btn" data-check-here="1">🎯 Проверить эту тему</button>' +
         '</div>';
     }
     // сколько слов из открытого раздела уже ушло в повторение (не дублируем их в «Мои слова»)
@@ -1899,6 +1925,50 @@
     }
     html += '</div>';
     return html;
+  }
+
+  /* ── сворачивание: полки навигации и пояснения ─────────────────── */
+  var SHELF_KEY = 'enCheatsShelves:v1', NOTE_KEY = 'enCheatsNotes:v1';
+  function shelfState() {
+    try { return JSON.parse(localStorage.getItem(SHELF_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function shelfOpen(id) {
+    var st = shelfState();
+    if (typeof st[id] === 'boolean') return st[id];
+    return id !== 'tools';                 // по умолчанию «Мои инструменты» свёрнуты
+  }
+  function setShelf(id, val) {
+    var st = shelfState(); st[id] = val;
+    try { localStorage.setItem(SHELF_KEY, JSON.stringify(st)); } catch (e) {}
+  }
+  function shelfHint(id) {
+    var st = shelfState();
+    if (typeof st[id] === 'boolean') return st[id] ? '' : ' <span class="ch-shelf-i">развернуть</span>';
+    return id !== 'tools' ? '' : ' <span class="ch-shelf-i">свёрнуто</span>';
+  }
+  function notesOpen() {
+    try { return localStorage.getItem(NOTE_KEY) === '1'; } catch (e) { return false; }   // по умолчанию свёрнуто
+  }
+  function setNotes(open) { try { localStorage.setItem(NOTE_KEY, open ? '1' : '0'); } catch (e) {} }
+
+  /* пояснения превращаем в сворачиваемые блоки: читать — по желанию */
+  function wrapNotes(root) {
+    var open = notesOpen();
+    root.querySelectorAll('.t-note').forEach(function (n) {
+      if (n.getAttribute('data-wrapped') === '1') return;
+      var d = document.createElement('details');
+      d.className = 'ch-note';
+      d.open = open;
+      var sm = document.createElement('summary');
+      sm.innerHTML = 'ℹ️ Пояснение';
+      var body = document.createElement('div');
+      body.className = 'ch-note-body';
+      body.innerHTML = n.innerHTML;
+      d.appendChild(sm); d.appendChild(body);
+      n.setAttribute('data-wrapped', '1');
+      n.innerHTML = '';
+      n.appendChild(d);
+    });
   }
 
   function render() {
@@ -1925,6 +1995,30 @@
     _secIdx = null;
     // ➕ «в повторение» у всех строк со словами (примеры, формы, синонимы)
     try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(root, state.section === 'all' ? '' : state.section); } catch (e) {}
+
+    try { wrapNotes(root); } catch (e) {}
+
+    root.querySelectorAll('.ch-shelf').forEach(function (d) {
+      d.addEventListener('toggle', function () { setShelf(d.getAttribute('data-shelf'), d.open); });
+    });
+    root.querySelectorAll('[data-shelf-all]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('data-shelf-all') === 'open';
+        root.querySelectorAll('.ch-shelf').forEach(function (d) { d.open = open; setShelf(d.getAttribute('data-shelf'), open); });
+      });
+    });
+    root.querySelectorAll('[data-notes-all]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('data-notes-all') === 'open';
+        setNotes(open);
+        root.querySelectorAll('.ch-note').forEach(function (d) { d.open = open; });
+      });
+    });
+    root.querySelectorAll('[data-check-here]').forEach(function (b) {
+      if (b.getAttribute('data-bound') === '1') return;
+      b.setAttribute('data-bound', '1');
+      b.addEventListener('click', function () { openCheckFor(state.section); });
+    });
 
     root.querySelectorAll('[data-own-move]').forEach(function (btn) {
       if (btn.getAttribute('data-bound') === '1') return;
@@ -2712,9 +2806,15 @@
       h += '<div class="ch-mine-empty">Пока пусто. Жми ➕ у любого слова в шпаргалках, ИИ-уроке или ответе учителя — оно появится здесь.</div>';
       return h;
     }
-    h += '<div class="ch-mine-bar"><b>' + arr.length + '</b> ' + (arr.length === 1 ? 'слово' : 'слов') +
-      '<button type="button" class="addw-clear" data-mine-clear="1">🧹 очистить всё</button></div>' +
-      '<div class="ch-mine-list">' + arr.map(mineChip).join('') + '</div>';
+    var bar = '<div class="ch-mine-bar"><b>' + arr.length + '</b> ' + (arr.length === 1 ? 'слово' : 'слов') +
+      '<button type="button" class="addw-clear" data-mine-clear="1">🧹 очистить всё</button></div>';
+    if (arr.length > 6) {
+      // длинный список не мешает добраться до остальных функций: свёрнут по умолчанию
+      h += '<details class="ch-mine-fold"><summary>' + bar + '</summary>' +
+        '<div class="ch-mine-list">' + arr.map(mineChip).join('') + '</div></details>';
+    } else {
+      h += bar + '<div class="ch-mine-list">' + arr.map(mineChip).join('') + '</div>';
+    }
     return h;
   }
 

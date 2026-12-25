@@ -945,16 +945,9 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
         <div class="search-input-wrapper"><input type="text" class="search-input" id="prefixSearchInput" placeholder="Поиск..."></div>
         <button class="search-clear" id="clearPrefixSearchBtn">✕</button>
       </div></div>
-      <div id="pfxDedup" class="ch-whereto" style="margin:10px 0;">
-        🧹 <b>Дубли убраны.</b> Семьи слов, цепочки слов, конструктор слов, справочник и карта
-        аффиксов теперь живут в шпаргалках — чтобы не смотреть одно и то же дважды:
-        <button type="button" class="filter-btn" onclick="openAffixesInCheats()">🧬 Приставки и корни</button>
-        <button type="button" class="filter-btn" onclick="switchTab('tab19');Cheats.openSection('families')">🌱 Семьи и цепочки</button>
-        <button type="button" class="filter-btn" onclick="switchTab('tab19');Cheats.openSection('suffix')">🏷️ Словообразование</button>
-        <button type="button" class="filter-btn" onclick="switchTab('tab39')">🎯 Проверка по всему приложению</button>
-        <div style="margin-top:6px;font-size:.82rem;color:#7a6440;">Здесь остаётся то, чего в шпаргалках нет:
-          правила, ошибки, озвучка, топ-100, мини-истории, антонимы, конвертер, мнемо, слово дня, маршрут,
-          конструктор эссе, мини-диалоги и тренажёры по аффиксам.</div>
+      <div id="pfxDedup" class="pfx-mini">
+        <button type="button" class="filter-btn" onclick="openAffixesInCheats()">🧬 В шпаргалках</button>
+        <button type="button" class="filter-btn" onclick="switchTab('tab39');Check.start('quiz','affixes')">🎯 Проверка: приставки и корни</button>
       </div>
       <div class="filters pnav" id="prefixTypeFilters"></div>
       <div id="prefixesContainer"></div>
@@ -3724,7 +3717,8 @@ function renderDictFilters() {
   const present = POS_ORDER.filter(p => counts[p]).concat(Object.keys(counts).filter(p => POS_ORDER.indexOf(p) === -1));
   const mineN = (typeof myDictWords === 'function') ? myDictWords().length : 0;
   const cheatN = cheatsDictWords().length;
-  let html = `<button class="filter-btn ${currentDictFilter === 'all' ? 'active' : ''}" data-dict="all">📚 Все · ${dictionary.length + mineN + cheatN}</button>`;
+  let html = `<button class="btn-soft" style="margin-bottom:8px;" onclick="switchTab('tab39');Check.start('quiz','dict')">🎯 Проверить словарь в «Проверке»</button>`;
+  html += `<button class="filter-btn ${currentDictFilter === 'all' ? 'active' : ''}" data-dict="all">📚 Все · ${dictionary.length + mineN + cheatN}</button>`;
   if (mineN) html += `<button class="filter-btn ${currentDictFilter === 'mine' ? 'active' : ''}" data-dict="mine">➕ Мои · ${mineN}</button>`;
   if (cheatN) html += `<button class="filter-btn ${currentDictFilter === 'cheats' ? 'active' : ''}" data-dict="cheats" title="Синонимы, семьи слов, цепочки из приставок, фразовые, связки — слова из шпаргалок">📌 Из шпаргалок · ${cheatN}</button>`;
   present.forEach(p => {

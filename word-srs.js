@@ -63,7 +63,23 @@
     e.preventDefault();
     e.stopPropagation();
     var en = el.getAttribute('data-en');
-    if (known(en) && el.classList.contains('is-in')) return;   // второй раз ничего не делаем
+    if (known(en) || el.classList.contains('is-in')) {          // ✓ → убрать из повторения
+      try {
+        var id = null;
+        var all = window.Memory && Memory.allCards ? Memory.allCards() : [];
+        var k = String(en).toLowerCase().replace(/\s+/g, ' ').trim();
+        for (var i = 0; i < all.length; i++) {
+          if (String(all[i].en).toLowerCase().replace(/\s+/g, ' ').trim() === k) { id = all[i].id; break; }
+        }
+        if (id && Memory.forget) Memory.forget(id);
+      } catch (e) {}
+      el.classList.remove('is-in');
+      el.textContent = '➕';
+      el.setAttribute('title', 'Добавить в повторение');
+      try { if (window.Guard && Guard.toast) Guard.toast('✕ «' + en + '» убрано из повторения'); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+      return;
+    }
     add(en, el.getAttribute('data-ru'), el);
   }, true);
 
