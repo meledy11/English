@@ -230,7 +230,7 @@
     var base = verb ? verb.base : (builderForms(w) ? norm(builderForms(w).base) : w);
     var lesson = fromLesson(w) || (base !== w ? fromLesson(base) : null);
     var dict = fromDict(w) || (base !== w ? fromDict(base) : null);
-    return {
+    var out = {
       word: w,
       base: base,
       verb: verb,
@@ -254,8 +254,12 @@
       pairs: pairs(w),
       // у формы слова (forgot) своих разделов нет — показываем разделы базового (forget)
       cats: (cats(w).length ? cats(w) : (base !== w ? cats(base) : [])),
-      where: where(w)
+      where: where(w),
+      inBase: false
     };
+    out.inBase = !!(out.lesson || out.dict || out.verb || out.builder || out.chains.length ||
+      out.linkers.length || out.pairs.length || out.cats.length || out.prefixWords.length || out.roots.length);
+    return out;
   }
 
   /* родня слова: формы от корня + члены цепочки (без самого слова) */
@@ -384,6 +388,15 @@
         '</div>';
     }
 
+    /* 7.5 говорим прямо, куда слово уйдёт по умолчанию */
+    if (d.word && !d.inBase) {
+      h += '<div class="wd-warn">⚠️ <b>В базе приложения такого слова нет</b> — своих разделов у него нет, ' +
+        'родни и примеров тоже. По умолчанию оно уйдёт только в ➕ <b>Мои слова</b>, повторение и словарь. ' +
+        'Хотите видеть его и в шпаргалках — включите нужные разделы ниже или нажмите «все».</div>';
+    } else if (d.word && !d.cats.length && opts.selectable) {
+      h += '<div class="wd-warn wd-warn-soft">ℹ️ Готового раздела в базе для этого слова нет — по умолчанию оно уйдёт ' +
+        'только в ➕ <b>Мои слова</b> и повторение. Нужны шпаргалки — включите разделы ниже или нажмите «все».</div>';
+    }
     /* 8. куда попадёт (чипсы можно переключать) */
     var sectAll = ['core', 'topics', 'aux', 'hubs', 'phrasal', 'families', 'suffix', 'affixes',
       'synonyms', 'false', 'life', 'adjprep', 'linkers', 'traps'];

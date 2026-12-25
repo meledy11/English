@@ -688,13 +688,21 @@
       addWordRecord(card);
       return card;
     });
-    var places = [];
+    var places = [], onlyMine = 0;
+    var stored = {};
+    try { Memory.allCards().forEach(function (c) { stored[String(c.en || '').toLowerCase()] = c; }); } catch (e) {}
     addw.items.forEach(function (c) {
-      var p = wordPlaces(c.en);
-      p.cats.forEach(function (cat) { if (cat !== 'dict' && places.indexOf(cat) === -1) places.push(cat); });
+      var card = stored[String(c.en || '').toLowerCase()];
+      var got = ((card && card.cats) || []).filter(function (x) { return x !== 'dict'; });
+      if (!got.length || (got.length === 1 && got[0] === 'mine')) onlyMine++;
+      got.forEach(function (cat) { if (cat !== 'dict' && places.indexOf(cat) === -1) places.push(cat); });
     });
     addw.msg = (addw.items.length === 1 ? 'Добавлено в повторение' : 'Добавлено слов: ' + addw.items.length) +
       (places.length ? ' · ' + places.map(function (x) { return CAT_LABEL[x] || x; }).join(' · ') : '') + '.';
+    if (onlyMine) {
+      addw.msg += ' В базе такого слова нет — оно в «➕ Мои слова» и в повторении. ' +
+        'Нужно ещё и в шпаргалках — включите разделы в «📍 Куда попадёт» (или «все») и добавьте ещё раз.';
+    }
     // «Наработки» — только для ответов ИИ, ручное добавление туда не пишем
     if (kind !== 'phrase' && !cat) { /* ничего */ }
     if (enEl) enEl.value = '';

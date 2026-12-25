@@ -864,3 +864,12 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
   border: 1px dashed #b7c6d6; background: #fff; color: #456; font-family: inherit;
 }
 .wd-allbtn:hover { background: #eef6ff; }
+
+/* v124: слово вне базы - честная плашка + заметная кнопка «все» */
+.wd-warn {
+  margin: 8px 0 4px; padding: 9px 11px; border-radius: 12px; font-size: 13px; line-height: 1.45;
+  background: #fff8e6; border: 1px solid #f0d79a; color: #7a5a12;
+}
+.wd-allbtn[data-wd-all="1"] { background: #2f7a4d; border: 1px solid #2f7a4d; color: #fff; font-weight: 600; }
+.wd-allbtn[data-wd-all="1"]:hover { background: #266640; }
+.wd-warn-soft { background: #f2f7fb; border-color: #cfe0ee; color: #33546b; }
