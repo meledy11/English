@@ -1,8 +1,10 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "": "https://openapi.vercel.sh/vercel.json",
   "git": {
     "deploymentEnabled": {
-      "saves": false
+      "*": false,
+      "**": false,
+      "main": true
     }
   }
 }
