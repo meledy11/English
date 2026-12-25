@@ -3638,7 +3638,8 @@ function resetDialogue(key) { builderState[key] = { step: 0, history: [] }; rend
 const POS_LABELS = {
   noun: '📦 Сущ.', verb: '⚡ Глаг.', adjective: '🎨 Прил.', adverb: '💨 Нар.',
   preposition: '🧭 Предл.', pronoun: '🙋 Местоим.', conjunction: '🔗 Союз',
-  interjection: '💬 Межд.', numeral: '🔢 Числ.', article: '📎 Артикль'
+  interjection: '💬 Межд.', numeral: '🔢 Числ.', article: '📎 Артикль',
+  mine: '➕ моё', cheats: '📌 из шпаргалок'
 };
 const POS_ORDER = ['noun', 'verb', 'adjective', 'adverb', 'preposition', 'pronoun', 'conjunction', 'numeral', 'interjection', 'article'];
 function dictPosCounts() {
@@ -3667,6 +3668,32 @@ function myDictWords() {
 }
 window.myDictWords = myDictWords;
 
+let _cheatWords = null;          // кэш: слова из шпаргалок (синонимы, семьи, цепочки, фразовые, связки)
+function cheatsDictWords() {
+  if (_cheatWords) return _cheatWords;
+  try {
+    if (!window.Cheats || !Cheats.dictWords) return [];
+    const base = new Set((typeof dictionary !== 'undefined' ? dictionary : []).map(w => normDictWord(w.eng)));
+    const out = [];
+    Cheats.dictWords().forEach(w => {
+      const k = normDictWord(w.en);
+      if (!k || k.length < 2 || base.has(k)) return;
+      if (/\s/.test(String(w.en).trim())) return;      // в общий словарь — только отдельные слова
+      if (!/^[a-zA-Z][a-zA-Z'-]*$/.test(String(w.en).trim())) return;  // «-ity», «pre-» — это аффиксы, не слова
+      base.add(k);
+      out.push({ eng: w.en, ru: w.ru || '', tr: '', pos: 'cheats', emoji: w.emoji || '📌', note: (w.cats || []).join(', '), cat: w.cat || '' });
+    });
+    _cheatWords = out;
+    return out;
+  } catch (e) { return []; }
+}
+window.cheatsDictWords = cheatsDictWords;
+window.addEventListener('prefixesReady', () => {
+  if (_cheatWords === null) return;
+  _cheatWords = null;
+  try { if (document.getElementById('dictContainer')) { renderDictFilters(); dictLetterChips(); renderDictionary(); } } catch (e) {}
+});
+
 function renderDictFilters() {
   const container = document.getElementById('dictFilters');
   if (!container) return;
@@ -3674,8 +3701,10 @@ function renderDictFilters() {
   const counts = dictPosCounts();
   const present = POS_ORDER.filter(p => counts[p]).concat(Object.keys(counts).filter(p => POS_ORDER.indexOf(p) === -1));
   const mineN = (typeof myDictWords === 'function') ? myDictWords().length : 0;
-  let html = `<button class="filter-btn ${currentDictFilter === 'all' ? 'active' : ''}" data-dict="all">📚 Все · ${dictionary.length + mineN}</button>`;
+  const cheatN = cheatsDictWords().length;
+  let html = `<button class="filter-btn ${currentDictFilter === 'all' ? 'active' : ''}" data-dict="all">📚 Все · ${dictionary.length + mineN + cheatN}</button>`;
   if (mineN) html += `<button class="filter-btn ${currentDictFilter === 'mine' ? 'active' : ''}" data-dict="mine">➕ Мои · ${mineN}</button>`;
+  if (cheatN) html += `<button class="filter-btn ${currentDictFilter === 'cheats' ? 'active' : ''}" data-dict="cheats" title="Синонимы, семьи слов, цепочки из приставок, фразовые, связки — слова из шпаргалок">📌 Из шпаргалок · ${cheatN}</button>`;
   present.forEach(p => {
     const label = POS_LABELS[p] || p;
     html += `<button class="filter-btn ${currentDictFilter === p ? 'active' : ''}" data-dict="${p}">${label} · ${counts[p]}</button>`;
@@ -3710,7 +3739,7 @@ function dictLetterChips() {
   const host = document.getElementById('dictLetterChips');
   if (!host) return;
   const counts = {};
-  (typeof dictionary !== 'undefined' ? dictionary : []).concat(typeof myDictWords === 'function' ? myDictWords() : []).forEach(w => {
+  (typeof dictionary !== 'undefined' ? dictionary : []).concat(typeof myDictWords === 'function' ? myDictWords() : []).concat(cheatsDictWords()).forEach(w => {
     const ch = String(w.eng || '').trim().charAt(0).toUpperCase();
     if (ch) counts[ch] = (counts[ch] || 0) + 1;
   });
@@ -3783,7 +3812,8 @@ function renderDictionary() {
   const input = document.getElementById('dictSearchInput');
   const query = input ? input.value.toLowerCase().trim() : '';
   const mineWords = (typeof myDictWords === 'function') ? myDictWords() : [];
-  let filtered = [...mineWords, ...dictionary];
+  const cheatWords = (typeof cheatsDictWords === 'function') ? cheatsDictWords() : [];
+  let filtered = [...mineWords, ...cheatWords, ...dictionary];
   if (currentDictFilter === 'mine') filtered = filtered.filter(w => w.mine);
   else if (currentDictFilter !== 'all') filtered = filtered.filter(w => w.pos === currentDictFilter);
   if (currentDictLevel !== 'all' && typeof wordLevel === 'function') {
@@ -3793,7 +3823,7 @@ function renderDictionary() {
   if (query) filtered = filtered.filter(w => String(w.eng).toLowerCase().includes(query) || String(w.ru).toLowerCase().includes(query) || String(w.tr || '').toLowerCase().includes(query));
   filtered = sortDictionaryList(filtered);
   const shownCount = Math.min(dictShown, filtered.length);
-  if (counter) counter.textContent = `Показано: ${shownCount} из ${filtered.length} (в словаре: ${dictionary.length}${mineWords.length ? ' + ' + mineWords.length + ' моих' : ''})`;
+  if (counter) counter.textContent = `Показано: ${shownCount} из ${filtered.length} (в словаре: ${dictionary.length}${mineWords.length ? ' + ' + mineWords.length + ' моих' : ''}${cheatWords.length ? ' + ' + cheatWords.length + ' из шпаргалок' : ''})`;
   if (moreBtn) {
     const hasMore = filtered.length > dictShown;
     moreBtn.style.display = hasMore ? 'block' : 'none';
@@ -3829,6 +3859,12 @@ function renderDictionary() {
   });
   container.innerHTML = html;
   dictLetterChips();
+  if (_cheatWords === null) {
+    setTimeout(() => {
+      const before = _cheatWords === null ? cheatsDictWords().length : 0;
+      if (before) { renderDictFilters(); dictLetterChips(); renderDictionary(); }
+    }, 80);
+  }
 }
 function showMoreDictionary() {
   dictShown += DICT_PAGE;

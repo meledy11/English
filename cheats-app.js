@@ -1551,6 +1551,72 @@
     return strip ? (strip + html) : html;
   }
 
+  /* данные приставок грузятся отдельным лоадером (prefixes.js) — кэш только когда они уже есть */
+  function prefixesDataReady() {
+    return typeof wordRoots !== 'undefined' && typeof prefixes !== 'undefined'
+      && typeof essayLinkers !== 'undefined' && typeof usefulLinkers !== 'undefined';
+  }
+
+  /* ── 🌱 Семьи: шпаргалки + цепочки слов из приставок и корней ──── */
+  var _famAll = null;
+  function famAll() {
+    if (_famAll && prefixesDataReady()) return _famAll;
+    var out = (typeof WORD_FAMILIES !== 'undefined' ? WORD_FAMILIES.slice() : []);
+    var seen = {};
+    out.forEach(function (f) { seen[normWord(f.base)] = 1; });
+    function addChain(base, emoji, ru, note, forms, src) {
+      var k = normWord(String(base).replace(/-+$/, ''));
+      if (!k || seen[k] || !forms || !forms.length) return;
+      seen[k] = 1;
+      out.push({ base: String(base).replace(/-+$/, '') + (/[-]$/.test(base) ? '' : ''), emoji: emoji || '🌱',
+        ru: ru || '', tone: 'c-mint', forms: forms, note: note || '', source: src || '' });
+    }
+    try {
+      (typeof wordRoots !== 'undefined' ? wordRoots : []).forEach(function (r) {
+        addChain(r.root, r.emoji, r.meaning, r.note, (r.words || []).map(function (w) {
+          return { word: w.word, affix: w.pre || '', ru: w.trans || '', ex: w.ex || '', exru: w.exRu || '' };
+        }), 'корень');
+      });
+      (typeof prefixes !== 'undefined' ? prefixes : []).forEach(function (p) {
+        if (!p || !p.words || !p.words.length) return;
+        addChain(String(p.affix || p.id || '').replace(/-+$/, ''), p.emoji,
+          p.meaning || p.explanation || '', p.assoc || '', p.words.map(function (w) {
+            return { word: w.word, affix: p.affix || '', ru: w.trans || '', ex: w.ex || '', exru: w.exRu || '' };
+          }), p.type === 'suffix' ? 'суффикс' : 'приставка');
+      });
+    } catch (e) {}
+    if (prefixesDataReady()) _famAll = out;
+    return out;
+  }
+
+  /* ── 🔗 Связки: шпаргалки + связки из вкладки приставок ────────── */
+  var _linkAll = null;
+  function linkerAll() {
+    if (_linkAll && prefixesDataReady()) return _linkAll;
+    var seen = {}, groups = [];
+    function pushGroup(fn, emoji, items) {
+      var arr = [];
+      (items || []).forEach(function (it) {
+        var en = it && (it.en || it.word);
+        var k = normWord(en);
+        if (!k || seen[k]) return;
+        seen[k] = 1;
+        arr.push({ en: en, ru: it.ru || '', note: it.usage || it.note || '',
+          ex: (it.example && it.example.en) ? String(it.example.en).replace(/<[^>]+>/g, '') : (it.ex || ''),
+          exru: (it.example && it.example.ru) ? it.example.ru : (it.exru || '') });
+      });
+      if (arr.length) groups.push({ fn: fn, emoji: emoji, items: arr });
+    }
+    try {
+      (typeof LINKERS !== 'undefined' ? LINKERS : []).forEach(function (g) { pushGroup(g.fn, g.emoji, g.items); });
+      pushGroup('Ещё связки для письма', '📝', typeof essayLinkers !== 'undefined' ? essayLinkers : []);
+      pushGroup('Связки для речи', '💬', typeof usefulLinkers !== 'undefined' ? usefulLinkers : []);
+      pushGroup('Вводные слова', '🍀', typeof discourseMarkers !== 'undefined' ? discourseMarkers : []);
+    } catch (e) {}
+    if (prefixesDataReady()) _linkAll = groups;
+    return groups;
+  }
+
   function sectionHead(emoji, title, n, extra) {
     return '<h3 class="t-group-title">' + emoji + ' ' + title +
       ' <span class="count">' + n + '</span>' + (extra ? ' <span class="ch-head-note">' + extra + '</span>' : '') + '</h3>';
@@ -1641,11 +1707,22 @@
         '<div class="ch-grid">' + pvAll.map(phrasalCard).join('') + '</div>';
     }
     if (id === 'families') {
-      var famAll = WORD_FAMILIES.concat(myAll('families'));
-      return sectionHead('🌱', 'Семьи слов', famAll.length) +
-        '<div class="t-note">🌱 <b>Знаешь корень — понимаешь всю семью:</b> press → impress, compress, pressure; sweat → sweaty, sweatiness; glad → gladly, gladness.</div>' +
+      var famAllList = famAll();
+      var famMain = famAllList.filter(function (f) { return f.source !== 'приставка' && f.source !== 'суффикс'; });
+      var famAffix = famAllList.filter(function (f) { return f.source === 'приставка' || f.source === 'суффикс'; });
+      var myFam = myAll('families');
+      var htmlF = sectionHead('🌱', 'Семьи слов и цепочки', famMain.length + famAffix.length + myFam.length) +
+        '<div class="t-note">🌱 <b>Одно ядро — вся семья:</b> press → impress, compress, pressure; port → export, import, portable. ' +
+        'Здесь <b>всё вместе и без дублей</b>: семьи из шпаргалок + цепочки слов из латинских корней. ' +
+        'Цепочки приставок и суффиксов — в блоке ниже (они же разобраны в 🧬 «Приставки и корни»).</div>' +
         myCardBar('families') +
-        '<div class="ch-grid">' + famAll.map(familyCard).join('') + '</div>';
+        '<div class="ch-grid">' + famMain.concat(myFam).map(familyCard).join('') + '</div>';
+      if (famAffix.length) {
+        htmlF += '<details class="ch-core-band"><summary><span class="ch-core-title">🧬 Цепочки приставок и суффиксов</span>' +
+          '<span class="ch-core-count">' + famAffix.length + '</span></summary>' +
+          '<div class="ch-grid">' + famAffix.map(familyCard).join('') + '</div></details>';
+      }
+      return htmlF;
     }
     if (id === 'suffix') {
       var sufAll = SUFFIX_SETS.concat(myAll('suffix'));
@@ -1686,11 +1763,13 @@
       });
       return html;
     }
-    if (id === 'linkers' && typeof LINKERS !== 'undefined') {
-      var totalL = LINKERS.reduce(function (n, g) { return n + g.items.length; }, 0);
+    if (id === 'linkers') {
+      var LK = linkerAll();
+      var totalL = LK.reduce(function (n, g) { return n + g.items.length; }, 0);
       var htmlL = sectionHead('🔗', 'Связки для письма и речи', totalL) +
-        '<div class="t-note">🔗 <b>Одна мысль — разные связки.</b> Для эссе: moreover, therefore, whereas. Для разговора: also, so, but. Внутри каждой группы — когда какую брать, с примером и 🔊.</div>';
-      LINKERS.forEach(function (g) {
+        '<div class="t-note">🔗 <b>Одна мысль — разные связки.</b> Эссе: moreover, therefore, whereas. Речь: also, so, but. ' +
+        'Сюда же <b>добавлены связки из вкладки «Приставки»</b> (эссе, речь, вводные слова) — те, которых тут не было.</div>';
+      LK.forEach(function (g) {
         htmlL += '<div class="ch-life-group"><div class="ch-life-cap">' + g.emoji + ' ' + esc(g.fn) + ' · ' + g.items.length + '</div>' +
           '<div class="ch-grid">' + g.items.map(function (l) { return linkerCard(l, g.fn, g.emoji); }).join('') + '</div></div>';
       });
@@ -2080,7 +2159,7 @@
   }
 
   function dictIndex() {
-    if (_dict) return _dict;
+    if (_dict && prefixesDataReady()) return _dict;
     var seen = {}, words = [], secs = dictSections();
     var box = document.createElement('div');
     secs.forEach(function (sec) {
@@ -2116,6 +2195,21 @@
       box.querySelectorAll('.ch-fam-item b, .ch-syn-head b').forEach(function (b) {
         push(b.textContent, '');
       });
+      // фразовые: «глагол + частица» собираем из двух <b>, иначе строка слишком длинная
+      box.querySelectorAll('.ch-row-head').forEach(function (el) {
+        var parts = [];
+        el.querySelectorAll('b').forEach(function (b) { parts.push(b.textContent.trim()); });
+        if (parts.length) {
+          var ru = el.querySelector('.ru');
+          push(parts.join(' '), ru ? String(ru.textContent).replace(/^—\s*/, '').trim() : '');
+        }
+      });
+      // предлог + прилагательное: слово в первом <b>
+      box.querySelectorAll('.ch-adj-main').forEach(function (el) {
+        var b = el.querySelector('b');
+        var ru = el.querySelector('.ch-adj-ru');
+        if (b) push(b.textContent, ru ? ru.textContent : '');
+      });
       box.querySelectorAll('.ch-row-main, .ch-arrow-main, .ch-adj-main, .ch-pv-main').forEach(function (el) {
         var txt = String(el.textContent || '').replace(/\s+/g, ' ').trim();
         if (txt && txt.length <= 40) push(txt, '');
@@ -2123,20 +2217,29 @@
     });
     box.innerHTML = '';
     words.sort(function (a, b) { return a.en.localeCompare(b.en); });
-    _dict = { words: words, secs: secs };
-    return _dict;
+    if (prefixesDataReady()) _dict = { words: words, secs: secs };
+    return { words: words, secs: secs };
+  }
+
+  /* общий список слов шпаргалок — для большой вкладки «📚 Словарь» */
+  function dictWordsAll() {
+    var d = dictIndex();
+    return d.words.concat(ownDictWords()).map(function (w) {
+      return { en: w.en, ru: w.ru || '', cats: w.cats || [w.cat], emoji: (w.emojis || [w.emoji])[0] || '🔤', cat: w.cat, mine: !!w.mine };
+    });
   }
 
   function ownDictWords() {
     if (!window.Memory || !Memory.allCards) return [];
     return Memory.allCards()
       .filter(function (c) {
-        if (!c || !c.en || !c.cat) return false;
+        if (!c || !c.en) return false;
         if (c.type === 'phrase' || /\s/.test(String(c.en).trim())) return false;
         return true;
       })
       .map(function (c) {
-        return { en: c.en, ru: c.ru || '', cats: [c.cat], emojis: ['➕'], cat: c.cat, emoji: '➕', mine: true };
+        var cat = c.cat || 'mine';
+        return { en: c.en, ru: c.ru || '', cats: [cat], emojis: ['➕'], cat: cat, emoji: '➕', mine: true };
       });
   }
 
@@ -2523,7 +2626,14 @@
     if (state.view === 'train') { state.view = 'list'; try { stopAll(); } catch (err) {} render(); }
   });
 
-  window.Cheats = {
+  try {
+    window.addEventListener('prefixesReady', function () {
+      _famAll = null; _linkAll = null; _dict = null;
+      try { if (document.getElementById('cheatsRoot')) render(); } catch (e) {}
+    });
+  } catch (e) {}
+
+  window.Cheats = { dictWords: dictWordsAll,
     render: render,
     questions: function () { return buildQuestions(); },
     addWordsWithAI: addWordsWithAI,

@@ -133,13 +133,19 @@
         prefixes.forEach(function (p) {
           if (!p) return;
           (p.words || []).forEach(function (w) {
-            add(p.type === 'suffix' ? 'suffix' : 'prefixes', w.word || w.en || w);
+            var word = w.word || w.en || w;
+            add(p.type === 'suffix' ? 'suffix' : 'prefixes', word);
+            add('families', word);          // цепочки приставок = семьи слов
           });
         });
       }
       if (typeof wordRoots !== 'undefined' && Array.isArray(wordRoots)) {
         wordRoots.forEach(function (r) {
-          (r.words || []).forEach(function (w) { add('prefixes', w.word || w.en || w); });
+          (r.words || []).forEach(function (w) {
+            var word = w.word || w.en || w;
+            add('prefixes', word);
+            add('families', word);
+          });
         });
       }
     } catch (e) { /* тихо: классификатор не должен ломать приложение */ }
