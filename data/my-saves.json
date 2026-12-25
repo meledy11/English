@@ -1,13 +1,40 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T01:08:48.244Z",
+  "savedAt": "2026-12-25T01:17:27.060Z",
   "summary": {
-    "artifacts": 54,
+    "artifacts": 57,
     "myCards": 14,
     "words": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my2ataasu27c",
+      "type": "ai",
+      "title": "Вопрос учителю: Сделай таблицу с примерами и правилами",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Первый тип условных предложений: реальное условие в настоящем/будущем. В придаточной части — Present Simple, в главной — will + инфинитив.\n\n💡 If + Present Simple, will + инфинитив. В части с if — никогда не will.",
+      "at": 1798161304420
+    },
+    {
+      "id": "ai:my2at2du33em",
+      "type": "ai",
+      "title": "Вопрос учителю: Сделай таблицу с примерами и правилами",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Первый тип условных предложений: реальное условие в настоящем/будущем. В придаточной части — Present Simple, в главной — will + инфинитив.\n\n| Часть предложения | Форма глагола | Пример |\n|---|---|---|\n| Условие (if) | Present Simple | If it rains, ... |\n| Результат | will + инфинитив | ... we will stay home. |\n| Вопрос | Will + подлежащее + инфинитив | Will you come if I call? |\n| Отрицание | won't / don't | If he doesn't hurry, he won't catch the bus. |\n\n📝 If you study hard, you will pass the exam. — Если будешь усердно учиться, сдашь экзамен.\n\n💡 If + Present Simple, will + инфинитив. В части с if — никогда не will.",
+      "at": 1798161294162
+    },
+    {
+      "id": "ai:my2as95dlziq",
+      "type": "ai",
+      "title": "Примеры: Условные предложения: 1-й тип",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "If it rains, I stay at home. — Если идёт дождь, я остаюсь дома.\nIf you call me, I will help you. — Если ты позвонишь мне, я помогу тебе.\nIf I see Anna, I will say hello. — Если я увижу Анну, я поздороваюсь.\nIf we have time, we will go to the cafe. — Если у нас будет время, мы пойдём в кафе.\nIf you finish the report, I will check it. — Если ты закончишь отчёт, я его проверю.\nIf my brother comes, we will study together. — Если мой брат придёт, мы будем заниматься вместе.",
+      "at": 1798161256273
+    },
     {
       "id": "ai:my29sa6z7i9x",
       "type": "ai",
