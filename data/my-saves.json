@@ -1,11 +1,11 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T19:45:09.070Z",
+  "savedAt": "2026-12-25T20:01:12.649Z",
   "summary": {
     "srs": 71,
     "artifacts": 136,
-    "myCards": 83,
+    "myCards": 84,
     "words": 36
   },
   "artifacts": [
@@ -1224,6 +1224,68 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "food",
+        "emoji": "🍲",
+        "ru": "еда",
+        "forms": [
+          {
+            "word": "food",
+            "affix": "корень",
+            "ru": "еда",
+            "emoji": "🍲"
+          },
+          {
+            "word": "foods",
+            "affix": "-s",
+            "ru": "виды еды, продукты",
+            "emoji": "🥗"
+          },
+          {
+            "word": "foodie",
+            "affix": "-ie",
+            "ru": "гурман, любитель поесть",
+            "emoji": "😋"
+          },
+          {
+            "word": "seafood",
+            "affix": "sea-",
+            "ru": "морепродукты",
+            "emoji": "🦐"
+          },
+          {
+            "word": "fast food",
+            "affix": "fast-",
+            "ru": "фастфуд",
+            "emoji": "🍔"
+          },
+          {
+            "word": "junk food",
+            "affix": "junk-",
+            "ru": "вредная еда",
+            "emoji": "🍟"
+          },
+          {
+            "word": "food court",
+            "affix": "court",
+            "ru": "фуд-корт",
+            "emoji": "🏬"
+          }
+        ],
+        "examples": [
+          {
+            "en": "I love good food.",
+            "ru": "Я люблю вкусную еду."
+          },
+          {
+            "en": "I would like to go to China and enjoy delicious food.",
+            "ru": "Я хотела бы поехать в Китай и наслаждаться вкусными блюдами."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3f19ceopt"
+      },
       {
         "base": "bet",
         "emoji": "🎲",
