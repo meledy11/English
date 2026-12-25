@@ -157,6 +157,17 @@
 
   /* ветка-архив: один раз кладём в неё vercel.json с запретом сборок.
      Одна общая операция на всю сессию — параллельные отправки не подерутся за файл. */
+  /* ── защита ключей: ни один токен не должен уехать в git ───────────
+     Чистим текст архива перед коммитом и, если что-то похожее на ключ
+     всё-таки осталось, отправку не делаем вовсе. */
+  var SECRET_RX = /(sk-ant-[A-Za-z0-9_\-]{16,}|sk-[A-Za-z0-9_\-]{20,}|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|Bearer\s+[A-Za-z0-9._\-]{20,})/;
+  function hasSecret(str) { return SECRET_RX.test(String(str || '')); }
+  function scrub(str) {
+    return String(str || '').replace(
+      /(sk-ant-[A-Za-z0-9_\-]{16,}|sk-[A-Za-z0-9_\-]{20,}|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|Bearer\s+[A-Za-z0-9._\-]{20,})/g,
+      '[ключ удалён]');
+  }
+
   var guardPromise = null;
   function guardBranch(token) {
     if (guardPromise) return guardPromise;
@@ -227,8 +238,7 @@
     function build() {
       data = payload();
       // если ключ случайно попал в текст вопроса или ответа — в git он не уедет
-      text = JSON.stringify(data, null, 2)
-        .replace(/\bsk-[A-Za-z0-9_\-]{20,}|github_pat_[A-Za-z0-9_]{20,}|gh[pousr]_[A-Za-z0-9]{20,}/g, '[ключ удалён]');
+      text = scrub(JSON.stringify(data, null, 2));
     }
     // ВАЖНО: сначала подтягиваем архив из репозитория и объединяем с местным,
     // иначе браузер «с нуля» затёр бы чужие сохранения своей пустой копией
@@ -250,6 +260,10 @@
       })
       .then(function (sha) {
         build();
+        if (hasSecret(text)) {                 // подстраховка: ключ в git не уедет
+          busy = false;
+          return { ok: false, error: 'в тексте есть что-то похожее на ключ — отправка остановлена, чтобы ключ не утёк в git' };
+        }
         var h = hashOf(canon(data));
         if (!opts.force && (h === remoteHash || h === readState().lastHash)) {
           busy = false;
@@ -288,7 +302,8 @@
       .then(function (file) {
         if (!file || !file.text) throw new Error('в репозитории ещё нет архива — сначала отправь');
         var remote = JSON.parse(file.text);
-        return { ok: true, added: merge(remote) };
+        var n = merge(remote);
+        return { ok: true, added: n, broke: mergeLast };
       })
       // заодно прогресс (стрик, шаги курса, избранное): «⬇️ Забрать» = одно нажатие на новом устройстве
       .then(function (res) {
@@ -310,8 +325,10 @@
   }
 
   // объединяем: одинаковые id — берём более свежую версию, остальное добавляем
+  var mergeLast = { artifacts: 0, cards: 0, words: 0 };
   function merge(remote) {
     var added = 0;
+    var stat = { artifacts: 0, cards: 0, words: 0 };
 
     // 1. наработки
     var key = 'enAI:saved:v1';
@@ -324,8 +341,8 @@
       if (!a || !a.id) return;
       var cur = byId[a.id];
       var newer = (a.editedAt || a.at || 0) > (cur ? (cur.editedAt || cur.at || 0) : 0);
-      if (!cur) { local.push(a); byId[a.id] = a; added++; }
-      else if (newer) { byId[a.id] = a; added++; }
+      if (!cur) { local.push(a); byId[a.id] = a; added++; stat.artifacts++; }
+      else if (newer) { byId[a.id] = a; added++; stat.artifacts++; }
     });
     var merged = Object.keys(byId).map(function (k) { return byId[k]; })
       .sort(function (x, y) { return (y.editedAt || y.at || 0) - (x.editedAt || x.at || 0); });
@@ -339,7 +356,7 @@
         var ids = {};
         list.forEach(function (x) { ids[x.id] = 1; });
         (remote.myCards[sec] || []).forEach(function (x) {
-          if (x && x.id && !ids[x.id]) { list.push(x); added++; }
+          if (x && x.id && !ids[x.id]) { list.push(x); added++; stat.cards++; }
         });
         mine[sec] = list;
       });
@@ -359,11 +376,11 @@
       var putCard = function (id, card) {
         if (!id || !card || !card.en) return;
         var cur = loc.srs[id];
-        if (!cur) { loc.srs[id] = card; added++; return; }
+        if (!cur) { loc.srs[id] = card; added++; stat.words++; return; }
         // что «дальше» по прогрессу, то и оставляем; пустые поля дозаполняем
         var better = (card.b || 0) > (cur.b || 0) ||
           ((card.b || 0) === (cur.b || 0) && String(card.d || '') > String(cur.d || ''));
-        if (better) { loc.srs[id] = card; added++; return; }
+        if (better) { loc.srs[id] = card; added++; stat.words++; return; }
         ['ru', 'note', 'cat', 'cats', 'type', 'own', 'kind'].forEach(function (f) {
           if ((cur[f] == null || cur[f] === '' || (f === 'cats' && !(cur.cats || []).length)) && card[f] != null) cur[f] = card[f];
         });
@@ -376,7 +393,7 @@
         if (loc.srs[id]) return;
         loc.srs[id] = { en: w.en, ru: w.ru || '', note: w.note || '', type: 'word',
           b: typeof w.box === 'number' ? w.box : 0, d: w.due || '', seen: 1, ok: 0 };
-        added++;
+        added++; stat.words++;
       });
       // ошибки: берём большее число повторений; активность — максимум по дню
       Object.keys(rem.mistakes || {}).forEach(function (id) {
@@ -397,6 +414,7 @@
 
     try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
     try { document.dispatchEvent(new CustomEvent('en-memory-restored')); } catch (e) {}
+    mergeLast = stat;
     return added;
   }
 
@@ -459,8 +477,26 @@
   }
   window.addEventListener('load', function () { setTimeout(autoPull, 3500); });
 
+  /* восстановление из файла (📤 Импорт JSON) — тот же merge, что и «Забрать» */
+  function applyArchive(obj) {
+    if (!obj || typeof obj !== 'object') return { ok: false, error: 'это не похоже на архив' };
+    var data = obj;
+    if (Array.isArray(obj.items) && !Array.isArray(obj.artifacts)) {   // файл из «📥 Экспорт»
+      data = { artifacts: obj.items.map(function (a) {
+        return { id: a.id || ('imp:' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)),
+          type: a.type || 'ai', title: a.title || 'Импорт', body: a.body || '',
+          kind: a.kind, at: a.at || Date.now() };
+      }), myCards: {}, memory: {} };
+    }
+    var n = merge(data);
+    return { ok: true, added: n, broke: mergeLast };
+  }
+
   window.GitSync = {
     state: state,
+    applyArchive: applyArchive,
+    hasSecret: hasSecret,
+    scrub: scrub,
     push: push,
     pull: pull,
     setAuto: setAuto,

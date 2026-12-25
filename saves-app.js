@@ -233,6 +233,7 @@
     h += '<div class="sv-bulk">' +
       '<button type="button" class="sv-btn primary" data-sv="new">➕ Новая запись</button>' +
       '<button type="button" class="sv-btn" data-sv="export">📥 Экспорт в JSON</button>' +
+      '<button type="button" class="sv-btn" data-sv="import" title="Загрузить архив файлом — работает без токена и без Vercel">📤 Импорт JSON</button>' +
       '<button type="button" class="sv-btn git" data-sv="git-push" title="Отправить сохранения в архив на GitHub">⬆️ Отправить в git</button>' +
       '<button type="button" class="sv-btn" data-sv="git-pull" title="Забрать архив из GitHub">⬇️ Забрать</button>' +
       '<button type="button" class="sv-btn" data-sv="check-all">☑️ Выбрать все</button>' +
@@ -240,7 +241,9 @@
       '<button type="button" class="sv-btn" data-sv="dup-preview" title="Удаляет только наработки, все слова которых уже есть в словаре, связках или разделах">🧹 Убрать дубли</button>' +
       '<button type="button" class="sv-btn danger ghost" data-sv="delete-all">🧨 Удалить всё</button>' +
       (state.msg ? '<span class="sv-msg">' + esc(state.msg) + '</span>' : '') +
-      '</div>' + dupPanelHtml();
+      '</div>' +
+      '<input type="file" id="svImportFile" accept="application/json,.json" style="display:none">' +
+      dupPanelHtml();
     return h;
   }
 
@@ -427,10 +430,15 @@
     render();
     GitSync.pull().then(function (r) {
       if (!r.ok) { state.msg = '⚠ ' + r.error; render(); return; }
+      var br = r.broke || {};
       var parts = [];
-      if (r.added) parts.push('наработок и карточек: ' + r.added);
+      if (br.artifacts) parts.push('наработок +' + br.artifacts);
+      if (br.cards) parts.push('своих карточек +' + br.cards);
+      if (br.words) parts.push('слов в повторение +' + br.words);
       if (r.progress) parts.push('прогресс: ' + r.progress);
-      state.msg = parts.length ? '✅ вернул из git — ' + parts.join(', ') : '✅ всё уже на месте';
+      state.msg = parts.length
+        ? '✅ вернул из архива — ' + parts.join(' · ')
+        : '✅ архив прочитан — всё уже было на месте';
       render();
       // прогресс живёт в других вкладках — без перезагрузки его не увидеть
       if (r.progress) setTimeout(function () { location.reload(); }, 1300);
@@ -464,6 +472,34 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     toast('Экспортировано: ' + list().length);
   }
+  /* 📤 импорт архива файлом: без токена, без Vercel — на случай аварий */
+  function importJson() {
+    var inp = document.getElementById('svImportFile');
+    if (!inp) { state.msg = 'не нашла поле файла — обнови страницу'; render(); return; }
+    inp.value = '';
+    inp.click();
+  }
+  function applyImport(file) {
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function () {
+      var obj = null;
+      try { obj = JSON.parse(String(fr.result || '')); } catch (e) { obj = null; }
+      if (!obj) { state.msg = '⚠ это не JSON-архив'; render(); return; }
+      var r = null;
+      try { r = (window.GitSync && GitSync.applyArchive) ? GitSync.applyArchive(obj) : null; } catch (e) { r = { ok: false, error: e.message }; }
+      if (!r || !r.ok) { state.msg = '⚠ ' + ((r && r.error) || 'не удалось прочитать архив'); render(); return; }
+      var br = r.broke || {};
+      state.msg = '✅ из файла: наработок +' + (br.artifacts || 0) +
+        ' · карточек +' + (br.cards || 0) + ' · слов +' + (br.words || 0);
+      _existsCache = {};
+      state.dupPreview = null;
+      render();
+      try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+    };
+    fr.readAsText(file);
+  }
+
   function toFav(id) {
     var a = byId(id);
     if (!a || !window.Favorites) return;
@@ -490,6 +526,7 @@
     if (b) {
       var act = b.getAttribute('data-sv');
       if (act === 'export') exportJson();
+      if (act === 'import') importJson();
       if (act === 'new') newRecord();
       if (act === 'git-push') gitPush();
       if (act === 'git-pull') gitPull();
@@ -530,6 +567,7 @@
   }
 
   function onChange(e) {
+    if (e.target && e.target.id === 'svImportFile') { applyImport(e.target.files && e.target.files[0]); return; }
     var c = e.target.closest ? e.target.closest('[data-sv-check]') : null;
     if (!c) return;
     var id = c.getAttribute('data-sv-check');
