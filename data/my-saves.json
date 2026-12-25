@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T18:56:04.099Z",
+  "savedAt": "2026-12-25T18:56:30.889Z",
   "summary": {
-    "srs": 53,
+    "srs": 54,
     "artifacts": 128,
     "myCards": 78,
-    "words": 19
+    "words": 20
   },
   "artifacts": [
     {
@@ -3650,6 +3650,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "forgave",
+      "ru": "Она простила его за ложь. 🔊",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -4367,6 +4374,24 @@
         "cat": "false",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:forgave": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "forgave",
+        "ru": "Она простила его за ложь. 🔊",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "life",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -4400,7 +4425,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 21
+      "2026-12-25": 22
     },
     "goal": 10,
     "reminder": {
