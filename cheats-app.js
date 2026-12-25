@@ -1522,6 +1522,11 @@
   /* ── секции ─────────────────────────────────────────────────────── */
   /* ➕ свои слова, которым классификатор назначил этот раздел */
   var OWN_SKIP = { mine: 1, phrases: 1, dict: 1, affixes: 1, lab: 1, all: 1 };
+  function countsAll() {
+    try { if (window.Check && Check.counts) return Check.counts().all || 0; } catch (e) {}
+    return 0;
+  }
+
   function ownForCat(id) {
     if (!window.Memory || !Memory.allCards) return [];
     return Memory.allCards().filter(function (c) {
@@ -1643,7 +1648,16 @@
     if (id === 'dict') return '<div id="chDict" class="ch-dict-wrap"></div>';
     if (id === 'affixes') return '<div id="chAffixes" class="ch-aff-wrap"></div>';
     if (id === 'phrases') return '<div id="chPhrases" class="ch-mine-wrap"></div>';
-    if (id === 'quiz') return '<div id="chQuiz" class="ch-quiz-wrap"></div>';
+    if (id === 'quiz') {
+      return sectionHead('🎯', 'Проверка знаний', countsAll())
+        + '<div class="t-note">🎯 <b>Тесты переехали в общий раздел «🎯 Проверка»</b> — там проверка ' +
+        'по всему приложению: словарь, шпаргалки, связки, приставки и корни, ложные друзья, ' +
+        'русские ловушки, грамматика и ваши слова. С фильтрами по тематике и сортировкой.</div>'
+        + '<div class="filters ch-filters">'
+        + '<button type="button" class="filter-btn" data-check-go="quiz">🧩 Открыть проверку</button>'
+        + '<button type="button" class="filter-btn" data-check-go="dictation">✍️ Открыть диктант</button>'
+        + '</div>';
+    }
     if (id === 'core' && typeof CORE_WORDS !== 'undefined') {
       var bands = (typeof CORE_BANDS !== 'undefined' && CORE_BANDS.length) ? CORE_BANDS
         : [{ n: 1, emoji: '⭐', title: 'Ядро', note: '' }];
@@ -1866,8 +1880,8 @@
       html += '<div class="filters ch-filters ch-goto-row">' +
         '<button type="button" class="filter-btn" data-ch-goto="trainer">🎯 Тренажёр аффиксов</button>' +
         '<button type="button" class="filter-btn" data-ch-goto="flipcards">🎴 Карточки</button>' +
-        '<button type="button" class="filter-btn" data-quiz-mode="choice">🧩 Квиз по всем словам</button>' +
-        '<button type="button" class="filter-btn" data-quiz-mode="dictation">✍️ Диктант</button>' +
+        '<button type="button" class="filter-btn" data-check-go="quiz">🧩 Проверка знаний</button>' +
+        '<button type="button" class="filter-btn" data-check-go="dictation">✍️ Диктант</button>' +
         '<button type="button" class="filter-btn" data-ch-goto="lab">🧪 Лаборатория слова</button>' +
         '</div>';
     }
@@ -1933,6 +1947,17 @@
         quiz.items = [];
         state.section = 'quiz';
         render();
+      });
+    });
+
+    root.querySelectorAll('[data-check-go]').forEach(function (btn) {
+      if (btn.getAttribute('data-bound') === '1') return;
+      btn.setAttribute('data-bound', '1');
+      btn.addEventListener('click', function () {
+        try {
+          if (typeof switchTab === 'function') switchTab('tab39');
+          if (window.Check) Check.start(btn.getAttribute('data-check-go') === 'dictation' ? 'dictation' : 'quiz');
+        } catch (e) {}
       });
     });
 
@@ -2302,7 +2327,7 @@
       'приставок + связки + ваши слова. Каждый ответ уходит в повторение (SRS), поэтому квиз работает как тренировка.</div>' +
       '<div class="filters ch-filters">' +
         '<button type="button" class="filter-btn' + (quiz.mode === 'choice' ? ' active' : '') + '" data-quiz-mode="choice">🧩 Выбор ответа</button>' +
-        '<button type="button" class="filter-btn' + (quiz.mode === 'dictation' ? ' active' : '') + '" data-quiz-mode="dictation">✍️ Диктант</button>' +
+        '<button type="button" class="filter-btn' + (quiz.mode === 'dictation' ? ' active' : '') + '" data-check-go="dictation">✍️ Диктант</button>' +
         '<button type="button" class="filter-btn" data-quiz-new="1">🔄 Новая порция</button>' +
       '</div>';
 

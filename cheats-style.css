@@ -744,3 +744,36 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 .qz-fb.bad { color: #a3352a; }
 .qz-dict { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .qz-dict .addw-in { flex: 1 1 140px; }
+
+/* 🎯 Проверка — вкладка tab39 (v111) */
+.ck-root { padding: 4px 0 40px; }
+.ck-hero { display: flex; gap: 12px; align-items: flex-start; background: #fff6e0; border: 1px solid #e0ca9a; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+.ck-hero-emoji { font-size: 2rem; line-height: 1; }
+.ck-hero h2 { margin: 0 0 4px; font-size: 1.15rem; color: #4a3413; }
+.ck-hero p { margin: 0; font-size: .86rem; line-height: 1.4; color: #6d5730; }
+.ck-block { margin-bottom: 12px; }
+.ck-cap { font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; color: #8a7350; margin: 0 0 6px 2px; }
+.ck-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.ck-card { background: #fffaf0; border: 1px solid #e2cfa6; border-radius: 14px; padding: 12px; }
+.ck-progress { font-size: .78rem; color: #7a6440; margin-bottom: 8px; }
+.ck-tag { background: #efe3c6; border-radius: 6px; padding: 1px 6px; }
+.ck-q { font-size: 1rem; line-height: 1.45; margin-bottom: 10px; }
+.ck-hint { font-size: .76rem; color: #8a7450; }
+.ck-opts { display: grid; gap: 8px; }
+.ck-opt { text-align: left; background: #fff; border: 1px solid #d8c49b; border-radius: 10px; padding: 10px 12px; font-size: .95rem; cursor: pointer; font-family: inherit; }
+.ck-opt:hover { border-color: #b08a4c; }
+.ck-opt.ok { background: #e6f6e2; border-color: #6aa84f; font-weight: 600; }
+.ck-opt.bad { background: #fbe6e4; border-color: #c9553f; }
+.ck-fb { margin-top: 10px; font-size: .9rem; }
+.ck-fb.ok { color: #2d6b22; }
+.ck-fb.bad { color: #a3352a; }
+.ck-ru { color: #7a6440; }
+.ck-dict { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.ck-input { flex: 1 1 140px; padding: 9px 10px; border: 1px solid #d8c49b; border-radius: 10px; font-size: .95rem; font-family: inherit; }
+.ck-btn { margin-top: 10px; background: #6b8e23; color: #fff; border: 0; border-radius: 10px; padding: 9px 14px; font-size: .9rem; cursor: pointer; font-family: inherit; }
+.ck-say { background: #fff6e8; border: 1px solid #d8c49b; border-radius: 10px; padding: 8px 10px; cursor: pointer; font-size: 1rem; }
+.ck-result { text-align: center; padding: 6px 0 2px; }
+.ck-score { font-size: 2rem; font-weight: 700; color: #4a3413; }
+.ck-pct { font-size: .95rem; color: #6d5730; margin-bottom: 6px; }
+.ck-note { font-size: .86rem; color: #7a6440; margin-bottom: 10px; }
+.ck-empty { text-align: center; color: #8a7350; padding: 18px 6px; }
