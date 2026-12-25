@@ -59,8 +59,9 @@
     s.mistakes = s.mistakes || {};
     s.activity = s.activity || {};
     if (typeof s.goal !== 'number' || !(s.goal > 0)) s.goal = 20;
-    s.reminder = s.reminder || { on: false, hour: 19, last: '' };
+    s.reminder = s.reminder || { on: false, hour: 19, min: 0, last: '' };
     if (typeof s.reminder.hour !== 'number') s.reminder.hour = 19;
+    if (typeof s.reminder.min !== 'number') s.reminder.min = 0;
     return s;
   }
   var db = load();
@@ -318,11 +319,14 @@
   }
 
   /* ── напоминания ────────────────────────────────────────────────── */
-  function reminder() { return { on: !!db.reminder.on, hour: db.reminder.hour, last: db.reminder.last }; }
+  function reminder() {
+    return { on: !!db.reminder.on, hour: db.reminder.hour, min: db.reminder.min || 0, last: db.reminder.last };
+  }
   function setReminder(patch) {
     patch = patch || {};
     if (typeof patch.on === 'boolean') db.reminder.on = patch.on;
-    if (typeof patch.hour === 'number') db.reminder.hour = Math.max(0, Math.min(23, patch.hour));
+    if (typeof patch.hour === 'number') db.reminder.hour = Math.max(0, Math.min(23, Math.round(patch.hour)));
+    if (typeof patch.min === 'number') db.reminder.min = Math.max(0, Math.min(59, Math.round(patch.min)));
     save();
     if (db.reminder.on && permission() === 'default') requestPermission();
   }
@@ -356,7 +360,9 @@
     var r = db.reminder;
     if (!r.on && !force) return false;
     var now = new Date();
-    if (!force && now.getHours() < (r.hour || 19)) return false;
+    var nowMin = now.getHours() * 60 + now.getMinutes();
+    var setMin = (typeof r.hour === 'number' ? r.hour : 19) * 60 + (r.min || 0);
+    if (!force && nowMin < setMin) return false;
     if (goalReached() && !force) return false;
     if (r.last === todayStr() && !force) return false;
     var left = Math.max(0, db.goal - todayCount());
@@ -377,7 +383,7 @@
     if (what === 'activity') { db.activity = {}; }
     else if (what === 'srs') { db.srs = {}; }
     else if (what === 'mistakes') { db.mistakes = {}; }
-    else { db = load(); db.srs = {}; db.mistakes = {}; db.activity = {}; db.goal = 20; db.reminder = { on: false, hour: 19, last: '' }; }
+    else { db = load(); db.srs = {}; db.mistakes = {}; db.activity = {}; db.goal = 20; db.reminder = { on: false, hour: 19, min: 0, last: '' }; }
     save();
   }
 

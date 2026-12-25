@@ -571,6 +571,61 @@
 
   var myBusy = {};
 
+  /* какие поля обязательны, чтобы карточка «легла» в раздел */
+  var MY_CARD_REQ = {
+    families: ['base'], suffix: ['badge', 'pairs'], synonyms: ['base', 'items'],
+    false: ['w', 'ru'], traps: ['wrong', 'right'], linkers: ['en', 'ru'],
+    adjprep: ['adj', 'prep'], core: ['en', 'ru'], topics: ['title', 'items'],
+    aux: ['aux'], hubs: ['title_en', 'items'], phrasal: ['verb', 'items'], life: ['title', 'text']
+  };
+  function cardFits(sec, d) {
+    var req = MY_CARD_REQ[sec] || [];
+    if (!d || typeof d !== 'object') return false;
+    for (var i = 0; i < req.length; i++) {
+      var k = req[i], v = d[k];
+      if (v == null) return false;
+      if (typeof v === 'string' && !v.trim()) return false;
+      if (Array.isArray(v) && !v.length) return false;
+    }
+    return req.length > 0;
+  }
+
+  /* слова-заголовки, которые уже есть в разделе (встроенные + свои карточки) */
+  var _secIdx = null;
+  var WORD_SEL = '.wsr-btn[data-en], .ch-word, .ch-fam-item b, .ch-syn-head b, .ch-words b, .tense-name b, .ch-linker b';
+  function sectionIndex() {
+    if (_secIdx) return _secIdx;
+    var idx = {};
+    if (!root) return idx;
+    var cur = null;
+    Array.prototype.forEach.call(root.children, function (el) {
+      if (el.classList && el.classList.contains('my-add')) {
+        cur = el.getAttribute('data-my-sec');
+        if (cur) idx[cur] = idx[cur] || {};
+        return;
+      }
+      if (!cur || !el.querySelectorAll) return;
+      idx[cur] = idx[cur] || {};
+      el.querySelectorAll(WORD_SEL).forEach(function (w) {
+        var v = w.getAttribute('data-en') || w.textContent;
+        var n = normWord(v);
+        if (n) idx[cur][n] = 1;
+      });
+    });
+    _secIdx = idx;
+    return idx;
+  }
+  function secHas(sec, word) {
+    var nw = normWord(word);
+    if (!nw) return false;
+    var m = sectionIndex()[sec];
+    return !!(m && m[nw]);
+  }
+  function normWord(x) {
+    return String(x || '').toLowerCase().replace(/[’']/g, "'").replace(/[^a-z'\- ]/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+
   function myCardMake(sec) {
     if (myBusy[sec]) return;
     var inp = document.getElementById('myAddInput_' + sec);
@@ -582,6 +637,23 @@
       msg.textContent = t;
     }
     if (!word) { say('Напиши слово, суффикс или фразу.', true); return; }
+    // уже есть в разделе — карточку не плодим, слово уходит в повторение (словарь)
+    var nw = normWord(word);
+    var inMine = myAll(sec).some(function (x) {
+      return [x.base, x.en, x.w, x.adj, x.aux, x.verb, x.badge, x.title_en, x.title].some(function (v) {
+        return v && normWord(v) === nw;
+      });
+    });
+    if (nw && (secHas(sec, word) || inMine)) {
+      var addedSrs = 0;
+      try {
+        if (window.WordSrs && WordSrs.add) addedSrs = WordSrs.add(word, '', null, sec);
+        else if (window.Memory && Memory.addWords) addedSrs = Memory.addWords([{ en: word, type: 'word', cat: sec }], { type: 'word', grade: 'new', cat: sec }).added;
+      } catch (e) {}
+      say(addedSrs ? '➕ «' + word + '» уже есть в этом разделе — карточку не создаю, добавил в повторение.'
+                   : '✓ «' + word + '» уже есть и в разделе, и в повторении.', false);
+      return;
+    }
     if (!(window.AI && AI.hasKey && AI.hasKey())) {
       say('Нужен ключ ИИ — он вставляется в «🤖 ИИ» в верхней строке.', true);
       try { if (AI.askKey) AI.askKey(); } catch (e) {}
@@ -597,6 +669,11 @@
         .some(function (k) { return data[k]; });
       if (!data || data.raw || !hasField) {
         say('ИИ ответил непонятно — попробуй другое слово.', true);
+        return;
+      }
+      if (!cardFits(sec, data)) {
+        say('В разделе «' + sec + '» из этого не собрать карточку — не хватает нужных полей. ' +
+            'Попробуй другое слово (для связок — саму связку: however, therefore).', true);
         return;
       }
       data.emoji = data.emoji || '✨';
@@ -1637,6 +1714,7 @@
       html += renderSection(state.section);
     }
     root.innerHTML = html;
+    _secIdx = null;
     // ➕ «в повторение» у всех строк со словами (примеры, формы, синонимы)
     try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(root, state.section === 'all' ? '' : state.section); } catch (e) {}
 

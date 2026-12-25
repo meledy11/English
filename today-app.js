@@ -91,6 +91,8 @@
     return html;
   }
 
+  function pad2(n) { n = parseInt(n, 10) || 0; return (n < 10 ? '0' : '') + n; }
+
   function reminderHtml() {
     var mem = M();
     var r = mem.reminder();
@@ -99,8 +101,13 @@
     html += '<button type="button" class="t-pill' + (r.on ? ' on' : '') + '" data-td-rem-toggle="1">' +
       (r.on ? '🔔 Включено' : '🔕 Выключено') + '</button>';
     html += '<div class="td-rem-hours">' + [17, 18, 19, 20, 21].map(function (h) {
-      return '<button type="button" class="t-pill' + (r.hour === h ? ' on' : '') + '" data-td-rem-hour="' + h + '">' + h + ':00</button>';
+      return '<button type="button" class="t-pill' + (r.hour === h && !r.min ? ' on' : '') + '" data-td-rem-hour="' + h + '">' + h + ':00</button>';
     }).join('') + '</div>';
+    html += '<div class="td-rem-own">' +
+      '<label class="td-rem-lbl">своё время <input type="time" id="tdRemTime" class="td-rem-time" value="' +
+      pad2(r.hour) + ':' + pad2(r.min || 0) + '"></label>' +
+      '<span class="td-rem-now">' + (r.on ? '🔔 стоит на ' : '🔕 выключено · время ') + pad2(r.hour) + ':' + pad2(r.min || 0) + '</span>' +
+      '</div>';
     if (r.on) {
       html += '<div class="td-rem-note">' +
         (perm === 'granted'
@@ -360,6 +367,15 @@
 
   /* ── события ───────────────────────────────────────────────────── */
   function bind() {
+    rootEl.addEventListener('change', function (e) {
+      var inp = e.target && e.target.id === 'tdRemTime' ? e.target : null;
+      if (!inp) return;
+      var parts = String(inp.value || '').split(':');
+      var h = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
+      if (isNaN(h)) return;
+      M().setReminder({ hour: h, min: isNaN(m) ? 0 : m });
+      render();
+    });
     rootEl.addEventListener('click', function (e) {
       var t = e.target;
       if (!t.closest) return;
@@ -373,7 +389,7 @@
         render();
         return;
       }
-      if ((el = t.closest('[data-td-rem-hour]'))) { M().setReminder({ hour: parseInt(el.getAttribute('data-td-rem-hour'), 10) }); render(); return; }
+      if ((el = t.closest('[data-td-rem-hour]'))) { M().setReminder({ hour: parseInt(el.getAttribute('data-td-rem-hour'), 10), min: 0 }); render(); return; }
       if (t.closest('[data-td-rem-ask]')) { M().requestPermission().then(function () { render(); }); return; }
       if (t.closest('[data-td-rem-test]')) {
         var ok = M().notifyNow();

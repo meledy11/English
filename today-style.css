@@ -257,3 +257,10 @@
   .td-final { flex-direction: column; gap: 8px; }
   .hs-item { min-width: 56px; }
 }
+
+/* своё время напоминания (v100) */
+.td-rem-own { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.td-rem-lbl { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; color: #5f451f; }
+.td-rem-time { font-family: inherit; font-size: .85rem; padding: 5px 8px; border: 1px solid #d9c9a8;
+  border-radius: 9px; background: #fffdf8; color: #3d2b1a; }
+.td-rem-now { font-size: .78rem; color: #8b6946; }
