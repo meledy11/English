@@ -106,6 +106,21 @@
     card.ru = clean(item.ru || card.ru || '');
     card.note = clean(item.note || card.note || '');
     card.type = item.type || card.type || 'word';
+    // 4. куда положить — решает локальный классификатор (0 токенов ИИ)
+    if (!item.catLock && /^(word|new|phrase)$/.test(String(card.type)) && window.WordCat) {
+      try {
+        var guess = WordCat.classify(en);
+        if (!item.cat && !card.cat) card.cat = guess.cat;
+        if (guess.kind === 'phrase' || guess.kind === 'text') {
+          if (card.type === 'word' || card.type === 'new') card.type = 'phrase';
+        } else if (card.type === 'phrase' && item.type !== 'phrase' && guess.kind === 'word' && !item.keepType) {
+          card.type = 'word';
+        }
+        card.kind = guess.kind;
+        // слово не из готовых разделов — значит «моё» и живёт в «➕ Мои слова»
+        if (guess.cat === 'mine' && grade === 'new') card.own = 1;
+      } catch (e) {}
+    }
     if (item.cat && !card.cat) card.cat = String(item.cat).slice(0, 20);
     if (item.cat && item.catLock) card.cat = String(item.cat).slice(0, 20);
     if (item.own) card.own = 1;
@@ -253,7 +268,11 @@
     var n = 0;
     Object.keys(db.srs).forEach(function (id) {
       var c = db.srs[id];
-      if (c && (c.type === 'word' || c.type === 'new')) { delete db.srs[id]; n++; }
+      // слова и свои фразы (то, что добавлено руками) — но не свои карточки внутри разделов
+      if (!c) return;
+      var isWord = (c.type === 'word' || c.type === 'new');
+      var isOwnPhrase = (c.type === 'phrase' && (c.own || c.cat === 'ai' || !c.cat));
+      if (isWord || isOwnPhrase) { delete db.srs[id]; n++; }
     });
     save(); emit();
     return n;

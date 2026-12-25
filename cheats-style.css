@@ -723,3 +723,7 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 /* категория у своих слов и фразы (v106) */
 .mine-cat { font-size: .68rem; color: #0a5c55; background: #e4f3f1; border-radius: 7px; padding: 2px 6px; flex: 0 0 auto; }
 .mine-in-cat { flex: 0 0 auto; max-width: 46%; }
+
+/* полоса «мои слова в этом разделе» (v107) */
+.own-strip { background: #f7f3e6; border: 1px dashed #c8b17a; border-radius: 12px; padding: 8px 10px 10px; margin: 4px 0 12px; }
+.own-strip .t-group-title { margin-top: 0; }

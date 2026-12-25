@@ -318,9 +318,15 @@
         '<label class="lab-lbl">Слово или фраза<input type="text" id="addWordEn" class="lab-input" autocomplete="off" spellcheck="false" placeholder="commute, take a nap, apply for"></label>' +
         '<label class="lab-lbl">Перевод (можно пусто)<input type="text" id="addWordRu" class="lab-input" autocomplete="off" placeholder="ездить на работу"></label>' +
       '</div>' +
+      '<div class="t-note" style="margin:6px 0 0;">🎯 <b>Выбирать не обязательно.</b> Приложение само разложит: ' +
+        'одно слово → в 📖 Словарь, словосочетание и фраза → в 💬 Фразы, связка → в 🔗 Связки, ' +
+        'фразовый глагол → в 📓 Фразовые. Свою категорию можно поставить вручную — она главнее.</div>' +
       '<div class="lab-addrow">' +
         '<label class="lab-lbl">Что это<select id="addWordKind" class="lab-input">' +
-          '<option value="word">🔤 слово</option><option value="phrase">💬 фраза / предложение</option>' +
+          '<option value="">🎯 авто — приложение разберётся</option>' +
+          '<option value="word">🔤 это слово</option>' +
+          '<option value="phrase">💬 это фраза</option>' +
+          '<option value="text">📄 это текст / предложение</option>' +
         '</select></label>' +
         '<label class="lab-lbl">Категория<select id="addWordCat" class="lab-input">' +
           '<option value="">🎯 авто (ИИ определит)</option>' +
@@ -408,23 +414,29 @@
   }
 
   /* тип и категория: что выбрала пользовательница, иначе решает ИИ/правило */
-  var CAT_SET = ['families', 'synonyms', 'linkers', 'core', 'topics', 'phrasal', 'hubs', 'suffix', 'prefixes', 'traps', 'mine'];
+  var CAT_SET = ['families', 'synonyms', 'linkers', 'core', 'topics', 'phrasal', 'hubs', 'suffix',
+    'prefixes', 'traps', 'mine', 'sentences', 'text'];
   function readWordKind(first) {
     var sel = document.getElementById('addWordKind');
-    var v = sel ? sel.value : 'word';
-    if (v === 'phrase') return 'phrase';
-    // эвристика: два и больше слов подряд — это фраза, а не слово
+    var v = sel ? sel.value : '';
+    if (v === 'word' || v === 'phrase' || v === 'text') return v;
+    // авто: локальный классификатор, без токенов ИИ
+    if (window.WordCat) { try { return WordCat.classify(first).kind; } catch (e) {} }
     return (String(first || '').trim().split(/\s+/).length >= 2) ? 'phrase' : 'word';
+  }
+  function autoCat(en) {
+    if (!window.WordCat) return '';
+    try { return WordCat.classify(en).cat || ''; } catch (e) { return ''; }
   }
   function normCat(c) { c = String(c || '').trim(); return CAT_SET.indexOf(c) !== -1 ? c : ''; }
 
   function addWordRecord(w) {
     if (!window.Memory || !Memory.record) return null;
-    var kind = w.kind === 'phrase' ? 'phrase' : (w.kind === 'word' ? 'word' : readWordKind(w.en));
-    var cat = normCat(w.cat);
+    var kind = (w.kind === 'phrase' || w.kind === 'text' || w.kind === 'word') ? (w.kind === 'text' ? 'phrase' : w.kind) : readWordKind(w.en);
+    var cat = normCat(w.cat) || autoCat(w.en);
     Memory.record({
       en: w.en, ru: w.ru || '', note: w.note || w.example || '',
-      type: kind, cat: cat, own: 1
+      type: kind, cat: cat, own: 1, catLock: !!normCat(w.cat), keepType: !!w.kind
     }, 'new');
     return w;
   }
@@ -1508,6 +1520,37 @@
   }
 
   /* ── секции ─────────────────────────────────────────────────────── */
+  /* ➕ свои слова, которым классификатор назначил этот раздел */
+  var OWN_SKIP = { mine: 1, phrases: 1, dict: 1, affixes: 1, lab: 1, all: 1 };
+  function ownForCat(id) {
+    if (!window.Memory || !Memory.allCards) return [];
+    return Memory.allCards().filter(function (c) {
+      return c && c.en && c.cat === id;
+    });
+  }
+  function ownCatStrip(id) {
+    if (OWN_SKIP[id] || !window.WordCat) return '';
+    var arr = ownForCat(id);
+    if (!arr.length) return '';
+    return '<div class="own-strip">' +
+      sectionHead('➕', 'Мои слова в этом разделе', arr.length) +
+      '<div class="t-note">🎯 <b>Попали сюда сами:</b> приложение разобрало слово по смыслу и положило в подходящий раздел. ' +
+      'Нужно в другом месте — ✏️ категорию можно поменять в «➕ Мои слова».</div>' +
+      '<div class="ch-words">' + arr.map(function (w) {
+        return '<span class="ch-word my-word">' +
+          '<b class="ch-word-en">' + esc(w.en) + '</b>' +
+          '<span class="ch-word-ru">' + esc(w.ru || '') + '</span>' +
+          say(w.en) +
+          '<button type="button" class="my-del tiny" data-own-move="' + esc(w.id) + '" title="Убрать из этого раздела (останется в «Мои слова»)">✕</button>' +
+          '</span>';
+      }).join('') + '</div></div>';
+  }
+  function renderSection(id) {
+    var html = renderSectionRaw(id);
+    var strip = ownCatStrip(id);
+    return strip ? (strip + html) : html;
+  }
+
   function sectionHead(emoji, title, n, extra) {
     return '<h3 class="t-group-title">' + emoji + ' ' + title +
       ' <span class="count">' + n + '</span>' + (extra ? ' <span class="ch-head-note">' + extra + '</span>' : '') + '</h3>';
@@ -1524,7 +1567,7 @@
       '</span>';
   }
 
-  function renderSection(id) {
+  function renderSectionRaw(id) {
     if (id === 'mine') return '<div id="chMine" class="ch-mine-wrap"></div>';
     if (id === 'dict') return '<div id="chDict" class="ch-dict-wrap"></div>';
     if (id === 'affixes') return '<div id="chAffixes" class="ch-aff-wrap"></div>';
@@ -1784,6 +1827,17 @@
     // ➕ «в повторение» у всех строк со словами (примеры, формы, синонимы)
     try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(root, state.section === 'all' ? '' : state.section); } catch (e) {}
 
+    root.querySelectorAll('[data-own-move]').forEach(function (btn) {
+      if (btn.getAttribute('data-bound') === '1') return;
+      btn.setAttribute('data-bound', '1');
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var id = btn.getAttribute('data-own-move');
+        if (window.Memory && Memory.update) Memory.update(id, { cat: 'mine' });
+        render();
+      });
+    });
+
     root.querySelectorAll('[data-ch-goto]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var to = btn.getAttribute('data-ch-goto');
@@ -1966,6 +2020,7 @@
       '<button type="button" class="mine-say" data-mine-say="' + esc(w.en) + '" title="Прослушать">🔊</button>' +
       '<b class="mine-en">' + esc(w.en) + '</b>' +
       (w.ru ? '<span class="mine-ru ru">' + esc(w.ru) + '</span>' : '') +
+      (w.cat && CAT_LABEL[w.cat] ? '<span class="mine-cat">' + esc(CAT_LABEL[w.cat]) + '</span>' : '') +
       '<button type="button" class="addw-del addw-edit" data-mine-edit="' + esc(w.id) + '" title="Изменить">✏️</button>' +
       '<button type="button" class="addw-del" data-mine-del="' + esc(w.id) + '" title="Убрать из повторения">🗑</button></div>';
   }
@@ -2208,7 +2263,8 @@
   var CAT_LABEL = {
     families: '🌱 семьи', synonyms: '🔁 синонимы', linkers: '🔗 связки', core: '⭐ ядро',
     topics: '🗂 темы', phrasal: '📓 фразовые', hubs: '🎁 сочетания', suffix: '🏷️ словообразование',
-    prefixes: '🧬 приставки', traps: '🇷🇺 ловушки', ai: '🎓 от ИИ', mine: '➕ моё'
+    prefixes: '🧬 приставки', traps: '🇷🇺 ловушки', ai: '🎓 от ИИ', mine: '➕ моё',
+    sentences: '💬 предложение', text: '📄 текст', adjprep: '🧲 предлог + прил.', false: '⚠️ ложный друг'
   };
   function isOwn(c) { return !!(c && (c.own || c.cat === 'ai' || !c.cat)); }
 

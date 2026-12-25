@@ -676,9 +676,7 @@
         '"pos":"часть речи","ipa":"транскрипция в квадратных скобках",' +
         '"example":"короткий живой пример по-английски","example_ru":"перевод примера",' +
         '"note":"одна подсказка: предлог, форма или ловушка, до 12 слов",' +
-        '"family":[{"word":"родственное слово","ru":"перевод"}] — до 3 штук,' +
-        '"kind":"word — если это одно слово, phrase — если фраза или предложение",' +
-        '"cat":"куда положить: families|synonyms|linkers|core|topics|phrasal|hubs|suffix|prefixes|traps|mine"}' }
+        '"family":[{"word":"родственное слово","ru":"перевод"}] — до 3 штук}' }
     ], { maxTokens: 420, temperature: 0, tag: 'wc' });
   }
 
@@ -697,8 +695,7 @@
         '[{"en":"как правильно пишется","ru":"перевод по-русски, до 4 слов","pos":"часть речи",' +
         '"ipa":"транскрипция в квадратных скобках","example":"короткий живой пример по-английски",' +
         '"example_ru":"перевод примера","note":"одна подсказка, до 12 слов",' +
-        '"family":[{"word":"родственное слово","ru":"перевод"}] — до 3 штук,' +
-        '"kind":"word|phrase","cat":"families|synonyms|linkers|core|topics|phrasal|hubs|suffix|prefixes|traps|mine"}]\n' +
+        '"family":[{"word":"родственное слово","ru":"перевод"}] — до 3 штук}]\n' +
         'Кроме массива — ничего.' }
     ], { maxTokens: Math.min(2600, 260 + 240 * list.length), temperature: 0, tag: 'wc' }).then(function (txt) {
       var t = String(txt || '').replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
