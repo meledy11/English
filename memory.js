@@ -143,6 +143,40 @@
     return card;
   }
 
+  /* ── пачка слов от ИИ: без дублей, одним вызовом ────────────────────
+     Возвращает {added, skipped}. Уже знакомые слова не сбрасывают бокс —
+     только дописываем перевод, если его не было. */
+  function addWords(list, opts) {
+    opts = opts || {};
+    var added = 0, skipped = 0;
+    (list || []).forEach(function (w) {
+      var en = clean(w && typeof w === 'object' ? (w.en || '') : w);
+      if (!en) return;
+      var it = {
+        en: en,
+        ru: clean(w && typeof w === 'object' ? (w.ru || '') : ''),
+        note: clean(w && typeof w === 'object' ? (w.note || w.example || '') : '') || clean(opts.note || ''),
+        type: opts.type || 'word'
+      };
+      var id = itemId(it);
+      if (db.srs[id]) {
+        skipped++;
+        if (!db.srs[id].ru && it.ru) db.srs[id].ru = it.ru;
+        if (!db.srs[id].note && it.note) db.srs[id].note = it.note;
+        return;
+      }
+      record(it, opts.grade || 'new');
+      added++;
+    });
+    save(); emit();
+    return { added: added, skipped: skipped };
+  }
+  /** есть ли уже слово в повторении */
+  function knows(en) {
+    var t = clean(en);
+    return !!(t && db.srs['en:' + slug(t)]);
+  }
+
   /* держим память компактной: не больше ~3000 карточек,
      первыми уходят нулевые боксы с самой старой датой ответа */
   var PRUNE_AT = 3000, PRUNE_TO = 2800;
@@ -320,6 +354,8 @@
   /* ── экспорт ────────────────────────────────────────────────────── */
   window.Memory = {
     record: record,
+    addWords: addWords,
+    knows: knows,
     itemId: itemId,
     // очереди
     due: due,

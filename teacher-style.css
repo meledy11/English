@@ -418,3 +418,20 @@
   .tc-talk-q, .tc-talk-a { max-width: 100%; }
   .tc-gen-row .tc-btn-big { width: 100%; }
 }
+
+/* ── слова урока и ИИ-ответов → в повторение (v94) ────────────── */
+.tc-h3-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+.tc-words-all { font-size: .8rem; padding: 6px 11px; border-radius: 10px; }
+.tc-word-chip { position: relative; }
+.tc-word-add {
+  position: absolute; top: 6px; right: 6px; width: 26px; height: 26px; border-radius: 8px;
+  border: 1px solid var(--tc-line); background: #fffdf8; color: var(--tc-teal-d);
+  font-size: .85rem; font-weight: 800; cursor: pointer; line-height: 1;
+}
+.tc-word-add:hover { background: var(--tc-teal-soft); border-color: var(--tc-teal); }
+.tc-word-chip.is-in-srs { border-color: #bfe3c9; background: #f6fcf8; }
+.tc-word-chip.is-in-srs .tc-word-add { color: var(--tc-green); border-color: #b7e0c5; background: #eef9f1; cursor: default; }
+.tc-talk-words-lbl { margin: 10px 0 6px; font-size: .82rem; color: var(--tc-muted); font-weight: 700; }
+.tc-talk-words { margin-bottom: 4px; }
+.tc-word-chip-mini { font-size: .8rem; }
+.tc-word-chip-mini.is-in-srs { border-color: #bfe3c9; background: #f6fcf8; color: var(--tc-green); }

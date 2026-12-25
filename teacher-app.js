@@ -144,6 +144,25 @@
   }
 
   function hasAI() { return !!(window.AI && AI.hasKey && AI.hasKey()); }
+  /* ── слова от ИИ → в общую память (SRS): «Новые слова», повторения, стрик ── */
+  function wordKnown(en) {
+    try { return !!(window.Memory && Memory.knows && Memory.knows(en)); } catch (e) { return false; }
+  }
+  function addWordsToMemory(list, note) {
+    if (!window.Memory) return { added: 0, skipped: 0 };
+    var prepared = (list || []).map(function (w) {
+      return { en: plain(w && w.en), ru: plain(w && w.ru), note: note || '' };
+    }).filter(function (w) { return w.en; });
+    if (!prepared.length) return { added: 0, skipped: 0 };
+    var r = Memory.addWords(prepared, { type: 'word', grade: 'new' });
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+    try { if (window.Guard && Guard.toast) {
+      Guard.toast(r.added
+        ? '➕ В повторение: ' + r.added + (r.skipped ? ' · уже было: ' + r.skipped : '')
+        : '✓ Эти слова уже в повторении');
+    } } catch (e) {}
+    return r;
+  }
   function aiNeed() {
     if (window.AI && AI.requireKey) AI.requireKey();
   }
@@ -462,11 +481,17 @@
     var micOk = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
     var m = S.mic;
 
-    var h = '<div class="tc-h3">🔊 Слушаем слова</div>' +
+    var h = '<div class="tc-h3-row"><div class="tc-h3">🔊 Слушаем слова</div>' +
+      ((l.words || []).length ? '<button type="button" class="tc-btn tc-btn-ghost tc-words-all" data-tc="words-srs-all">➕ Все слова в повторение</button>' : '') +
+      '</div>' +
       (hasMorph(l) ? '<div class="tc-mf-legend">🟪 приставка &nbsp;·&nbsp; 🟩 суффикс или окончание — подсвечены прямо в слове</div>' : '') +
       '<div class="tc-word-grid">' +
       (l.words || []).map(function (w) {
-        return '<div class="tc-word-chip"><button type="button" class="tc-say tc-say-big" data-tc="say" data-text="' + esc(w.en) + '" title="Прослушать">🔊</button>' +
+        var inSrs = wordKnown(w.en);
+        return '<div class="tc-word-chip' + (inSrs ? ' is-in-srs' : '') + '">' +
+          '<button type="button" class="tc-say tc-say-big" data-tc="say" data-text="' + esc(w.en) + '" title="Прослушать">🔊</button>' +
+          '<button type="button" class="tc-word-add" data-tc="word-srs" data-en="' + esc(w.en) + '" data-ru="' + esc(w.ru) + '" title="' +
+          (inSrs ? 'Уже в повторении' : 'Добавить в повторение') + '">' + (inSrs ? '✓' : '➕') + '</button>' +
           '<div class="tc-word-en">' + morphHtml(w.en, w.pre, w.suf) + '</div><div class="tc-word-ru">' + esc(w.ru) + '</div></div>';
       }).join('') + '</div>';
 
@@ -809,7 +834,7 @@
   }
   function finalSrs() {
     var l = lesson();
-    (l.words || []).forEach(function (w) { memory(w.en, w.ru, 'hard'); });
+    addWordsToMemory(l.words || [], 'урок: ' + l.title);
     (l.speak || []).forEach(function (p) { memory(p.en, p.ru, 'hard'); });
     S.final.savedWords = true;
     render();
@@ -1180,6 +1205,16 @@
           '<span>' + esc(line) + '</span></div>';
       }).join('') + '</div>';
     }
+    if (Array.isArray(a.words) && a.words.length) {
+      h += '<div class="tc-talk-words-lbl">➕ слова из ответа — в повторение:</div><div class="tc-chips tc-talk-words">' +
+        a.words.map(function (w) {
+          var en = txt(w && w.en), ru = txt(w && w.ru);
+          if (!en) return '';
+          var inSrs = wordKnown(en);
+          return '<button type="button" class="tc-chip tc-word-chip-mini' + (inSrs ? ' is-in-srs' : '') + '" data-tc="talk-words" data-en="' + esc(en) + '" data-ru="' + esc(ru) + '">' +
+            (inSrs ? '✓ ' : '➕ ') + esc(en) + (ru ? ' — ' + esc(ru) : '') + '</button>';
+        }).join('') + '</div>';
+    }
     if (a.trap) h += '<div class="tc-talk-trap">⚠️ ' + esc(a.trap) + '</div>';
     if (a.tip) h += '<div class="tc-talk-tip">💡 ' + esc(a.tip) + '</div>';
     return h || '<div class="tc-talk-raw">ИИ не дал ответа — спроси иначе.</div>';
@@ -1225,6 +1260,8 @@
       '<div class="tc-talk-head">' +
       '<button type="button" class="tc-btn tc-btn-ghost" data-tc="talk-back">← К урокам</button>' +
       '<div class="tc-talk-ttl">💬 Свободное общение · ИИ-учитель</div>' +
+      (t.msgs.some(function (m) { return m.answer && Array.isArray(m.answer.words) && m.answer.words.length; })
+        ? '<button type="button" class="tc-btn tc-btn-ghost" data-tc="talk-words" data-scope="all">➕ Все слова в повторение</button>' : '') +
       (t.msgs.length ? '<button type="button" class="tc-btn tc-btn-ghost" data-tc="talk-clear">🧹 Очистить</button>' : '') +
       '</div>' +
       '<div class="tc-note">Спроси про любую грамматику — ответ будет коротким: правило → примеры → ловушка → мнемоника. ' +
@@ -1296,6 +1333,26 @@
       case 'final-save': saveLessonArt(); break;
       case 'ask': askTeacher(); break;
       case 'gen': genLesson(); break;
+      case 'word-srs': {
+        addWordsToMemory([{ en: el.getAttribute('data-en'), ru: el.getAttribute('data-ru') }], 'урок: ' + lesson().title);
+        render();
+        break;
+      }
+      case 'words-srs-all': {
+        addWordsToMemory(lesson().words || [], 'урок: ' + lesson().title);
+        render();
+        break;
+      }
+      case 'talk-words': {
+        var tw = el.getAttribute('data-scope');
+        var pool = [];
+        S.talk.msgs.forEach(function (m) {
+          if (m.role === 'a' && m.answer && Array.isArray(m.answer.words)) pool = pool.concat(m.answer.words);
+        });
+        addWordsToMemory(tw === 'all' ? pool : [{ en: el.getAttribute('data-en'), ru: el.getAttribute('data-ru') }], 'свободное общение');
+        render();
+        break;
+      }
       case 'gen-chip': {
         var chipQ = el.getAttribute('data-q') || '';
         S.gen.topic = chipQ;
