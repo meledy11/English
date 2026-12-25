@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:05:46.213Z",
+  "savedAt": "2026-12-25T06:07:08.147Z",
   "summary": {
-    "srs": 34,
-    "artifacts": 81,
-    "myCards": 40,
-    "words": 3
+    "srs": 36,
+    "artifacts": 83,
+    "myCards": 42,
+    "words": 5
   },
   "artifacts": [
+    {
+      "id": "ai:my2l85akemqr",
+      "type": "ai",
+      "title": "Моя карточка · families: Fire",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** fire\n**emoji:** 🔥\n**Перевод:** огонь\n\n**Формы:**\n- **Слово:** firefighter · **affix:** -fighter · **Перевод:** пожарный · **emoji:** 🧑‍🚒\n- **Слово:** fireplace · **affix:** -place · **Перевод:** камин · **emoji:** 🪵\n- **Слово:** firewood · **affix:** -wood · **Перевод:** дрова · **emoji:** 🪓\n- **Слово:** firework · **affix:** -work · **Перевод:** фейерверк · **emoji:** 🎆\n- **Слово:** firearm · **affix:** -arm · **Перевод:** огнестрельное оружие · **emoji:** 🔫\n- **Слово:** fireproof · **affix:** -proof · **Перевод:** огнестойкий · **emoji:** 🛡️\n- **Слово:** fireman · **affix:** -man · **Перевод:** пожарный (устар.) · **emoji:** 👨‍🚒\n\n**examples:**\n- **Английский:** The fire spread quickly through the old house. · **Перевод:** Огонь быстро распространился по старому дому.\n- **Английский:** We sat by the fireplace and talked. · **Перевод:** Мы сидели у камина и разговаривали.\n**tone:** c-lav",
+      "at": 1798178793932
+    },
+    {
+      "id": "ai:my2l7fb6pe4p",
+      "type": "ai",
+      "title": "Моя карточка · core: bollow",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** bellow\n**Перевод:** реветь, орать\n**emoji:** ✨\n**tone:** c-lav",
+      "at": 1798178760258
+    },
     {
       "id": "ai:my2l6mvbep8m",
       "type": "ai",
@@ -729,6 +747,68 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "fire",
+        "emoji": "🔥",
+        "ru": "огонь",
+        "forms": [
+          {
+            "word": "firefighter",
+            "affix": "-fighter",
+            "ru": "пожарный",
+            "emoji": "🧑‍🚒"
+          },
+          {
+            "word": "fireplace",
+            "affix": "-place",
+            "ru": "камин",
+            "emoji": "🪵"
+          },
+          {
+            "word": "firewood",
+            "affix": "-wood",
+            "ru": "дрова",
+            "emoji": "🪓"
+          },
+          {
+            "word": "firework",
+            "affix": "-work",
+            "ru": "фейерверк",
+            "emoji": "🎆"
+          },
+          {
+            "word": "firearm",
+            "affix": "-arm",
+            "ru": "огнестрельное оружие",
+            "emoji": "🔫"
+          },
+          {
+            "word": "fireproof",
+            "affix": "-proof",
+            "ru": "огнестойкий",
+            "emoji": "🛡️"
+          },
+          {
+            "word": "fireman",
+            "affix": "-man",
+            "ru": "пожарный (устар.)",
+            "emoji": "👨‍🚒"
+          }
+        ],
+        "examples": [
+          {
+            "en": "The fire spread quickly through the old house.",
+            "ru": "Огонь быстро распространился по старому дому."
+          },
+          {
+            "en": "We sat by the fireplace and talked.",
+            "ru": "Мы сидели у камина и разговаривали."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my2l85aipep"
+      },
       {
         "base": "dict",
         "emoji": "📖",
@@ -1537,6 +1617,14 @@
     "adjprep": [],
     "core": [
       {
+        "en": "bellow",
+        "ru": "реветь, орать",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:core:my2l7fb5bq6"
+      },
+      {
         "en": "waitingly",
         "ru": "выжидающе",
         "mine": true,
@@ -1945,6 +2033,20 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "care",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Fire",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -2328,6 +2430,42 @@
         "own": 1,
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:care": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "care",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "families",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:fire": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "Fire",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "own": 1,
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -2361,7 +2499,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 2
+      "2026-12-25": 4
     },
     "goal": 10,
     "reminder": {
