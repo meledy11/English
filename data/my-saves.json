@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T17:55:09.209Z",
+  "savedAt": "2026-12-25T17:56:43.806Z",
   "summary": {
     "srs": 49,
-    "artifacts": 111,
-    "myCards": 58,
+    "artifacts": 112,
+    "myCards": 59,
     "words": 17
   },
   "artifacts": [
+    {
+      "id": "ai:my3akeuww1v4",
+      "type": "ai",
+      "title": "Моя карточка · suffix: Acquaintance",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**badge:** -ance/-ence\n**emoji:** 🧩\n**Тема:** глагол → существительное\n**Перевод:** суффикс превращает глагол в существительное со значением действия, состояния или результата\n\n**pairs:**\n- **Из:** acquaint · **В:** acquaintance · **Перевод:** знакомить → знакомство, знакомый\n- **Из:** appear · **В:** appearance · **Перевод:** появляться → появление, внешность\n- **Из:** perform · **В:** performance · **Перевод:** выполнять → выполнение, выступление\n- **Из:** differ · **В:** difference · **Перевод:** отличаться → различие\n- **Из:** exist · **В:** existence · **Перевод:** существовать → существование\n- **Из:** depend · **В:** dependence · **Перевод:** зависеть → зависимость\n- **Из:** prefer · **В:** preference · **Перевод:** предпочитать → предпочтение\n**tone:** c-lav",
+      "at": 1798221356600
+    },
     {
       "id": "ai:my3ahwgpdlxk",
       "type": "ai",
@@ -2109,6 +2118,52 @@
       }
     ],
     "suffix": [
+      {
+        "badge": "-ance/-ence",
+        "emoji": "🧩",
+        "title": "глагол → существительное",
+        "ru": "суффикс превращает глагол в существительное со значением действия, состояния или результата",
+        "pairs": [
+          {
+            "from": "acquaint",
+            "to": "acquaintance",
+            "ru": "знакомить → знакомство, знакомый"
+          },
+          {
+            "from": "appear",
+            "to": "appearance",
+            "ru": "появляться → появление, внешность"
+          },
+          {
+            "from": "perform",
+            "to": "performance",
+            "ru": "выполнять → выполнение, выступление"
+          },
+          {
+            "from": "differ",
+            "to": "difference",
+            "ru": "отличаться → различие"
+          },
+          {
+            "from": "exist",
+            "to": "existence",
+            "ru": "существовать → существование"
+          },
+          {
+            "from": "depend",
+            "to": "dependence",
+            "ru": "зависеть → зависимость"
+          },
+          {
+            "from": "prefer",
+            "to": "preference",
+            "ru": "предпочитать → предпочтение"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:suffix:my3akeuutpq"
+      },
       {
         "badge": "-ess",
         "emoji": "👩‍🍳",
