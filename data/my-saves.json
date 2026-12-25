@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:07:08.147Z",
+  "savedAt": "2026-12-25T06:10:27.584Z",
   "summary": {
     "srs": 36,
-    "artifacts": 83,
-    "myCards": 42,
+    "artifacts": 85,
+    "myCards": 43,
     "words": 5
   },
   "artifacts": [
+    {
+      "id": "ai:my2lcnd3rg0j",
+      "type": "ai",
+      "title": "Синонимы «fire»: в чём разница",
+      "kind": "cheats",
+      "tab": "tab19",
+      "body": "1) **fire** — ядро, нейтрально-разговорное, «выгнать за вину»; сила средняя; обычная речь и новости: *He was fired for stealing.*\n**dismiss** — официальное, сухое, часто письменное; сила та же, но без эмоций; приказы, HR, юристы: *She was dismissed without notice.*\n**sack** — разговорное, брит., грубее и резче; сила выше; неформальная речь: *He got sacked last week.*\n**lay off** — не про вину, а про нехватку работы/сокращение; сила мягче по смыслу; экономика, заводы: *500 workers were laid off.*\n**let go** — эвфемизм, самый мягкий, «расстались»; сила слабее; деликатная речь, СМИ: *We had to let him go.*\n**terminate** — формальное, контрактное, звучит юридически; сила выше; договоры, письма: *The company terminated his contract.*\n\n2) Нейтральная речь — **fire** (или **let go**, если нужно мягко). В письме — **dismiss** или **terminate** (контракт).\n\n3) Типичная ошибка: говорить *lay off* о человеке, уволенном за вину, и *fire* о сокращении. *Lay off* — только из-за нехватки работы, не за проступок.",
+      "at": 1798179003975
+    },
+    {
+      "id": "ai:my2lc0fotcm2",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: fire",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** fire\n**emoji:** 🔥\n**Перевод:** увольнять\n\n**items:**\n- **w:** dismiss · **Перевод:** нейтральное, официальное · **ex:** He was dismissed for repeated lateness.\n- **w:** sack · **Перевод:** разг., брит. · **ex:** They sacked him after the audit.\n- **w:** lay off · **Перевод:** сокращать из-за нехватки работы · **ex:** The plant laid off 200 workers.\n- **w:** let go · **Перевод:** мягкий эвфемизм · **ex:** We had to let him go.\n- **w:** terminate · **Перевод:** формальное, контрактное · **ex:** The company terminated his contract.\n**tone:** c-lav",
+      "at": 1798178974260
+    },
     {
       "id": "ai:my2l85akemqr",
       "type": "ai",
@@ -1575,6 +1593,41 @@
       }
     ],
     "synonyms": [
+      {
+        "base": "fire",
+        "emoji": "🔥",
+        "ru": "увольнять",
+        "items": [
+          {
+            "w": "dismiss",
+            "ru": "нейтральное, официальное",
+            "ex": "He was dismissed for repeated lateness."
+          },
+          {
+            "w": "sack",
+            "ru": "разг., брит.",
+            "ex": "They sacked him after the audit."
+          },
+          {
+            "w": "lay off",
+            "ru": "сокращать из-за нехватки работы",
+            "ex": "The plant laid off 200 workers."
+          },
+          {
+            "w": "let go",
+            "ru": "мягкий эвфемизм",
+            "ex": "We had to let him go."
+          },
+          {
+            "w": "terminate",
+            "ru": "формальное, контрактное",
+            "ex": "The company terminated his contract."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:synonyms:my2lc0fmyg6"
+      },
       {
         "base": "sad",
         "emoji": "😢",
