@@ -78,6 +78,7 @@
   function state() {
     var s = readState();
     return { token: !!getToken(), auto: !!s.auto, lastPush: s.lastPush || '', lastPull: s.lastPull || '', busy: busy,
+      remote: s.remote || null,
       repo: repoName(), appRepo: REPO, isPublicRisk: repoName() === REPO };
   }
 
@@ -291,7 +292,9 @@
       })
       .then(function () {
         busy = false;
-        writeState({ lastPush: new Date().toISOString() });
+        writeState({ lastPush: new Date().toISOString(),
+          remote: { artifacts: data.summary.artifacts, myCards: data.summary.myCards,
+                    words: data.summary.words, at: data.savedAt } });
         return { ok: true, skipped: skipped, count: data.summary.artifacts,
                  guard: guarded,
                  myCards: data.summary.myCards, words: data.summary.words };
@@ -313,6 +316,9 @@
       .then(function (file) {
         if (!file || !file.text) throw new Error('в репозитории ещё нет архива — сначала отправь');
         var remote = JSON.parse(file.text);
+        writeState({ remote: { artifacts: (remote.artifacts || []).length,
+          myCards: remote.summary ? remote.summary.myCards || 0 : 0,
+          at: remote.savedAt || '' } });
         var n = merge(remote);
         return { ok: true, added: n, broke: mergeLast };
       })
@@ -430,9 +436,10 @@
   }
 
   /* ── авто-отправка после изменений ─────────────────────────────── */
-  // Не чаще раза в 10 минут: каждое сохранение = коммит = деплой в Vercel,
-  // а дневной лимит деплоев (100) выгорал за полчаса работы приложения.
-  var AUTO_MIN_MS = 10 * 60 * 1000;
+  // Раз в 1,5 минуты: ветка-архив больше не вызывает сборок Vercel (v115+),
+  // поэтому частые коммиты бесплатны. Раньше было 10 минут, и свежие ответы ИИ
+  // успевали остаться только в телефоне.
+  var AUTO_MIN_MS = 90 * 1000;
   var lastAutoMs = 0;
   function schedule() {
     var s = readState();
@@ -453,6 +460,17 @@
   document.addEventListener('en-progress-refresh', schedule);
   document.addEventListener('en-my-cards', schedule);
   window.addEventListener('online', function () { if (readState().auto && getToken()) schedule(); });
+  // уходим из приложения (свернули, закрыли, переключили вкладку) — сразу отправляем,
+  // чтобы наработки не жили только в этом браузере
+  function pushNow() {
+    if (!readState().auto || !getToken() || busy) return;
+    lastAutoMs = Date.now();
+    push().then(function () {});
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') pushNow();
+  });
+  window.addEventListener('pagehide', pushNow);
 
   function setAuto(v) { writeState({ auto: !!v }); return !!v; }
   function setRepo(r) {

@@ -116,6 +116,7 @@
       '<span class="sv-stat">📦 лимита нет: хранится всё, что ты сохранила</span>' +
       '<span class="sv-stat' + (kb > 3000 ? ' warn' : '') + '">💽 занято: <b>' + kbLabel + '</b> из ~5 МБ браузера</span>' +
       '<span class="sv-stat" data-sv-est>💡 это только твои тексты; потолок ~5 МБ ≈ 20 000 записей</span>' +
+      archiveStatHtml(all) +
       '</div>' +
       (kb > 3500 ? '<div class="sv-warn">⚠ Место в браузере почти закончилось. Выгрузи JSON (📥 Экспорт) и удали то, что уже не нужно — иначе новые сохранения могут не влезть.</div>' : '');
   }
@@ -207,6 +208,27 @@
     if (p.ids.indexOf(state.editId) !== -1) { state.view = 'list'; state.editId = null; }
     render();
     toast('Убрано дублей: ' + n);
+  }
+
+  /* ☁️ что реально лежит в архиве git и не отстаёт ли он от телефона */
+  function archiveStatHtml(all) {
+    var st = (window.GitSync && GitSync.state) ? GitSync.state() : {};
+    var rem = st.remote;
+    if (!st.token) return '<span class="sv-stat">☁️ архив в git: токен не задан — есть только 📥 Экспорт</span>';
+    if (!rem || typeof rem.artifacts !== 'number') {
+      return '<span class="sv-stat">☁️ архив в git: нажми «⬇️ Забрать» или «⬆️ Отправить», чтобы увидеть состояние</span>';
+    }
+    var when = '';
+    if (rem.at) {
+      var d = new Date(rem.at);
+      if (!isNaN(d)) when = ' · обновлён ' + d.toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+    var diff = all.length - rem.artifacts;
+    var cls = diff > 0 ? ' warn' : '';
+    var extra = diff > 0
+      ? ' · ⚠ локально больше на ' + diff + ' — нажми «⬆️ Отправить в git»'
+      : (diff < 0 ? ' · в архиве больше на ' + (-diff) + ' — нажми «⬇️ Забрать»' : ' · совпадает');
+    return '<span class="sv-stat' + cls + '">☁️ в архиве git: <b>' + rem.artifacts + '</b> наработок' + when + extra + '</span>';
   }
 
   /* ── панель инструментов ───────────────────────────────────────── */
