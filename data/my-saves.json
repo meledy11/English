@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:19:52.257Z",
+  "savedAt": "2026-12-25T06:22:54.272Z",
   "summary": {
     "srs": 37,
-    "artifacts": 89,
-    "myCards": 44,
+    "artifacts": 90,
+    "myCards": 45,
     "words": 6
   },
   "artifacts": [
+    {
+      "id": "ai:my2lsirxoebt",
+      "type": "ai",
+      "title": "Моя карточка · families: Congratulation",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** congratulate\n**emoji:** 🎉\n**Перевод:** поздравлять\n\n**Формы:**\n- **Слово:** congratulation · **affix:** -ion · **Перевод:** поздравление · **emoji:** 🎊\n- **Слово:** congratulations · **affix:** -s · **Перевод:** поздравления (мн. ч.) · **emoji:** 👏\n- **Слово:** congratulatory · **affix:** -ory · **Перевод:** поздравительный · **emoji:** 💐\n- **Слово:** congratulated · **affix:** -ed · **Перевод:** поздравленный · **emoji:** ✅\n- **Слово:** congratulating · **affix:** -ing · **Перевод:** поздравляющий · **emoji:** 🗣️\n- **Слово:** congratulator · **affix:** -or · **Перевод:** тот, кто поздравляет · **emoji:** 🙋\n\n**examples:**\n- **Английский:** Congratulations on your new job! · **Перевод:** Поздравляю с новой работой!\n- **Английский:** We congratulated her on passing the exam. · **Перевод:** Мы поздравили её со сдачей экзамена.\n**tone:** c-lav",
+      "at": 1798179744525
+    },
     {
       "id": "ai:my2lp1gfcjlp",
       "type": "ai",
@@ -801,6 +810,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "congratulate",
+        "emoji": "🎉",
+        "ru": "поздравлять",
+        "forms": [
+          {
+            "word": "congratulation",
+            "affix": "-ion",
+            "ru": "поздравление",
+            "emoji": "🎊"
+          },
+          {
+            "word": "congratulations",
+            "affix": "-s",
+            "ru": "поздравления (мн. ч.)",
+            "emoji": "👏"
+          },
+          {
+            "word": "congratulatory",
+            "affix": "-ory",
+            "ru": "поздравительный",
+            "emoji": "💐"
+          },
+          {
+            "word": "congratulated",
+            "affix": "-ed",
+            "ru": "поздравленный",
+            "emoji": "✅"
+          },
+          {
+            "word": "congratulating",
+            "affix": "-ing",
+            "ru": "поздравляющий",
+            "emoji": "🗣️"
+          },
+          {
+            "word": "congratulator",
+            "affix": "-or",
+            "ru": "тот, кто поздравляет",
+            "emoji": "🙋"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Congratulations on your new job!",
+            "ru": "Поздравляю с новой работой!"
+          },
+          {
+            "en": "We congratulated her on passing the exam.",
+            "ru": "Мы поздравили её со сдачей экзамена."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my2lsirvnvf"
+      },
       {
         "base": "fire",
         "emoji": "🔥",
