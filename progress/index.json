@@ -1,7 +1,21 @@
 {
-  "updatedAt": "2026-12-25T18:44:22.657Z",
+  "updatedAt": "2026-12-25T22:16:27.927Z",
   "keep": 3,
   "snapshots": [
+    {
+      "file": "progress-2026-12-26-0116.json",
+      "savedAt": "2026-12-25T22:16:22.048Z",
+      "summary": {
+        "steps": 0,
+        "stepsTotal": 29,
+        "favorites": 20,
+        "artifacts": 136,
+        "lessons": 1,
+        "idioms": 0,
+        "talkMsgs": 3,
+        "keys": 34
+      }
+    },
     {
       "file": "progress-2026-12-25-2144.json",
       "savedAt": "2026-12-25T18:44:10.464Z",
