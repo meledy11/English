@@ -1965,21 +1965,128 @@
       return cats.indexOf(id) !== -1;
     });
   }
+  /* ── свои слова — ТАБЛИЦЕЙ (как в «Семьях») и с полной выжимкой ─────
+     В строке: слово + транскрипция, перевод, часть речи / аффикс, пример
+     с переводом, родня, где ещё встречается и действия. Всё, что знает
+     база, дополняется из WordDigest — ничего не остаётся «пустым». */
+  var _ownRowMemo = {};
+  /* аффикс по слову: ищем самый длинный суффикс/приставку из шпаргалок */
+  function guessAffix(en) {
+    var w = String(en || '').toLowerCase();
+    if (!w) return '';
+    var best = '';
+    try {
+      (typeof SUFFIX_SETS !== 'undefined' ? SUFFIX_SETS : []).forEach(function (set) {
+        var badge = String(set.badge || '').replace(/^-+/, '-');
+        var forms = (set.pairs || []).map(function (p) { return String(p.to || '').toLowerCase(); });
+        var hit = forms.indexOf(w) !== -1;
+        if (!hit) {
+          var tail = badge.replace(/^-/, '');
+          hit = tail && w.length > tail.length + 2 && w.slice(-tail.length) === tail;
+        }
+        if (hit && (!best || badge.length > best.length)) best = badge;
+      });
+      (typeof prefixes !== 'undefined' ? prefixes : []).forEach(function (p) {
+        var af = String((p && (p.affix || p.id)) || '').replace(/-+$/, '');
+        if (!af || af.length < 3) return;
+        var ws = (p.words || []).map(function (x) { return String(x.word || '').toLowerCase(); });
+        var hit = ws.indexOf(w) !== -1 || (w.slice(0, af.length) === af && w.length > af.length + 2);
+        if (hit && (!best || af.length > best.length)) best = af;
+      });
+    } catch (e) {}
+    return best;
+  }
+  /* часть речи по аффиксу — грубо, но честно («-tion → существительное») */
+  function guessPos(en, affix) {
+    var a = String(affix || '').toLowerCase();
+    if (!a) return '';
+    if (/tion|sion|ment|ness|ity|ance|ence|ship|hood|ism/.test(a)) return 'существительное';
+    if (/ous|ful|less|able|ible|ive|al|ic/.test(a)) return 'прилагательное';
+    if (/ize|ise|ify|en$/.test(a)) return 'глагол';
+    if (/ly/.test(a)) return 'наречие';
+    return '';
+  }
+  function ownRowData(w) {
+    var k = normWord(w.en);
+    if (_ownRowMemo[k]) return _ownRowMemo[k];
+    var d = null;
+    try { d = (window.WordDigest && WordDigest.get) ? WordDigest.get(w.en) : null; } catch (e) { d = null; }
+    var ex0 = (d && d.examples && d.examples[0]) || null;
+    var ru = w.ru || (d && d.ru) || '';
+    if (!ru && d && d.secs) {
+      for (var i = 0; i < d.secs.length; i++) { if (d.secs[i] && d.secs[i].ru) { ru = d.secs[i].ru; break; } }
+    }
+    var ipa = w.ipa || (d && d.tr) || '';
+    var pos = w.pos || (d && d.pos) || '';
+    var affix = w.affix || '';
+    if (!affix && d && d.affix) {
+      var sf = d.affix.suffix, pf = d.affix.prefix;
+      affix = (sf && (sf.affix || sf.name)) || (pf && (pf.affix || pf.name)) || '';
+    }
+    if (!affix) affix = guessAffix(w.en);
+    if (!pos) pos = guessPos(w.en, affix);
+    var ex = w.ex || (ex0 && ex0.en) || '';
+    var exRu = w.exRu || (ex0 && ex0.ru) || '';
+    var fam = (w.family && w.family.length) ? w.family
+      : (window.WordDigest && WordDigest.familyWords ? WordDigest.familyWords(w.en).slice(0, 6) : []);
+    var note = w.note || (d && d.secs && d.secs[0] && d.secs[0].note) || '';
+    var where = (w.cats && w.cats.length ? w.cats : [w.cat || '']).filter(function (c) { return c && c !== 'dict'; })
+      .map(function (c) { return CAT_LABEL[c] || c; }).join(' · ');
+    var out = { ru: ru, ipa: ipa, pos: pos, affix: affix, ex: ex, exRu: exRu, fam: fam, note: note, where: where };
+    if (Object.keys(_ownRowMemo).length > 600) _ownRowMemo = {};
+    _ownRowMemo[k] = out;
+    return out;
+  }
+
+  function ownTableRows(sec, arr) {
+    var look = secLook(sec);
+    return arr.map(function (w) {
+      var d = ownRowData(w);
+      var act = say(w.en) +
+        '<button type="button" class="addw-del addw-edit" data-own-edit="' + esc(w.id) + '" title="Изменить перевод или раздел">✏️</button>' +
+        '<button type="button" class="ch-x" data-own-move="' + esc(w.id) + '" title="Убрать из этого раздела — останется в «Мои слова»">✕</button>';
+      var extra = [];
+      if (d.pos || d.affix) extra.push('<span class="ot-cap">что это:</span> ' + esc([d.pos, d.affix].filter(Boolean).join(' · ')));
+      if (d.ex) extra.push('<span class="ot-cap">пример:</span> <i>' + esc(d.ex) + '</i>' + (d.exRu ? ' — ' + esc(d.exRu) : ''));
+      if (d.fam && d.fam.length) extra.push('<span class="ot-cap">родня:</span> 🌱 ' + d.fam.map(function (f) {
+        return '<b>' + esc(f.word || f) + '</b>' + (f.ru ? ' — ' + esc(f.ru) : '');
+      }).join(' · '));
+      if (d.note) extra.push('<span class="ot-cap">💡</span> ' + esc(d.note));
+      if (d.where) extra.push('<span class="ot-cap">где:</span> ' + esc(d.where));
+      var h = '<tr class="ot-main">' +
+        '<td class="ot-word"><b>' + esc(w.en) + '</b>' +
+          (d.ipa ? '<span class="ot-ipa">' + esc(d.ipa) + '</span>' : '') +
+          '<span class="ot-tag">' + esc(look.tag) + ' · моё</span></td>' +
+        '<td class="ot-ru ru">' + (d.ru ? esc(d.ru) : '<span class="ot-miss">перевода нет — впиши ✏️</span>') + '</td>' +
+        '<td class="ot-pos">' + esc([d.pos, d.affix].filter(Boolean).join(' · ') || '—') + '</td>' +
+        '<td class="ot-ex">' + (d.ex ? '<i>' + esc(d.ex) + '</i>' + (d.exRu ? '<span class="ot-exru">' + esc(d.exRu) + '</span>' : '') : '—') + '</td>' +
+        '<td class="ot-fam">' + (d.fam && d.fam.length ? '🌱 ' + d.fam.map(function (f) {
+          return '<b>' + esc(f.word || f) + '</b>' + (f.ru ? ' — ' + esc(f.ru) : '');
+        }).join(' · ') : '—') + '</td>' +
+        '<td class="ot-act">' + act + '</td></tr>' +
+        '<tr class="ot-extra"><td colspan="6"><div class="ot-extra-in">' + extra.join('<br>') +
+          '<div class="ot-act-m">' + act + '</div></div></td></tr>';
+      return h;
+    }).join('');
+  }
+
   function ownCatStrip(id) {
     if (OWN_SKIP[id] || !window.WordCat) return '';
     var arr = ownForCat(id);
     if (!arr.length) return '';
-    return '<div class="own-strip">' +
+    var shown = arr.slice(0, ownExpanded[id] ? arr.length : OWN_SHOW);
+    return '<div class="own-strip" data-no-wsr="1">' +
       sectionHead('➕', 'Мои слова в этом разделе', arr.length) +
-      '<div class="ch-grid ch-own-grid">' +
-        arr.slice(0, ownExpanded[id] ? arr.length : OWN_SHOW).map(function (w) { return ownCardCached(id, w); }).join('') +
-      '</div>' +
+      '<div class="own-table-wrap"><table class="own-table">' +
+        '<thead><tr><th>слово</th><th>перевод</th><th>что это</th><th>пример</th><th>родня</th><th></th></tr></thead>' +
+        '<tbody>' + ownTableRows(id, shown) + '</tbody></table></div>' +
       (arr.length > OWN_SHOW && !ownExpanded[id]
         ? '<button type="button" class="my-more" data-own-more="' + esc(id) + '">＋ ещё ' +
           Math.min(OWN_SHOW, arr.length - OWN_SHOW) + ' своих · показано ' + OWN_SHOW + ' из ' + arr.length + '</button>'
         : '') +
       '</div>';
   }
+
   function renderSection(id) {
     var html = renderSectionRaw(id);
     var strip = ownCatStrip(id);
@@ -3574,7 +3681,34 @@
     if (_dictQueue) return _dictQueue.words.length;
     return 0;
   }
-  window.Cheats = { dictCount: dictCount, dictWords: dictWordsAll,
+  /* ═══ слова от ИИ и уроков → настоящие карточки разделов ═══════════ */
+  function addOwnCards(list, note) {
+    if (!window.Memory || !Memory.record) return { added: 0, skipped: 0, places: [] };
+    var added = 0, skipped = 0, places = [];
+    (list || []).forEach(function (raw) {
+      var en = String((raw && (raw.en || raw.word)) || '').replace(/\s+/g, ' ').trim();
+      if (!en) return;
+      try { if (Memory.knows && Memory.knows(en)) { skipped++; return; } } catch (e) {}
+      var card = { en: en, ru: String((raw && raw.ru) || ''), cat: '', kind: readWordKind(en) };
+      try {
+        if (window.WordCat && WordCat.classify) {
+          var r = WordCat.classify(en) || {};
+          card.cat = r.cat || (r.cats && r.cats[0]) || '';
+          if (r.cats && r.cats.length) { card.cats = r.cats; card.catsLock = true; }
+        }
+      } catch (e) {}
+      if (!card.cat) card.cat = autoCat(en);
+      enrichCard(card);
+      addWordRecord(card);
+      added++;
+      (card.cats || [card.cat]).forEach(function (c) { if (c && c !== 'dict' && places.indexOf(c) === -1) places.push(c); });
+    });
+    if (added && note) { try { if (window.AI && AI.saveArt) AI.saveArt('ai', 'Слова урока → карточки: ' + note, String(added)); } catch (e) {} }
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+    return { added: added, skipped: skipped, places: places };
+  }
+
+  window.Cheats = { addOwnCards: addOwnCards, dictCount: dictCount, dictWords: dictWordsAll,
     quizDebug: function () { return { pool: quizPool().length, affixes: affixFacts().length, linkers: linkerFacts().length,
       kinds: quiz.items.map(function (x) { return x.kind; }) }; },
     render: render,

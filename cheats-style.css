@@ -994,3 +994,48 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 .sv-update-btn { margin-left: auto; }
 body.night .sv-update-strip { background: #25313d; border-color: #38495a; }
 body.night .sv-update-strip .sv-ver { color: #cfe0ef; }
+
+/* v134: свои слова в разделе — таблицей (как в «Семьях»), с полной выжимкой */
+.own-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
+.own-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 660px; }
+.own-table th {
+  text-align: left; font-size: 11px; letter-spacing: .03em; text-transform: uppercase;
+  color: #8b9bab; font-weight: 600; padding: 6px 8px; border-bottom: 1px solid #e6ecf2; white-space: nowrap;
+}
+.own-table td { padding: 8px; border-bottom: 1px dashed #eef2f6; vertical-align: top; line-height: 1.45; }
+.own-table tr:last-child td { border-bottom: none; }
+.own-table .ot-word { white-space: nowrap; color: #23405a; }
+.own-table .ot-word b { font-size: 14px; }
+.own-table .ot-ipa { display: block; color: #7d8fa0; font-size: 11.5px; }
+.own-table .ot-tag { display: inline-block; margin-top: 3px; font-size: 10.5px; text-transform: uppercase;
+  letter-spacing: .02em; color: #7a4f8a; background: #f6ecfa; border: 1px solid #e8d6ee; border-radius: 7px; padding: 1px 6px; }
+.own-table .ot-ru { color: #3d5566; min-width: 96px; }
+.own-table .ot-pos { color: #6b7f91; font-size: 12px; white-space: nowrap; }
+.own-table .ot-ex { color: #3d5566; font-size: 12.5px; }
+.own-table .ot-exru { display: block; color: #7d8fa0; }
+.own-table .ot-fam { color: #4b6076; font-size: 12px; }
+.own-table .ot-act { white-space: nowrap; text-align: right; }
+.own-table .ot-act .t-say-btn, .own-table .ot-act .addw-del, .own-table .ot-act .ch-x { margin-left: 4px; }
+.own-table tr.ot-extra { display: none; }
+.own-table .ot-act-m { display: none; }
+.own-table .ot-miss { color: #b08a9a; font-size: 11.5px; }
+.own-table .ot-cap { color: #8b9bab; font-size: 11px; text-transform: uppercase; letter-spacing: .02em; }
+body.night .own-table th { color: #9fb3c4; border-color: #38495a; }
+body.night .own-table td { border-color: #2f3d4a; }
+
+/* на телефоне — две строки на слово: слово/перевод/кнопки + всё остальное под ними */
+@media (max-width: 700px) {
+  .own-table { min-width: 0; }
+  .own-table thead { display: none; }
+  .own-table tr.ot-main td.ot-pos,
+  .own-table tr.ot-main td.ot-ex,
+  .own-table tr.ot-main td.ot-fam { display: none; }
+  .own-table tr.ot-extra { display: table-row; }
+  .own-table tr.ot-extra td { border-bottom: 1px solid #eef2f6; padding-top: 0; }
+  .own-table .ot-extra-in { font-size: 12.5px; color: #4b6076; line-height: 1.55; }
+  .own-table tr.ot-main td.ot-act { display: none; }
+  .own-table .ot-act-m { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+  .own-table tr.ot-main td.ot-word { max-width: 46vw; white-space: normal; }
+  .own-table tr.ot-main td { border-bottom: none; padding-bottom: 2px; }
+  .own-table tr.ot-main td.ot-ru { font-weight: 600; }
+}

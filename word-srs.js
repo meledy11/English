@@ -163,6 +163,8 @@
 
     function tryRow(row) {
       if (!row || seen.indexOf(row) !== -1) return;
+      // v134: таблица своих слов уже со своими кнопками — не добавляем в неё ➕/✓
+      if (row.closest && row.closest('.own-table, [data-no-wsr]')) return;
       seen.push(row);
       if (row.querySelector && row.querySelector('.wsr-btn, [data-lab-srs], .lab-srs')) return;
       var all = textOf(row);

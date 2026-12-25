@@ -155,6 +155,13 @@
     }).filter(function (w) { return w.en; });
     if (!prepared.length) return { added: 0, skipped: 0 };
     var r = Memory.addWords(prepared, { type: 'word', grade: 'new', cat: 'ai' });
+    // слова урока становятся настоящими карточками своих разделов
+    try {
+      if (window.Cheats && Cheats.addOwnCards) {
+        var made = Cheats.addOwnCards(prepared, note || '');
+        if (made && made.added) { r.cards = made.added; r.places = made.places || []; }
+      }
+    } catch (e) {}
     try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
     try { if (window.Guard && Guard.toast) {
       Guard.toast(r.added
