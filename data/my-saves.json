@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T18:13:55.083Z",
+  "savedAt": "2026-12-25T18:15:23.128Z",
   "summary": {
-    "srs": 52,
-    "artifacts": 119,
-    "myCards": 65,
-    "words": 18
+    "srs": 53,
+    "artifacts": 121,
+    "myCards": 67,
+    "words": 19
   },
   "artifacts": [
+    {
+      "id": "ai:my3b93d6a1lm",
+      "type": "ai",
+      "title": "Моя карточка · linkers: forgot",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** forget it\n**Перевод:** забудь, не бери в голову\n**Заметка:** разговорная связка-реакция: снимает тему или отменяет сказанное; не для письменной речи\n**ex:** Forget it — I'll do it myself.\n**exru:** Забудь — я сам сделаю.\n**emoji:** 🤷\n**fn:** добавить мысль\n**tone:** c-lav",
+      "at": 1798222508106
+    },
+    {
+      "id": "ai:my3b8iqra1hd",
+      "type": "ai",
+      "title": "Моя карточка · adjprep: forgot",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**adj:** forgetful of\n**prep:** of\n**Перевод:** забывчивый в отношении чего-л.\n**ex:** He is forgetful of his promises.\n**exru:** Он забывает о своих обещаниях.\n**emoji:** 🤔\n**tone:** c-lav",
+      "at": 1798222481379
+    },
     {
       "id": "ai:my3b7idv8t6o",
       "type": "ai",
@@ -2608,8 +2626,33 @@
       }
     ],
     "traps": [],
-    "linkers": [],
-    "adjprep": [],
+    "linkers": [
+      {
+        "en": "forget it",
+        "ru": "забудь, не бери в голову",
+        "note": "разговорная связка-реакция: снимает тему или отменяет сказанное; не для письменной речи",
+        "ex": "Forget it — I'll do it myself.",
+        "exru": "Забудь — я сам сделаю.",
+        "emoji": "🤷",
+        "fn": "добавить мысль",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my3b93d4126"
+      }
+    ],
+    "adjprep": [
+      {
+        "adj": "forgetful of",
+        "prep": "of",
+        "ru": "забывчивый в отношении чего-л.",
+        "ex": "He is forgetful of his promises.",
+        "exru": "Он забывает о своих обещаниях.",
+        "emoji": "🤔",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:adjprep:my3b8iqprla"
+      }
+    ],
     "core": [
       {
         "en": "astonishing",
@@ -3391,6 +3434,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "forgot",
+      "ru": "Я забыл твоё имя.",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -4090,6 +4140,24 @@
         "cat": "synonyms",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:forgot": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "forgot",
+        "ru": "Я забыл твоё имя.",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "false",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -4123,7 +4191,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 20
+      "2026-12-25": 21
     },
     "goal": 10,
     "reminder": {
