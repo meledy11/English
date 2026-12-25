@@ -1,7 +1,7 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:22:43.360Z",
+  "savedAt": "2026-12-25T22:24:00.556Z",
   "summary": {
     "srs": 72,
     "artifacts": 137,
@@ -4994,7 +4994,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "hubs"
         ],
         "own": 1,
         "b": 0,
@@ -5010,7 +5011,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "hubs"
         ],
         "own": 1,
         "b": 0,
@@ -5026,7 +5028,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "own": 1,
         "b": 0,
@@ -5045,7 +5048,8 @@
         "note": "",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "kind": "word",
         "own": 1,
@@ -5060,7 +5064,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "own": 1,
         "b": 0,
@@ -5079,7 +5084,8 @@
         "note": "Формы: bet — bet — bet; после bet часто that или on.",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "kind": "word",
         "own": 1,
