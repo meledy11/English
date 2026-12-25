@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T05:19:17.783Z",
+  "savedAt": "2026-12-25T06:01:41.133Z",
   "summary": {
-    "srs": 33,
-    "artifacts": 78,
-    "myCards": 37,
-    "words": 2
+    "srs": 34,
+    "artifacts": 80,
+    "myCards": 39,
+    "words": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my2kzxxc94uk",
+      "type": "ai",
+      "title": "Моя карточка · families: dic",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** dict\n**emoji:** 📖\n**Перевод:** говорить (лат. корень)\n\n**Формы:**\n- **Слово:** dictionary · **affix:** -ion-ary · **Перевод:** словарь · **emoji:** 📚\n- **Слово:** dictate · **affix:** -ate · **Перевод:** диктовать · **emoji:** 🗣️\n- **Слово:** dictation · **affix:** -ation · **Перевод:** диктант · **emoji:** ✍️\n- **Слово:** dictator · **affix:** -ator · **Перевод:** диктатор · **emoji:** 👑\n- **Слово:** predict · **affix:** pre- · **Перевод:** предсказывать · **emoji:** 🔮\n- **Слово:** contradict · **affix:** contra- · **Перевод:** противоречить · **emoji:** ⚔️\n- **Слово:** verdict · **affix:** ver- · **Перевод:** вердикт · **emoji:** ⚖️\n\n**examples:**\n- **Английский:** She dictated the letter to her assistant. · **Перевод:** Она продиктовала письмо помощнику.\n- **Английский:** Nobody could predict the result. · **Перевод:** Никто не мог предсказать результат.\n**tone:** c-lav",
+      "at": 1798178411136
+    },
+    {
+      "id": "ai:my2kyzezsel7",
+      "type": "ai",
+      "title": "Моя карточка · topics: dic",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Словарь: базовые слова\n**emoji:** 📖\n\n**items:**\n- **Английский:** dictionary · **Перевод:** словарь\n- **Английский:** word · **Перевод:** слово\n- **Английский:** meaning · **Перевод:** значение\n- **Английский:** translation · **Перевод:** перевод\n- **Английский:** example · **Перевод:** пример\n- **Английский:** sentence · **Перевод:** предложение\n- **Английский:** spelling · **Перевод:** написание\n- **Английский:** pronunciation · **Перевод:** произношение\n- **Английский:** definition · **Перевод:** определение\n- **Английский:** synonym · **Перевод:** синоним\n- **Английский:** antonym · **Перевод:** антоним\n- **Английский:** phrase · **Перевод:** фраза\n**tone:** c-lav",
+      "at": 1798178366411
+    },
     {
       "id": "ai:my2hascyrx18",
       "type": "ai",
@@ -702,6 +720,68 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "dict",
+        "emoji": "📖",
+        "ru": "говорить (лат. корень)",
+        "forms": [
+          {
+            "word": "dictionary",
+            "affix": "-ion-ary",
+            "ru": "словарь",
+            "emoji": "📚"
+          },
+          {
+            "word": "dictate",
+            "affix": "-ate",
+            "ru": "диктовать",
+            "emoji": "🗣️"
+          },
+          {
+            "word": "dictation",
+            "affix": "-ation",
+            "ru": "диктант",
+            "emoji": "✍️"
+          },
+          {
+            "word": "dictator",
+            "affix": "-ator",
+            "ru": "диктатор",
+            "emoji": "👑"
+          },
+          {
+            "word": "predict",
+            "affix": "pre-",
+            "ru": "предсказывать",
+            "emoji": "🔮"
+          },
+          {
+            "word": "contradict",
+            "affix": "contra-",
+            "ru": "противоречить",
+            "emoji": "⚔️"
+          },
+          {
+            "word": "verdict",
+            "affix": "ver-",
+            "ru": "вердикт",
+            "emoji": "⚖️"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She dictated the letter to her assistant.",
+            "ru": "Она продиктовала письмо помощнику."
+          },
+          {
+            "en": "Nobody could predict the result.",
+            "ru": "Никто не мог предсказать результат."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my2kzxxbvzl"
+      },
       {
         "base": "distract",
         "emoji": "🎯",
@@ -1578,6 +1658,63 @@
     ],
     "topics": [
       {
+        "title": "Словарь: базовые слова",
+        "emoji": "📖",
+        "items": [
+          {
+            "en": "dictionary",
+            "ru": "словарь"
+          },
+          {
+            "en": "word",
+            "ru": "слово"
+          },
+          {
+            "en": "meaning",
+            "ru": "значение"
+          },
+          {
+            "en": "translation",
+            "ru": "перевод"
+          },
+          {
+            "en": "example",
+            "ru": "пример"
+          },
+          {
+            "en": "sentence",
+            "ru": "предложение"
+          },
+          {
+            "en": "spelling",
+            "ru": "написание"
+          },
+          {
+            "en": "pronunciation",
+            "ru": "произношение"
+          },
+          {
+            "en": "definition",
+            "ru": "определение"
+          },
+          {
+            "en": "synonym",
+            "ru": "синоним"
+          },
+          {
+            "en": "antonym",
+            "ru": "антоним"
+          },
+          {
+            "en": "phrase",
+            "ru": "фраза"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my2kyzex59i"
+      },
+      {
         "title": "Ожидание и очереди",
         "emoji": "⏳",
         "items": [
@@ -1735,6 +1872,13 @@
       "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
       "box": 0,
       "due": "2026-12-24"
+    },
+    {
+      "en": "dic",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -2101,6 +2245,23 @@
         "d": "2026-12-24",
         "seen": 1,
         "ok": 0
+      },
+      "en:dic": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 0,
+        "en": "dic",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "own": 1,
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -2133,13 +2294,15 @@
       }
     },
     "activity": {
-      "2026-12-24": 52
+      "2026-12-24": 52,
+      "2026-12-25": 2
     },
     "goal": 10,
     "reminder": {
       "on": true,
       "hour": 17,
-      "last": "2026-12-24"
+      "last": "2026-12-24",
+      "min": 0
     }
   }
 }
