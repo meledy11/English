@@ -1,14 +1,41 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:37:37.122Z",
+  "savedAt": "2026-12-25T22:40:54.865Z",
   "summary": {
-    "srs": 73,
-    "artifacts": 143,
+    "srs": 75,
+    "artifacts": 146,
     "myCards": 86,
-    "words": 38
+    "words": 40
   },
   "artifacts": [
+    {
+      "id": "ai:my3kqo3mpgqu",
+      "type": "ai",
+      "title": "Новые слова: creature",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**creature** [ˈkriːtʃə] — существо, живое создание · noun\n- A strange creature lived in the lake. — В озере жило странное существо.\n- 💡 Исчисляемое: a creature, creatures; не путать с create (создавать).\n- Родня: create (создавать), creation (создание, творение), creative (творческий)",
+      "at": 1798238444674
+    },
+    {
+      "id": "ai:my3kq0o9qnfr",
+      "type": "ai",
+      "title": "Лаборатория слова: creature",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** creature\n**Часть речи:** существительное\n**Значение:** существо, создание; тварь\n**Пример:** A strange creature lived in the lake. — В озере жило странное существо.\n**Почему:** Слово цельное: приставки и суффикса в разборе нет, -ure здесь часть корня, а не отдельный суффикс.\n\n**close:**\n- **Слово:** create · **Перевод:** создавать\n- **Слово:** creator · **Перевод:** создатель\n- **Слово:** creative · **Перевод:** творческий\n**Заметка:** creature — от create, но -ure не суффикс; пишется целиком.",
+      "at": 1798238414313
+    },
+    {
+      "id": "ai:my3kpgjkk989",
+      "type": "ai",
+      "title": "Лаборатория слова: creat",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** нет\n**Верно:** create\n**Часть речи:** глагол\n**Значение:** создавать, творить\n**Пример:** They create new apps every year. — Они каждый год создают новые приложения.\n**Почему:** «creat» — не слово, а основа; в английском глаголе на конце нужна немая -e: create.\n\n**close:**\n- **Слово:** create · **Перевод:** создавать\n- **Слово:** creature · **Перевод:** существо\n- **Слово:** creative · **Перевод:** творческий\n**Заметка:** Глаголы типа create, relate, donate пишутся с конечной -e.",
+      "at": 1798238388224
+    },
     {
       "id": "ai:my3km2agdmt2",
       "type": "ai",
@@ -4181,6 +4208,20 @@
       "note": "figure out = понять, разобраться; figure как глагол — «считать, полагать»",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "create",
+      "ru": "создавать",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "creature",
+      "ru": "существо, живое создание",
+      "note": "Исчисляемое: a creature, creatures; не путать с create (создавать).",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -5243,6 +5284,44 @@
         "own": 1,
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:create": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "create",
+        "ru": "создавать",
+        "note": "",
+        "type": "word",
+        "cat": "synonyms",
+        "cats": [
+          "synonyms",
+          "families",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:creature": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "creature",
+        "ru": "существо, живое создание",
+        "note": "Исчисляемое: a creature, creatures; не путать с create (создавать).",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -5277,7 +5356,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 2
+      "2026-12-26": 4
     },
     "goal": 10,
     "reminder": {
