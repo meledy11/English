@@ -35,9 +35,10 @@
   // съедает дневной лимит сборок. На main это правило уже есть в vercel.json,
   // но ветка saves могла быть создана раньше — поэтому дописываем файл и туда.
   var GUARD_PATH = 'vercel.json';
+  // «*» не матчит имена со слэшем, поэтому нужны оба catch-all: * и **
   var GUARD_TEXT = JSON.stringify({
     '$schema': 'https://openapi.vercel.sh/vercel.json',
-    git: { deploymentEnabled: { '*': false, main: true } }
+    git: { deploymentEnabled: { '*': false, '**': false, main: true } }
   }, null, 2) + '\n';
   var TOKEN_KEY = 'ghProgressToken:v1';
   var STATE_KEY = 'enGitSync:v1';
@@ -168,12 +169,22 @@
       '[ключ удалён]');
   }
 
+  /* правило считается рабочим, только если закрыты ВСЕ ветки, кроме main */
+  function guardOk(text) {
+    try {
+      var j = JSON.parse(text) || {};
+      var d = (j.git && j.git.deploymentEnabled) || (j.github && j.github.deploymentEnabled);
+      if (!d || typeof d !== 'object') return false;
+      return d['*'] === false && d['**'] === false && d.main === true;
+    } catch (e) { return false; }
+  }
+
   var guardPromise = null;
   function guardBranch(token) {
     if (guardPromise) return guardPromise;
     guardPromise = ensureBranch(token).then(function () {
       return ghGet(GUARD_PATH, token, BRANCH).then(function (f) {
-        if (f && f.text && f.text.indexOf('deploymentEnabled') !== -1) return false;
+        if (f && f.text && guardOk(f.text)) return false;   // уже закрыто правильно
         return ghPutRaw(GUARD_PATH, GUARD_TEXT,
           'ci: не собирать ветку-архив (vercel.json)', token, f ? f.sha : undefined)
           .then(function () { return true; });
