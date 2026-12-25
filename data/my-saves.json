@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:36:58.150Z",
+  "savedAt": "2026-12-25T22:37:37.122Z",
   "summary": {
     "srs": 73,
-    "artifacts": 142,
+    "artifacts": 143,
     "myCards": 86,
     "words": 38
   },
   "artifacts": [
+    {
+      "id": "ai:my3km2agdmt2",
+      "type": "ai",
+      "title": "Слово: bet",
+      "kind": "cheats",
+      "tab": "tab13",
+      "body": "**Примеры:**\n1. I bet you can't do it. — Держу пари, у тебя не получится.\n2. He placed a bet on the wrong horse. — Он поставил на не ту лошадь.\n3. That's a safe bet. — Это беспроигрышный вариант.\n\n**Типичная ошибка:** говорить *\"make a bet\"* в значении «держу пари» как реплику — по-английски это *\"I bet\"* (без артикля и без make). *\"I make a bet\"* звучит как описание действия, а не как реакция в разговоре.\n\n**Синоним:** *wager* (более формально, особенно про деньги).",
+      "at": 1798238229784
+    },
     {
       "id": "ai:my3kjw6qkqks",
       "type": "ai",
