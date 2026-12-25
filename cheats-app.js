@@ -1488,6 +1488,7 @@
 
   function renderSection(id) {
     if (id === 'mine') return '<div id="chMine" class="ch-mine-wrap"></div>';
+    if (id === 'dict') return '<div id="chDict" class="ch-dict-wrap"></div>';
     if (id === 'core' && typeof CORE_WORDS !== 'undefined') {
       var bands = (typeof CORE_BANDS !== 'undefined' && CORE_BANDS.length) ? CORE_BANDS
         : [{ n: 1, emoji: '⭐', title: 'Ядро', note: '' }];
@@ -1643,14 +1644,16 @@
     { id: 'phrasal', emoji: '📓', title: 'Фразовые' },
     { id: 'families', emoji: '🌱', title: 'Семьи слов' },
     { id: 'suffix', emoji: '🏷️', title: 'Словообразование' },
-    { id: 'mine', emoji: '➕', title: 'Мои слова' },
-    { id: 'lab', emoji: '🧪', title: 'Лаборатория слова' },
     { id: 'synonyms', emoji: '🔁', title: 'Синонимы' },
     { id: 'false', emoji: '⚠️', title: 'Ложные друзья' },
     { id: 'life', emoji: '🧠', title: 'Лайфхаки' },
     { id: 'adjprep', emoji: '🧲', title: 'Предлог + прил.' },
     { id: 'linkers', emoji: '🔗', title: 'Связки' },
-    { id: 'traps', emoji: '🇷🇺', title: 'Русские ловушки' }
+    { id: 'traps', emoji: '🇷🇺', title: 'Русские ловушки' },
+    /* полка «мои инструменты» — всегда в конце, чтобы не искать */
+    { id: 'dict', emoji: '📖', title: 'Словарь' },
+    { id: 'mine', emoji: '➕', title: 'Мои слова' },
+    { id: 'lab', emoji: '🧪', title: 'Лаборатория слова' }
   ];
 
   function toolbar() {
@@ -1665,6 +1668,8 @@
         html += '<button type="button" class="filter-btn ' + (state.section === s.id ? 'active' : '') + '" data-ch-sec="' + s.id + '">' + s.emoji + ' ' + s.title + '</button>';
       });
       html += '</div>';
+      html += '<div class="ch-navhint">👇 Выбери раздел · 🔍 поиск ниже ищет сразу по всем разделам · ' +
+        '📖 Словарь — все слова одним списком по категориям · ➕ Мои слова — то, что вы добавили</div>';
     }
     if (state.view !== 'train') {
       html += '<div class="ch-searchbar">' +
@@ -1754,6 +1759,7 @@
     bindActions();
     myCardWire();
     fillMine();
+    fillDict();
     updateSecSrs();
     if (state.section === 'lab' || state.section === 'all') {
       if (state.section === 'lab') labWire();
@@ -1775,6 +1781,173 @@
       '<b>' + n + '</b> · такие слова здесь не дублируются';
   }
   document.addEventListener('en-progress-refresh', function () { try { updateSecSrs(); } catch (e) {} });
+
+  /* ── 📖 СЛОВАРЬ: все слова шпаргалок одним списком, по категориям ──
+     Собираем слова из отрисованных разделов (тот же детектор, что у ➕),
+     чтобы работало с любыми формами данных. */
+  var _dict = null;
+  var dictState = { cat: 'all', letter: 'all', q: '', sort: 'az', page: 0 };
+
+  function dictSections() {
+    return SECTIONS.filter(function (x) {
+      return ['dict', 'mine', 'lab'].indexOf(x.id) === -1;
+    });
+  }
+
+  function dictIndex() {
+    if (_dict) return _dict;
+    var seen = {}, words = [], secs = dictSections();
+    var box = document.createElement('div');
+    secs.forEach(function (sec) {
+      var html = '';
+      try { html = renderSection(sec.id) || ''; } catch (e) { return; }
+      if (!html) return;
+      box.innerHTML = html;
+      function push(en, ru) {
+        var n = normWord(en);
+        if (!n || n.length < 2) return;
+        var clean0 = String(en).replace(/\s+/g, ' ').trim();
+        if (seen[n]) {
+          if (!seen[n].ru && ru) seen[n].ru = ru;
+          if (seen[n].cats.indexOf(sec.id) === -1) { seen[n].cats.push(sec.id); seen[n].emojis.push(sec.emoji); }
+          return;
+        }
+        var item = { en: clean0, ru: ru || '', cats: [sec.id], emojis: [sec.emoji], cat: sec.id, emoji: sec.emoji };
+        seen[n] = item; words.push(item);
+      }
+      box.querySelectorAll('.ch-word-en').forEach(function (b) {
+        var chip = b.closest('.ch-word');
+        var ru = chip && chip.querySelector('.ch-word-ru') ? chip.querySelector('.ch-word-ru').textContent : '';
+        push(b.textContent, ru);
+      });
+      box.querySelectorAll('h3.ch-word').forEach(function (h) {
+        var head = h.closest('.ch-headtxt');
+        var ru = head && head.querySelector('.ch-ru') ? head.querySelector('.ch-ru').textContent : '';
+        push(h.textContent, ru);
+      });
+      box.querySelectorAll('.wsr-btn[data-en]').forEach(function (b) {
+        push(b.getAttribute('data-en'), b.getAttribute('data-ru') || '');
+      });
+      box.querySelectorAll('.ch-fam-item b, .ch-syn-head b').forEach(function (b) {
+        push(b.textContent, '');
+      });
+      box.querySelectorAll('.ch-row-main, .ch-arrow-main, .ch-adj-main, .ch-pv-main').forEach(function (el) {
+        var txt = String(el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (txt && txt.length <= 40) push(txt, '');
+      });
+    });
+    box.innerHTML = '';
+    words.sort(function (a, b) { return a.en.localeCompare(b.en); });
+    _dict = { words: words, secs: secs };
+    return _dict;
+  }
+
+  function dictFiltered() {
+    var d = dictIndex();
+    var q = dictState.q.trim().toLowerCase();
+    return d.words.filter(function (w) {
+      if (dictState.cat !== 'all' && (w.cats || [w.cat]).indexOf(dictState.cat) === -1) return false;
+      if (dictState.letter !== 'all') {
+        var l = w.en.charAt(0).toUpperCase();
+        if (!/[A-ZА-ЯЁ]/.test(l) || l !== dictState.letter) return false;
+      }
+      if (q && (w.en + ' ' + w.ru).toLowerCase().indexOf(q) === -1) return false;
+      return true;
+    }).sort(function (a, b) {
+      if (dictState.sort === 'cat') return (a.cat || '').localeCompare(b.cat || '') || a.en.localeCompare(b.en);
+      if (dictState.sort === 'len') return a.en.length - b.en.length || a.en.localeCompare(b.en);
+      return a.en.localeCompare(b.en);
+    });
+  }
+
+  function dictHtml() {
+    var d = dictIndex();
+    var list = dictFiltered();
+    var per = 150;
+    var shown = list.slice(0, (dictState.page + 1) * per);
+    var h = sectionHead('📖', 'Словарь шпаргалок', d.words.length) +
+      '<div class="t-note">📖 <b>Все слова из всех разделов — одним списком.</b> Выбери категорию или букву, ' +
+      'отсортируй и жми ➕, чтобы отправить слово в повторение. Это тот же словарь, что в карточках разделов, ' +
+      'только собранный вместе.</div>';
+
+    // категории
+    h += '<div class="dict-cats">' +
+      '<button type="button" class="dict-cat' + (dictState.cat === 'all' ? ' on' : '') + '" data-dict-cat="all">📚 Все <span>' + d.words.length + '</span></button>' +
+      d.secs.map(function (sec) {
+        var n = d.words.filter(function (w) { return (w.cats || [w.cat]).indexOf(sec.id) !== -1; }).length;
+        if (!n) return '';
+        return '<button type="button" class="dict-cat' + (dictState.cat === sec.id ? ' on' : '') + '" data-dict-cat="' + sec.id + '">' +
+          sec.emoji + ' ' + esc(sec.title) + ' <span>' + n + '</span></button>';
+      }).join('') + '</div>';
+
+    // буквы
+    var letters = {};
+    d.words.forEach(function (w) { var l = w.en.charAt(0).toUpperCase(); if (/[A-Z]/.test(l)) letters[l] = (letters[l] || 0) + 1; });
+    h += '<div class="dict-letters">' +
+      '<button type="button" class="dict-l' + (dictState.letter === 'all' ? ' on' : '') + '" data-dict-letter="all">Все</button>' +
+      Object.keys(letters).sort().map(function (l) {
+        return '<button type="button" class="dict-l' + (dictState.letter === l ? ' on' : '') + '" data-dict-letter="' + l + '">' + l + '</button>';
+      }).join('') + '</div>';
+
+    // поиск + сортировка
+    h += '<div class="dict-tools">' +
+      '<input type="text" id="dictSearch" class="dict-search" placeholder="найти слово или перевод" value="' + esc(dictState.q) + '" autocomplete="off">' +
+      '<select id="dictSort" class="srs-sort">' +
+        [['az', 'A → Z'], ['cat', 'по категориям'], ['len', 'по длине слова']].map(function (o) {
+          return '<option value="' + o[0] + '"' + (dictState.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+        }).join('') + '</select>' +
+      '<span class="dict-found">найдено: <b>' + list.length + '</b></span></div>';
+
+    if (!list.length) {
+      h += '<div class="ch-mine-empty">Ничего не нашлось — сбрось букву или категорию.</div>';
+      return h;
+    }
+
+    h += '<div class="dict-grid">' + shown.map(function (w) {
+      return '<span class="dict-chip">' +
+        '<button type="button" class="dict-say" data-dict-say="' + esc(w.en) + '" title="Прослушать">🔊</button>' +
+        '<b>' + esc(w.en) + '</b>' +
+        (w.ru ? '<i class="ru">' + esc(w.ru) + '</i>' : '') +
+        '<em title="' + esc((w.cats || []).join(', ')) + '">' + esc((w.emojis || [w.emoji]).join('')) + '</em>' +
+        (window.WordSrs ? WordSrs.btn(w.en, w.ru, 'wsr-in-line', w.cat) : '') +
+        '</span>';
+    }).join('') + '</div>';
+
+    if (list.length > shown.length) {
+      h += '<button type="button" class="dict-more" data-dict-more="1">Показать ещё ' + Math.min(per, list.length - shown.length) + ' из ' + (list.length - shown.length) + '</button>';
+    }
+    return h;
+  }
+
+  function fillDict() {
+    var box = document.getElementById('chDict');
+    if (!box) return;
+    box.innerHTML = dictHtml();
+    var qEl = document.getElementById('dictSearch');
+    if (qEl) qEl.addEventListener('input', function () {
+      dictState.q = qEl.value; dictState.page = 0;
+      fillDict();
+      var again = document.getElementById('dictSearch');
+      if (again) { again.focus(); try { again.setSelectionRange(again.value.length, again.value.length); } catch (e) {} }
+    });
+    var sEl = document.getElementById('dictSort');
+    if (sEl) sEl.addEventListener('change', function () { dictState.sort = sEl.value; dictState.page = 0; fillDict(); });
+    box.querySelectorAll('[data-dict-cat]').forEach(function (b) {
+      b.addEventListener('click', function () { dictState.cat = b.getAttribute('data-dict-cat'); dictState.page = 0; fillDict(); });
+    });
+    box.querySelectorAll('[data-dict-letter]').forEach(function (b) {
+      b.addEventListener('click', function () { dictState.letter = b.getAttribute('data-dict-letter'); dictState.page = 0; fillDict(); });
+    });
+    box.querySelectorAll('[data-dict-more]').forEach(function (b) {
+      b.addEventListener('click', function () { dictState.page++; fillDict(); });
+    });
+    box.querySelectorAll('[data-dict-say]').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        try { speakText(b.getAttribute('data-dict-say')); } catch (err) {}
+      });
+    });
+  }
 
   /* ── ➕ МОИ СЛОВА: то, что пришло из ИИ-ответов и добавлено руками ──
      Слова, которые взяты ➕ прямо из шпаргалок, здесь НЕ дублируются:

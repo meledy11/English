@@ -17,7 +17,10 @@
   };
   var BOX_DAYS = [0, 1, 3, 7, 16, 35];
 
-  var state = { view: 'all', q: '', editId: null, msg: '', err: '' };
+  var SORT_KEY = 'enSrsSort:v1';
+  function loadSort() { try { return localStorage.getItem(SORT_KEY) || 'due'; } catch (e) { return 'due'; } }
+  function saveSort(v) { try { localStorage.setItem(SORT_KEY, v); } catch (e) {} }
+  var state = { view: 'all', q: '', editId: null, msg: '', err: '', sort: loadSort() };
   var root = null;
 
   function esc(s) {
@@ -66,8 +69,13 @@
       if (state.view === 'phrase') return c.type !== 'word' && c.type !== 'new';
       return true;
     }).sort(function (a, b) {
+      var s2 = state.sort;
+      if (s2 === 'az') return String(a.en).localeCompare(String(b.en));
+      if (s2 === 'box') return (a.box - b.box) || String(a.en).localeCompare(String(b.en));
+      if (s2 === 'new') return String(b.seen - a.seen) || String(a.en).localeCompare(String(b.en));
+      // по дате повторения: сначала просроченные и сегодняшние
       if (a.isDue !== b.isDue) return a.isDue ? -1 : 1;
-      return String(a.en).localeCompare(String(b.en));
+      return String(a.due).localeCompare(String(b.due)) || (a.box - b.box);
     });
   }
 
@@ -121,7 +129,15 @@
     }).join('') + '</div>' +
       '<div class="srs-search"><span>🔍</span><input type="text" id="srsSearch" class="srs-search-input" ' +
       'placeholder="найти слово или перевод" value="' + esc(state.q) + '" autocomplete="off">' +
-      (state.q ? '<button type="button" class="srs-search-clear" data-srs-act="qclear">✕</button>' : '') + '</div>';
+      (state.q ? '<button type="button" class="srs-search-clear" data-srs-act="qclear">✕</button>' : '') + '</div>' +
+      '<div class="srs-tools">' +
+        '<label class="srs-sort-lbl">сортировка <select id="srsSort" class="srs-sort">' +
+          [['due', 'по дате повторения'], ['box', 'по боксу (слабые сверху)'], ['az', 'по алфавиту A→Z'], ['new', 'сначала часто спрашиваемые']]
+            .map(function (o) { return '<option value="' + o[0] + '"' + (state.sort === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') +
+        '</select></label>' +
+        '<button type="button" class="srs-mini" data-srs-act="csv" title="Скачать список в CSV">⬇️ CSV</button>' +
+        '<button type="button" class="srs-mini" data-srs-act="json" title="Скачать список в JSON">⬇️ JSON</button>' +
+      '</div>';
   }
 
   /* ── строка карточки ─────────────────────────────────────────────── */
@@ -206,7 +222,45 @@
     wire();
   }
 
+  function exportList(kind) {
+    var rows = state.view === 'fav' ? filteredFavs() : filteredCards();
+    var stamp = new Date().toISOString().slice(0, 10);
+    var text, name;
+    if (kind === 'csv') {
+      var head = state.view === 'fav' ? ['title', 'translation', 'type'] : ['en', 'ru', 'cat', 'box', 'due'];
+      var lines = [head.join(';')].concat(rows.map(function (r) {
+        var cells = state.view === 'fav'
+          ? [r.title, r.translation, r.type]
+          : [r.en, r.ru, r.cat, 'b' + r.box, r.due];
+        return cells.map(function (x) { return '"' + String(x == null ? '' : x).replace(/"/g, '""') + '"'; }).join(';');
+      }));
+      text = '\ufeff' + lines.join('\r\n');
+      name = 'povtorenie-' + stamp + '.csv';
+    } else {
+      text = JSON.stringify({
+        date: stamp, view: state.view, count: rows.length,
+        items: rows.map(function (r) {
+          return state.view === 'fav'
+            ? { title: r.title, translation: r.translation, type: r.type, speakText: r.speakText }
+            : { en: r.en, ru: r.ru, cat: r.cat, box: r.box, due: r.due, seen: r.seen, ok: r.ok };
+        })
+      }, null, 2);
+      name = 'povtorenie-' + stamp + '.json';
+    }
+    try {
+      var blob = new Blob([text], { type: kind === 'csv' ? 'text/csv;charset=utf-8' : 'application/json' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      state.msg = 'Скачано: ' + name + ' · ' + rows.length + ' шт.'; state.err = '';
+    } catch (e) { state.err = 'Не получилось выгрузить файл.'; state.msg = ''; }
+    render();
+  }
+
   function wire() {
+    var sortEl = document.getElementById('srsSort');
+    if (sortEl) sortEl.addEventListener('change', function () { state.sort = sortEl.value; saveSort(state.sort); render(); });
     var qEl = document.getElementById('srsSearch');
     if (qEl) {
       qEl.addEventListener('input', function () {
@@ -237,6 +291,8 @@
       if (act === 'mistakes') { goMistakes(); return; }
       if (act === 'today') { try { switchTab('tab23'); } catch (err) {} return; }
       if (act === 'qclear') { state.q = ''; render(); return; }
+      if (act === 'csv') { exportList('csv'); return; }
+      if (act === 'json') { exportList('json'); return; }
       if (act === 'clear') {
         if (window.confirm('Убрать из повторения все слова и фразы? Наработки и избранное останутся.')) {
           var n = 0;
