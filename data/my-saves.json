@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:32:14.537Z",
+  "savedAt": "2026-12-25T22:33:44.505Z",
   "summary": {
     "srs": 73,
-    "artifacts": 139,
-    "myCards": 85,
+    "artifacts": 140,
+    "myCards": 86,
     "words": 38
   },
   "artifacts": [
+    {
+      "id": "ai:my3kgg65fpgg",
+      "type": "ai",
+      "title": "Моя карточка · families: figure",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** figure\n**emoji:** 🔢\n**Перевод:** фигура; цифра; фигура (человека); полагать\n\n**Формы:**\n- **Слово:** figure · **affix:** корень · **Перевод:** фигура; цифра; фигура (человека); полагать · **emoji:** 🔢\n- **Слово:** figures · **affix:** -s · **Перевод:** фигуры; цифры; фигуры (людей) · **emoji:** 🔢\n- **Слово:** figured · **affix:** -ed · **Перевод:** полагал; изобразил; вычислил · **emoji:** 🧮\n- **Слово:** figuring · **affix:** -ing · **Перевод:** полагая; вычисляя · **emoji:** 🧮\n- **Слово:** figure out · **affix:** фразовый глагол · **Перевод:** понять; разобраться; вычислить · **emoji:** 💡\n- **Слово:** figurehead · **affix:** -head · **Перевод:** номинальный руководитель; носовая фигура · **emoji:** 🚢\n- **Слово:** figurative · **affix:** -ative · **Перевод:** образный; переносный (о значении) · **emoji:** 🎭\n**tone:** c-lav",
+      "at": 1798237967837
+    },
     {
       "id": "ai:my3kfimmpc81",
       "type": "ai",
@@ -1251,6 +1260,58 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "figure",
+        "emoji": "🔢",
+        "ru": "фигура; цифра; фигура (человека); полагать",
+        "forms": [
+          {
+            "word": "figure",
+            "affix": "корень",
+            "ru": "фигура; цифра; фигура (человека); полагать",
+            "emoji": "🔢"
+          },
+          {
+            "word": "figures",
+            "affix": "-s",
+            "ru": "фигуры; цифры; фигуры (людей)",
+            "emoji": "🔢"
+          },
+          {
+            "word": "figured",
+            "affix": "-ed",
+            "ru": "полагал; изобразил; вычислил",
+            "emoji": "🧮"
+          },
+          {
+            "word": "figuring",
+            "affix": "-ing",
+            "ru": "полагая; вычисляя",
+            "emoji": "🧮"
+          },
+          {
+            "word": "figure out",
+            "affix": "фразовый глагол",
+            "ru": "понять; разобраться; вычислить",
+            "emoji": "💡"
+          },
+          {
+            "word": "figurehead",
+            "affix": "-head",
+            "ru": "номинальный руководитель; носовая фигура",
+            "emoji": "🚢"
+          },
+          {
+            "word": "figurative",
+            "affix": "-ative",
+            "ru": "образный; переносный (о значении)",
+            "emoji": "🎭"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3kgg643uy"
+      },
       {
         "base": "food",
         "emoji": "🍲",
