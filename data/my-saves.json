@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T23:27:15.760Z",
+  "savedAt": "2026-12-25T23:29:23.698Z",
   "summary": {
     "srs": 82,
-    "artifacts": 149,
+    "artifacts": 150,
     "myCards": 89,
     "words": 47
   },
   "artifacts": [
+    {
+      "id": "ai:my3mgdzdgzka",
+      "type": "ai",
+      "title": "Новые слова: leader",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**leader** [ˈliːdə(r)] — лидер, руководитель · noun\n- She is the leader of the team. — Она руководитель команды.\n- 💡 lead — глагол «вести», leader — тот, кто ведёт\n- Родня: lead (вести; лидировать), leadership (руководство, лидерство), leading (ведущий, передовой)",
+      "at": 1798241324233
+    },
     {
       "id": "ai:my3mcjfushco",
       "type": "ai",
@@ -4362,8 +4371,8 @@
     },
     {
       "en": "leader",
-      "ru": "",
-      "note": "",
+      "ru": "лидер, руководитель",
+      "note": "lead — глагол «вести», leader — тот, кто ведёт",
       "box": 0,
       "due": "2026-12-26"
     }
@@ -5579,11 +5588,11 @@
       "en:leader": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 1,
+        "seen": 2,
         "ok": 0,
         "en": "leader",
-        "ru": "",
-        "note": "",
+        "ru": "лидер, руководитель",
+        "note": "lead — глагол «вести», leader — тот, кто ведёт",
         "type": "word",
         "cats": [
           "families",
@@ -5592,7 +5601,27 @@
         "kind": "word",
         "cat": "families",
         "at": "2026-12-26",
-        "fresh": true
+        "fresh": true,
+        "pos": "noun",
+        "ipa": "[ˈliːdə(r)]",
+        "family": [
+          {
+            "word": "lead",
+            "ru": "вести; лидировать",
+            "affix": ""
+          },
+          {
+            "word": "leadership",
+            "ru": "руководство, лидерство",
+            "affix": ""
+          },
+          {
+            "word": "leading",
+            "ru": "ведущий, передовой",
+            "affix": ""
+          }
+        ],
+        "own": 1
       }
     },
     "mistakes": {
@@ -5627,7 +5656,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 15
+      "2026-12-26": 16
     },
     "goal": 10,
     "reminder": {
