@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:27:51.557Z",
+  "savedAt": "2026-12-25T06:30:25.020Z",
   "summary": {
-    "srs": 38,
-    "artifacts": 95,
-    "myCards": 46,
-    "words": 7
+    "srs": 39,
+    "artifacts": 97,
+    "myCards": 48,
+    "words": 8
   },
   "artifacts": [
+    {
+      "id": "ai:my2m1tba9pi9",
+      "type": "ai",
+      "title": "Моя карточка · families: waitress",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** wait\n**emoji:** ⏳\n**Перевод:** ждать\n\n**Формы:**\n- **Слово:** waitress · **affix:** -ress · **Перевод:** официантка · **emoji:** 👩‍🍳\n- **Слово:** waiter · **affix:** -er · **Перевод:** официант · **emoji:** 🤵\n- **Слово:** waiting · **affix:** -ing · **Перевод:** ожидание · **emoji:** ⌛\n- **Слово:** await · **affix:** a- · **Перевод:** ожидать · **emoji:** 🕰️\n- **Слово:** waitlist · **affix:** wait + list · **Перевод:** лист ожидания · **emoji:** 📋\n- **Слово:** waitstaff · **affix:** wait + staff · **Перевод:** обслуживающий персонал · **emoji:** 🍽️\n\n**examples:**\n- **Английский:** The waitress brought us the menu. · **Перевод:** Официантка принесла нам меню.\n- **Английский:** We had to wait twenty minutes for a table. · **Перевод:** Нам пришлось ждать столик двадцать минут.\n**tone:** c-lav",
+      "at": 1798180178086
+    },
+    {
+      "id": "ai:my2m1dsegkk9",
+      "type": "ai",
+      "title": "Моя карточка · topics: waitress",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Официантка\n**emoji:** 🍽️\n\n**items:**\n- **Английский:** waitress · **Перевод:** официантка\n- **Английский:** waiter · **Перевод:** официант\n- **Английский:** server · **Перевод:** официант (нейтр.)\n- **Английский:** tip · **Перевод:** чаевые\n- **Английский:** order · **Перевод:** заказ\n- **Английский:** menu · **Перевод:** меню\n- **Английский:** bill · **Перевод:** счёт\n- **Английский:** check · **Перевод:** счёт (амер.)\n- **Английский:** table · **Перевод:** столик\n- **Английский:** tray · **Перевод:** поднос\n- **Английский:** customer · **Перевод:** посетитель\n- **Английский:** reservation · **Перевод:** бронь\n**tone:** c-lav",
+      "at": 1798180157966
+    },
     {
       "id": "ai:my2lvf2g29gu",
       "type": "ai",
@@ -855,6 +873,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "wait",
+        "emoji": "⏳",
+        "ru": "ждать",
+        "forms": [
+          {
+            "word": "waitress",
+            "affix": "-ress",
+            "ru": "официантка",
+            "emoji": "👩‍🍳"
+          },
+          {
+            "word": "waiter",
+            "affix": "-er",
+            "ru": "официант",
+            "emoji": "🤵"
+          },
+          {
+            "word": "waiting",
+            "affix": "-ing",
+            "ru": "ожидание",
+            "emoji": "⌛"
+          },
+          {
+            "word": "await",
+            "affix": "a-",
+            "ru": "ожидать",
+            "emoji": "🕰️"
+          },
+          {
+            "word": "waitlist",
+            "affix": "wait + list",
+            "ru": "лист ожидания",
+            "emoji": "📋"
+          },
+          {
+            "word": "waitstaff",
+            "affix": "wait + staff",
+            "ru": "обслуживающий персонал",
+            "emoji": "🍽️"
+          }
+        ],
+        "examples": [
+          {
+            "en": "The waitress brought us the menu.",
+            "ru": "Официантка принесла нам меню."
+          },
+          {
+            "en": "We had to wait twenty minutes for a table.",
+            "ru": "Нам пришлось ждать столик двадцать минут."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my2m1tb9w2s"
+      },
       {
         "base": "grade",
         "emoji": "📊",
@@ -2022,6 +2096,63 @@
     ],
     "topics": [
       {
+        "title": "Официантка",
+        "emoji": "🍽️",
+        "items": [
+          {
+            "en": "waitress",
+            "ru": "официантка"
+          },
+          {
+            "en": "waiter",
+            "ru": "официант"
+          },
+          {
+            "en": "server",
+            "ru": "официант (нейтр.)"
+          },
+          {
+            "en": "tip",
+            "ru": "чаевые"
+          },
+          {
+            "en": "order",
+            "ru": "заказ"
+          },
+          {
+            "en": "menu",
+            "ru": "меню"
+          },
+          {
+            "en": "bill",
+            "ru": "счёт"
+          },
+          {
+            "en": "check",
+            "ru": "счёт (амер.)"
+          },
+          {
+            "en": "table",
+            "ru": "столик"
+          },
+          {
+            "en": "tray",
+            "ru": "поднос"
+          },
+          {
+            "en": "customer",
+            "ru": "посетитель"
+          },
+          {
+            "en": "reservation",
+            "ru": "бронь"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my2m1dsczbj"
+      },
+      {
         "title": "Словарь: базовые слова",
         "emoji": "📖",
         "items": [
@@ -2325,6 +2456,13 @@
     {
       "en": "grade",
       "ru": "оценка, класс",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "waitress",
+      "ru": "официантка",
       "note": "",
       "box": 0,
       "due": "2026-12-25"
@@ -2783,6 +2921,24 @@
         "cat": "families",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:waitress": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "waitress",
+        "ru": "официантка",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "families",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -2816,7 +2972,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 6
+      "2026-12-25": 7
     },
     "goal": 10,
     "reminder": {
