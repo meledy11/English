@@ -1,14 +1,41 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T18:47:52.887Z",
+  "savedAt": "2026-12-25T18:56:04.099Z",
   "summary": {
     "srs": 53,
-    "artifacts": 125,
-    "myCards": 75,
+    "artifacts": 128,
+    "myCards": 78,
     "words": 19
   },
   "artifacts": [
+    {
+      "id": "ai:my3cpilm7xrt",
+      "type": "ai",
+      "title": "Моя карточка · life: forgive",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Forgive и предлог for\n**Метка:** Грамматика\n**emoji:** 🤝\n**text:** Глагол forgive требует прямого дополнения (кого) и предлога for (за что): forgive somebody for something. Без for после него не ставят «за»: не «forgive me my mistake», а «forgive me for my mistake».\n**ex:** She forgave him for lying. — Она простила его за ложь.\n**tone:** c-lav",
+      "at": 1798224953962
+    },
+    {
+      "id": "ai:my3cox13kbka",
+      "type": "ai",
+      "title": "Моя карточка · hubs: forgive",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** forgive\n**emoji:** 🤝\n\n**items:**\n- **w:** forgive someone · **Перевод:** простить кого-то · **ex:** She forgave him for lying.\n- **w:** forgive someone for something · **Перевод:** простить кому-то что-то · **ex:** Can you forgive me for being late?\n- **w:** forgive and forget · **Перевод:** простить и забыть · **ex:** After the argument, they decided to forgive and forget.\n- **w:** forgive a debt · **Перевод:** простить долг · **ex:** The bank agreed to forgive the debt.\n- **w:** forgive yourself · **Перевод:** простить себя · **ex:** You need to forgive yourself for that mistake.\n- **w:** beg for forgiveness · **Перевод:** просить прощения · **ex:** He begged for forgiveness, but she didn't answer.\n**tone:** c-lav",
+      "at": 1798224926007
+    },
+    {
+      "id": "ai:my3co526v1uo",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: forgive",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** forgive\n**ipa:** fəˈɡɪv\n**Перевод:** прощать\n**emoji:** 🤝\n\n**items:**\n- **pv:** forgive for · **Перевод:** простить за что-то · **ex:** She forgave him for lying. · **exru:** Она простила его за ложь.\n- **pv:** forgive and forget · **Перевод:** простить и забыть · **ex:** It's time to forgive and forget. · **exru:** Пора простить и забыть.\n- **pv:** forgive me · **Перевод:** простите меня · **ex:** Forgive me for being late. · **exru:** Простите, что опоздал.\n- **pv:** forgive a debt · **Перевод:** простить долг · **ex:** The bank forgave the debt. · **exru:** Банк простил долг.\n- **pv:** forgive yourself · **Перевод:** простить себя · **ex:** You need to forgive yourself for that mistake. · **exru:** Тебе нужно простить себя за эту ошибку.\n- **pv:** be forgiven · **Перевод:** быть прощённым · **ex:** He was forgiven after he apologised. · **exru:** Его простили после того, как он извинился.\n**tone:** c-lav",
+      "at": 1798224889758
+    },
     {
       "id": "ai:my3cebe6xquz",
       "type": "ai",
@@ -3350,6 +3377,45 @@
     "aux": [],
     "hubs": [
       {
+        "title_en": "forgive",
+        "emoji": "🤝",
+        "items": [
+          {
+            "w": "forgive someone",
+            "ru": "простить кого-то",
+            "ex": "She forgave him for lying."
+          },
+          {
+            "w": "forgive someone for something",
+            "ru": "простить кому-то что-то",
+            "ex": "Can you forgive me for being late?"
+          },
+          {
+            "w": "forgive and forget",
+            "ru": "простить и забыть",
+            "ex": "After the argument, they decided to forgive and forget."
+          },
+          {
+            "w": "forgive a debt",
+            "ru": "простить долг",
+            "ex": "The bank agreed to forgive the debt."
+          },
+          {
+            "w": "forgive yourself",
+            "ru": "простить себя",
+            "ex": "You need to forgive yourself for that mistake."
+          },
+          {
+            "w": "beg for forgiveness",
+            "ru": "просить прощения",
+            "ex": "He begged for forgiveness, but she didn't answer."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my3cox12wjf"
+      },
+      {
         "title_en": "like",
         "emoji": "👍",
         "items": [
@@ -3389,8 +3455,67 @@
         "id": "my:hubs:my1yz062q8r"
       }
     ],
-    "phrasal": [],
-    "life": []
+    "phrasal": [
+      {
+        "verb": "forgive",
+        "ipa": "fəˈɡɪv",
+        "ru": "прощать",
+        "emoji": "🤝",
+        "items": [
+          {
+            "pv": "forgive for",
+            "ru": "простить за что-то",
+            "ex": "She forgave him for lying.",
+            "exru": "Она простила его за ложь."
+          },
+          {
+            "pv": "forgive and forget",
+            "ru": "простить и забыть",
+            "ex": "It's time to forgive and forget.",
+            "exru": "Пора простить и забыть."
+          },
+          {
+            "pv": "forgive me",
+            "ru": "простите меня",
+            "ex": "Forgive me for being late.",
+            "exru": "Простите, что опоздал."
+          },
+          {
+            "pv": "forgive a debt",
+            "ru": "простить долг",
+            "ex": "The bank forgave the debt.",
+            "exru": "Банк простил долг."
+          },
+          {
+            "pv": "forgive yourself",
+            "ru": "простить себя",
+            "ex": "You need to forgive yourself for that mistake.",
+            "exru": "Тебе нужно простить себя за эту ошибку."
+          },
+          {
+            "pv": "be forgiven",
+            "ru": "быть прощённым",
+            "ex": "He was forgiven after he apologised.",
+            "exru": "Его простили после того, как он извинился."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my3co524u3g"
+      }
+    ],
+    "life": [
+      {
+        "title": "Forgive и предлог for",
+        "tag": "Грамматика",
+        "emoji": "🤝",
+        "text": "Глагол forgive требует прямого дополнения (кого) и предлога for (за что): forgive somebody for something. Без for после него не ставят «за»: не «forgive me my mistake», а «forgive me for my mistake».",
+        "ex": "She forgave him for lying. — Она простила его за ложь.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:life:my3cpilkwbs"
+      }
+    ]
   },
   "words": [
     {
