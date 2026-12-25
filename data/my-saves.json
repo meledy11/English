@@ -1,11 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T05:04:41.598Z",
+  "savedAt": "2026-12-25T05:15:29.318Z",
   "summary": {
+    "srs": 33,
     "artifacts": 78,
     "myCards": 37,
-    "words": 1
+    "words": 2
   },
   "artifacts": [
     {
@@ -1727,6 +1728,418 @@
       "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
       "box": 0,
       "due": "2026-12-24"
+    },
+    {
+      "en": "I would like to go to China and learn Chinese. To enjoy delicious food. I love good food.",
+      "ru": "Я хотела бы поехать в Китай и выучить китайский язык. Наслаждаться вкусными блюдами. Я люблю вкусно поесть.",
+      "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
+      "box": 0,
+      "due": "2026-12-24"
     }
-  ]
+  ],
+  "memory": {
+    "srs": {
+      "en:thank-you-very-much": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 1,
+        "en": "Thank you very much!",
+        "ru": "Огромное спасибо!",
+        "note": "",
+        "type": "dictation",
+        "at": "2026-12-24"
+      },
+      "en:a": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "a",
+        "ru": "неопределённый артикль",
+        "note": "article",
+        "type": "dictionary",
+        "at": "2026-12-24"
+      },
+      "en:able": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "able",
+        "ru": "способный",
+        "note": "adjective",
+        "type": "dictionary",
+        "at": "2026-12-24"
+      },
+      "en:about": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "about",
+        "ru": "о, около",
+        "note": "preposition",
+        "type": "dictionary",
+        "at": "2026-12-24"
+      },
+      "en:above": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "above",
+        "ru": "над",
+        "note": "preposition",
+        "type": "dictionary",
+        "at": "2026-12-24"
+      },
+      "en:since": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 0,
+        "en": "since",
+        "ru": "с",
+        "note": "",
+        "type": "dictation",
+        "at": "2026-12-24"
+      },
+      "en:almost": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 0,
+        "en": "almost",
+        "ru": "почти",
+        "note": "",
+        "type": "dictation",
+        "at": "2026-12-24"
+      },
+      "en:toy": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 0,
+        "en": "toy",
+        "ru": "игрушка",
+        "note": "",
+        "type": "dictation",
+        "at": "2026-12-24"
+      },
+      "en:movie": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "movie",
+        "ru": "фильм",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:good": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 4,
+        "ok": 1,
+        "en": "good",
+        "ru": "хороший",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:place": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 4,
+        "ok": 1,
+        "en": "place",
+        "ru": "место",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:language": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "language",
+        "ru": "язык",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:player": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "player",
+        "ru": "игрок",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:doctor": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "doctor",
+        "ru": "врач",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:wet": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 1,
+        "en": "wet",
+        "ru": "мокрый",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:different": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "different",
+        "ru": "разный",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:hard": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 6,
+        "ok": 0,
+        "en": "hard",
+        "ru": "твёрдый",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:drive": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "drive",
+        "ru": "водить",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:vacation": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "vacation",
+        "ru": "отпуск",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:sheep": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "sheep",
+        "ru": "овца",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:hit": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "hit",
+        "ru": "ударять",
+        "note": "",
+        "type": "speech",
+        "at": "2026-12-24"
+      },
+      "en:my-phone-is-almost-dead": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "My phone is almost dead.",
+        "ru": "Мой телефон почти разряжен.",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-24"
+      },
+      "en:i-look-after-my-little-sister-after-lessons": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "I look after my little sister after lessons.",
+        "ru": "Я присматриваю за младшей сестрой после уроков.",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-24"
+      },
+      "en:my-mother-cooks-in-the-kitchen": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "My mother cooks in the kitchen.",
+        "ru": "Моя мама готовит на кухне.",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-24"
+      },
+      "en:where-is-the-kitchen": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "Where is the kitchen?",
+        "ru": "Где кухня?",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-24"
+      },
+      "en:i-eat-bread-for-breakfast": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "I eat bread for breakfast.",
+        "ru": "Я ем хлеб на завтрак.",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-24"
+      },
+      "en:i-am-a-student": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "I am a student.",
+        "ru": "Диктант · Я есть! Местоимения и am / is / are",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-24"
+      },
+      "en:is": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 1,
+        "en": "is",
+        "ru": "My name ___ Tom.",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-24"
+      },
+      "en:am": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "am",
+        "ru": "I ___ from Moscow.",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-24"
+      },
+      "en:are": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 1,
+        "en": "are",
+        "ru": "They ___ my parents.",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-24"
+      },
+      "en:she-is-a-teacher": {
+        "b": 1,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 1,
+        "en": "She is a teacher",
+        "ru": "🇷🇺 Переведи на английский: Она учитель.",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-24"
+      },
+      "en:i-would-like-to-go-to-china-and-learn-chinese-to-enjoy-delicious-food-": {
+        "b": 0,
+        "d": "2026-12-24",
+        "seen": 3,
+        "ok": 0,
+        "en": "I would like to go to China and learn Chinese. To enjoy delicious food. I love good food.",
+        "ru": "Я хотела бы поехать в Китай и выучить китайский язык. Наслаждаться вкусными блюдами. Я люблю вкусно поесть.",
+        "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
+        "type": "word",
+        "at": "2026-12-24",
+        "fresh": true
+      },
+      "en:i-would-like-to-go-to-china-and-learn-chinese-to-enjoy-delicious-food-i-love-good-food": {
+        "en": "I would like to go to China and learn Chinese. To enjoy delicious food. I love good food.",
+        "ru": "Я хотела бы поехать в Китай и выучить китайский язык. Наслаждаться вкусными блюдами. Я люблю вкусно поесть.",
+        "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
+        "type": "word",
+        "b": 0,
+        "d": "2026-12-24",
+        "seen": 1,
+        "ok": 0
+      }
+    },
+    "mistakes": {
+      "en:good": {
+        "en": "good",
+        "ru": "хороший",
+        "note": "",
+        "type": "speech",
+        "count": 2,
+        "at": "2026-12-24",
+        "first": "2026-12-24"
+      },
+      "en:place": {
+        "en": "place",
+        "ru": "место",
+        "note": "",
+        "type": "speech",
+        "count": 2,
+        "at": "2026-12-24",
+        "first": "2026-12-24"
+      },
+      "en:hard": {
+        "en": "hard",
+        "ru": "твёрдый",
+        "note": "",
+        "type": "speech",
+        "count": 4,
+        "at": "2026-12-24",
+        "first": "2026-12-24"
+      }
+    },
+    "activity": {
+      "2026-12-24": 52
+    },
+    "goal": 10,
+    "reminder": {
+      "on": true,
+      "hour": 17,
+      "last": "2026-12-24"
+    }
+  }
 }
