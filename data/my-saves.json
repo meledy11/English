@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T23:34:31.957Z",
+  "savedAt": "2026-12-25T23:36:07.856Z",
   "summary": {
     "srs": 84,
-    "artifacts": 153,
-    "myCards": 91,
+    "artifacts": 154,
+    "myCards": 92,
     "words": 49
   },
   "artifacts": [
+    {
+      "id": "ai:my3mp0k9ddb8",
+      "type": "ai",
+      "title": "Моя карточка · topics: crept",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Глагол creep: формы и значения\n**emoji:** 🐾\n\n**items:**\n- **Английский:** creep · **Перевод:** красться, ползти\n- **Английский:** crept · **Перевод:** крался (Past Simple)\n- **Английский:** crept · **Перевод:** крался (Past Participle)\n- **Английский:** creep in · **Перевод:** пробираться внутрь\n- **Английский:** creep up on · **Перевод:** подкрадываться к\n- **Английский:** creep along · **Перевод:** ползти вдоль\n- **Английский:** creep out · **Перевод:** выползать\n- **Английский:** creep over · **Перевод:** наползать на\n- **Английский:** creeping · **Перевод:** ползущий, крадущийся\n- **Английский:** a creep · **Перевод:** подлиза; неприятный тип\n**tone:** c-lav",
+      "at": 1798241726745
+    },
     {
       "id": "ai:my3mnhtgmmr5",
       "type": "ai",
@@ -3462,6 +3471,55 @@
       }
     ],
     "topics": [
+      {
+        "title": "Глагол creep: формы и значения",
+        "emoji": "🐾",
+        "items": [
+          {
+            "en": "creep",
+            "ru": "красться, ползти"
+          },
+          {
+            "en": "crept",
+            "ru": "крался (Past Simple)"
+          },
+          {
+            "en": "crept",
+            "ru": "крался (Past Participle)"
+          },
+          {
+            "en": "creep in",
+            "ru": "пробираться внутрь"
+          },
+          {
+            "en": "creep up on",
+            "ru": "подкрадываться к"
+          },
+          {
+            "en": "creep along",
+            "ru": "ползти вдоль"
+          },
+          {
+            "en": "creep out",
+            "ru": "выползать"
+          },
+          {
+            "en": "creep over",
+            "ru": "наползать на"
+          },
+          {
+            "en": "creeping",
+            "ru": "ползущий, крадущийся"
+          },
+          {
+            "en": "a creep",
+            "ru": "подлиза; неприятный тип"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my3mp0k7m2y"
+      },
       {
         "title": "Забыть и вспомнить",
         "emoji": "🧠",
