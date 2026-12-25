@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:35:28.211Z",
+  "savedAt": "2026-12-25T22:36:58.150Z",
   "summary": {
     "srs": 73,
-    "artifacts": 141,
+    "artifacts": 142,
     "myCards": 86,
     "words": 38
   },
   "artifacts": [
+    {
+      "id": "ai:my3kjw6qkqks",
+      "type": "ai",
+      "title": "Разбор текста: Yesterday I go to the shop with my friend.",
+      "kind": "razbor",
+      "tab": "tab29",
+      "body": "**Кратко:** Короткое предложение о походе в магазин с другом вчера. Главная проблема — глагол go стоит в Present Simple вместо Past Simple, хотя есть указатель yesterday.\n**Уровень:** A1\n\n**Времена:**\n- **Фраза:** Yesterday I go · **Форма:** Present Simple (go) · **Почему:** Здесь нужно Past Simple (went), потому что действие произошло вчера; Present Simple для прошлого не используется.\n\n**Частицы:**\n- **Слово:** to · **Роль:** предлог · **Заметка:** Показывает направление движения: go to the shop. Без to фраза ломается: go the shop неграмматично.\n- **Слово:** with · **Роль:** предлог · **Заметка:** Указывает на совместность: with my friend — «с моим другом». Без with смысл «я и друг» теряется.\n- **Слово:** the · **Роль:** артикль · **Заметка:** Определённый артикль перед shop: речь о конкретном магазине. Без него нужно было бы a shop (какой-то магазин).\n\n**Ошибки:**\n- **Было:** Yesterday I go · **Нужно:** Yesterday I went · **Почему:** Есть указатель прошлого yesterday, значит нужен Past Simple: went. · **Тип:** время\n**Исправленный текст:** Yesterday I went to the shop with my friend.\n**Перевод исправленного:** Вчера я ходил в магазин с другом.\n\n**Советы:**\n- Слова yesterday, last week, ago требуют Past Simple: I went, I saw, I bought.\n- Неправильные глаголы учи наизусть: go — went, see — saw, buy — bought.\n- Проверяй себя: если в предложении есть «вчера», глагол должен быть в прошедшем времени.",
+      "at": 1798238128562
+    },
     {
       "id": "ai:my3kj1kzdhf3",
       "type": "ai",
