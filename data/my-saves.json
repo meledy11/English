@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T23:07:12.885Z",
+  "savedAt": "2026-12-25T23:26:23.730Z",
   "summary": {
-    "srs": 77,
-    "artifacts": 148,
+    "srs": 81,
+    "artifacts": 149,
     "myCards": 89,
-    "words": 42
+    "words": 46
   },
   "artifacts": [
+    {
+      "id": "ai:my3mcjfushco",
+      "type": "ai",
+      "title": "Лаборатория слова: leader",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** leader\n**Часть речи:** существительное\n**Значение:** лидер, руководитель\n**Пример:** She is a strong leader. — Она сильный лидер.\n**Почему:** Слово существует целиком; -er здесь исторический суффикс деятеля от lead (вести), но в современном языке leader не разбирается на части.\n\n**close:**\n- **Слово:** lead · **Перевод:** вести; руководство\n- **Слово:** reader · **Перевод:** читатель\n- **Слово:** dealer · **Перевод:** дилер, торговец\n**Заметка:** -er часто образует название человека по действию: lead → leader.",
+      "at": 1798241144682
+    },
     {
       "id": "ai:my3lkgid815k",
       "type": "ai",
@@ -4322,6 +4331,34 @@
       "note": "",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "leadership",
+      "ru": "лидерство",
+      "note": "родня к «leader»",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "leading",
+      "ru": "ведущий",
+      "note": "родня к «leader»",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "mislead",
+      "ru": "вводить в заблуждение",
+      "note": "родня к «leader»",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "misleading",
+      "ru": "вводящий в заблуждение",
+      "note": "родня к «leader»",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -5457,6 +5494,80 @@
         "kind": "word",
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:leadership": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "leadership",
+        "ru": "лидерство",
+        "note": "родня к «leader»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:leading": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "leading",
+        "ru": "ведущий",
+        "note": "родня к «leader»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:mislead": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "mislead",
+        "ru": "вводить в заблуждение",
+        "note": "родня к «leader»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:misleading": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "misleading",
+        "ru": "вводящий в заблуждение",
+        "note": "родня к «leader»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -5491,7 +5602,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 10
+      "2026-12-26": 14
     },
     "goal": 10,
     "reminder": {
