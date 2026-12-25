@@ -1,11 +1,11 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T01:17:27.060Z",
+  "savedAt": "2026-12-25T01:27:28.346Z",
   "summary": {
     "artifacts": 57,
     "myCards": 14,
-    "words": 1
+    "words": 2
   },
   "artifacts": [
     {
@@ -1170,6 +1170,13 @@
       "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
       "box": 0,
       "due": "2026-12-24"
+    },
+    {
+      "en": "read",
+      "ru": "читать; чтение",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ]
 }
