@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:18:22.413Z",
+  "savedAt": "2026-12-25T06:19:52.257Z",
   "summary": {
     "srs": 37,
-    "artifacts": 88,
+    "artifacts": 89,
     "myCards": 44,
     "words": 6
   },
   "artifacts": [
+    {
+      "id": "ai:my2lp1gfcjlp",
+      "type": "ai",
+      "title": "Слово: marvelous",
+      "kind": "cheats",
+      "tab": "tab13",
+      "body": "**Примеры:**\n1. We had a marvelous time in Lisbon. — Мы чудесно провели время в Лиссабоне.\n2. The view from the roof was marvelous. — Вид с крыши был изумительный.\n3. She's a marvelous cook. — Она изумительно готовит.\n\n**Типичная ошибка:** писать «marvellous» — это британское написание, в американском — «marvelous» (одна l). Оба варианта верны, но не смешивайте в одном тексте. Также не путайте с «marvelous» = «изумительный» и «marvel» (глагол «восхищаться»).\n\n**Синоним:** wonderful.",
+      "at": 1798179582111
+    },
     {
       "id": "ai:my2llyrefofv",
       "type": "ai",
