@@ -32,6 +32,22 @@
   function pick(arr, n, skip) {
     return shuffle(arr.filter(function (x) { return x !== skip; })).slice(0, n);
   }
+  /* правдоподобные варианты: тот же тип слова и похожая длина ответа */
+  function near(list, item, key, n) {
+    var target = String(item[key] || '');
+    var same = list.filter(function (x) {
+      if (!x || x === item) return false;
+      var v = String(x[key] || '');
+      if (!v || v === target) return false;
+      if (item.pos && x.pos && item.pos !== x.pos) return false;
+      return Math.abs(v.length - target.length) <= 6;
+    });
+    if (same.length >= n) return shuffle(same).slice(0, n).map(function (x) { return x[key]; });
+    var loose = list.filter(function (x) { return x && x !== item && x[key] && x[key] !== target; });
+    var out = same.map(function (x) { return x[key]; });
+    shuffle(loose).forEach(function (x) { if (out.length < n && out.indexOf(x[key]) === -1) out.push(x[key]); });
+    return out.slice(0, n);
+  }
   function say(text) { try { if (typeof speakText === 'function') speakText(text); } catch (e) {} }
   function dataReady() {
     return typeof dictionary !== 'undefined' && typeof LINKERS !== 'undefined'
@@ -217,7 +233,7 @@
     if (state.topic === 'falseFriends') {
       items = shuffle(P.falseFriends).slice(0, n).map(function (ff) {
         return { kind: 'false', q: '<b>' + esc(ff.en) + '</b> — это…',
-          options: [ff.ru].concat(pick(P.falseFriends, 3, ff).map(function (x) { return x.ru; })),
+          options: [ff.ru].concat(near(P.falseFriends, ff, 'ru', 3)),
           correct: ff.ru, hint: 'ложный друг', en: ff.en, ru: ff.ru, pos: 'ложные друзья' };
       });
       state.items = items;
@@ -226,7 +242,7 @@
     if (state.topic === 'linkers') {
       items = shuffle(P.linkers).slice(0, n).map(function (lk) {
         return { kind: 'linker', q: 'Какая связка значит «' + esc(lk.ru) + '»?',
-          options: [lk.en].concat(pick(P.linkers, 3, lk).map(function (x) { return x.en; })),
+          options: [lk.en].concat(near(P.linkers, lk, 'en', 3)),
           correct: lk.en, hint: 'связка', en: lk.en, ru: lk.ru, pos: 'связки' };
       });
       state.items = items;
@@ -254,7 +270,7 @@
         used['a' + af.affix] = 1;
         var sameKind = P.affixFacts.filter(function (x) { return x.factKind === af.factKind; });
         items.push({ kind: 'affix', q: 'Что значит <b>' + esc(af.affix) + '</b>?',
-          options: [af.mean].concat(pick(sameKind.length > 4 ? sameKind : P.affixFacts, 3, af).map(function (x) { return x.mean; })),
+          options: [af.mean].concat(near(sameKind.length > 4 ? sameKind : P.affixFacts, af, 'mean', 3)),
           correct: af.mean, hint: af.ex ? af.ex + ' — ' + af.exRu : '',
           en: af.ex || af.affix, ru: af.exRu || af.mean, pos: af.factKind });
         continue;
@@ -265,7 +281,7 @@
         if (used['l' + lk.en]) continue;
         used['l' + lk.en] = 1;
         items.push({ kind: 'linker', q: 'Какая связка значит «' + esc(lk.ru) + '»?',
-          options: [lk.en].concat(pick(P.linkers, 3, lk).map(function (x) { return x.en; })),
+          options: [lk.en].concat(near(P.linkers, lk, 'en', 3)),
           correct: lk.en, hint: 'связка', en: lk.en, ru: lk.ru, pos: 'связки' });
         continue;
       }
@@ -275,7 +291,7 @@
         if (used['f' + ff.en]) continue;
         used['f' + ff.en] = 1;
         items.push({ kind: 'false', q: '<b>' + esc(ff.en) + '</b> — это…',
-          options: [ff.ru].concat(pick(P.falseFriends, 3, ff).map(function (x) { return x.ru; })),
+          options: [ff.ru].concat(near(P.falseFriends, ff, 'ru', 3)),
           correct: ff.ru, hint: 'ложный друг', en: ff.en, ru: ff.ru, pos: 'ложные друзья' });
         continue;
       }
@@ -304,10 +320,10 @@
       var ru2en = Math.random() < 0.35;
       items.push(ru2en
         ? { kind: 'ru2en', q: 'Как по-английски «<b>' + esc(w2.ru) + '</b>»?',
-            options: [w2.en].concat(pick(words, 3, w2).map(function (x) { return x.en; })),
+            options: [w2.en].concat(near(words, w2, 'en', 3)),
             correct: w2.en, hint: w2.pos || '', en: w2.en, ru: w2.ru, pos: w2.pos }
         : { kind: 'en2ru', q: 'Как переводится <b>' + esc(w2.en) + '</b>?',
-            options: [w2.ru].concat(pick(words, 3, w2).map(function (x) { return x.ru; })),
+            options: [w2.ru].concat(near(words, w2, 'ru', 3)),
             correct: w2.ru, hint: (w2.tr ? '[' + String(w2.tr).replace(/[\[\]]/g, '') + '] ' : '') + (w2.pos || ''),
             en: w2.en, ru: w2.ru, pos: w2.pos });
     }
