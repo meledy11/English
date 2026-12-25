@@ -1601,9 +1601,8 @@
         '</div>';
     }
     // сколько слов из открытого раздела уже ушло в повторение (не дублируем их в «Мои слова»)
-    if (state.view !== 'train' && state.section && state.section !== 'all' && state.section !== 'mine' && window.Memory && Memory.allCards) {
-      var inSrs = Memory.allCards().filter(function (c) { return c && c.cat === state.section; }).length;
-      if (inSrs) html += '<div class="ch-sec-srs">✓ Из этого раздела в повторении: <b>' + inSrs + '</b></div>';
+    if (state.view !== 'train' && state.section !== 'mine') {
+      html += '<div class="ch-sec-srs" id="chSecSrs" data-sec="' + esc(state.section || 'all') + '" hidden></div>';
     }
     html += '<div class="ch-viewbar">';
     if (state.view === 'train') {
@@ -1677,10 +1676,27 @@
     bindActions();
     myCardWire();
     fillMine();
+    updateSecSrs();
     if (state.section === 'lab' || state.section === 'all') {
       if (state.section === 'lab') labWire();
     }
   }
+
+  /* «✓ из этого раздела в повторении» — обновляется живьём после каждого ➕ */
+  function updateSecSrs() {
+    var el = document.getElementById('chSecSrs');
+    if (!el || !window.Memory || !Memory.allCards) return;
+    var sec = el.getAttribute('data-sec') || 'all';
+    var cards = Memory.allCards();
+    var n = sec === 'all'
+      ? cards.filter(function (c) { return c && c.cat && c.cat !== 'ai'; }).length
+      : cards.filter(function (c) { return c && c.cat === sec; }).length;
+    if (!n) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = (sec === 'all' ? '✓ Из шпаргалок в повторении: ' : '✓ Из этого раздела в повторении: ') +
+      '<b>' + n + '</b> · такие слова здесь не дублируются';
+  }
+  document.addEventListener('en-progress-refresh', function () { try { updateSecSrs(); } catch (e) {} });
 
   /* ── ➕ МОИ СЛОВА: то, что пришло из ИИ-ответов и добавлено руками ──
      Слова, которые взяты ➕ прямо из шпаргалок, здесь НЕ дублируются:
