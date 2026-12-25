@@ -3617,13 +3617,30 @@ function dictPosCounts() {
   dictionary.forEach(w => { counts[w.pos] = (counts[w.pos] || 0) + 1; });
   return counts;
 }
+/* ➕ мои слова (из повторения) — чтобы словарь получал новое отовсюду */
+function normDictWord(x) {
+  return String(x == null ? '' : x).toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+}
+function myDictWords() {
+  try {
+    if (!window.Memory || !Memory.allCards) return [];
+    const base = new Set((typeof dictionary !== 'undefined' ? dictionary : []).map(w => normDictWord(w.eng)));
+    return Memory.allCards()
+      .filter(c => c && c.en && !base.has(normDictWord(c.en)))
+      .map(c => ({ eng: c.en, ru: c.ru || '', tr: '', pos: 'mine', emoji: '➕', mine: true, cardId: c.id, note: c.note || '' }));
+  } catch (e) { return []; }
+}
+window.myDictWords = myDictWords;
+
 function renderDictFilters() {
   const container = document.getElementById('dictFilters');
   if (!container) return;
   if (typeof dictionary === 'undefined') { container.innerHTML = ''; return; }
   const counts = dictPosCounts();
   const present = POS_ORDER.filter(p => counts[p]).concat(Object.keys(counts).filter(p => POS_ORDER.indexOf(p) === -1));
-  let html = `<button class="filter-btn ${currentDictFilter === 'all' ? 'active' : ''}" data-dict="all">📚 Все · ${dictionary.length}</button>`;
+  const mineN = (typeof myDictWords === 'function') ? myDictWords().length : 0;
+  let html = `<button class="filter-btn ${currentDictFilter === 'all' ? 'active' : ''}" data-dict="all">📚 Все · ${dictionary.length + mineN}</button>`;
+  if (mineN) html += `<button class="filter-btn ${currentDictFilter === 'mine' ? 'active' : ''}" data-dict="mine">➕ Мои · ${mineN}</button>`;
   present.forEach(p => {
     const label = POS_LABELS[p] || p;
     html += `<button class="filter-btn ${currentDictFilter === p ? 'active' : ''}" data-dict="${p}">${label} · ${counts[p]}</button>`;
@@ -3658,7 +3675,7 @@ function dictLetterChips() {
   const host = document.getElementById('dictLetterChips');
   if (!host) return;
   const counts = {};
-  (typeof dictionary !== 'undefined' ? dictionary : []).forEach(w => {
+  (typeof dictionary !== 'undefined' ? dictionary : []).concat(typeof myDictWords === 'function' ? myDictWords() : []).forEach(w => {
     const ch = String(w.eng || '').trim().charAt(0).toUpperCase();
     if (ch) counts[ch] = (counts[ch] || 0) + 1;
   });
@@ -3730,14 +3747,18 @@ function renderDictionary() {
   if (typeof dictionary === 'undefined') { container.innerHTML = '<div style="padding:40px;text-align:center;">⚠️ dictionary.js не загружен</div>'; if (counter) counter.textContent = ''; if (moreBtn) moreBtn.style.display = 'none'; return; }
   const input = document.getElementById('dictSearchInput');
   const query = input ? input.value.toLowerCase().trim() : '';
-  let filtered = [...dictionary];
-  if (currentDictFilter !== 'all') filtered = filtered.filter(w => w.pos === currentDictFilter);
-  if (currentDictLevel !== 'all' && typeof wordLevel === 'function') filtered = filtered.filter(w => wordLevel(w.eng) === Number(currentDictLevel));
+  const mineWords = (typeof myDictWords === 'function') ? myDictWords() : [];
+  let filtered = [...mineWords, ...dictionary];
+  if (currentDictFilter === 'mine') filtered = filtered.filter(w => w.mine);
+  else if (currentDictFilter !== 'all') filtered = filtered.filter(w => w.pos === currentDictFilter);
+  if (currentDictLevel !== 'all' && typeof wordLevel === 'function') {
+    filtered = filtered.filter(w => w.mine || wordLevel(w.eng) === Number(currentDictLevel));
+  }
   if (currentDictLetter !== 'all') filtered = filtered.filter(w => String(w.eng || '').trim().charAt(0).toUpperCase() === currentDictLetter);
   if (query) filtered = filtered.filter(w => String(w.eng).toLowerCase().includes(query) || String(w.ru).toLowerCase().includes(query) || String(w.tr || '').toLowerCase().includes(query));
   filtered = sortDictionaryList(filtered);
   const shownCount = Math.min(dictShown, filtered.length);
-  if (counter) counter.textContent = `Показано: ${shownCount} из ${filtered.length} (всего в словаре: ${dictionary.length})`;
+  if (counter) counter.textContent = `Показано: ${shownCount} из ${filtered.length} (в словаре: ${dictionary.length}${mineWords.length ? ' + ' + mineWords.length + ' моих' : ''})`;
   if (moreBtn) {
     const hasMore = filtered.length > dictShown;
     moreBtn.style.display = hasMore ? 'block' : 'none';
@@ -3762,7 +3783,8 @@ function renderDictionary() {
         + `<span class="dr-emoji">${w.emoji || '🔤'}</span>`
         + `<span class="dr-word"><b>${escHtml(w.eng)}</b>${(typeof levelBadgeHtml === 'function') ? levelBadgeHtml(w.eng) : ''}${trTxt ? `<i class="dr-ipa">[${escHtml(trTxt)}]</i>` : ''}</span>`
         + `<span class="dr-ru ru">${escHtml(w.ru)}</span>`
-        + `<span class="dr-pos">${escHtml(POS_LABELS[w.pos] || w.pos)}</span>`
+        + (w.mine ? `<span class="dr-pos dr-mine" title="${escHtml(w.note || 'добавлено вами — есть в повторении')}">➕ моё</span>`
+            : `<span class="dr-pos">${escHtml(POS_LABELS[w.pos] || w.pos)}</span>`)
         + `<span class="dr-actions">${favBtnHtml({ id: 'dict:' + slugify(w.eng), type: 'dictionary', title: w.eng, subtitle: w.tr || '', translation: w.ru, speakText: w.eng, note: w.pos })}`
         + `<button class="ai-mini" data-ai-need-key="1" data-ai-word="${escHtml(w.eng)}" data-ai-ru="${escHtml(w.ru || '')}" onclick="event.stopPropagation();window.aiWordBtn(this)" title="🤖 Примеры и объяснение слова">🤖</button>`
         + `<button class="t-say-btn" onclick="event.stopPropagation();speakText('${clean}')" title="Прослушать">🔊</button></span>`
