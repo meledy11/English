@@ -329,6 +329,18 @@
     }, function () { return false; });
   }
 
+  /* отложенное обновление интерфейса: не в тот же кадр, что и приём */
+  var refreshTimer = null;
+  function refreshSoon(detail) {
+    if (refreshTimer) clearTimeout(refreshTimer);
+    var run = function () {
+      refreshTimer = null;
+      try { document.dispatchEvent(new CustomEvent('en-progress-refresh', { detail: detail || { fromPull: true } })); } catch (e) {}
+      try { document.dispatchEvent(new CustomEvent('en-memory-restored')); } catch (e) {}
+    };
+    refreshTimer = setTimeout(run, 250);
+  }
+
   /* ── приём и объединение ───────────────────────────────────────── */
   function pull() {
     var token = getToken();
@@ -343,7 +355,7 @@
         writeState({ remote: { artifacts: (remote.artifacts || []).length,
           myCards: remote.summary ? remote.summary.myCards || 0 : 0,
           at: remote.savedAt || '' } });
-        var n = merge(remote);
+        var n = merge(remote, { quiet: true });
         return { ok: true, added: n, broke: mergeLast };
       })
       // заодно прогресс (стрик, шаги курса, избранное): «⬇️ Забрать» = одно нажатие на новом устройстве
@@ -361,6 +373,7 @@
       .then(function (res) {
         busy = false;
         writeState({ lastPull: new Date().toISOString() });
+        if (res && res.added) refreshSoon({ fromPull: true });   // один раз и в простое
         return res;
       })
       .catch(function (e) {
@@ -374,6 +387,11 @@
   function merge(remote, opts) {
     opts = opts || {};
     var added = 0;
+    try {                                   // страховочная копия памяти перед слиянием
+      if (!localStorage.getItem('enMemory:beforeMerge')) {
+        localStorage.setItem('enMemory:beforeMerge', localStorage.getItem('enMemory:v1') || '{}');
+      }
+    } catch (e) {}
     var stat = { artifacts: 0, cards: 0, words: 0 };
 
     // 1. наработки

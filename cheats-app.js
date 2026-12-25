@@ -2367,6 +2367,31 @@
     });
   }
 
+  /* оглавление вместо всех разделов подряд */
+  function sectionIndexHtml() {
+    var h = '<div class="ch-secindex"><div class="ch-secindex-cap">📚 Все разделы — нажмите, чтобы открыть</div><div class="ch-secindex-grid">';
+    SECTIONS.forEach(function (sec) {
+      var n = 0;
+      try { n = (renderCount(sec.id) || 0); } catch (e) { n = 0; }
+      h += '<button type="button" class="ch-secindex-btn" data-ch-sec="' + sec.id + '">' +
+        '<span class="ch-secindex-emoji">' + sec.emoji + '</span>' +
+        '<span class="ch-secindex-name">' + esc(sec.title) + '</span>' +
+        (n ? '<span class="ch-secindex-n">' + n + '</span>' : '') +
+        '</button>';
+    });
+    h += '</div></div>';
+    return h;
+  }
+  /* сколько карточек в разделе — считаем без рендера всего раздела */
+  function renderCount(id) {
+    try {
+      if (id === 'mine') return mineList().length;
+      if (id === 'dict') return (window.Cheats && Cheats.dictWords) ? Cheats.dictWords().length : 0;
+      var html = renderSectionRaw(id) || '';
+      return (html.match(/class="ch-card/g) || []).length;
+    } catch (e) { return 0; }
+  }
+
   function render() {
     root = document.getElementById('cheatsRoot');
     if (!root) return;
@@ -2383,7 +2408,10 @@
       return;
     }
     if (state.section === 'all') {
-      SECTIONS.forEach(function (sec) { html += renderSection(sec.id); });
+      // «📚 Все» — это оглавление, а не 19 разделов сразу в DOM.
+      // Иначе страница раздувается до 34 000 узлов, и телефон (особенно Safari)
+      // падает по памяти, как только архив что-то перерисовал.
+      html += sectionIndexHtml();
     } else {
       html += renderSection(state.section);
     }
