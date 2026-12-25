@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:42:01.968Z",
+  "savedAt": "2026-12-25T06:45:53.208Z",
   "summary": {
     "srs": 47,
-    "artifacts": 106,
+    "artifacts": 107,
     "myCards": 56,
     "words": 15
   },
   "artifacts": [
+    {
+      "id": "ai:my2mm76rb5pj",
+      "type": "ai",
+      "title": "Примеры: Герундий и инфинитив",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "I enjoy reading before bed. — Мне нравится читать перед сном.\nShe finished swimming at six. — Она закончила плавать в шесть.\nWe decided to go to the café. — Мы решили пойти в кафе.\nHe enjoys reading English books. — Ему нравится читать английские книги.\nMy sister finished swimming and went home. — Моя сестра закончила плавать и пошла домой.\nThey decided to study together after work. — Они решили заниматься вместе после работы.",
+      "at": 1798181129187
+    },
     {
       "id": "ai:my2mgyza0cyu",
       "type": "ai",
