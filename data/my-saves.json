@@ -1,7 +1,7 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T19:43:31.530Z",
+  "savedAt": "2026-12-25T19:45:09.070Z",
   "summary": {
     "srs": 71,
     "artifacts": 136,
@@ -4770,7 +4770,8 @@
         "note": "Формы: bet — bet — bet; после bet часто that или on.",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "kind": "word",
         "own": 1,
