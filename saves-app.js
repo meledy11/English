@@ -228,7 +228,22 @@
     var extra = diff > 0
       ? ' · ⚠ локально больше на ' + diff + ' — нажми «⬆️ Отправить в git»'
       : (diff < 0 ? ' · в архиве больше на ' + (-diff) + ' — нажми «⬇️ Забрать»' : ' · совпадает');
-    return '<span class="sv-stat' + cls + '">☁️ в архиве git: <b>' + rem.artifacts + '</b> наработок' + when + extra + '</span>';
+    return '<span class="sv-stat' + cls + '">☁️ в архиве git: <b>' + rem.artifacts + '</b> наработок' + when + extra + '</span>' +
+      progressStatHtml(st);
+  }
+
+  /* 📦 снимок прогресса (уроки, диалоги, выражения, избранное) */
+  function progressStatHtml(st) {
+    if (!st || !st.token) return '';
+    if (st.autoProgress === false) {
+      return '<span class="sv-stat">📦 снимок прогресса: авто выключено — жми «☁️ Загрузить в гит» в «Мой прогресс»</span>';
+    }
+    var at = '';
+    if (st.lastProgressAt) {
+      var d = new Date(st.lastProgressAt);
+      if (!isNaN(d)) at = ' · последний ' + d.toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+    return '<span class="sv-stat">📦 снимок прогресса: авто каждые 6 часов' + (at || ' · ещё не делался') + '</span>';
   }
 
   /* ── панель инструментов ───────────────────────────────────────── */

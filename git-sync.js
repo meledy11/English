@@ -79,6 +79,8 @@
     var s = readState();
     return { token: !!getToken(), auto: !!s.auto, lastPush: s.lastPush || '', lastPull: s.lastPull || '', busy: busy,
       remote: s.remote || null,
+      autoProgress: s.autoProgress !== false,
+      lastProgressAt: s.lastProgressAt || '',
       repo: repoName(), appRepo: REPO, isPublicRisk: repoName() === REPO };
   }
 
@@ -246,7 +248,7 @@
 
     if (busy && !opts.force) return Promise.resolve({ ok: false, error: 'уже идёт отправка' });
     busy = true;
-    var data, text, skipped = false;
+    var data, text, skipped = false, didPush = false;
     function build() {
       data = payload();
       // если ключ случайно попал в текст вопроса или ответа — в git он не уедет
@@ -283,6 +285,7 @@
           writeState({ lastHash: h });
           return { ok: true, skipped: true, count: data.summary.artifacts };
         }
+        didPush = true;                        // архив реально уходит в git
         return ghPut(PATH, text,
           'saves: ' + data.summary.artifacts + ' наработок · ' + new Date().toLocaleString('ru-RU'),
           token, sha).then(function (r) {
@@ -292,6 +295,7 @@
       })
       .then(function () {
         busy = false;
+        if (didPush) autoProgressSnapshot(token);   // не ждём: архив уже сохранён
         writeState({ lastPush: new Date().toISOString(),
           remote: { artifacts: data.summary.artifacts, myCards: data.summary.myCards,
                     words: data.summary.words, at: data.savedAt } });
@@ -303,6 +307,26 @@
         busy = false;
         return { ok: false, error: (e && e.message) || 'не получилось отправить' };
       });
+  }
+
+  /* ── авто-снимок прогресса (уроки, диалоги, выражения, избранное) ──
+     Раньше его приходилось жать руками, и всё, что не входит в архив
+     наработок, могло потеряться. Теперь раз в 6 часов он уходит сам. */
+  var PROGRESS_EVERY_MS = 6 * 60 * 60 * 1000;
+  function progressDue() {
+    var s = readState();
+    if (s.autoProgress === false) return false;
+    var last = 0;
+    try { last = Date.parse(s.lastProgressAt || '') || 0; } catch (e) { last = 0; }
+    return !last || (Date.now() - last) > PROGRESS_EVERY_MS;
+  }
+  function autoProgressSnapshot(token) {
+    if (!progressDue()) return Promise.resolve(false);
+    if (!(window.Progress && window.Progress.pushToGit)) return Promise.resolve(false);
+    return window.Progress.pushToGit(token).then(function () {
+      writeState({ lastProgressAt: new Date().toISOString() });
+      return true;
+    }, function () { return false; });
   }
 
   /* ── приём и объединение ───────────────────────────────────────── */
