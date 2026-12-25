@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:47:54.952Z",
+  "savedAt": "2026-12-25T17:52:31.140Z",
   "summary": {
     "srs": 47,
-    "artifacts": 109,
-    "myCards": 56,
+    "artifacts": 110,
+    "myCards": 57,
     "words": 15
   },
   "artifacts": [
+    {
+      "id": "ai:my3afzjbvonk",
+      "type": "ai",
+      "title": "Моя карточка · families: Acquaintance",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** acquaint\n**emoji:** 🤝\n**Перевод:** знакомить(ся)\n\n**Формы:**\n- **Слово:** acquaintance · **affix:** -ance · **Перевод:** знакомый; знакомство · **emoji:** 👋\n- **Слово:** acquaintanceship · **affix:** -ship · **Перевод:** знакомство (отношения) · **emoji:** 🤝\n- **Слово:** acquainted · **affix:** -ed · **Перевод:** знакомый (с чем-л.) · **emoji:** 🙂\n- **Слово:** acquaintances · **affix:** -s · **Перевод:** знакомые · **emoji:** 👥\n- **Слово:** reacquaint · **affix:** re- · **Перевод:** снова познакомить(ся) · **emoji:** 🔄\n- **Слово:** unacquainted · **affix:** un- · **Перевод:** незнакомый · **emoji:** ❓\n\n**examples:**\n- **Английский:** He is an old acquaintance of mine. · **Перевод:** Он мой старый знакомый.\n- **Английский:** I made his acquaintance at the conference. · **Перевод:** Я познакомился с ним на конференции.\n**tone:** c-lav",
+      "at": 1798221150119
+    },
     {
       "id": "ai:my2moou9c9ji",
       "type": "ai",
@@ -981,6 +990,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "acquaint",
+        "emoji": "🤝",
+        "ru": "знакомить(ся)",
+        "forms": [
+          {
+            "word": "acquaintance",
+            "affix": "-ance",
+            "ru": "знакомый; знакомство",
+            "emoji": "👋"
+          },
+          {
+            "word": "acquaintanceship",
+            "affix": "-ship",
+            "ru": "знакомство (отношения)",
+            "emoji": "🤝"
+          },
+          {
+            "word": "acquainted",
+            "affix": "-ed",
+            "ru": "знакомый (с чем-л.)",
+            "emoji": "🙂"
+          },
+          {
+            "word": "acquaintances",
+            "affix": "-s",
+            "ru": "знакомые",
+            "emoji": "👥"
+          },
+          {
+            "word": "reacquaint",
+            "affix": "re-",
+            "ru": "снова познакомить(ся)",
+            "emoji": "🔄"
+          },
+          {
+            "word": "unacquainted",
+            "affix": "un-",
+            "ru": "незнакомый",
+            "emoji": "❓"
+          }
+        ],
+        "examples": [
+          {
+            "en": "He is an old acquaintance of mine.",
+            "ru": "Он мой старый знакомый."
+          },
+          {
+            "en": "I made his acquaintance at the conference.",
+            "ru": "Я познакомился с ним на конференции."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3afzj9u71"
+      },
       {
         "base": "astonish",
         "emoji": "😲",
