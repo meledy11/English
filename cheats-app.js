@@ -1577,6 +1577,11 @@
           return { word: w.word, affix: w.pre || '', ru: w.trans || '', ex: w.ex || '', exru: w.exRu || '' };
         }), 'корень');
       });
+      (typeof wordBuilderKit !== 'undefined' ? wordBuilderKit : []).forEach(function (g) {
+        addChain(g.base, g.emoji, g.ru, '', (g.forms || []).map(function (f) {
+          return { word: f.word, affix: f.affix || '', ru: f.meaning || '' };
+        }), 'сборка');
+      });
       (typeof prefixes !== 'undefined' ? prefixes : []).forEach(function (p) {
         if (!p || !p.words || !p.words.length) return;
         addChain(String(p.affix || p.id || '').replace(/-+$/, ''), p.emoji,
@@ -1863,7 +1868,6 @@
         '<button type="button" class="filter-btn" data-ch-goto="flipcards">🎴 Карточки</button>' +
         '<button type="button" class="filter-btn" data-quiz-mode="choice">🧩 Квиз по всем словам</button>' +
         '<button type="button" class="filter-btn" data-quiz-mode="dictation">✍️ Диктант</button>' +
-        '<button type="button" class="filter-btn" data-ch-goto="builder">🏗️ Конструктор слов</button>' +
         '<button type="button" class="filter-btn" data-ch-goto="lab">🧪 Лаборатория слова</button>' +
         '</div>';
     }

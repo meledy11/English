@@ -944,6 +944,16 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
         <div class="search-input-wrapper"><input type="text" class="search-input" id="prefixSearchInput" placeholder="Поиск..."></div>
         <button class="search-clear" id="clearPrefixSearchBtn">✕</button>
       </div></div>
+      <div id="pfxDedup" class="ch-whereto" style="margin:10px 0;">
+        🧹 <b>Дубли убраны.</b> Семьи слов, цепочки слов, конструктор слов, справочник и карта
+        аффиксов теперь живут в шпаргалках — чтобы не смотреть одно и то же дважды:
+        <button type="button" class="filter-btn" onclick="openAffixesInCheats()">🧬 Приставки и корни</button>
+        <button type="button" class="filter-btn" onclick="switchTab('tab19');Cheats.openSection('families')">🌱 Семьи и цепочки</button>
+        <button type="button" class="filter-btn" onclick="switchTab('tab19');Cheats.openSection('suffix')">🏷️ Словообразование</button>
+        <div style="margin-top:6px;font-size:.82rem;color:#7a6440;">Здесь остаётся то, чего в шпаргалках нет:
+          правила, ошибки, озвучка, топ-100, мини-истории, антонимы, конвертер, мнемо, слово дня, маршрут,
+          конструктор эссе, мини-диалоги и тренажёры по аффиксам.</div>
+      </div>
       <div class="filters pnav" id="prefixTypeFilters"></div>
       <div id="prefixesContainer"></div>
     </div></div>
@@ -2820,6 +2830,7 @@ function renderPrefixesRaw() {
 
   // 🆕 НОВЫЕ МОДУЛИ (МЕГА-ПАК)
   if (currentPrefixType === 'particles'  && typeof renderParticleBuilder === 'function') { container.innerHTML = renderParticleBuilder(); return; }
+  if (['builder', 'chains', 'families', 'cheatsheet', 'affixmap'].indexOf(currentPrefixType) !== -1) currentPrefixType = 'all';
   if (currentPrefixType === 'builder'    && typeof renderWordBuilder   === 'function') { container.innerHTML = renderWordBuilder();    return; }
   if (currentPrefixType === 'cheatsheet' && typeof renderSuffixCheat   === 'function') { container.innerHTML = renderSuffixCheat();    return; }
   if (currentPrefixType === 'chains'     && typeof renderWordChains    === 'function') { container.innerHTML = renderWordChains();     return; }

@@ -4,9 +4,9 @@
 
 const MEGA_NAV = [
     { id: 'all',        emoji: '📚', label: 'Все' },
-    { id: 'builder',    emoji: '🏗️', label: 'Конструктор слов' },
-    { id: 'cheatsheet', emoji: '📋', label: 'Справочник' },
-    { id: 'chains',     emoji: '🔗', label: 'Цепочки' },
+    // ↪ перенесено в 📌 Шпаргалки (дубль): { id: 'builder',    emoji: '🏗️', label: 'Конструктор слов' },
+    // ↪ перенесено в 📌 Шпаргалки (дубль): { id: 'cheatsheet', emoji: '📋', label: 'Справочник' },
+    // ↪ перенесено в 📌 Шпаргалки (дубль): { id: 'chains',     emoji: '🔗', label: 'Цепочки' },
     { id: 'flipcards',  emoji: '🎴', label: 'Карточки' },
     { id: 'rules',      emoji: '📏', label: 'Правила' },
     { id: 'trainer',    emoji: '🎯', label: 'Тренажёр' },
@@ -16,8 +16,8 @@ const MEGA_NAV = [
     { id: 'stories',    emoji: '📖', label: 'Мини-истории' },
     { id: 'dictation',  emoji: '✍️', label: 'Диктант' },
     { id: 'essayb',     emoji: '📝', label: 'Конструктор эссе' },
-    { id: 'affixmap',   emoji: '🗺️', label: 'Карта аффиксов' },
-    { id: 'families',   emoji: '👨‍👩‍👧', label: 'Семьи слов' },
+    // ↪ перенесено в 📌 Шпаргалки (дубль): { id: 'affixmap',   emoji: '🗺️', label: 'Карта аффиксов' },
+    // ↪ перенесено в 📌 Шпаргалки (дубль): { id: 'families',   emoji: '👨‍👩‍👧', label: 'Семьи слов' },
     { id: 'opposites',  emoji: '⚖️', label: 'Антонимы' },
     { id: 'converter',  emoji: '🔀', label: 'Конвертер' },
     { id: 'quizzes',    emoji: '🧩', label: 'Квизы' },
