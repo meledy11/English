@@ -1,7 +1,7 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T20:01:12.649Z",
+  "savedAt": "2026-12-25T22:16:19.822Z",
   "summary": {
     "srs": 71,
     "artifacts": 136,
@@ -3784,13 +3784,6 @@
       "due": "2026-12-24"
     },
     {
-      "en": "dic",
-      "ru": "",
-      "note": "",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
       "en": "marvelous",
       "ru": "изумительный, чудесный",
       "note": "Брит. написание — marvellous, с двумя l.",
@@ -3807,13 +3800,6 @@
     {
       "en": "waitress",
       "ru": "официантка",
-      "note": "",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
-      "en": "involved",
-      "ru": "вовлечённый",
       "note": "",
       "box": 0,
       "due": "2026-12-25"
@@ -3910,13 +3896,6 @@
       "due": "2026-12-25"
     },
     {
-      "en": "burst",
-      "ru": "лопнуть, взорваться; вспышка",
-      "note": "Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
       "en": "bet",
       "ru": "ставка; держать пари",
       "note": "Формы: bet — bet — bet; после bet часто that или on.",
@@ -3946,27 +3925,6 @@
     },
     {
       "en": "Congratulation",
-      "ru": "",
-      "note": "вернула из наработок",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
-      "en": "bollow",
-      "ru": "",
-      "note": "вернула из наработок",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
-      "en": "qwait",
-      "ru": "",
-      "note": "вернула из наработок",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
-      "en": "Quit",
       "ru": "",
       "note": "вернула из наработок",
       "box": 0,
@@ -4009,6 +3967,48 @@
     },
     {
       "en": "Грустный",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "burst",
+      "ru": "лопнуть, взорваться; вспышка",
+      "note": "Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "involved",
+      "ru": "вовлечённый",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "bollow",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "qwait",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "dic",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "Quit",
       "ru": "",
       "note": "вернула из наработок",
       "box": 0,
@@ -4398,24 +4398,6 @@
         "seen": 1,
         "ok": 0
       },
-      "en:dic": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 2,
-        "ok": 0,
-        "en": "dic",
-        "ru": "",
-        "note": "",
-        "type": "word",
-        "cat": "families",
-        "cats": [
-          "families",
-          "topics"
-        ],
-        "own": 1,
-        "at": "2026-12-25",
-        "fresh": true
-      },
       "en:marvelous": {
         "b": 0,
         "d": "2026-12-25",
@@ -4468,24 +4450,6 @@
         ],
         "kind": "word",
         "own": 1,
-        "cat": "families",
-        "at": "2026-12-25",
-        "fresh": true
-      },
-      "en:involved": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "involved",
-        "ru": "вовлечённый",
-        "note": "",
-        "type": "word",
-        "cats": [
-          "suffix",
-          "core"
-        ],
-        "kind": "word",
         "cat": "families",
         "at": "2026-12-25",
         "fresh": true
@@ -4558,23 +4522,6 @@
         ],
         "kind": "word",
         "own": 1,
-        "cat": "synonyms",
-        "at": "2026-12-25",
-        "fresh": true
-      },
-      "en:mixed-up-in": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "mixed up in",
-        "ru": "замешанный, втянутый (разг.)",
-        "note": "",
-        "type": "phrase",
-        "cats": [
-          "hubs"
-        ],
-        "kind": "phrase",
         "cat": "synonyms",
         "at": "2026-12-25",
         "fresh": true
@@ -4667,40 +4614,6 @@
         "at": "2026-12-25",
         "fresh": true
       },
-      "en:left-behind": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "left behind",
-        "ru": "оставил (забыл взять)",
-        "note": "",
-        "type": "phrase",
-        "cats": [
-          "hubs"
-        ],
-        "kind": "phrase",
-        "cat": "synonyms",
-        "at": "2026-12-25",
-        "fresh": true
-      },
-      "en:slipped-my-mind": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "slipped my mind",
-        "ru": "вылетело из головы",
-        "note": "",
-        "type": "phrase",
-        "cats": [
-          "hubs"
-        ],
-        "kind": "phrase",
-        "cat": "synonyms",
-        "at": "2026-12-25",
-        "fresh": true
-      },
       "en:overlooked": {
         "b": 0,
         "d": "2026-12-25",
@@ -4771,37 +4684,6 @@
         ],
         "kind": "word",
         "own": 1,
-        "at": "2026-12-25",
-        "fresh": true
-      },
-      "en:burst": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 2,
-        "ok": 0,
-        "en": "burst",
-        "ru": "лопнуть, взорваться; вспышка",
-        "note": "Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.",
-        "type": "word",
-        "cats": [
-          "core",
-          "topics",
-          "aux",
-          "hubs",
-          "phrasal",
-          "families",
-          "suffix",
-          "affixes",
-          "synonyms",
-          "false",
-          "life",
-          "adjprep",
-          "linkers",
-          "traps"
-        ],
-        "kind": "word",
-        "own": 1,
-        "cat": "families",
         "at": "2026-12-25",
         "fresh": true
       },
@@ -4905,54 +4787,6 @@
         "ok": 0,
         "fresh": true
       },
-      "en:bollow": {
-        "en": "bollow",
-        "ru": "",
-        "note": "вернула из наработок",
-        "type": "word",
-        "cat": "core",
-        "cats": [
-          "core"
-        ],
-        "own": 1,
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "fresh": true
-      },
-      "en:qwait": {
-        "en": "qwait",
-        "ru": "",
-        "note": "вернула из наработок",
-        "type": "word",
-        "cat": "core",
-        "cats": [
-          "core"
-        ],
-        "own": 1,
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "fresh": true
-      },
-      "en:quit": {
-        "en": "Quit",
-        "ru": "",
-        "note": "вернула из наработок",
-        "type": "word",
-        "cat": "topics",
-        "cats": [
-          "topics"
-        ],
-        "own": 1,
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "fresh": true
-      },
       "en:distraction": {
         "en": "distraction",
         "ru": "",
@@ -5047,6 +4881,157 @@
         "d": "2026-12-25",
         "seen": 1,
         "ok": 0,
+        "fresh": true
+      },
+      "en:burst": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 0,
+        "en": "burst",
+        "ru": "лопнуть, взорваться; вспышка",
+        "note": "Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:involved": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "involved",
+        "ru": "вовлечённый",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:bollow": {
+        "en": "bollow",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:qwait": {
+        "en": "qwait",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:dic": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 2,
+        "ok": 0,
+        "en": "dic",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "own": 1,
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:quit": {
+        "en": "Quit",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:mixed-up-in": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "mixed up in",
+        "ru": "замешанный, втянутый (разг.)",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "mine"
+        ],
+        "kind": "phrase",
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:left-behind": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "left behind",
+        "ru": "оставил (забыл взять)",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "mine"
+        ],
+        "kind": "phrase",
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:slipped-my-mind": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "slipped my mind",
+        "ru": "вылетело из головы",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "mine"
+        ],
+        "kind": "phrase",
+        "cat": "mine",
+        "at": "2026-12-25",
         "fresh": true
       }
     },
