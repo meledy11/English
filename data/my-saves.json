@@ -1,13 +1,31 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T03:42:08.049Z",
+  "savedAt": "2026-12-25T04:00:39.233Z",
   "summary": {
-    "artifacts": 70,
-    "myCards": 26,
-    "words": 12
+    "artifacts": 72,
+    "myCards": 28,
+    "words": 13
   },
   "artifacts": [
+    {
+      "id": "ai:my2gnvuwmicq",
+      "type": "ai",
+      "title": "Лаборатория слова: distraction",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** distraction\n**Часть речи:** существительное\n**Значение:** отвлечение, помеха; то, что отвлекает внимание\n**Пример:** Noise is a distraction when I study. — Шум отвлекает, когда я учусь.\n**Почему:** Приставка dis- придаёт значение «врозь, прочь»: traction (сцепление, тяга) → distraction (оттягивание внимания в сторону, отвлечение).\n\n**close:**\n- **Слово:** traction · **Перевод:** сцепление, тяга\n- **Слово:** distract · **Перевод:** отвлекать\n- **Слово:** attraction · **Перевод:** привлекательность, аттракцион\n**Заметка:** distraction — существительное; глагол — distract, прилагательное — distracting.",
+      "at": 1798171130120
+    },
+    {
+      "id": "ai:my2gk63cpagf",
+      "type": "ai",
+      "title": "Лаборатория слова: creatly",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** нет\n**Верно:** creatively\n**Часть речи:** наречие\n**Значение:** творчески, креативно\n**Пример:** She solved the problem creatively. — Она творчески решила задачу.\n**Почему:** От прилагательного creative суффикс -ly образует наречие: creative + -ly = creatively. Форма «creatly» невозможна, потому что основа creat- без -ive не даёт прилагательного.\n\n**close:**\n- **Слово:** creative · **Перевод:** творческий\n- **Слово:** creatively · **Перевод:** творчески\n- **Слово:** creation · **Перевод:** создание, творение\n**Заметка:** Наречия на -ly образуются от прилагательных: creative → creatively.",
+      "at": 1798170956760
+    },
     {
       "id": "ai:my2fu617slkk",
       "type": "ai",
@@ -1319,6 +1337,18 @@
     "adjprep": [],
     "core": [
       {
+        "en": "distraction",
+        "ru": "отвлечение, помеха; то, что отвлекает внимание",
+        "mine": true,
+        "id": "my:core:my2go5sug2b"
+      },
+      {
+        "en": "creatively",
+        "ru": "творчески, креативно",
+        "mine": true,
+        "id": "my:core:my2gkjyvn0h"
+      },
+      {
         "en": "hoper",
         "ru": "тот, кто надеется; мечтатель (редкое слово)",
         "mine": true,
@@ -1445,13 +1475,6 @@
   },
   "words": [
     {
-      "en": "able",
-      "ru": "способный",
-      "note": "adjective",
-      "box": 2,
-      "due": "2026-12-28"
-    },
-    {
       "en": "I would like to go to China and learn Chinese. To enjoy delicious food. I love good food.",
       "ru": "Я хотела бы поехать в Китай и выучить китайский язык. Наслаждаться вкусными блюдами. Я люблю вкусно поесть.",
       "note": "«I would like to» — вежливая, чуть формальная форма желания; в разговоре чаще «I'd like to». Фраза «I love good food» зв",
@@ -1480,13 +1503,6 @@
       "due": "2026-12-25"
     },
     {
-      "en": "lessen",
-      "ru": "уменьшать(ся)",
-      "note": "",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
       "en": "unhappy",
       "ru": "несчастный",
       "note": "",
@@ -1496,13 +1512,6 @@
     {
       "en": "happily",
       "ru": "счастливо",
-      "note": "",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
-      "en": "permit",
-      "ru": "разрешать",
       "note": "",
       "box": 0,
       "due": "2026-12-25"
@@ -1527,6 +1536,34 @@
       "note": "",
       "box": 1,
       "due": "2026-12-26"
+    },
+    {
+      "en": "able",
+      "ru": "способный",
+      "note": "adjective",
+      "box": 2,
+      "due": "2026-12-28"
+    },
+    {
+      "en": "lessen",
+      "ru": "уменьшать(ся)",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "permit",
+      "ru": "разрешать",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "creative",
+      "ru": "творческий",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ]
 }
