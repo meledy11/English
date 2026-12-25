@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T17:53:42.379Z",
+  "savedAt": "2026-12-25T17:55:09.209Z",
   "summary": {
-    "srs": 48,
-    "artifacts": 110,
-    "myCards": 57,
-    "words": 16
+    "srs": 49,
+    "artifacts": 111,
+    "myCards": 58,
+    "words": 17
   },
   "artifacts": [
+    {
+      "id": "ai:my3ahwgpdlxk",
+      "type": "ai",
+      "title": "Моя карточка · topics: Acquaintance",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Знакомство\n**emoji:** 🤝\n\n**items:**\n- **Английский:** acquaintance · **Перевод:** знакомый; знакомство\n- **Английский:** to meet · **Перевод:** знакомиться, встречать\n- **Английский:** to introduce · **Перевод:** представлять, знакомить\n- **Английский:** introduction · **Перевод:** представление, знакомство\n- **Английский:** name · **Перевод:** имя\n- **Английский:** first name · **Перевод:** имя (личное)\n- **Английский:** surname · **Перевод:** фамилия\n- **Английский:** nickname · **Перевод:** прозвище\n- **Английский:** to shake hands · **Перевод:** пожать руки\n- **Английский:** nice to meet you · **Перевод:** приятно познакомиться\n- **Английский:** stranger · **Перевод:** незнакомец\n- **Английский:** to get to know · **Перевод:** узнавать (кого-то) ближе\n**tone:** c-lav",
+      "at": 1798221239449
+    },
     {
       "id": "ai:my3afzjbvonk",
       "type": "ai",
@@ -2504,6 +2513,63 @@
     ],
     "topics": [
       {
+        "title": "Знакомство",
+        "emoji": "🤝",
+        "items": [
+          {
+            "en": "acquaintance",
+            "ru": "знакомый; знакомство"
+          },
+          {
+            "en": "to meet",
+            "ru": "знакомиться, встречать"
+          },
+          {
+            "en": "to introduce",
+            "ru": "представлять, знакомить"
+          },
+          {
+            "en": "introduction",
+            "ru": "представление, знакомство"
+          },
+          {
+            "en": "name",
+            "ru": "имя"
+          },
+          {
+            "en": "first name",
+            "ru": "имя (личное)"
+          },
+          {
+            "en": "surname",
+            "ru": "фамилия"
+          },
+          {
+            "en": "nickname",
+            "ru": "прозвище"
+          },
+          {
+            "en": "to shake hands",
+            "ru": "пожать руки"
+          },
+          {
+            "en": "nice to meet you",
+            "ru": "приятно познакомиться"
+          },
+          {
+            "en": "stranger",
+            "ru": "незнакомец"
+          },
+          {
+            "en": "to get to know",
+            "ru": "узнавать (кого-то) ближе"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my3ahwgnc32"
+      },
+      {
         "title": "Официантка",
         "emoji": "🍽️",
         "items": [
@@ -2820,13 +2886,6 @@
   },
   "words": [
     {
-      "en": "care",
-      "ru": "",
-      "note": "",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
       "en": "Fire",
       "ru": "",
       "note": "",
@@ -2918,15 +2977,29 @@
       "due": "2026-12-25"
     },
     {
-      "en": "amazing",
-      "ru": "сильный, но более разговорный и общий",
+      "en": "acquaintanceship",
+      "ru": "знакомство (отношения)",
       "note": "",
       "box": 0,
       "due": "2026-12-25"
     },
     {
-      "en": "acquaintanceship",
-      "ru": "знакомство (отношения)",
+      "en": "acquaintance",
+      "ru": "знакомый; знакомство",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "care",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "amazing",
+      "ru": "сильный, но более разговорный и общий",
       "note": "",
       "box": 0,
       "due": "2026-12-25"
@@ -3275,25 +3348,6 @@
         "type": "sentence",
         "at": "2026-12-24"
       },
-      "en:care": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "care",
-        "ru": "",
-        "note": "",
-        "type": "word",
-        "cats": [
-          "families",
-          "core",
-          "topics"
-        ],
-        "kind": "word",
-        "cat": "families",
-        "at": "2026-12-25",
-        "fresh": true
-      },
       "en:fire": {
         "b": 0,
         "d": "2026-12-25",
@@ -3527,23 +3581,6 @@
         "at": "2026-12-25",
         "fresh": true
       },
-      "en:amazing": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "amazing",
-        "ru": "сильный, но более разговорный и общий",
-        "note": "",
-        "type": "word",
-        "cats": [
-          "topics"
-        ],
-        "kind": "word",
-        "cat": "synonyms",
-        "at": "2026-12-25",
-        "fresh": true
-      },
       "en:acquaintanceship": {
         "b": 0,
         "d": "2026-12-25",
@@ -3559,6 +3596,58 @@
         "kind": "word",
         "own": 1,
         "cat": "families",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:acquaintance": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "acquaintance",
+        "ru": "знакомый; знакомство",
+        "note": "",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:care": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "care",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:amazing": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "amazing",
+        "ru": "сильный, но более разговорный и общий",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "cat": "mine",
         "at": "2026-12-25",
         "fresh": true
       }
@@ -3594,7 +3683,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 16
+      "2026-12-25": 17
     },
     "goal": 10,
     "reminder": {
