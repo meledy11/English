@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T23:31:12.599Z",
+  "savedAt": "2026-12-25T23:32:42.670Z",
   "summary": {
-    "srs": 82,
-    "artifacts": 151,
+    "srs": 83,
+    "artifacts": 152,
     "myCards": 89,
-    "words": 47
+    "words": 48
   },
   "artifacts": [
+    {
+      "id": "ai:my3mkled0stv",
+      "type": "ai",
+      "title": "Новые слова: crept",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**crept** [krept] — крался, полз (прош. вр.) · глагол (past simple / past participle от creep)\n- He crept quietly into the room. — Он тихо прокрался в комнату.\n- 💡 Неправильный глагол: creep — crept — crept, не «creeped».\n- Родня: creep (красться, ползти), creepy (жуткий, жутковатый), creeper (вьющееся растение)",
+      "at": 1798241520469
+    },
     {
       "id": "ai:my3mjcltoa8c",
       "type": "ai",
@@ -4384,6 +4393,13 @@
       "note": "lead — глагол «вести», leader — тот, кто ведёт",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "crept",
+      "ru": "крался, полз (прош. вр.)",
+      "note": "Неправильный глагол: creep — crept — crept, не «creeped».",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -5631,6 +5647,43 @@
           }
         ],
         "own": 1
+      },
+      "en:crept": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 2,
+        "ok": 0,
+        "en": "crept",
+        "ru": "крался, полз (прош. вр.)",
+        "note": "Неправильный глагол: creep — crept — crept, не «creeped».",
+        "pos": "глагол (past simple / past participle от creep)",
+        "ipa": "[krept]",
+        "family": [
+          {
+            "word": "creep",
+            "ru": "красться, ползти",
+            "affix": ""
+          },
+          {
+            "word": "creepy",
+            "ru": "жуткий, жутковатый",
+            "affix": ""
+          },
+          {
+            "word": "creeper",
+            "ru": "вьющееся растение",
+            "affix": ""
+          }
+        ],
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -5665,7 +5718,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 17
+      "2026-12-26": 19
     },
     "goal": 10,
     "reminder": {
