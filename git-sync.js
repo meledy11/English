@@ -31,6 +31,14 @@
   var BRANCH_FALLBACK = 'main';       // откуда взять архив, если в saves ещё пусто
   var branchReady = false;
   var PATH = 'data/my-saves.json';
+  // ветка-архив не должна собираться на Vercel: иначе каждый коммит сохранений
+  // съедает дневной лимит сборок. На main это правило уже есть в vercel.json,
+  // но ветка saves могла быть создана раньше — поэтому дописываем файл и туда.
+  var GUARD_PATH = 'vercel.json';
+  var GUARD_TEXT = JSON.stringify({
+    '$schema': 'https://openapi.vercel.sh/vercel.json',
+    git: { deploymentEnabled: { '*': false, main: true } }
+  }, null, 2) + '\n';
   var TOKEN_KEY = 'ghProgressToken:v1';
   var STATE_KEY = 'enGitSync:v1';
   function repoName() {
@@ -147,6 +155,22 @@
     });
   }
 
+  /* ветка-архив: один раз кладём в неё vercel.json с запретом сборок.
+     Одна общая операция на всю сессию — параллельные отправки не подерутся за файл. */
+  var guardPromise = null;
+  function guardBranch(token) {
+    if (guardPromise) return guardPromise;
+    guardPromise = ensureBranch(token).then(function () {
+      return ghGet(GUARD_PATH, token, BRANCH).then(function (f) {
+        if (f && f.text && f.text.indexOf('deploymentEnabled') !== -1) return false;
+        return ghPutRaw(GUARD_PATH, GUARD_TEXT,
+          'ci: не собирать ветку-архив (vercel.json)', token, f ? f.sha : undefined)
+          .then(function () { return true; });
+      });
+    }).catch(function (e) { try { console.warn('[guard]', e && e.message); } catch (x) {} guardPromise = null; return false; });
+    return guardPromise;
+  }
+
   /* ── что именно уезжает в git ───────────────────────────────────── */
   function payload() {
     var artifacts = [];
@@ -204,7 +228,9 @@
     // ВАЖНО: сначала подтягиваем архив из репозитория и объединяем с местным,
     // иначе браузер «с нуля» затёр бы чужие сохранения своей пустой копией
     var remoteHash = '';
-    return ghGet(PATH, token, BRANCH)
+    var guarded = false;
+    return guardBranch(token)
+      .then(function (g) { guarded = !!g; return ghGet(PATH, token, BRANCH); })
       .then(function (file) {
         var sha = file ? file.sha : null;
         if (file && file.text) {
@@ -237,6 +263,7 @@
         busy = false;
         writeState({ lastPush: new Date().toISOString() });
         return { ok: true, skipped: skipped, count: data.summary.artifacts,
+                 guard: guarded,
                  myCards: data.summary.myCards, words: data.summary.words };
       })
       .catch(function (e) {

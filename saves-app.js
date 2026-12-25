@@ -408,7 +408,8 @@
     render();
     GitSync.push({ force: true }).then(function (r) {
       state.msg = r.ok
-        ? '✅ в git: ' + r.count + ' наработок · ' + r.myCards + ' своих карточек'
+        ? '✅ в git: ' + r.count + ' наработок · ' + r.myCards + ' своих карточек' +
+          (r.guard ? ' · ветка-архив защищена от сборок' : '')
         : '⚠ ' + r.error;
       render();
     });
