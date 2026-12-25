@@ -223,6 +223,34 @@
   function clearMistakes() { db.mistakes = {}; save(); }
   function forget(id) { delete db.srs[id]; delete db.mistakes[id]; save(); }
 
+  /* правка слова из списка: перевод и/или само слово (id пересчитывается) */
+  function update(id, patch) {
+    if (!db.srs[id]) return false;
+    patch = patch || {};
+    var en = clean(patch.en != null ? patch.en : db.srs[id].en);
+    var ru = clean(patch.ru != null ? patch.ru : db.srs[id].ru);
+    if (!en) return false;
+    var newId = itemId({ en: en, type: db.srs[id].type });
+    if (newId !== id && db.srs[newId]) return false;          // такое слово уже есть
+    var it = db.srs[id];
+    delete db.srs[id];
+    it.en = en; it.ru = ru;
+    if (patch.note != null) it.note = clean(patch.note);
+    db.srs[newId] = it;
+    save(); emit();
+    return true;
+  }
+  /* убрать из повторения сразу все слова/фразы */
+  function clearWords() {
+    var n = 0;
+    Object.keys(db.srs).forEach(function (id) {
+      var c = db.srs[id];
+      if (c && (c.type === 'word' || c.type === 'new')) { delete db.srs[id]; n++; }
+    });
+    save(); emit();
+    return n;
+  }
+
   /* ── стрик, цель, календарь ─────────────────────────────────────── */
   function todayCount() { return db.activity[todayStr()] || 0; }
   function streak() {
@@ -365,6 +393,8 @@
     mistakeCount: mistakeCount,
     clearMistakes: clearMistakes,
     forget: forget,
+    update: update,
+    clearWords: clearWords,
     // стрик и цель
     streak: streak,
     bestStreak: bestStreak,

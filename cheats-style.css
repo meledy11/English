@@ -633,3 +633,17 @@
 body.night .ch-searchbar { background: #3a3228; border-color: #55493a; }
 body.night .ch-search { background: #2c2620; border-color: #55493a; color: #f3e9d6; }
 body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
+
+/* ✏️ правка и 🧹 очистка списка «Мои слова» (v97) */
+.addw-list-cap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.addw-clear { margin-left: auto; font-size: .74rem; padding: 3px 9px; border-radius: 9px; border: 1px solid #e0c9c9;
+  background: #fff7f7; color: #a33; cursor: pointer; }
+.addw-clear:hover { background: #fdeaea; }
+.addw-row.is-edit { gap: 6px; }
+.addw-in { flex: 1 1 auto; min-width: 0; font-size: .82rem; padding: 6px 8px; border: 1px solid #d9c9a8;
+  border-radius: 8px; background: #fffdf8; color: #3d2b1a; font-family: inherit; }
+.addw-in-ru { flex: 1 1 45%; }
+.addw-ok-btn { border: 1px solid #b7e0c5; background: #eef9f1; color: #2f7d4f; border-radius: 8px; width: 28px; height: 28px;
+  font-weight: 800; cursor: pointer; line-height: 1; }
+.addw-edit { opacity: .75; }
+.addw-edit:hover { opacity: 1; }

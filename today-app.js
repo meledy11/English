@@ -145,6 +145,7 @@
     } else {
       html += '<div class="td-note">Сделай любую тренировку — карточки появятся здесь и будут возвращаться через 1 · 3 · 7 · 16 · 35 дней.</div>';
     }
+    html += '<div class="td-pills"><button type="button" class="t-pill ghost" data-td-mywords="1">📚 Мои слова — посмотреть, изменить, удалить</button></div>';
     return html;
   }
 
@@ -380,6 +381,11 @@
         return;
       }
       if ((el = t.closest('[data-td-start-due]'))) { startDue(parseInt(el.getAttribute('data-td-start-due'), 10) || 0); return; }
+      if (t.closest('[data-td-mywords]')) {
+        try { if (window.switchTab) switchTab('tab19'); } catch (err) {}
+        setTimeout(function () { try { if (window.Cheats && Cheats.openMyWords) Cheats.openMyWords(); } catch (err2) {} }, 150);
+        return;
+      }
       if ((el = t.closest('[data-td-start-miss]'))) { startMistakes(parseInt(el.getAttribute('data-td-start-miss'), 10) || 0); return; }
       if (t.closest('[data-td-clear-miss]')) {
         if (confirm('Очистить банк ошибок? Карточки останутся в повторении.')) { M().clearMistakes(); render(); }

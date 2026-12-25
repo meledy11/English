@@ -298,7 +298,7 @@
   }
 
   /* ── ➕ новое слово: с ИИ или вручную → в повторение ───────────── */
-  var addw = { busy: false, err: '', items: [], list: false, msg: '' };
+  var addw = { busy: false, err: '', items: [], list: false, msg: '', editId: null };
 
   function myWords() {
     if (!window.Memory || !Memory.allCards) return [];
@@ -353,12 +353,22 @@
     }
     if (addw.list) {
       var arr = myWords();
-      h += '<div class="addw-list"><div class="addw-list-cap">📚 Мои слова в повторении · ' + arr.length + '</div>' +
+      h += '<div class="addw-list"><div class="addw-list-cap">📚 Мои слова в повторении · ' + arr.length +
+        (arr.length ? '<button type="button" class="addw-clear" data-addw-clear="1" title="Убрать все слова из повторения">🧹 очистить всё</button>' : '') +
+        '</div>' +
         (arr.length ? arr.map(function (w) {
+          if (addw.editId === w.id) {
+            return '<div class="addw-row is-edit">' +
+              '<input type="text" class="addw-in addw-in-en" value="' + esc(w.en) + '" spellcheck="false" placeholder="английский">' +
+              '<input type="text" class="addw-in addw-in-ru" value="' + esc(w.ru || '') + '" placeholder="перевод">' +
+              '<button type="button" class="addw-ok-btn" data-addw-save="' + esc(w.id) + '" title="Сохранить">✓</button>' +
+              '<button type="button" class="addw-del" data-addw-cancel="1" title="Отменить">✕</button></div>';
+          }
           return '<div class="addw-row">' + sayText(w.en) +
             '<span class="addw-row-en">' + esc(w.en) + '</span>' +
             '<span class="addw-row-ru ru">' + esc(w.ru || '') + '</span>' +
             '<span class="addw-row-box" title="Бокс повторения: чем больше, тем крепче знание">' + (w.box != null ? 'b' + w.box : '') + '</span>' +
+            '<button type="button" class="addw-del addw-edit" data-addw-edit="' + esc(w.id) + '" title="Изменить слово или перевод">✏️</button>' +
             '<button type="button" class="addw-del" data-addw-del="' + esc(w.id) + '" title="Убрать из повторения">🗑</button>' +
             '</div>';
         }).join('') : '<div class="addw-empty">Пока пусто — добавь первое слово выше.</div>') +
@@ -796,7 +806,37 @@
       awBox.setAttribute('data-bound', '1');
       awBox.addEventListener('click', function (e) {
         var del = e.target.closest ? e.target.closest('[data-addw-del]') : null;
-        if (del && window.Memory) { Memory.forget(del.getAttribute('data-addw-del')); addw.msg = 'Слово убрано из повторения.'; addRenderOnly(); }
+        if (del && window.Memory) { Memory.forget(del.getAttribute('data-addw-del')); addw.msg = 'Слово убрано из повторения.'; addRenderOnly(); return; }
+        var ed = e.target.closest ? e.target.closest('[data-addw-edit]') : null;
+        if (ed) {
+          addw.editId = ed.getAttribute('data-addw-edit'); addw.msg = ''; addw.err = ''; addRenderOnly();
+          var inp = document.querySelector('.addw-row.is-edit .addw-in-en');
+          if (inp) { try { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e2) {} }
+          return;
+        }
+        var sv = e.target.closest ? e.target.closest('[data-addw-save]') : null;
+        if (sv) {
+          var row = sv.closest('.addw-row');
+          var en = row && row.querySelector('.addw-in-en') ? row.querySelector('.addw-in-en').value : '';
+          var ru = row && row.querySelector('.addw-in-ru') ? row.querySelector('.addw-in-ru').value : '';
+          var okUpd = window.Memory && Memory.update ? Memory.update(sv.getAttribute('data-addw-save'), { en: en, ru: ru }) : false;
+          addw.editId = null;
+          if (okUpd) { addw.msg = 'Слово обновлено.'; addw.err = ''; }
+          else { addw.msg = ''; addw.err = 'Не сохранил: такое слово уже есть или английское поле пустое.'; }
+          addRenderOnly(); return;
+        }
+        var cn = e.target.closest ? e.target.closest('[data-addw-cancel]') : null;
+        if (cn) { addw.editId = null; addRenderOnly(); return; }
+        var cl = e.target.closest ? e.target.closest('[data-addw-clear]') : null;
+        if (cl) {
+          if (window.confirm('Убрать из повторения все слова (' + myWords().length + ')? Карточки исчезнут, наработки и прогресс останутся.')) {
+            var removed = window.Memory && Memory.clearWords ? Memory.clearWords() : 0;
+            addw.editId = null;
+            addw.msg = 'Убрано слов: ' + removed + '.';
+            addRenderOnly();
+          }
+          return;
+        }
       });
     }
     var chk = document.getElementById('labCheck');
@@ -1788,6 +1828,14 @@
     addWordsWithAI: addWordsWithAI,
     addWordsManual: addWordsManual,
     myWords: myWords,
+    openMyWords: function () {
+      state.section = 'lab'; state.view = 'list'; addw.list = true; addw.editId = null; addw.msg = ''; addw.err = '';
+      render();
+      try {
+        var el = document.querySelector('.lab-add');
+        if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 70, behavior: 'smooth' });
+      } catch (e) {}
+    },
     back: function () { state.view = 'list'; try { stopAll(); } catch (e) {} render(); },
     view: function () { return state.view; },
     openSection: function (sec) {
