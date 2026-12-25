@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:34:15.164Z",
+  "savedAt": "2026-12-25T06:35:45.060Z",
   "summary": {
-    "srs": 39,
+    "srs": 40,
     "artifacts": 100,
     "myCards": 51,
-    "words": 8
+    "words": 9
   },
   "artifacts": [
     {
@@ -2598,6 +2598,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "involved",
+      "ru": "вовлечённый",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -3071,6 +3078,23 @@
         "cat": "families",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:involved": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "involved",
+        "ru": "вовлечённый",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "suffix"
+        ],
+        "kind": "word",
+        "cat": "families",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -3104,7 +3128,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 7
+      "2026-12-25": 8
     },
     "goal": 10,
     "reminder": {
