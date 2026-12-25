@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T06:35:45.060Z",
+  "savedAt": "2026-12-25T06:37:16.982Z",
   "summary": {
-    "srs": 40,
-    "artifacts": 100,
-    "myCards": 51,
-    "words": 9
+    "srs": 46,
+    "artifacts": 101,
+    "myCards": 52,
+    "words": 14
   },
   "artifacts": [
+    {
+      "id": "ai:my2m9siw8e9g",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: involved",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** involved\n**emoji:** 🤝\n**Перевод:** вовлечённый; причастный\n\n**items:**\n- **w:** engaged · **Перевод:** активно участвующий, увлечённый · **ex:** She is fully engaged in the project. — Она полностью вовлечена в проект.\n- **w:** implicated · **Перевод:** замешанный (обычно в чём-то плохом) · **ex:** He was implicated in the fraud. — Его замешали в мошенничестве.\n- **w:** entangled · **Перевод:** втянутый, запутанный в чём-то · **ex:** They got entangled in a legal dispute. — Они втянулись в судебный спор.\n- **w:** concerned · **Перевод:** причастный, имеющий отношение · **ex:** All parties concerned must sign. — Все заинтересованные стороны должны подписать.\n- **w:** mixed up in · **Перевод:** замешанный, втянутый (разг.) · **ex:** He's mixed up in something shady. — Он замешан в чём-то тёмном.\n**tone:** c-lav",
+      "at": 1798180550312
+    },
     {
       "id": "ai:my2m7e8nhcd2",
       "type": "ai",
@@ -2000,6 +2009,41 @@
     ],
     "synonyms": [
       {
+        "base": "involved",
+        "emoji": "🤝",
+        "ru": "вовлечённый; причастный",
+        "items": [
+          {
+            "w": "engaged",
+            "ru": "активно участвующий, увлечённый",
+            "ex": "She is fully engaged in the project. — Она полностью вовлечена в проект."
+          },
+          {
+            "w": "implicated",
+            "ru": "замешанный (обычно в чём-то плохом)",
+            "ex": "He was implicated in the fraud. — Его замешали в мошенничестве."
+          },
+          {
+            "w": "entangled",
+            "ru": "втянутый, запутанный в чём-то",
+            "ex": "They got entangled in a legal dispute. — Они втянулись в судебный спор."
+          },
+          {
+            "w": "concerned",
+            "ru": "причастный, имеющий отношение",
+            "ex": "All parties concerned must sign. — Все заинтересованные стороны должны подписать."
+          },
+          {
+            "w": "mixed up in",
+            "ru": "замешанный, втянутый (разг.)",
+            "ex": "He's mixed up in something shady. — Он замешан в чём-то тёмном."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:synonyms:my2m9siuz86"
+      },
+      {
         "base": "fire",
         "emoji": "🔥",
         "ru": "увольнять",
@@ -2605,6 +2649,41 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "engaged",
+      "ru": "активно участвующий, увлечённый",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "implicated",
+      "ru": "замешанный (обычно в чём-то плохом)",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "entangled",
+      "ru": "втянутый, запутанный в чём-то",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "concerned",
+      "ru": "причастный, имеющий отношение",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "involving",
+      "ru": "вовлекающий",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -3095,6 +3174,112 @@
         "cat": "families",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:engaged": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "engaged",
+        "ru": "активно участвующий, увлечённый",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "synonyms",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:implicated": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "implicated",
+        "ru": "замешанный (обычно в чём-то плохом)",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "synonyms",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:entangled": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "entangled",
+        "ru": "втянутый, запутанный в чём-то",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "synonyms",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:concerned": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "concerned",
+        "ru": "причастный, имеющий отношение",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "synonyms",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:mixed-up-in": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "mixed up in",
+        "ru": "замешанный, втянутый (разг.)",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "synonyms",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:involving": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "involving",
+        "ru": "вовлекающий",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "suffix"
+        ],
+        "kind": "word",
+        "cat": "families",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -3128,7 +3313,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 8
+      "2026-12-25": 14
     },
     "goal": 10,
     "reminder": {
