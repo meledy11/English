@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T23:34:12.628Z",
+  "savedAt": "2026-12-25T23:34:31.957Z",
   "summary": {
-    "srs": 83,
-    "artifacts": 152,
+    "srs": 84,
+    "artifacts": 153,
     "myCards": 91,
-    "words": 48
+    "words": 49
   },
   "artifacts": [
+    {
+      "id": "ai:my3mnhtgmmr5",
+      "type": "ai",
+      "title": "Новые слова: bigle",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**bigle** [не определено] — неизвестное слово; возможно, опечатка · не определено\n- I can't find the word \"bigle\" in any dictionary. — Я не могу найти слово «bigle» ни в одном словаре.\n- 💡 Такого слова нет; проверь написание — возможно, big, bugle или beagle.\n- Родня: big (большой), bugle (горн), beagle (бигль)",
+      "at": 1798241655796
+    },
     {
       "id": "ai:my3mkled0stv",
       "type": "ai",
@@ -4412,6 +4421,13 @@
       "note": "Неправильный глагол: creep — crept — crept, не «creeped».",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "bigle",
+      "ru": "неизвестное слово; возможно, опечатка",
+      "note": "Такого слова нет; проверь написание — возможно, big, bugle или beagle.",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -5698,6 +5714,43 @@
         "fresh": true,
         "ex": "Snakes creep.",
         "exRu": "Змеи ползают."
+      },
+      "en:bigle": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "bigle",
+        "ru": "неизвестное слово; возможно, опечатка",
+        "note": "Такого слова нет; проверь написание — возможно, big, bugle или beagle.",
+        "pos": "не определено",
+        "ipa": "[не определено]",
+        "family": [
+          {
+            "word": "big",
+            "ru": "большой",
+            "affix": ""
+          },
+          {
+            "word": "bugle",
+            "ru": "горн",
+            "affix": ""
+          },
+          {
+            "word": "beagle",
+            "ru": "бигль",
+            "affix": ""
+          }
+        ],
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -5732,7 +5785,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 20
+      "2026-12-26": 21
     },
     "goal": 10,
     "reminder": {
