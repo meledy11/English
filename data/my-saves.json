@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T19:14:36.572Z",
+  "savedAt": "2026-12-25T19:16:06.585Z",
   "summary": {
-    "srs": 55,
-    "artifacts": 130,
+    "srs": 56,
+    "artifacts": 131,
     "myCards": 81,
-    "words": 21
+    "words": 22
   },
   "artifacts": [
+    {
+      "id": "ai:my3de448n9t1",
+      "type": "ai",
+      "title": "Новые слова: burst",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**burst** [bɜːst] — лопнуть, взорваться; вспышка · verb / noun\n- The balloon burst with a loud pop. — Шарик лопнул с громким хлопком.\n- 💡 Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.\n- Родня: burst into (разразиться (слезами, смехом)), outburst (вспышка, взрыв эмоций), bursting (переполненный, лопающийся)",
+      "at": 1798226101592
+    },
     {
       "id": "ai:my3d8cm5ezxh",
       "type": "ai",
@@ -3700,6 +3709,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-25"
+    },
+    {
+      "en": "burst",
+      "ru": "лопнуть, взорваться; вспышка",
+      "note": "Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.",
+      "box": 0,
+      "due": "2026-12-25"
     }
   ],
   "memory": {
@@ -4453,6 +4469,24 @@
         "own": 1,
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:burst": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "burst",
+        "ru": "лопнуть, взорваться; вспышка",
+        "note": "Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.",
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -4486,7 +4520,7 @@
     },
     "activity": {
       "2026-12-24": 52,
-      "2026-12-25": 23
+      "2026-12-25": 24
     },
     "goal": 10,
     "reminder": {
