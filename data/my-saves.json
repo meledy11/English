@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T22:43:48.519Z",
+  "savedAt": "2026-12-25T22:45:32.129Z",
   "summary": {
     "srs": 75,
-    "artifacts": 146,
-    "myCards": 87,
+    "artifacts": 147,
+    "myCards": 88,
     "words": 40
   },
   "artifacts": [
+    {
+      "id": "ai:my3kwfcpd4ec",
+      "type": "ai",
+      "title": "Моя карточка · families: creature",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** creature\n**emoji:** 🐾\n**Перевод:** живое существо\n\n**Формы:**\n- **Слово:** create · **affix:** корень · **Перевод:** создавать · **emoji:** 🛠️\n- **Слово:** creation · **affix:** -ion · **Перевод:** создание, творение · **emoji:** 🎨\n- **Слово:** creative · **affix:** -ive · **Перевод:** творческий · **emoji:** 💡\n- **Слово:** creator · **affix:** -or · **Перевод:** создатель · **emoji:** 🧑‍🎨\n- **Слово:** creature · **affix:** -ure · **Перевод:** живое существо · **emoji:** 🐾\n- **Слово:** recreate · **affix:** re- · **Перевод:** воссоздавать · **emoji:** 🔁\n\n**examples:**\n- **Английский:** A tiny creature lived under the stone. · **Перевод:** Под камнем жило крошечное существо.\n- **Английский:** She is a very creative person. · **Перевод:** Она очень творческий человек.\n**tone:** c-lav",
+      "at": 1798238713273
+    },
     {
       "id": "ai:my3kqo3mpgqu",
       "type": "ai",
@@ -1314,6 +1323,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "creature",
+        "emoji": "🐾",
+        "ru": "живое существо",
+        "forms": [
+          {
+            "word": "create",
+            "affix": "корень",
+            "ru": "создавать",
+            "emoji": "🛠️"
+          },
+          {
+            "word": "creation",
+            "affix": "-ion",
+            "ru": "создание, творение",
+            "emoji": "🎨"
+          },
+          {
+            "word": "creative",
+            "affix": "-ive",
+            "ru": "творческий",
+            "emoji": "💡"
+          },
+          {
+            "word": "creator",
+            "affix": "-or",
+            "ru": "создатель",
+            "emoji": "🧑‍🎨"
+          },
+          {
+            "word": "creature",
+            "affix": "-ure",
+            "ru": "живое существо",
+            "emoji": "🐾"
+          },
+          {
+            "word": "recreate",
+            "affix": "re-",
+            "ru": "воссоздавать",
+            "emoji": "🔁"
+          }
+        ],
+        "examples": [
+          {
+            "en": "A tiny creature lived under the stone.",
+            "ru": "Под камнем жило крошечное существо."
+          },
+          {
+            "en": "She is a very creative person.",
+            "ru": "Она очень творческий человек."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3kwfcn6o6"
+      },
       {
         "base": "figure",
         "emoji": "🔢",
