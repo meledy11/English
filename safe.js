@@ -89,7 +89,6 @@
     if (!t || !t.closest) return;
     if (t.closest('[data-safe="fix"]')) { e.preventDefault(); recover(); return; }
     if (t.closest('[data-safe="hide"]')) { e.preventDefault(); hideBanner(); return; }
-    if (t.closest('[data-safe="update"]')) { e.preventDefault(); updateNow(); return; }
     if (t.closest('[data-safe="rollback"]')) {
       e.preventDefault();
       var ok = rollbackMemory();
@@ -117,80 +116,21 @@
     showBanner('Не получилось: ' + String(msg).slice(0, 80));
   });
 
-  /* ── обновление версии: проверяем сами и показываем кнопку ─────── */
-  var VERSION = '';
-  function readVersion() {
-    return fetch('./sw.js?ts=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { return r.text(); })
-      .then(function (t) {
-        var m = t.match(/english-cards-v\d+/);
-        if (m) VERSION = m[0];
-        return VERSION;
-      })
-      .catch(function () { return VERSION; });
-  }
-  function updateNow() {
-    if (!('serviceWorker' in navigator)) { reloadHard(); return; }
-    navigator.serviceWorker.getRegistration().then(function (reg) {
-      if (!reg) { reloadHard(); return; }
-      var waiting = reg.waiting;
-      var apply = function () {
-        var u = location.href.split('#')[0];
-        var sep = u.indexOf('?') === -1 ? '?' : '&';
-        location.replace(u + sep + 'v=' + Date.now() + location.hash);
-      };
-      if (waiting) {
-        try { waiting.postMessage('SKIP_WAITING'); } catch (e) {}
-        setTimeout(apply, 700);
-      } else {
-        reg.update().then(function () { setTimeout(apply, 900); }, apply);
-      }
-    });
-  }
-  function checkForUpdate() {
+  /* ── подсказка об обновлении версии ────────────────────────────── */
+  function checkVersion() {
     if (!('serviceWorker' in navigator)) return;
-    navigator.serviceWorker.getRegistration().then(function (reg) {
-      if (!reg) return;
-      if (reg.waiting) { showUpdateBanner(); return; }
-      reg.update().then(function () {
-        if (reg.waiting) showUpdateBanner();
-      }, function () {});
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      showBanner('Приложение обновилось — нажмите, чтобы загрузить новую версию');
     });
-  }
-  var updateBannerShown = false;
-  function showUpdateBanner() {
-    if (updateBannerShown) return;
-    updateBannerShown = true;
-    var b = document.createElement('div');
-    b.id = 'updateBanner';
-    b.className = 'safe-banner safe-update';
-    b.innerHTML = '<span class="safe-txt">📲 Вышла новая версия приложения</span>' +
-      '<button type="button" class="safe-btn" data-safe="update">Обновить</button>' +
-      '<button type="button" class="safe-x" data-safe="hide" aria-label="Позже">✕</button>';
-    document.body.appendChild(b);
-  }
-  function startUpdateWatch() {
-    readVersion().then(function () { checkForUpdate(); });
-    setTimeout(checkForUpdate, 5000);
-    setInterval(checkForUpdate, 5 * 60 * 1000);
-    setInterval(function () { if (document.visibilityState === 'visible') checkForUpdate(); }, 15 * 60 * 1000);
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.addEventListener('controllerchange', function () {
-        showUpdateBanner();
-      });
-    }
   }
 
   window.Safe = {
-    version: function () { return VERSION; },
-    checkForUpdate: checkForUpdate,
-    update: updateNow,
     recover: recover,
     rollback: rollbackMemory,
     log: log,
     errors: function () { try { return JSON.parse(localStorage.getItem(ERR_KEY) || '[]'); } catch (e) { return []; } }
   };
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startUpdateWatch);
-  else startUpdateWatch();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkVersion);
+  else checkVersion();
 })();

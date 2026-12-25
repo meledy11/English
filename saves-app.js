@@ -211,11 +211,6 @@
   }
 
   /* ☁️ что реально лежит в архиве git и не отстаёт ли он от телефона */
-  function versionHtml() {
-    var v = (window.Safe && Safe.version) ? Safe.version() : '';
-    return '<span class="sv-stat">🏷️ версия приложения: ' + (v || 'проверяю…') + '</span>';
-  }
-
   function archiveStatHtml(all) {
     var st = (window.GitSync && GitSync.state) ? GitSync.state() : {};
     var rem = st.remote;
@@ -279,8 +274,6 @@
       '<button type="button" class="sv-btn git" data-sv="git-push" title="Отправить сохранения в архив на GitHub">⬆️ Отправить в git</button>' +
       '<button type="button" class="sv-btn" data-sv="git-pull" title="Забрать архив из GitHub">⬇️ Забрать</button>' +
       '<button type="button" class="sv-btn" data-sv="restore-cards" title="Найти свои карточки в наработках и вернуть их в разделы и в повторение">🛟 Вернуть слова из наработок</button>' +
-      '<button type="button" class="sv-btn" data-sv="app-update" title="Проверить новую версию приложения и загрузить её">🔄 Обновить приложение</button>' +
-      versionHtml() +
       '<button type="button" class="sv-btn" data-sv="check-all">☑️ Выбрать все</button>' +
       '<button type="button" class="sv-btn danger" data-sv="delete-checked"' + (checkedCount ? '' : ' disabled') + '>🗑 Удалить выбранные' + (checkedCount ? ' (' + checkedCount + ')' : '') + '</button>' +
       '<button type="button" class="sv-btn" data-sv="dup-preview" title="Удаляет только наработки, все слова которых уже есть в словаре, связках или разделах">🧹 Убрать дубли</button>' +
@@ -591,10 +584,6 @@
       if (act === 'git-push') gitPush();
       if (act === 'git-pull') gitPull();
       if (act === 'restore-cards') restoreCards();
-      if (act === 'app-update') {
-        if (window.Safe && Safe.update) { state.msg = '🔄 Проверяю обновление…'; render(); Safe.update(); }
-        return;
-      }
       else if (act === 'check-all') {
         var all = filtered();
         var anyOff = all.some(function (a) { return !state.checked[a.id]; });

@@ -308,10 +308,6 @@
     groups: function () { return CONSTRUCTION_GROUPS; }
   };
 
-  /* v130: 2,6 тыс. узлов строим только при открытии вкладки */
-  var _boot = function () {
-    if (window.whenTab) window.whenTab('tab21', init); else init();
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _boot);
-  else _boot();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

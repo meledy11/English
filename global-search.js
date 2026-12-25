@@ -210,8 +210,6 @@
   document.addEventListener('en-tab-shown', bindSoon);
   document.addEventListener('click', function () { setTimeout(bindHome, 200); }, true);
 
-  /* v130: словарь шпаргалок собирается порциями в простое → индекс надо пересобрать */
-  try { window.addEventListener('cheatsDictReady', function () { INDEX = null; }); } catch (e) {}
   window.GlobalSearch = {
     index: build, search: search, html: html, where: where, label: label,
     openSection: openSection, openWord: openWord

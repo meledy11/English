@@ -226,9 +226,6 @@
      Раньше выжимка смотрела только темы и сноски — из-за этого связки,
      лайфхаки, предлог+прил., ложные друзья в неё не попадали. */
   var SEC_INDEX = null;
-  /* v130: после порционной сборки словаря пересобираем индекс разделов */
-  try { window.addEventListener('cheatsDictReady', function () { try { SEC_INDEX = null; } catch (e) {} }); } catch (e) {}
-
   function buildSecIndex() {
     if (SEC_INDEX) return SEC_INDEX;
     var idx = [];

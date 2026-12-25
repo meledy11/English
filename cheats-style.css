@@ -971,12 +971,3 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
   padding: 7px 11px; font-family: inherit; font-size: 13px; cursor: pointer;
 }
 .safe-x { flex: 0 0 auto; border: none; background: transparent; color: #a08b62; font-size: 15px; cursor: pointer; }
-
-/* v129: по 10 карточек за раз */
-.ch-page-hidden { display: none !important; }
-.ch-page-more {
-  display: block; width: 100%; margin: 10px 0 4px; padding: 9px 12px; cursor: pointer;
-  background: #fffdf7; border: 1.5px dashed #d8c6a6; border-radius: 14px;
-  color: #7a5a2e; font-family: inherit; font-size: 13.5px;
-}
-.ch-page-more:hover { background: #fdf6e6; }

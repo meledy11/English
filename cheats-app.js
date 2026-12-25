@@ -484,9 +484,7 @@
       '</div>' +
       '<div class="lab-btns">' +
         '<button type="button" class="lab-btn primary" id="addWordGo"' + (addw.busy ? ' disabled' : '') + '>' +
-          (addw.busy ? '⏳ Добавляю…'
-            : ((window.AI && AI.hasKey && AI.hasKey()) ? '🤖 Разобрать с ИИ и добавить'
-              : '➕ Добавить слово в повторение и разделы')) + '</button>' +
+          (addw.busy ? '⏳ Добавляю…' : '🤖 Разобрать с ИИ и добавить') + '</button>' +
         '<button type="button" class="lab-btn" id="addWordManual">📌 Добавить без ИИ</button>' +
         '<button type="button" class="lab-btn ghost" id="addWordList">📚 Мои слова: ' + n + '</button>' +
       '</div>' +
@@ -653,14 +651,9 @@
     addw.err = ''; addw.msg = '';
     if (!words.length) { addw.err = 'Напиши слово или фразу — можно несколько через запятую.'; addRenderOnly(); return; }
     if (!(window.AI && AI.hasKey && AI.hasKey())) {
-      // Раньше кнопка просто ничего не делала — выглядело как «лаборатория не работает».
-      // Теперь без ключа сразу создаём карточку локально (перевод, пример, аффикс, родня из базы).
-      addWordsManual();
-      addw.msg = (addw.msg || 'Слово добавлено') +
-        ' Ключа ИИ нет — всё сделано без него: слово в повторении и в выбранных разделах.' +
-        ' С ключом добавятся ещё примеры и родня от ИИ.';
-      addw.err = '';
+      addw.err = 'Без ключа ИИ не разберёт слово — нажми «📌 Добавить без ИИ» и впиши перевод, или вставь ключ в «🤖 ИИ».';
       addRenderOnly();
+      try { if (AI.askKey) AI.askKey(); } catch (e) {}
       return;
     }
     addw.busy = true; addw.items = []; addRenderOnly();
@@ -1891,7 +1884,7 @@
 
   /* одна своя карточка: тот же вид, что у встроенных */
   var OWN_CACHE = {};
-  var OWN_SHOW = 10;              // свои карточки — по 10, дальше кнопкой
+  var OWN_SHOW = 30;              // сколько своих карточек рисуем сразу (остальные — по кнопке)
   var ownExpanded = {};
   function ownCacheKey(sec, w) {
     return sec + '|' + w.id + '|' + (w.en || '') + '|' + (w.ru || '') + '|' + (w.ex || '') +
@@ -1963,8 +1956,7 @@
         arr.slice(0, ownExpanded[id] ? arr.length : OWN_SHOW).map(function (w) { return ownCardCached(id, w); }).join('') +
       '</div>' +
       (arr.length > OWN_SHOW && !ownExpanded[id]
-        ? '<button type="button" class="my-more" data-own-more="' + esc(id) + '">＋ ещё ' +
-          Math.min(OWN_SHOW, arr.length - OWN_SHOW) + ' своих · показано ' + OWN_SHOW + ' из ' + arr.length + '</button>'
+        ? '<button type="button" class="my-more" data-own-more="' + esc(id) + '">показать все ' + arr.length + '</button>'
         : '') +
       '</div>';
   }
@@ -2375,36 +2367,6 @@
     });
   }
 
-  /* ── по 10 карточек за раз: «＋ ещё 10» вместо простыни ─────────── */
-  var PAGE_STEP = 10;
-  var pageShown = {};
-  function pagingKey() { return state.section + '|' + (state.q || ''); }
-  function applyPaging() {
-    if (!root) return;
-    root.querySelectorAll('.ch-page-more').forEach(function (b) { b.remove(); });
-    var cards = Array.prototype.slice.call(root.querySelectorAll('.ch-card'));
-    if (!cards.length) return;
-    if (String(state.q || '').trim()) {          // при поиске показываем всё найденное
-      cards.forEach(function (c) { c.classList.remove('ch-page-hidden'); });
-      return;
-    }
-    var k = pagingKey();
-    var limit = pageShown[k] || PAGE_STEP;
-    cards.forEach(function (c, i) { c.classList.toggle('ch-page-hidden', i >= limit); });
-    if (cards.length > limit) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ch-page-more';
-      btn.textContent = '＋ Ещё ' + Math.min(PAGE_STEP, cards.length - limit) + ' · показано ' +
-        limit + ' из ' + cards.length;
-      btn.addEventListener('click', function () {
-        pageShown[k] = (pageShown[k] || PAGE_STEP) + PAGE_STEP;
-        applyPaging();
-      });
-      (root.querySelector('.ch-grid') || root).appendChild(btn);
-    }
-  }
-
   /* оглавление вместо всех разделов подряд */
   function sectionIndexHtml() {
     var h = '<div class="ch-secindex"><div class="ch-secindex-cap">📚 Все разделы — нажмите, чтобы открыть</div><div class="ch-secindex-grid">';
@@ -2424,8 +2386,7 @@
   function renderCount(id) {
     try {
       if (id === 'mine') return mineList().length;
-      // v130: не запускаем тяжёлую сборку словаря ради счётчика — показываем собранное
-      if (id === 'dict') return (window.Cheats && Cheats.dictCount) ? Cheats.dictCount() : 0;
+      if (id === 'dict') return (window.Cheats && Cheats.dictWords) ? Cheats.dictWords().length : 0;
       var html = renderSectionRaw(id) || '';
       return (html.match(/class="ch-card/g) || []).length;
     } catch (e) { return 0; }
@@ -2460,7 +2421,6 @@
     try { if (window.WordSrs && WordSrs.decorate) WordSrs.decorate(root, state.section === 'all' ? '' : state.section); } catch (e) {}
 
     try { wrapNotes(root); } catch (e) {}
-    try { applyPaging(); } catch (e) {}
 
     root.querySelectorAll('.ch-shelf').forEach(function (d) {
       d.addEventListener('toggle', function () { setShelf(d.getAttribute('data-shelf'), d.open); });
@@ -3002,119 +2962,73 @@
   var _dict = null;
   var dictState = { cat: 'all', letter: 'all', q: '', sort: 'az', page: 0 };
 
-  // приставки догрузились → индекс надо собрать заново (иначе их слов в словаре не будет)
-  try {
-    window.addEventListener('prefixesReady', function () {
-      if (_dictQueue) return;
-      _dict = null;
-      // перерисовываем только если пользователь не печатает и шпаргалки открыты
-      try {
-        var a = document.activeElement;
-        var typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
-        var t19 = document.getElementById('tab19');
-        if (!typing && t19 && t19.classList.contains('active') && window.Cheats && Cheats.render) Cheats.render();
-      } catch (e) {}
-    });
-  } catch (e) {}
-
   function dictSections() {
     return SECTIONS.filter(function (x) {
       return ['dict', 'mine', 'lab'].indexOf(x.id) === -1;
     });
   }
 
-  /* v130: индекс словаря строим порциями в простое (idle) — раньше одна
-     синхронная сборка держала телефон ~1 с и грела его на старте */
-  var _dictQueue = null;
-
-  function dictNow() {
-    return (window.performance && performance.now) ? performance.now() : Date.now();
-  }
-
-  function dictCollect(sec, d) {
-    var html = '';
-    try { html = renderSection(sec.id) || ''; } catch (e) { return; }
-    if (!html) return;
-    var box = document.createElement('div');
-    box.innerHTML = html;
-    function push(en, ru) {
-      var n = normWord(en);
-      if (!n || n.length < 2) return;
-      var clean0 = String(en).replace(/\s+/g, ' ').trim();
-      if (d.seen[n]) {
-        if (!d.seen[n].ru && ru) d.seen[n].ru = ru;
-        if (d.seen[n].cats.indexOf(sec.id) === -1) { d.seen[n].cats.push(sec.id); d.seen[n].emojis.push(sec.emoji); }
-        return;
-      }
-      var item = { en: clean0, ru: ru || '', cats: [sec.id], emojis: [sec.emoji], cat: sec.id, emoji: sec.emoji };
-      d.seen[n] = item; d.words.push(item);
-    }
-    box.querySelectorAll('.ch-word-en').forEach(function (b) {
-      var chip = b.closest('.ch-word');
-      var ru = chip && chip.querySelector('.ch-word-ru') ? chip.querySelector('.ch-word-ru').textContent : '';
-      push(b.textContent, ru);
-    });
-    box.querySelectorAll('h3.ch-word').forEach(function (h) {
-      var head = h.closest('.ch-headtxt');
-      var ru = head && head.querySelector('.ch-ru') ? head.querySelector('.ch-ru').textContent : '';
-      push(h.textContent, ru);
-    });
-    box.querySelectorAll('.wsr-btn[data-en]').forEach(function (b) {
-      push(b.getAttribute('data-en'), b.getAttribute('data-ru') || '');
-    });
-    box.querySelectorAll('.ch-fam-item b, .ch-syn-head b').forEach(function (b) {
-      push(b.textContent, '');
-    });
-    box.querySelectorAll('.ch-row-head').forEach(function (el) {
-      var parts = [];
-      el.querySelectorAll('b').forEach(function (b) { parts.push(b.textContent.trim()); });
-      if (parts.length) {
-        var ru = el.querySelector('.ru');
-        push(parts.join(' '), ru ? String(ru.textContent).replace(/^—\s*/, '').trim() : '');
-      }
-    });
-    box.querySelectorAll('.ch-adj-main').forEach(function (el) {
-      var b = el.querySelector('b');
-      var ru = el.querySelector('.ch-adj-ru');
-      if (b) push(b.textContent, ru ? ru.textContent : '');
-    });
-    box.querySelectorAll('.ch-row-main, .ch-arrow-main, .ch-adj-main, .ch-pv-main').forEach(function (el) {
-      var txt = String(el.textContent || '').replace(/\s+/g, ' ').trim();
-      if (txt && txt.length <= 40) push(txt, '');
-    });
-    box.innerHTML = '';
-  }
-
-  function dictStep() {
-    var d = _dictQueue;
-    if (!d) return;
-    var t0 = dictNow();
-    while (d.queue.length) {
-      var sec = d.queue.shift();
-      try { dictCollect(sec, d); } catch (e) {}
-      if (dictNow() - t0 > 6) break;              // не держим поток дольше ~6 мс
-    }
-    if (d.queue.length) { setTimeout(dictStep, 24); return; }
-    d.words.sort(function (a, b) { return a.en.localeCompare(b.en); });
-    d.built = true;
-    if (prefixesDataReady()) _dict = d;
-    _dictQueue = null;
-    try { window.dispatchEvent(new CustomEvent('cheatsDictReady')); } catch (e) {}
-  }
-
-  function scheduleDictBuild() {
-    if (!_dictQueue) return;
-    if (window.requestIdleCallback) requestIdleCallback(function () { dictStep(); }, { timeout: 400 });
-    else setTimeout(dictStep, 24);
-  }
-
   function dictIndex() {
     if (_dict && prefixesDataReady()) return _dict;
-    if (_dictQueue) return _dictQueue;                      // ещё собираем — отдаём что есть
-    if (_dict) return _dict;                                // полный индекс уже есть
-    _dictQueue = { words: [], seen: {}, secs: dictSections(), queue: dictSections().slice(), built: false };
-    scheduleDictBuild();
-    return _dictQueue;
+    var seen = {}, words = [], secs = dictSections();
+    var box = document.createElement('div');
+    secs.forEach(function (sec) {
+      var html = '';
+      try { html = renderSection(sec.id) || ''; } catch (e) { return; }
+      if (!html) return;
+      box.innerHTML = html;
+      function push(en, ru) {
+        var n = normWord(en);
+        if (!n || n.length < 2) return;
+        var clean0 = String(en).replace(/\s+/g, ' ').trim();
+        if (seen[n]) {
+          if (!seen[n].ru && ru) seen[n].ru = ru;
+          if (seen[n].cats.indexOf(sec.id) === -1) { seen[n].cats.push(sec.id); seen[n].emojis.push(sec.emoji); }
+          return;
+        }
+        var item = { en: clean0, ru: ru || '', cats: [sec.id], emojis: [sec.emoji], cat: sec.id, emoji: sec.emoji };
+        seen[n] = item; words.push(item);
+      }
+      box.querySelectorAll('.ch-word-en').forEach(function (b) {
+        var chip = b.closest('.ch-word');
+        var ru = chip && chip.querySelector('.ch-word-ru') ? chip.querySelector('.ch-word-ru').textContent : '';
+        push(b.textContent, ru);
+      });
+      box.querySelectorAll('h3.ch-word').forEach(function (h) {
+        var head = h.closest('.ch-headtxt');
+        var ru = head && head.querySelector('.ch-ru') ? head.querySelector('.ch-ru').textContent : '';
+        push(h.textContent, ru);
+      });
+      box.querySelectorAll('.wsr-btn[data-en]').forEach(function (b) {
+        push(b.getAttribute('data-en'), b.getAttribute('data-ru') || '');
+      });
+      box.querySelectorAll('.ch-fam-item b, .ch-syn-head b').forEach(function (b) {
+        push(b.textContent, '');
+      });
+      // фразовые: «глагол + частица» собираем из двух <b>, иначе строка слишком длинная
+      box.querySelectorAll('.ch-row-head').forEach(function (el) {
+        var parts = [];
+        el.querySelectorAll('b').forEach(function (b) { parts.push(b.textContent.trim()); });
+        if (parts.length) {
+          var ru = el.querySelector('.ru');
+          push(parts.join(' '), ru ? String(ru.textContent).replace(/^—\s*/, '').trim() : '');
+        }
+      });
+      // предлог + прилагательное: слово в первом <b>
+      box.querySelectorAll('.ch-adj-main').forEach(function (el) {
+        var b = el.querySelector('b');
+        var ru = el.querySelector('.ch-adj-ru');
+        if (b) push(b.textContent, ru ? ru.textContent : '');
+      });
+      box.querySelectorAll('.ch-row-main, .ch-arrow-main, .ch-adj-main, .ch-pv-main').forEach(function (el) {
+        var txt = String(el.textContent || '').replace(/\s+/g, ' ').trim();
+        if (txt && txt.length <= 40) push(txt, '');
+      });
+    });
+    box.innerHTML = '';
+    words.sort(function (a, b) { return a.en.localeCompare(b.en); });
+    if (prefixesDataReady()) _dict = { words: words, secs: secs };
+    return { words: words, secs: secs };
   }
 
   /* общий список слов шпаргалок — для большой вкладки «📚 Словарь» */
@@ -3393,7 +3307,6 @@
     if (clearBtn) clearBtn.hidden = !q;
     root.querySelectorAll('.ch-hide').forEach(function (el) { el.classList.remove('ch-hide'); });
     if (!q) {
-      try { applyPaging(); } catch (e) {}
       if (info) { info.textContent = ''; info.classList.remove('none'); }
       return;
     }
@@ -3556,13 +3469,7 @@
     });
   } catch (e) {}
 
-  /* сколько слов в словаре уже собрано (без запуска сборки) */
-  function dictCount() {
-    if (_dict) return _dict.words.length;
-    if (_dictQueue) return _dictQueue.words.length;
-    return 0;
-  }
-  window.Cheats = { dictCount: dictCount, dictWords: dictWordsAll,
+  window.Cheats = { dictWords: dictWordsAll,
     quizDebug: function () { return { pool: quizPool().length, affixes: affixFacts().length, linkers: linkerFacts().length,
       kinds: quiz.items.map(function (x) { return x.kind; }) }; },
     render: render,
