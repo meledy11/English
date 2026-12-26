@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T01:50:13.539Z",
+  "savedAt": "2026-12-26T01:52:10.708Z",
   "summary": {
     "srs": 94,
-    "artifacts": 163,
-    "myCards": 101,
+    "artifacts": 164,
+    "myCards": 102,
     "words": 59
   },
   "artifacts": [
+    {
+      "id": "ai:my3rkkhfyqcy",
+      "type": "ai",
+      "title": "Моя карточка · life: definitely",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Definitely: одна ошибка, которую все делают\n**Метка:** Письмо\n**emoji:** ✅\n**text:** Пишется definitely — от definite + -ly, без «a» и без «e» в середине. Частая ошибка — «definately»: запомни, что внутри сидит слово finite (конечный).\n**ex:** I will definitely call you tomorrow. — Я обязательно позвоню тебе завтра.\n**tone:** c-lav",
+      "at": 1798249917363
+    },
     {
       "id": "ai:my3ri347mw4e",
       "type": "ai",
@@ -4365,6 +4374,16 @@
       }
     ],
     "life": [
+      {
+        "title": "Definitely: одна ошибка, которую все делают",
+        "tag": "Письмо",
+        "emoji": "✅",
+        "text": "Пишется definitely — от definite + -ly, без «a» и без «e» в середине. Частая ошибка — «definately»: запомни, что внутри сидит слово finite (конечный).",
+        "ex": "I will definitely call you tomorrow. — Я обязательно позвоню тебе завтра.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:life:my3rkkhcnpz"
+      },
       {
         "title": "use to или used to",
         "tag": "Грамматика",
