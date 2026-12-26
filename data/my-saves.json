@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T01:39:36.967Z",
+  "savedAt": "2026-12-26T01:48:03.308Z",
   "summary": {
-    "srs": 92,
-    "artifacts": 161,
+    "srs": 93,
+    "artifacts": 162,
     "myCards": 100,
-    "words": 57
+    "words": 58
   },
   "artifacts": [
+    {
+      "id": "ai:my3rf8k42a6k",
+      "type": "ai",
+      "title": "Лаборатория слова: difinitely",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** нет\n**Верно:** definitely\n**Часть речи:** наречие\n**Значение:** определённо, точно, безусловно\n**Пример:** I will definitely come. — Я точно приду.\n**Почему:** Слова «difinitely» не существует: в корне пишется -fin- (от finite, finish), а не -fi-. Приставка de- и суффикс -ly не меняют корень.\n\n**close:**\n- **Слово:** definitely · **Перевод:** определённо\n- **Слово:** definite · **Перевод:** определённый\n- **Слово:** defiance · **Перевод:** неповиновение\n**Заметка:** Запомни: de + fin + ite + ly, как в finish и finite.",
+      "at": 1798249668629
+    },
     {
       "id": "ai:my3r2iqo46s7",
       "type": "ai",
@@ -1450,62 +1459,6 @@
   "myCards": {
     "families": [
       {
-        "base": "spread",
-        "emoji": "📤",
-        "ru": "распространять(ся); расстилать",
-        "forms": [
-          {
-            "word": "spread",
-            "affix": "корень",
-            "ru": "распространение; размах",
-            "emoji": "📏"
-          },
-          {
-            "word": "spreading",
-            "affix": "-ing",
-            "ru": "распространение; расползание",
-            "emoji": "🌊"
-          },
-          {
-            "word": "spreader",
-            "affix": "-er",
-            "ru": "распространитель; разбрасыватель",
-            "emoji": "🧑‍🌾"
-          },
-          {
-            "word": "widespread",
-            "affix": "wide-",
-            "ru": "широко распространённый",
-            "emoji": "🌍"
-          },
-          {
-            "word": "overspread",
-            "affix": "over-",
-            "ru": "покрывать, застилать",
-            "emoji": "☁️"
-          },
-          {
-            "word": "spreadable",
-            "affix": "-able",
-            "ru": "легко намазываемый",
-            "emoji": "🧈"
-          }
-        ],
-        "examples": [
-          {
-            "en": "Rumours spread quickly through the office.",
-            "ru": "Слухи быстро распространились по офису."
-          },
-          {
-            "en": "She spread butter on the bread.",
-            "ru": "Она намазала масло на хлеб."
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:families:my3q0qt7g97"
-      },
-      {
         "base": "creature",
         "emoji": "🐾",
         "ru": "живое существо",
@@ -2930,6 +2883,62 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:families:my1prhcm4vw"
+      },
+      {
+        "base": "spread",
+        "emoji": "📤",
+        "ru": "распространять(ся); расстилать",
+        "forms": [
+          {
+            "word": "spread",
+            "affix": "корень",
+            "ru": "распространение; размах",
+            "emoji": "📏"
+          },
+          {
+            "word": "spreading",
+            "affix": "-ing",
+            "ru": "распространение; расползание",
+            "emoji": "🌊"
+          },
+          {
+            "word": "spreader",
+            "affix": "-er",
+            "ru": "распространитель; разбрасыватель",
+            "emoji": "🧑‍🌾"
+          },
+          {
+            "word": "widespread",
+            "affix": "wide-",
+            "ru": "широко распространённый",
+            "emoji": "🌍"
+          },
+          {
+            "word": "overspread",
+            "affix": "over-",
+            "ru": "покрывать, застилать",
+            "emoji": "☁️"
+          },
+          {
+            "word": "spreadable",
+            "affix": "-able",
+            "ru": "легко намазываемый",
+            "emoji": "🧈"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Rumours spread quickly through the office.",
+            "ru": "Слухи быстро распространились по офису."
+          },
+          {
+            "en": "She spread butter on the bread.",
+            "ru": "Она намазала масло на хлеб."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3q0qt7g97"
       }
     ],
     "suffix": [
@@ -3344,6 +3353,36 @@
     ],
     "core": [
       {
+        "en": "overspread",
+        "ru": "покрывать, застилать",
+        "mine": true,
+        "id": "my:core:my3qp0l4nbe"
+      },
+      {
+        "en": "widespread",
+        "ru": "широко распространённый",
+        "mine": true,
+        "id": "my:core:my3qozuab5y"
+      },
+      {
+        "en": "spreadable",
+        "ru": "легко намазывающийся",
+        "mine": true,
+        "id": "my:core:my3qoz5aopv"
+      },
+      {
+        "en": "spreading",
+        "ru": "распространение, разрастание",
+        "mine": true,
+        "id": "my:core:my3qowyxubb"
+      },
+      {
+        "en": "spreader",
+        "ru": "распространитель; разбрасыватель, шпатель",
+        "mine": true,
+        "id": "my:core:my3qouo1cyo"
+      },
+      {
         "en": "crept",
         "ru": "полз, крался (Past Simple / Past Participle от creep)",
         "mine": true,
@@ -3598,36 +3637,6 @@
         "ru": "читать; чтение",
         "mine": true,
         "id": "my:core:my1vmg4wqiu"
-      },
-      {
-        "en": "overspread",
-        "ru": "покрывать, застилать",
-        "mine": true,
-        "id": "my:core:my3qp0l4nbe"
-      },
-      {
-        "en": "widespread",
-        "ru": "широко распространённый",
-        "mine": true,
-        "id": "my:core:my3qozuab5y"
-      },
-      {
-        "en": "spreadable",
-        "ru": "легко намазывающийся",
-        "mine": true,
-        "id": "my:core:my3qoz5aopv"
-      },
-      {
-        "en": "spreading",
-        "ru": "распространение, разрастание",
-        "mine": true,
-        "id": "my:core:my3qowyxubb"
-      },
-      {
-        "en": "spreader",
-        "ru": "распространитель; разбрасыватель, шпатель",
-        "mine": true,
-        "id": "my:core:my3qouo1cyo"
       }
     ],
     "topics": [
@@ -4292,16 +4301,6 @@
     ],
     "life": [
       {
-        "title": "Forgive и предлог for",
-        "tag": "Грамматика",
-        "emoji": "🤝",
-        "text": "Глагол forgive требует прямого дополнения (кого) и предлога for (за что): forgive somebody for something. Без for после него не ставят «за»: не «forgive me my mistake», а «forgive me for my mistake».",
-        "ex": "She forgave him for lying. — Она простила его за ложь.",
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:life:my3cpilkwbs"
-      },
-      {
         "title": "use to или used to",
         "tag": "Грамматика",
         "emoji": "🔧",
@@ -4310,6 +4309,16 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:life:my3o2yb21xa"
+      },
+      {
+        "title": "Forgive и предлог for",
+        "tag": "Грамматика",
+        "emoji": "🤝",
+        "text": "Глагол forgive требует прямого дополнения (кого) и предлога for (за что): forgive somebody for something. Без for после него не ставят «за»: не «forgive me my mistake», а «forgive me for my mistake».",
+        "ex": "She forgave him for lying. — Она простила его за ложь.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:life:my3cpilkwbs"
       }
     ]
   },
@@ -4659,7 +4668,7 @@
     },
     {
       "en": "spread",
-      "ru": "распространять; размазывать",
+      "ru": "распространять",
       "note": "Формы не меняются: spread — spread — spread.",
       "box": 0,
       "due": "2026-12-26"
@@ -4710,6 +4719,13 @@
       "en": "today",
       "ru": "сегодня",
       "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "difinitely",
+      "ru": "",
+      "note": "",
       "box": 0,
       "due": "2026-12-26"
     }
@@ -5069,7 +5085,8 @@
         "cat": "families",
         "cats": [
           "families",
-          "synonyms"
+          "synonyms",
+          "hubs"
         ],
         "own": 1,
         "at": "2026-12-25",
@@ -5473,7 +5490,8 @@
         "note": "Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "kind": "word",
         "own": 1,
@@ -5491,7 +5509,8 @@
         "note": "",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "core"
         ],
         "kind": "word",
         "cat": "mine",
@@ -5505,7 +5524,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "core"
         ],
         "own": 1,
         "b": 0,
@@ -5521,7 +5541,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "core"
         ],
         "own": 1,
         "b": 0,
@@ -5541,7 +5562,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "topics"
         ],
         "own": 1,
         "at": "2026-12-25",
@@ -5554,7 +5576,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "topics"
         ],
         "own": 1,
         "b": 0,
@@ -5767,7 +5790,8 @@
         "note": "figure out = понять, разобраться; figure как глагол — «считать, полагать»",
         "type": "word",
         "cats": [
-          "topics"
+          "topics",
+          "families"
         ],
         "kind": "word",
         "cat": "topics",
@@ -5806,7 +5830,8 @@
         "note": "Исчисляемое: a creature, creatures; не путать с create (создавать).",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "kind": "word",
         "own": 1,
@@ -5963,7 +5988,7 @@
       "en:crept": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 3,
+        "seen": 4,
         "ok": 0,
         "en": "crept",
         "ru": "крался, полз (прош. вр.)",
@@ -5977,8 +6002,8 @@
             "affix": ""
           },
           {
-            "word": "creepy",
-            "ru": "жуткий, жутковатый",
+            "word": "creeping",
+            "ru": "ползучий; ползание",
             "affix": ""
           },
           {
@@ -5989,7 +6014,8 @@
         ],
         "type": "word",
         "cats": [
-          "hubs"
+          "hubs",
+          "topics"
         ],
         "kind": "word",
         "own": 1,
@@ -6039,10 +6065,10 @@
       "en:spread": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 4,
+        "seen": 5,
         "ok": 0,
         "en": "spread",
-        "ru": "распространять; размазывать",
+        "ru": "распространять",
         "note": "Формы не меняются: spread — spread — spread.",
         "pos": "глагол",
         "ipa": "[spred]",
@@ -6065,12 +6091,12 @@
         ],
         "type": "word",
         "cats": [
-          "families",
           "core",
-          "topics"
+          "topics",
+          "life"
         ],
         "kind": "word",
-        "cat": "families",
+        "cat": "core",
         "own": 1,
         "at": "2026-12-26",
         "fresh": true,
@@ -6199,6 +6225,38 @@
         "seen": 1,
         "ok": 0,
         "fresh": true
+      },
+      "en:difinitely": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "difinitely",
+        "ru": "",
+        "note": "",
+        "affix": "-ly",
+        "type": "word",
+        "cats": [
+          "core",
+          "topics",
+          "aux",
+          "hubs",
+          "phrasal",
+          "families",
+          "suffix",
+          "affixes",
+          "synonyms",
+          "false",
+          "life",
+          "adjprep",
+          "linkers",
+          "traps"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "core",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -6233,7 +6291,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 27
+      "2026-12-26": 28
     },
     "goal": 10,
     "reminder": {
