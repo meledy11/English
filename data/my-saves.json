@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T21:22:24.424Z",
+  "savedAt": "2026-12-26T21:54:34.583Z",
   "summary": {
     "srs": 120,
-    "artifacts": 211,
+    "artifacts": 212,
     "myCards": 133,
     "words": 79
   },
   "artifacts": [
+    {
+      "id": "ai:my4yixjnph4t",
+      "type": "ai",
+      "title": "Лаборатория слова: borth",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** нет\n**Верно:** birth\n**Часть речи:** существительное\n**Значение:** рождение\n**Пример:** She gave birth to a son. — Она родила сына.\n**Почему:** Слова «borth» в английском нет; вероятно, пропущена буква i: birth. Приставок и суффиксов здесь нет.\n\n**close:**\n- **Слово:** birth · **Перевод:** рождение\n- **Слово:** both · **Перевод:** оба\n- **Слово:** north · **Перевод:** север\n**Заметка:** birth — рождение; north — север; both — оба.",
+      "at": 1798322064467
+    },
     {
       "id": "ai:my4xc2q6x14s",
       "type": "ai",
