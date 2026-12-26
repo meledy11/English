@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T18:35:25.754Z",
+  "savedAt": "2026-12-26T18:42:35.868Z",
   "summary": {
-    "srs": 96,
+    "srs": 97,
     "artifacts": 175,
     "myCards": 117,
-    "words": 61
+    "words": 62
   },
   "artifacts": [
     {
@@ -5127,6 +5127,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "Following",
+      "ru": "последователи, аудитория; следующее (в списке)",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -6711,6 +6718,37 @@
         "cat": "families",
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:following": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "Following",
+        "ru": "последователи, аудитория; следующее (в списке)",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "suffix",
+          "core",
+          "topics",
+          "aux",
+          "hubs",
+          "phrasal",
+          "families",
+          "affixes",
+          "synonyms",
+          "false",
+          "life",
+          "adjprep",
+          "linkers",
+          "traps"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -6745,7 +6783,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 31
+      "2026-12-26": 32
     },
     "goal": 10,
     "reminder": {
