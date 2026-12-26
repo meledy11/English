@@ -112,11 +112,12 @@
       if (!e || !e.en) return;
       var s = score(e, qs, tokens);
       if (s) {
-        var k = norm(e.en) + '|' + norm(e.ru).slice(0, 12);
+        var k = norm(e.en);                       // v137: одно слово = одна строка, без повторов
         var g = byWord[k];
-        if (!g) { g = byWord[k] = { en: e.en, ru: e.ru || '', secs: [], note: '', score: s }; order.push(k); }
+        if (!g) { g = byWord[k] = { en: e.en, rus: [], secs: [], note: '', score: s }; order.push(k); }
         if (s > g.score) g.score = s;
-        if (!g.ru && e.ru) g.ru = e.ru;
+        var ru = norm(e.ru);
+        if (ru && g.rus.indexOf(e.ru) === -1 && g.rus.length < 2) g.rus.push(e.ru);
         if (!g.note && e.note) g.note = e.note;
         if (e.sec && g.secs.indexOf(e.sec) === -1) g.secs.push(e.sec);
         return;
@@ -126,7 +127,11 @@
         mentions.push({ en: e.en, ru: e.ru || '', sec: e.sec, note: e.note || '' });
       }
     });
-    var rows = order.map(function (k) { return byWord[k]; });
+    var rows = order.map(function (k) {
+      var g = byWord[k];
+      g.ru = (g.rus || []).join(' · ');
+      return g;
+    });
     rows.sort(function (a, b) { return b.score - a.score || a.en.length - b.en.length; });
     return { rows: rows.slice(0, limit || 30), mentions: mentions.slice(0, 10), q: qs, total: rows.length };
   }
