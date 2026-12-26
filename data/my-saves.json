@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T19:48:23.997Z",
+  "savedAt": "2026-12-26T19:58:50.782Z",
   "summary": {
-    "srs": 100,
+    "srs": 101,
     "artifacts": 183,
     "myCards": 122,
-    "words": 64
+    "words": 65
   },
   "artifacts": [
     {
@@ -4859,6 +4859,13 @@
   },
   "words": [
     {
+      "en": "reliable",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
       "en": "Fire",
       "ru": "",
       "note": "",
@@ -5309,6 +5316,24 @@
   ],
   "memory": {
     "srs": {
+      "en:reliable": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "reliable",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
       "en:thank-you-very-much": {
         "b": 1,
         "d": "2026-12-25",
@@ -7043,16 +7068,16 @@
       }
     },
     "activity": {
+      "2026-12-26": 35,
       "2026-12-24": 52,
-      "2026-12-25": 29,
-      "2026-12-26": 35
+      "2026-12-25": 29
     },
-    "goal": 10,
+    "goal": 20,
     "reminder": {
-      "on": true,
-      "hour": 17,
-      "last": "2026-12-24",
-      "min": 0
+      "on": false,
+      "hour": 19,
+      "min": 0,
+      "last": ""
     }
   }
 }
