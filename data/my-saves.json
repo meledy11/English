@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T22:51:01.281Z",
+  "savedAt": "2026-12-26T22:52:45.644Z",
   "summary": {
-    "srs": 164,
+    "srs": 166,
     "artifacts": 217,
     "myCards": 137,
-    "words": 97
+    "words": 99
   },
   "artifacts": [
     {
@@ -6172,6 +6172,20 @@
       "note": "в наборе «let» · in-",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "fined",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "figured",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "memory": {
@@ -6343,7 +6357,8 @@
         "cat": "life",
         "cats": [
           "life",
-          "mine"
+          "mine",
+          "adjprep"
         ],
         "kind": "word",
         "own": 1,
@@ -7837,7 +7852,8 @@
         ],
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "traps"
         ],
         "kind": "word",
         "cat": "mine",
@@ -7854,7 +7870,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "life"
         ],
         "own": 1,
         "b": 0,
@@ -7893,7 +7910,8 @@
         "affix": "-ly",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "false"
         ],
         "kind": "word",
         "cat": "mine",
@@ -7944,7 +7962,8 @@
         "type": "word",
         "cats": [
           "core",
-          "topics"
+          "topics",
+          "linkers"
         ],
         "kind": "word",
         "cat": "families",
@@ -8084,7 +8103,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "kind": "word",
         "own": 1,
@@ -8287,7 +8307,8 @@
         "cat": "core",
         "cats": [
           "core",
-          "topics"
+          "topics",
+          "suffix"
         ],
         "kind": "word",
         "own": 1,
@@ -8593,7 +8614,8 @@
         "type": "word",
         "cats": [
           "core",
-          "families"
+          "families",
+          "linkers"
         ],
         "kind": "word",
         "cat": "core",
@@ -8898,6 +8920,38 @@
         "note": "noun",
         "type": "dictionary",
         "at": "2026-12-27"
+      },
+      "en:fined": {
+        "en": "fined",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:figured": {
+        "en": "figured",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "life",
+        "cats": [
+          "life"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
       }
     },
     "mistakes": {
