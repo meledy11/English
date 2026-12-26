@@ -1058,3 +1058,89 @@ body.night .own-table td { border-color: #2f3d4a; }
   .own-table tr.ot-main td { border-bottom: none; padding-bottom: 2px; }
   .own-table tr.ot-main td.ot-ru { font-weight: 600; }
 }
+
+/* ── v137: единый поиск — список найденных слов ─────────────────── */
+.ch-results { margin: 10px 0 4px; }
+.sr { background: #fffdf7; border: 1.5px solid #e7d3ae; border-radius: 16px; padding: 10px 12px; }
+.sr-cap { font-weight: 800; color: #6b5133; font-size: .9rem; margin-bottom: 8px; }
+.sr-list { display: flex; flex-direction: column; gap: 6px; }
+.sr-row { display: flex; align-items: stretch; gap: 6px; }
+.sr-main {
+  flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+  text-align: left; background: #fdf7ea; border: 1.5px solid #ecdcbd; border-radius: 12px;
+  padding: 8px 10px; min-width: 0; cursor: pointer; font: inherit;
+}
+.sr-main:hover, .sr-main:active { background: #f8eed9; border-color: #dcc39a; }
+.sr-word { font-weight: 800; font-size: .95rem; color: #1f1409; overflow-wrap: anywhere; }
+.sr-ru { color: #6b5133; font-size: .85rem; }
+.sr-badges { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; margin-top: 2px; }
+.sr-badge {
+  font-size: .66rem; font-weight: 700; color: #7a5a22; background: #f6ecd6;
+  border: 1px solid #e6d1a8; border-radius: 999px; padding: 1px 7px; white-space: nowrap;
+}
+.sr-dig {
+  width: 40px; flex: 0 0 40px; border-radius: 12px; border: 1.5px solid #dcc39a;
+  background: #fff8e8; font-size: .95rem; cursor: pointer;
+}
+.sr-dig:hover { background: #f6e6c4; }
+.sr-empty { color: #7a5a22; font-size: .86rem; line-height: 1.4; }
+.sr-ment { margin-top: 8px; }
+.sr-ment summary { cursor: pointer; font-size: .8rem; color: #8a6b2a; font-weight: 700; }
+.sr-ment-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.sr-ment-row {
+  text-align: left; background: #fbf5e8; border: 1px dashed #e2cda5; border-radius: 10px;
+  padding: 6px 9px; font-size: .82rem; color: #4a3a22; cursor: pointer; font: inherit;
+}
+.sr-ment-sec { display: block; font-size: .66rem; color: #8a6b2a; margin-top: 2px; }
+/* подсветка карточки, к которой пришли из поиска */
+.ch-hit { animation: chHit 2.2s ease; outline: 3px solid #d9a03a; outline-offset: 2px; border-radius: 14px; }
+@keyframes chHit { 0%,100% { outline-color: rgba(217,160,58,0); } 15%,70% { outline-color: #d9a03a; } }
+
+/* ── v137: выжимка по слову — чистая структура и таблица «откуда» ── */
+.wd { display: flex; flex-direction: column; gap: 8px; }
+.wd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 9px; }
+.wd-word { font-size: 1.12rem; color: #1f1409; }
+.wd-ipa-w { font-family: Consolas, monospace; font-size: .8rem; color: #8a6b2a; }
+.wd-head .wd-ru { font-size: .95rem; font-weight: 700; color: #3f2f18; }
+.wd-block-src { background: #fffdf7; border-color: #ecdcbd; }
+.wd-table.wd-src th { text-align: left; font-size: .68rem; text-transform: uppercase; letter-spacing: .03em; color: #8a6b2a; }
+.wd-table.wd-src td { padding: 7px 6px; border-bottom: 1px dashed #eee0c4; }
+.wd-table.wd-src .wd-td-sec { width: 34%; }
+.wd-table.wd-src .wd-td-ru { color: #3f2f18; font-size: .82rem; }
+.wd-table.wd-src .wd-td-ex { color: #6b5133; font-size: .78rem; }
+.wd-table.wd-src .wd-exru { display: block; color: #8a6b2a; font-size: .74rem; margin-top: 2px; }
+.wd-ment { margin-top: 2px; }
+.wd-ment summary { cursor: pointer; font-size: .78rem; color: #8a6b2a; font-weight: 700; }
+.wd-ment-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.wd-ment-row { font-size: .8rem; color: #4a3a22; background: #fbf5e8; border: 1px dashed #e2cda5; border-radius: 10px; padding: 6px 9px; }
+.wd-ment-row .sr-badge { margin-left: 6px; }
+@media (max-width: 520px) {
+  .wd-block { padding: 7px 9px; }
+  .wd-table.wd-src { font-size: .76rem; }
+  .wd-table.wd-src td { padding: 6px 4px; }
+  .wd-table.wd-src .wd-td-sec { width: 38%; }
+  .wd-table.wd-src .sr-badge { font-size: .6rem; padding: 1px 5px; }
+}
+
+/* ── v137: лаборатория — шаги, один большой вход, свёрнутое «по желанию» ── */
+.lab-steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px; }
+.lab-step {
+  font-size: .74rem; font-weight: 800; color: #6b5133; background: #fdf0d8;
+  border: 1px solid #e7d3ae; border-radius: 999px; padding: 3px 10px;
+}
+.lab-digest-main { margin-top: 8px; }
+.lab-lbl-big { font-size: .82rem; font-weight: 800; color: #6b5133; }
+.lab-input-big { font-size: 1.02rem !important; padding: 11px 12px !important; }
+.lab-btns-main { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.lab-btn-big { flex: 1 1 220px; font-size: .95rem !important; padding: 12px 14px !important; }
+.lab-more { margin-top: 10px; border-top: 1px dashed #e7d3ae; padding-top: 8px; }
+.lab-more summary { cursor: pointer; font-size: .8rem; font-weight: 800; color: #8a6b2a; }
+.lab-card.lab-optional { padding: 10px 12px; }
+.lab-card.lab-optional > summary {
+  cursor: pointer; font-weight: 800; font-size: .86rem; color: #6b5133; list-style: none;
+}
+.lab-card.lab-optional > summary::-webkit-details-marker { display: none; }
+.lab-card.lab-optional > summary::before { content: '▸ '; color: #b08c46; }
+.lab-card.lab-optional[open] > summary::before { content: '▾ '; }
+.wd-cats-more { margin-top: 6px; }
+.wd-cats-more[hidden] { display: none; }

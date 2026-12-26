@@ -190,7 +190,10 @@
     var tmr = null;
     function render() {
       var q = input.value;
-      box.innerHTML = norm(q).length >= 2 ? html(q) : '';
+      /* v137: тот же список, что в шпаргалках — слово · перевод · где есть */
+      box.innerHTML = norm(q).length >= 2
+        ? ((window.Search && Search.panelHtml) ? Search.panelHtml(q, { limit: 20 }) : html(q))
+        : '';
     }
     input.addEventListener('input', function () {
       if (tmr) clearTimeout(tmr);

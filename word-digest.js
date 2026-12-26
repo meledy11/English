@@ -257,6 +257,8 @@
       });
     });
     (data('WORD_FAMILIES') || []).forEach(function (g) {
+      /* сам корень семьи тоже индексируем — иначе «care» не находился, а «careful» находился */
+      if (g.base) push('families', g.base, g.ru || '', 'корень семьи', '', '', g.base);
       (g.forms || []).forEach(function (f) {
         push('families', f.word, f.ru, (f.affix ? f.affix + ' от ' : 'от ') + g.base, '', '', g.base);
       });
@@ -287,22 +289,25 @@
   }
   /* совпадения по слову (для выжимки и для поиска) */
   var SEC_CACHE = {};
-  function secCards(word) {
+  /* v137: разделяем «само слово» и «упоминается в примере» —
+     иначе в выжимку попадали чужие слова и она превращалась в кашу. */
+  function secSplit(word) {
     var w = norm(word);
-    if (!w) return [];
+    if (!w) return { exact: [], mentions: [] };
     if (SEC_CACHE[w]) return SEC_CACHE[w];
-    var re = new RegExp('(^|[^a-z])' + w.replace(/[^a-z\- ]/g, '') + '([^a-z]|$)', 'i');
-    var out = [];
+    var out = { exact: [], mentions: [] };
     buildSecIndex().forEach(function (e) {
-      var hay = norm(e.en) + ' ' + norm(e.note) + ' ' + norm(e.ex) + ' ' + norm(e.extra);
       var parts = norm(e.en).split(/[\s\/,]+/);
-      var hit = norm(e.en) === w || parts.indexOf(w) !== -1 || re.test(hay);
-      if (hit) out.push(e);
+      if (norm(e.en) === w || parts.indexOf(w) !== -1) { out.exact.push(e); return; }
+      var hay = norm(e.note) + ' ' + norm(e.ex) + ' ' + norm(e.extra) + ' ' + norm(e.ru);
+      var re = new RegExp('(^|[^a-zа-я])' + w.replace(/[^a-zа-я\- ]/g, '') + '([^a-zа-я]|$)', 'i');
+      if (re.test(hay)) out.mentions.push(e);
     });
     if (Object.keys(SEC_CACHE).length > 500) SEC_CACHE = {};
     SEC_CACHE[w] = out;
     return out;
   }
+  function secCards(word) { return secSplit(word).exact; }
 
   /* ── сборка ────────────────────────────────────────────────────── */
   function mergeCats(list, w) {
@@ -345,9 +350,14 @@
       // у формы слова (forgot) своих разделов нет — показываем разделы базового (forget)
       cats: mergeCats((cats(w).length ? cats(w) : (base !== w ? cats(base) : [])), w),
       secs: secCards(w),
+      mentions: secSplit(w).mentions,
       where: where(w),
       inBase: false
     };
+    if (!out.ru && out.secs.length) {                 // v137: перевод из разделов
+      var withRu = out.secs.filter(function (x) { return x.ru; })[0];
+      if (withRu) out.ru = withRu.ru;
+    }
     if (!out.examples.length && out.secs.length) {
       var withEx = out.secs.filter(function (x) { return x.ex; })[0];
       if (withEx) out.examples = [{ en: withEx.ex, ru: withEx.exru || '' }];
@@ -396,153 +406,176 @@
     try { return window.sayText(word); } catch (e) { return ''; }
   }
 
+  /* ── v137: выжимка по слову ───────────────────────────────────────
+     Задача: вся информация про ОДНО слово из всех разделов, но без каши.
+     Порядок блоков фиксированный, у каждого блока источник в заголовке:
+       что это → где слово есть (таблица) → семья → примеры → правила →
+       куда попадёт → где уже есть. Чужие слова — в свёрнутом «упоминается». */
   function html(word, opts) {
     opts = opts || {};
     var d = get(word);
     if (!d) return '<div class="wd-empty">✍️ Впиши слово — покажу про него всё, что есть в базе: перевод, формы, родню, разделы.</div>';
     var h = '<div class="wd" data-wd="' + esc(d.word) + '">';
 
-    /* 1. заголовок: что это */
+    /* 1. ШАПКА: слово · произношение · перевод · часть речи — одной строкой */
     h += '<div class="wd-head">' + sayBtn(d.word) + '<b class="wd-word">' + esc(d.word) + '</b>' +
-      (d.tr ? '<span class="wd-tr">' + esc(d.tr) + '</span>' : '') +
-      (d.ru ? '<span class="wd-ru">— ' + esc(d.ru) + '</span>' : '') +
-      (d.pos ? '<span class="wd-pos">' + esc(POS_RU[d.pos] || d.pos) + '</span>' : '') + '</div>';
+      (d.ipa || d.tr ? '<span class="wd-ipa-w">' + esc(d.ipa || d.tr) + '</span>' : '') +
+      (d.ru ? '<span class="wd-ru">' + esc(d.ru) + '</span>' : '') +
+      (d.pos ? '<span class="wd-pos">' + esc(POS_RU[d.pos] || d.pos) + '</span>' : '') +
+      '</div>';
 
-    /* 2. это форма другого слова? */
+    /* 2. форма другого слова */
     if (d.verb && !d.verb.isBase) {
       h += '<div class="wd-note">🔎 <b>' + esc(d.word) + '</b> — это <b>' + esc(d.verb.form) + '</b> от «' + esc(d.verb.base) + '»' +
-        (d.verb.row.trans ? ' (' + esc(d.verb.row.trans) + ')' : '') + '. Ниже — всё про него.</div>';
+        (d.verb.row.trans ? ' (' + esc(d.verb.row.trans) + ')' : '') + '</div>';
     }
 
-    /* 3. как меняется */
+    /* 3. ГДЕ СЛОВО ЕСТЬ — таблица: раздел · что там · пример (только про это слово) */
+    if (d.secs && d.secs.length) {
+      var bySec = {}, secOrder = [];
+      d.secs.forEach(function (e) { if (!bySec[e.sec]) { bySec[e.sec] = []; secOrder.push(e.sec); } bySec[e.sec].push(e); });
+      h += '<div class="wd-block wd-block-src"><div class="wd-cap">📚 Где это слово есть — по разделам</div>' +
+        '<table class="wd-table wd-src"><thead><tr><th>раздел</th><th>что там</th><th>пример</th></tr></thead><tbody>';
+      secOrder.forEach(function (sec) {
+        var list = bySec[sec];
+        var ru = [], note = [], ex = [];
+        list.forEach(function (e) {
+          if (e.ru && ru.indexOf(e.ru) === -1) ru.push(e.ru);
+          if (e.note && note.indexOf(e.note) === -1) note.push(e.note);
+          if (e.ex && ex.length < 1) ex.push(e);
+        });
+        h += '<tr>' +
+          '<td class="wd-td-sec"><span class="sr-badge">' + esc(CAT_LABEL[sec] || sec) + '</span></td>' +
+          '<td class="wd-td-ru">' + (ru.length ? esc(ru.join(' · ')) : '—') +
+            (note.length ? '<span class="wd-td-note">' + esc(note.slice(0, 2).join(' · ')) + '</span>' : '') + '</td>' +
+          '<td class="wd-td-ex">' + (ex.length ? esc(ex[0].ex) + (ex[0].exru ? '<span class="wd-exru">' + esc(ex[0].exru) + '</span>' : '') : '—') + '</td>' +
+          '</tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+
+    /* 4. СЕМЬЯ: как из корня собирается слово */
+    var famChips = [];
+    if (d.builder && d.builder.forms.length) {
+      d.builder.forms.slice(0, 8).forEach(function (f) {
+        famChips.push('<span class="wd-chip"><b>' + esc(f.word) + '</b>' + (f.affix ? ' <i>' + esc(f.affix) + '</i>' : '') +
+          (f.ru ? ' — ' + esc(f.ru) : '') + '</span>');
+      });
+    }
+    var chainHtml = '';
+    if (d.chains.length) {
+      chainHtml = d.chains.map(function (c) {
+        return '<div class="wd-chain">' + c.emoji + ' ' + c.chain.map(function (x, i) {
+          return '<span class="' + (norm(x) === d.word ? 'wd-on' : '') + '">' + esc(x) + '</span>' + (i < c.chain.length - 1 ? ' → ' : '');
+        }).join('') + (c.ru ? '<div class="wd-sub">' + esc(c.ru) + '</div>' : '') + '</div>';
+      }).join('');
+    }
+    if (famChips.length || chainHtml) {
+      h += '<div class="wd-block"><div class="wd-cap">🌱 Семья слова' +
+        (d.builder ? ' <span class="wd-hintline">от «' + esc(d.builder.base) + '»</span>' : '') + '</div>' +
+        (chainHtml ? chainHtml : '') +
+        (famChips.length ? '<div class="wd-chips">' + famChips.join('') + '</div>' : '') +
+        famBtn(d.word) + '</div>';
+    }
+
+    /* 5. КАК МЕНЯЕТСЯ (глагол) */
     if (d.verb) {
       var v = d.verb.row;
-      h += '<div class="wd-block"><div class="wd-cap">🔄 Как меняется</div>' +
-        '<div class="wd-forms">' +
+      h += '<div class="wd-block"><div class="wd-cap">🔄 Как меняется</div><div class="wd-forms">' +
         '<div class="wd-form' + (d.verb.form.indexOf('V1') === 0 ? ' on' : '') + '"><span>V1</span><b>' + esc(v.v1) + '</b></div>' +
         '<div class="wd-form' + (d.verb.form.indexOf('V2') === 0 ? ' on' : '') + '"><span>V2</span><b>' + esc(v.v2) + '</b></div>' +
         '<div class="wd-form' + (d.verb.form.indexOf('V3') === 0 ? ' on' : '') + '"><span>V3</span><b>' + esc(v.v3) + '</b></div>' +
         '</div></div>';
     }
-    if (d.builder && d.builder.forms.length) {
-      h += '<div class="wd-block"><div class="wd-cap">🧩 Что образуется от «' + esc(d.builder.base) + '»</div><div class="wd-chips">' +
-        d.builder.forms.map(function (f) {
-          return '<span class="wd-chip"><b>' + esc(f.word) + '</b>' + (f.affix ? ' <i>' + esc(f.affix) + '</i>' : '') +
-            (f.ru ? ' — ' + esc(f.ru) : '') + '</span>';
-        }).join('') + '</div>' + famBtn(d.word) + '</div>';
-    }
-    if (d.chains.length) {
-      h += '<div class="wd-block"><div class="wd-cap">🔗 Цепочка словообразования</div>' +
-        d.chains.map(function (c) {
-          return '<div class="wd-chain">' + c.emoji + ' ' + c.chain.map(function (x, i) {
-            return '<span class="' + (norm(x) === d.word ? 'wd-on' : '') + '">' + esc(x) + '</span>' + (i < c.chain.length - 1 ? ' → ' : '');
-          }).join('') + (c.ru ? '<div class="wd-sub">' + esc(c.ru) + '</div>' : '') + '</div>';
-        }).join('') + '</div>';
-    }
 
-    /* 4. разбор по аффиксам */
-    if (d.affix.prefix || d.affix.suffix) {
-      h += '<div class="wd-block"><div class="wd-cap">🧬 Разбор по частям</div><div class="wd-chips">' +
-        (d.affix.prefix ? '<span class="wd-chip">приставка <b>' + esc(d.affix.prefix.affix) + '-</b> — ' + esc(d.affix.prefix.meaning) + '</span>' : '') +
-        (d.affix.suffix ? '<span class="wd-chip">суффикс <b>' + esc(d.affix.suffix.affix) + '</b> — ' + esc(d.affix.suffix.name || d.affix.suffix.pos) + '</span>' : '') +
-        '</div></div>';
-    }
-
-    /* 5. родня */
-    var fam = [];
-    d.prefixWords.forEach(function (p) { fam.push('<span class="wd-chip">' + p.emoji + ' <b>' + esc(p.affix) + '</b> — ' + esc(p.meaning) + '</span>'); });
-    d.roots.forEach(function (r) {
-      fam.push('<span class="wd-chip">корень <b>' + esc(r.root) + '</b> — ' + esc(r.meaning) + (r.topic ? ' · ' + esc(r.topic) : '') + '</span>');
+    /* 6. ПРАВИЛА И РАЗБОР: приставка/суффикс/корень + как связка + не путать */
+    var rules = [];
+    if (d.affix.prefix) rules.push('<span class="wd-chip">приставка <b>' + esc(d.affix.prefix.affix) + '-</b> — ' + esc(d.affix.prefix.meaning) + '</span>');
+    if (d.affix.suffix) rules.push('<span class="wd-chip">суффикс <b>' + esc(d.affix.suffix.affix) + '</b> — ' + esc(d.affix.suffix.name || d.affix.suffix.pos) + '</span>');
+    d.roots.forEach(function (r) { rules.push('<span class="wd-chip">корень <b>' + esc(r.root) + '</b> — ' + esc(r.meaning) + '</span>'); });
+    d.linkers.forEach(function (l) {
+      rules.push('<span class="wd-chip">🔗 связка — ' + esc(l.ru) + (l.usage ? ' <i>' + esc(l.usage) + '</i>' : '') + '</span>');
     });
-    if (fam.length) {
-      h += '<div class="wd-block"><div class="wd-cap">🌱 Родня и корень</div><div class="wd-chips">' + fam.join('') + '</div></div>';
+    d.pairs.forEach(function (pp) {
+      rules.push('<span class="wd-chip">⚠️ не путать с <b>' + esc(pp.other || pp.title) + '</b>' +
+        (pp.otherRu ? ' — ' + esc(pp.otherRu) : '') + (pp.rule ? ' <i>' + esc(pp.rule) + '</i>' : '') + '</span>');
+    });
+    if (rules.length) {
+      h += '<div class="wd-block"><div class="wd-cap">🧬 Разбор и правила</div><div class="wd-chips">' + rules.join('') + '</div></div>';
     }
 
-    /* 6. связки / ловушки */
-    if (d.linkers.length) {
-      h += '<div class="wd-block"><div class="wd-cap">🔗 Как связка</div><div class="wd-chips">' +
-        d.linkers.map(function (l) {
-          return '<span class="wd-chip">' + l.emoji + ' <b>' + esc(l.en) + '</b> — ' + esc(l.ru) +
-            (l.usage ? ' <i>' + esc(l.usage) + '</i>' : '') + '</span>';
-        }).join('') + '</div></div>';
-    }
-    if (d.pairs.length) {
-      h += '<div class="wd-block"><div class="wd-cap">⚠️ Не путать</div><div class="wd-chips">' +
-        d.pairs.map(function (p) {
-          return '<span class="wd-chip"><b>' + esc(p.title) + '</b>' + (p.rule ? ' — ' + esc(p.rule) : '') +
-            (p.other ? ' · пара: <b>' + esc(p.other) + '</b>' + (p.otherRu ? ' — ' + esc(p.otherRu) : '') : '') + '</span>';
-        }).join('') + '</div></div>';
-    }
-
-    /* 7. примеры */
-    if (d.examples.length) {
+    /* 7. ПРИМЕРЫ — не больше трёх, самый нужный первым */
+    var exs = (d.examples || []).slice(0, 3);
+    if (exs.length) {
       h += '<div class="wd-block"><div class="wd-cap">💬 Примеры</div>' +
-        d.examples.map(function (ex) {
+        exs.map(function (ex) {
           return '<div class="wd-ex">' + esc(ex.en) + (ex.ru ? '<span>' + esc(ex.ru) + '</span>' : '') + '</div>';
         }).join('') +
         (d.question ? '<div class="wd-ex wd-q">❓ ' + esc(d.question.en) + (d.question.ru ? '<span>' + esc(d.question.ru) + '</span>' : '') + '</div>' : '') +
         '</div>';
     }
 
-    /* 6.5 что об этом слове есть в самих разделах */
-    if (d.secs && d.secs.length) {
-      var bySec = {};
-      d.secs.forEach(function (e) { (bySec[e.sec] = bySec[e.sec] || []).push(e); });
-      h += '<div class="wd-block"><div class="wd-cap">📚 Что есть в разделах</div>' +
-        '<table class="wd-table"><thead><tr><th>раздел</th><th>слово</th><th>перевод · правило · пример</th></tr></thead><tbody>';
-      Object.keys(bySec).forEach(function (sec) {
-        bySec[sec].slice(0, 3).forEach(function (e) {
-          h += '<tr>' +
-            '<td class="wd-td-sec">' + esc(CAT_LABEL[sec] || sec) + '</td>' +
-            '<td class="wd-td-en">' + esc(e.en || '—') + '</td>' +
-            '<td class="wd-td-ru">' + esc(e.ru || '') +
-              (e.note ? '<span class="wd-td-note">' + esc(e.note) + '</span>' : '') +
-              (e.ex ? '<span class="wd-td-ex">' + esc(e.ex) + (e.exru ? ' — ' + esc(e.exru) : '') + '</span>' : '') +
-            '</td></tr>';
-        });
-      });
-      h += '</tbody></table></div>';
-    }
-    /* 7.5 говорим прямо, куда слово уйдёт по умолчанию */
-    if (d.word && !d.inBase) {
-      h += '<div class="wd-warn">⚠️ <b>В базе приложения такого слова нет</b> — своих разделов у него нет, ' +
-        'родни и примеров тоже. По умолчанию оно уйдёт только в ➕ <b>Мои слова</b>, повторение и словарь. ' +
-        'Хотите видеть его и в шпаргалках — включите нужные разделы ниже или нажмите «все».</div>';
-    } else if (d.word && !d.cats.length && opts.selectable) {
+    /* 8. предупреждение, если слова нет в базе */
+    if (d.word && !d.inBase && !(opts.selectable && (d.cats || []).length)) {
+      h += '<div class="wd-warn">⚠️ <b>В базе приложения такого слова нет</b> — своих разделов, родни и примеров у него тоже нет. ' +
+        'По умолчанию оно уйдёт в ➕ <b>Мои слова</b>, повторение и словарь. Нужны шпаргалки — включите разделы ниже.</div>';
+    } else if (opts.selectable && !(d.cats || []).length) {
       h += '<div class="wd-warn wd-warn-soft">ℹ️ Готового раздела в базе для этого слова нет — по умолчанию оно уйдёт ' +
-        'только в ➕ <b>Мои слова</b> и повторение. Нужны шпаргалки — включите разделы ниже или нажмите «все».</div>';
+        'только в ➕ <b>Мои слова</b> и повторение. Нужны шпаргалки — нажмите «⚙️ изменить» и включите разделы.</div>';
     }
-    /* 8. куда попадёт (чипсы можно переключать) */
+
+    /* 9. КУДА ПОПАДЁТ (переключаемые чипсы — только в лаборатории) */
     var sectAll = ['core', 'topics', 'aux', 'hubs', 'phrasal', 'families', 'suffix', 'affixes',
       'synonyms', 'false', 'life', 'adjprep', 'linkers', 'traps'];
-    var on = d.cats.slice();
-    var chip = function (c, isOn, muted) {
+    var on = (d.cats || []).slice();
+    function chip(c, isOn, muted) {
       return '<button type="button" class="wd-chip wd-cat' + (isOn ? ' on' : '') + (muted ? ' wd-cat-off' : '') +
         '" data-wd-cat="' + esc(c) + '" title="' + (isOn ? 'в этот раздел добавится' : 'нажми, чтобы добавить и сюда') + '">' +
         esc(CAT_LABEL[c] || c) + '</button>';
-    };
+    }
     var suited = on.filter(function (c) { return sectAll.indexOf(c) !== -1; });
     var rest = sectAll.filter(function (c) { return suited.indexOf(c) === -1; });
-    h += '<div class="wd-block"><div class="wd-cap">📍 Куда попадёт ' +
-      (opts.selectable ? '<span class="wd-hintline">чипсы можно включать и выключать</span>' : '') + '</div><div class="wd-chips wd-cats">' +
-      (suited.length ? suited.map(function (c) { return chip(c, true); }).join('') : '') +
-      (opts.selectable ? rest.map(function (c) { return chip(c, false, true); }).join('') : '') +
-      (!suited.length && !opts.selectable ? '<span class="wd-chip">➕ Мои слова (в базе нет)</span>' : '') +
-      '<span class="wd-chip wd-dict">📖 Словарь</span>' +
-      (opts.selectable
-        ? '<button type="button" class="wd-allbtn" data-wd-all="1">все</button>' +
-          '<button type="button" class="wd-allbtn" data-wd-all="0">никуда</button>'
-        : '') +
-      '</div></div>';
-
-    /* 9. где уже есть */
-    var has = [];
-    if (d.where.srs) {
-      has.push('📌 в повторении' + (typeof d.where.srs.b === 'number' ? ' · бокс ' + d.where.srs.b : ''));
+    if (suited.length || opts.selectable) {
+      /* v137: по умолчанию — только те разделы, куда слово реально подходит.
+         Полный список разделов — по кнопке, чтобы выжимка не раздувалась. */
+      h += '<div class="wd-block"><div class="wd-cap">📍 Куда попадёт</div>' +
+        '<div class="wd-chips wd-cats">' +
+        (suited.length ? suited.map(function (c) { return chip(c, true); }).join('') : '<span class="wd-chip">➕ только «Мои слова»</span>') +
+        '<span class="wd-chip wd-dict">📖 Словарь</span>' +
+        (opts.selectable ? '<button type="button" class="wd-allbtn" data-wd-more="1">⚙️ изменить</button>' : '') +
+        '</div>' +
+        (opts.selectable
+          ? '<div class="wd-cats-more" hidden><div class="wd-chips wd-cats">' +
+              rest.map(function (c) { return chip(c, false, true); }).join('') +
+              '<button type="button" class="wd-allbtn" data-wd-all="1">все</button>' +
+              '<button type="button" class="wd-allbtn" data-wd-all="0">никуда</button>' +
+            '</div></div>'
+          : '') +
+        '</div>';
     }
+
+    /* 10. ГДЕ УЖЕ ЕСТЬ */
+    var has = [];
+    if (d.where.srs) has.push('📌 в повторении' + (typeof d.where.srs.b === 'number' ? ' · бокс ' + d.where.srs.b : ''));
     d.where.myCards.forEach(function (sec) { has.push('➕ ' + (CAT_LABEL[sec] || sec)); });
     if (d.where.fav) has.push('⭐ в избранном');
     if (has.length) h += '<div class="wd-block wd-have"><div class="wd-cap">✅ Где уже есть</div><div class="wd-chips">' + chipList(has, 'wd-have-chip') + '</div></div>';
+
+    /* 11. прочие упоминания — свёрнуты, чтобы не мешали */
+    if (d.mentions && d.mentions.length) {
+      var seenM = {}, mm = [];
+      d.mentions.forEach(function (e) {
+        var k = e.sec + '|' + norm(e.en);
+        if (seenM[k]) return;
+        seenM[k] = 1; mm.push(e);
+      });
+      h += '<details class="wd-ment"><summary>🔎 упоминается ещё в ' + mm.length +
+        ' — открыть</summary><div class="wd-ment-list">' +
+        mm.slice(0, 8).map(function (e) {
+          return '<div class="wd-ment-row"><b>' + esc(e.en) + '</b>' + (e.ru ? ' — ' + esc(e.ru) : '') +
+            '<span class="sr-badge">' + esc(CAT_LABEL[e.sec] || e.sec) + '</span></div>';
+        }).join('') + '</div></details>';
+    }
 
     h += '</div>';
     return h;

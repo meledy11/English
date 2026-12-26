@@ -272,6 +272,14 @@
     if (digestTimer) clearTimeout(digestTimer);
     digestTimer = setTimeout(function () { digestInto(id, word, selectable); }, 140);
   }
+  /* «⚙️ изменить» — раскрыть полный список разделов */
+  document.addEventListener('click', function (e) {
+    var m = e.target && e.target.closest ? e.target.closest('#addWordDigest [data-wd-more]') : null;
+    if (!m) return;
+    e.preventDefault(); e.stopPropagation();
+    var box = m.closest('.wd-block').querySelector('.wd-cats-more');
+    if (box) { box.hidden = !box.hidden; m.textContent = box.hidden ? '⚙️ изменить' : 'скрыть лишнее'; }
+  }, true);
   /* «все» / «никуда» — разом включить или снять все разделы */
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('#addWordDigest [data-wd-all]') : null;
@@ -283,6 +291,15 @@
       c.classList.toggle('on', on);
       c.classList.toggle('wd-cat-off', !on);
     });
+  }, true);
+
+  /* «показать ещё N семей» — без перерисовки всех 330 */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-fam-more]') : null;
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    famShown['families'] = (famShown['families'] || FAM_CAP) + FAM_CAP;
+    render();
   }, true);
 
   /* «показать все» свои карточки раздела */
@@ -441,57 +458,59 @@
     return Memory.allCards().filter(function (c) { return c && (c.type === 'word' || c.type === 'new'); });
   }
 
+  /* ── v137: один блок «слово → выжимка → добавить» ───────────────
+     Всё лишнее (категория, «что это», ИИ-разбор) спрятано в «⚙️ уточнить». */
   function addWordHtml() {
     var n = myWords().length;
     var hasKey = !!(window.AI && AI.hasKey && AI.hasKey());
     var h = '<div class="lab-card lab-add">' +
-      '<div class="lab-card-title">➕ Новое слово в повторение</div>' +
-      '<div class="t-note">➕ <b>Своё слово — тоже в повторение.</b> Напиши слово или фразу' +
-      (hasKey ? ' и нажми «🤖 Разобрать с ИИ»: перевод, транскрипция, пример и родственные слова появятся сами.' :
-        ' и перевод — можно и без ключа, кнопкой «📌 Добавить без ИИ».') +
-      ' Можно несколько сразу — через запятую или с новой строки.</div>' +
-      '<div class="lab-addrow">' +
-        '<label class="lab-lbl">Слово или фраза<input type="text" id="addWordEn" class="lab-input" autocomplete="off" spellcheck="false" placeholder="commute, take a nap, apply for"></label>' +
-        '<label class="lab-lbl">Перевод (можно пусто)<input type="text" id="addWordRu" class="lab-input" autocomplete="off" placeholder="ездить на работу"></label>' +
-      '</div>' +
-      '<div id="addWordInfo" class="lab-info">✍️ Начни вписывать слово — сразу проверю, есть ли оно в базе и куда его определить (без ключа и без ИИ).</div>' +
-      '<label class="lab-addall"><input type="checkbox" id="addWordAll" checked> ' +
-        '<b>сразу во все подходящие разделы</b> — связки, синонимы, темы словаря, семьи… (можно снять и выбрать свой ниже)</label>' +
-      '<div class="lab-digest" id="addWordDigest">' + digestHtml('', true) + '</div>' +
-      '<div class="t-note" style="margin:6px 0 0;">🎯 <b>Выбирать не обязательно.</b> Приложение само разложит: ' +
-        'одно слово → в 📖 Словарь, словосочетание и фраза → в 💬 Фразы, связка → в 🔗 Связки, ' +
-        'фразовый глагол → в 📓 Фразовые. Свою категорию можно поставить вручную — она главнее.</div>' +
-      '<div class="lab-addrow">' +
-        '<label class="lab-lbl">Что это<select id="addWordKind" class="lab-input">' +
-          '<option value="">🎯 авто — приложение разберётся</option>' +
-          '<option value="word">🔤 это слово</option>' +
-          '<option value="phrase">💬 это фраза</option>' +
-          '<option value="text">📄 это текст / предложение</option>' +
-        '</select></label>' +
-        '<label class="lab-lbl">Категория<select id="addWordCat" class="lab-input">' +
-          '<option value="">🎯 авто (ИИ определит)</option>' +
-          '<option value="families">🌱 семьи слов</option>' +
-          '<option value="synonyms">🔁 синонимы</option>' +
-          '<option value="linkers">🔗 связки</option>' +
-          '<option value="core">⭐ ядро</option>' +
-          '<option value="topics">🗂 темы</option>' +
-          '<option value="phrasal">📓 фразовые</option>' +
-          '<option value="hubs">🎁 сочетания</option>' +
-          '<option value="suffix">🏷️ словообразование</option>' +
-          '<option value="affixes">🧬 приставки и корни</option>' +
-          '<option value="mine">➕ моё</option>' +
-        '</select></label>' +
-      '</div>' +
-      '<div class="lab-btns">' +
-        '<button type="button" class="lab-btn primary" id="addWordGo"' + (addw.busy ? ' disabled' : '') + '>' +
-          (addw.busy ? '⏳ Добавляю…'
-            : ((window.AI && AI.hasKey && AI.hasKey()) ? '🤖 Разобрать с ИИ и добавить'
-              : '➕ Добавить слово в повторение и разделы')) + '</button>' +
-        '<button type="button" class="lab-btn" id="addWordManual">📌 Добавить без ИИ</button>' +
+      '<div class="lab-card-title">✍️ Слово</div>' +
+      '<label class="lab-lbl lab-lbl-big">Впиши слово или фразу' +
+        '<input type="text" id="addWordEn" class="lab-input lab-input-big" autocomplete="off" spellcheck="false" ' +
+        'placeholder="care · take a nap · apply for"></label>' +
+      '<div id="addWordInfo" class="lab-info">✍️ Начни вписывать — сразу покажу всё, что известно об этом слове, и куда его можно положить.</div>' +
+      '<div class="lab-digest lab-digest-main" id="addWordDigest">' + digestHtml('', true) + '</div>' +
+      '<div class="lab-btns lab-btns-main">' +
+        '<button type="button" class="lab-btn primary lab-btn-big" id="addWordManual">➕ Добавить в словарь и разделы</button>' +
         '<button type="button" class="lab-btn ghost" id="addWordList">📚 Мои слова: ' + n + '</button>' +
       '</div>' +
-      '<div class="lab-addhint">Слово попадает в «🧠 повторение» (SRS: сегодня → завтра → через 3 дня…) и в бэкап прогресса. ' +
-      'Найти и удалить — в списке «📚 Мои слова».</div>' +
+      '<div class="lab-addhint">Слово уйдёт в 🧠 повторение (сегодня → завтра → через 3 дня…) и в бэкап прогресса. ' +
+      'Найти и удалить — «📚 Мои слова».</div>' +
+      '<details class="lab-more"><summary>⚙️ Уточнить: перевод, разделы, свой вариант</summary>' +
+        '<div class="lab-addrow">' +
+          '<label class="lab-lbl">Перевод (можно пусто)<input type="text" id="addWordRu" class="lab-input" autocomplete="off" placeholder="забота"></label>' +
+        '</div>' +
+        '<label class="lab-addall"><input type="checkbox" id="addWordAll" checked> ' +
+          '<b>сразу во все подходящие разделы</b> — связки, синонимы, темы, семьи… (можно снять и выбрать свой ниже)</label>' +
+        '<div class="lab-addrow">' +
+          '<label class="lab-lbl">Что это<select id="addWordKind" class="lab-input">' +
+            '<option value="">🎯 авто — приложение разберётся</option>' +
+            '<option value="word">🔤 это слово</option>' +
+            '<option value="phrase">💬 это фраза</option>' +
+            '<option value="text">📄 это текст / предложение</option>' +
+          '</select></label>' +
+          '<label class="lab-lbl">Категория<select id="addWordCat" class="lab-input">' +
+            '<option value="">🎯 авто (по базе)</option>' +
+            '<option value="families">🌱 семьи слов</option>' +
+            '<option value="synonyms">🔁 синонимы</option>' +
+            '<option value="linkers">🔗 связки</option>' +
+            '<option value="core">⭐ ядро</option>' +
+            '<option value="topics">🗂 темы</option>' +
+            '<option value="phrasal">📓 фразовые</option>' +
+            '<option value="hubs">🎁 сочетания</option>' +
+            '<option value="suffix">🏷️ словообразование</option>' +
+            '<option value="affixes">🧬 приставки и корни</option>' +
+            '<option value="mine">➕ моё</option>' +
+          '</select></label>' +
+        '</div>' +
+        '<div class="t-note" style="margin:6px 0 0;">🎯 Выбирать не обязательно: слово → 📖 Словарь, фраза → 💬 Фразы, ' +
+          'связка → 🔗 Связки, фразовый глагол → 📓 Фразовые. Своя категория главнее.</div>' +
+        '<div class="lab-btns">' +
+          '<button type="button" class="lab-btn" id="addWordGo"' + (addw.busy ? ' disabled' : '') + '>' +
+            (addw.busy ? '⏳ Добавляю…'
+              : (hasKey ? '🤖 Разобрать с ИИ и добавить' : '🤖 Разобрать с ИИ (нужен ключ)')) + '</button>' +
+        '</div>' +
+      '</details>' +
       '<div class="lab-addresult">' + addResultHtml() + '</div>' +
       '</div>';
     return h;
@@ -1085,23 +1104,36 @@
     });
   }
 
+  /* ── v137: лаборатория перестроена ───────────────────────────────
+     Было: сверху конструктор из приставок/суффиксов и три кнопки с ИИ,
+     выжимка — где-то ниже, кнопка добавления — в другом блоке. Понять,
+     что делать по шагам, было нельзя.
+     Стало: один вход — «впиши слово» → сразу вся выжимка → одна большая
+     кнопка «Добавить». Конструктор аффиксов и ИИ-проверка — свёрнуты
+     в «⚙️ По желанию», чтобы не мешали. */
   function labHtml() {
     var prev = labPreview();
     var hasKey = !!(window.AI && AI.hasKey && AI.hasKey());
-    var h = sectionHead('🧪', 'Лаборатория слова', LAB_PREFIXES.length + LAB_SUFFIXES.length) +
-      '<div class="t-note">🧪 <b>Собери слово сам и проверь его.</b> Впиши любое английское слово, добавь приставку и/или суффикс — ' +
-      'ИИ скажет, существует ли такое слово, что оно значит, как пишется правильно и какие есть похожие настоящие слова. ' +
-      'А «🔗 Все превращения» покажет всю цепочку: глагол → существительное → прилагательное → наречие — и что именно прибавляется на каждом шаге.</div>';
+    var h = sectionHead('🧪', 'Лаборатория слова') +
+      '<div class="lab-steps">' +
+        '<span class="lab-step">1️⃣ впиши слово</span>' +
+        '<span class="lab-step">2️⃣ посмотри выжимку</span>' +
+        '<span class="lab-step">3️⃣ нажми «Добавить»</span>' +
+      '</div>';
 
-    h += '<div class="lab-card lab-builder">' +
+    h += addWordHtml();   // главный блок: слово → выжимка → одна кнопка
+
+    /* по желанию: собрать слово из приставки/суффикса + проверка ИИ */
+    h += '<details class="lab-card lab-optional"><summary>⚙️ По желанию: собрать слово из приставки и суффикса' +
+      (hasKey ? '' : ' <span class="lab-hint">— проверка ИИ требует ключ</span>') + '</summary>' +
       '<div class="lab-row">' +
-      '<label class="lab-lbl">Слово<input type="text" id="labBase" class="lab-input" autocomplete="off" spellcheck="false" ' +
+      '<label class="lab-lbl">Основа<input type="text" id="labBase" class="lab-input" autocomplete="off" spellcheck="false" ' +
       'placeholder="например: create, happy, use, read" value="' + esc(lab.base) + '"></label>' +
       '<div class="lab-preview"><span class="lab-preview-lbl">получится</span>' +
       '<span class="lab-preview-word' + (prev ? '' : ' empty') + '">' + (prev ? esc(prev) : '—') + '</span>' +
       (prev ? sayText(prev) : '') + '</div>' +
       '</div>' +
-      '<div class="lab-chips-block"><div class="lab-chips-cap">Приставки <span>смысл приставки — в подсказке при наведении</span></div>' +
+      '<div class="lab-chips-block"><div class="lab-chips-cap">Приставки <span>смысл — в подсказке при наведении</span></div>' +
       '<div class="lab-chips">' + chipRow(LAB_PREFIXES, 'p') + '</div></div>' +
       '<div class="lab-chips-block"><div class="lab-chips-cap">Суффиксы <span>сразу видно, какая получится часть речи</span></div>' +
       '<div class="lab-chips">' + chipRow(LAB_SUFFIXES, 's') + '</div></div>' +
@@ -1110,21 +1142,13 @@
       (lab.busy ? '⏳ Проверяю…' : '🤖 Проверить слово') + '</button>' +
       '<button type="button" class="lab-btn" id="labChain">🔗 Все превращения слова</button>' +
       '<button type="button" class="lab-btn ghost" id="labReset">🧹 Сброс</button>' +
-      (hasKey ? '' : '<span class="lab-hint">🔑 проверка и цепочки — через ИИ, нужен ключ (он в «Мой прогресс»)</span>') +
       '</div>' +
-      '</div>';
+      '<div class="lab-digest" id="labDigest">' + digestHtml(prev || lab.base) + '</div>' +
+      '<div class="lab-result" id="labResult">' + labResultHtml() + '</div>' +
+      '</details>';
 
-    h += addWordHtml();
-
-    h += '<div class="lab-card lab-digest-card">' +
-      '<div class="lab-card-title">📋 Выжимка по слову <span class="lab-digest-tag">без ключа и без ИИ</span></div>' +
-      '<div class="t-note">Всё, что приложение знает о слове: перевод, формы, родня, разбор по частям, ' +
-      'в какие разделы попадёт и где уже лежит.</div>' +
-      '<div class="lab-digest" id="labDigest">' + digestHtml(prev || lab.base) + '</div></div>';
-    h += '<div class="lab-result" id="labResult">' + labResultHtml() + '</div>';
-
-    // офлайн-шпаргалка: что делает каждый суффикс — работает без ключа
-    h += '<details class="lab-cheat"><summary>📖 Что делает каждый суффикс (работает без ключа)</summary>' +
+    /* по желанию: шпаргалка по суффиксам */
+    h += '<details class="lab-card lab-optional"><summary>📖 Что делает каждый суффикс и приставка (без ключа)</summary>' +
       '<div class="lab-cheat-grid">' +
       LAB_SUFFIXES.map(function (x) {
         return '<div class="lab-cheat-row"><b>' + esc(x.a) + '</b><span>' + esc(x.hi) + '</span><i> ' + esc(x.ex) + '</i></div>';
@@ -2110,6 +2134,9 @@
   /* v136: одно слово семьи = одна карточка.
      Если семья уже есть в разделе (встроенная или «моя») — своё слово помечаем
      внутри неё (✏️ ✕ на форме), а не рисуем вторую такую же карточку. */
+  var FAM_CAP = 40;             // сколько карточек семей рисуем за раз
+  var famShown = {};            // сколько уже показали по кнопке
+
   function ownFamilyPlan(famMain, myFam) {
     var marks = {}, extra = [], seen = {};
     var known = {};
@@ -2389,12 +2416,18 @@
       famCards.sort(function (a, b) {                    // семьи с моими словами — первыми
         return (b.ownWords ? 1 : 0) - (a.ownWords ? 1 : 0);
       });
+      var cap = famShown['families'] || FAM_CAP;              // v137: рисуем порциями
+      var capCards = famCards.slice(0, cap);
       var htmlF = sectionHead('🌱', 'Семьи слов и цепочки', famAffix.length + famCards.length) +
         '<div class="t-note">🌱 <b>Одно ядро — вся семья:</b> press → impress, compress, pressure; port → export, import, portable. ' +
         'Здесь <b>всё вместе и без дублей</b>: семьи из шпаргалок + цепочки слов из латинских корней. ' +
         'Цепочки приставок и суффиксов — в блоке ниже (они же разобраны в 🧬 «Приставки и корни»).</div>' +
         myCardBar('families') +
-        '<div class="ch-grid">' + famCards.map(familyCard).join('') + '</div>';
+        '<div class="ch-grid">' + capCards.map(familyCard).join('') + '</div>' +
+        (famCards.length > cap
+          ? '<button type="button" class="my-more" data-fam-more="1">＋ показать ещё ' +
+              Math.min(FAM_CAP, famCards.length - cap) + ' семей · показано ' + cap + ' из ' + famCards.length + '</button>'
+          : '');
       if (famAffix.length) {
         htmlF += '<details class="ch-core-band"><summary><span class="ch-core-title">🧬 Цепочки приставок и суффиксов</span>' +
           '<span class="ch-core-count">' + famAffix.length + '</span></summary>' +
@@ -2532,7 +2565,8 @@
         '<button type="button" class="ch-search-clear" data-ch-qclear="1" title="Очистить" aria-label="Очистить поиск"' +
           (state.q ? '' : ' hidden') + '>✕</button>' +
         '<span class="ch-search-info" id="chSearchInfo"></span>' +
-        '</div>';
+        '</div>' +
+        '<div id="chResults" class="ch-results" hidden></div>';
       // подсказка о поиске живёт в title поля, а не отдельной строкой (не занимает место)
       html += '<details class="ch-shelf" data-shelf="words"' + (shelfOpen('words') ? ' open' : '') + '>' +
         '<summary><span class="ch-shelf-t">Слова и лексика</span>' + shelfHint('words') + '</summary>';
@@ -2707,14 +2741,13 @@
       bindActions();
       return;
     }
-    if (state.section === 'all') {
+    var body = (state.section === 'all')
       // «📚 Все» — это оглавление, а не 19 разделов сразу в DOM.
       // Иначе страница раздувается до 34 000 узлов, и телефон (особенно Safari)
       // падает по памяти, как только архив что-то перерисовал.
-      html += sectionIndexHtml();
-    } else {
-      html += renderSection(state.section);
-    }
+      ? sectionIndexHtml()
+      : renderSection(state.section);
+    html += '<div id="chSectionBody">' + body + '</div>';
     root.innerHTML = html;
     _secIdx = null;
     // ➕ «в повторение» у всех строк со словами (примеры, формы, синонимы)
@@ -2804,16 +2837,11 @@
     });
     var qEl = root.querySelector('#chSearch');
     if (qEl) {
+      var qTmr = null;
       qEl.addEventListener('input', function () {
         state.q = qEl.value;
-        if (String(state.q || '').trim() && state.section !== 'all') {
-          state.section = 'all';       // ищем по всем разделам сразу
-          render();
-          var again = root.querySelector('#chSearch');
-          if (again) { again.value = state.q; again.focus(); try { again.setSelectionRange(again.value.length, again.value.length); } catch (e) {} }
-          return;
-        }
-        applyCheatsFilter();
+        if (qTmr) clearTimeout(qTmr);
+        qTmr = setTimeout(applyCheatsFilter, 90);   // поиск по всем разделам, без перерисовки
       });
       qEl.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') { qEl.value = ''; state.q = ''; applyCheatsFilter(); qEl.blur(); }
@@ -3645,116 +3673,35 @@
       });
   }
 
-  /* ── поиск по шпаргалкам: прячем всё, что не совпало ──────────── */
+  /* ── поиск по шпаргалкам (v137): один движок Search на всё приложение ──
+     Раньше здесь прятались куски уже нарисованного раздела: в результатах
+     оставались чужие слова, а телефон каждый раз обходил весь DOM.
+     Теперь показываем отдельный список найденных СЛОВ: слово · перевод ·
+     в каких разделах есть · кнопка 📋 выжимка. Раздел прячется целиком. */
   function applyCheatsFilter() {
     if (!root) return;
-    var q = String(state.q || '').replace(/\s+/g, ' ').trim().toLowerCase();
+    var q = String(state.q || '').replace(/\s+/g, ' ').trim();
+    var panel = root.querySelector('#chResults');
+    var body = root.querySelector('#chSectionBody');
     var info = root.querySelector('#chSearchInfo');
     var clearBtn = root.querySelector('[data-ch-qclear]');
     if (clearBtn) clearBtn.hidden = !q;
-    root.querySelectorAll('.ch-hide').forEach(function (el) { el.classList.remove('ch-hide'); });
+    if (!panel) return;
     if (!q) {
-      try { applyPaging(); } catch (e) {}
+      panel.hidden = true; panel.innerHTML = '';
+      if (body) body.hidden = false;
       if (info) { info.textContent = ''; info.classList.remove('none'); }
+      try { applyPaging(); } catch (e) {}
       return;
     }
-    var words = q.split(' ');
-    function match(el) {
-      var t = el.getAttribute('data-ch-text');
-      if (t === null) {
-        t = String(el.textContent || '').replace(/\s+/g, ' ').toLowerCase();
-        el.setAttribute('data-ch-text', t);
-      }
-      for (var i = 0; i < words.length; i++) { if (t.indexOf(words[i]) === -1) return false; }
-      return true;
-    }
-    var found = 0;
-    function shown(el) { return !el.closest('.ch-hide'); }   // учитываем и скрытых родителей
-
-    /* поиск не ограничивается открытым разделом: подсказываем, где ещё есть */
+    panel.hidden = false;
+    if (body) body.hidden = true;
+    var html = '';
     try {
-      if (window.GlobalSearch && info) {
-        var secs = GlobalSearch.where(q).filter(function (x) { return x !== state.section && x !== 'dict'; });
-        if (secs.length) {
-          var extra = secs.slice(0, 4).map(function (x) {
-            return '<button type="button" class="ch-search-jump" data-gs-sec="' + esc(x) + '">' +
-              esc(GlobalSearch.label(x)) + '</button>';
-          }).join(' ');
-          info.innerHTML = ' · есть ещё в: ' + extra;
-        } else {
-          info.innerHTML = '';
-        }
-      }
-    } catch (err) {}
-
-    // длинные пояснения и панельки «➕ своя карточка» при поиске прячем — они мешают
-    root.querySelectorAll('.t-note, .my-add, .ch-lab-wrap').forEach(function (n) { n.classList.add('ch-hide'); });
-
-    // карточки и темы: показываем совпавшие, внутри прячем несовпавшие слова
-    root.querySelectorAll('.ch-card, .ch-topic').forEach(function (card) {
-      var chips = card.querySelectorAll('.ch-word');
-      var chipHits = 0;
-      chips.forEach(function (c) { if (match(c)) chipHits++; });
-      var selfOk = match(card);
-      var show = selfOk || chipHits > 0;
-      card.classList.toggle('ch-hide', !show);
-      if (show) {
-        if (chipHits) chips.forEach(function (c) { c.classList.toggle('ch-hide', !match(c)); });
-        else chips.forEach(function (c) { c.classList.remove('ch-hide'); });
-        found++;
-      }
-    });
-
-    // частотное ядро: группы-«шторки»
-    root.querySelectorAll('.ch-core-band').forEach(function (det) {
-      var chips = det.querySelectorAll('.ch-word');
-      var hits = 0;
-      chips.forEach(function (c) {
-        var ok = match(c);
-        c.classList.toggle('ch-hide', !ok);
-        if (ok) hits++;
-      });
-      var titleOk = match(det.querySelector('summary') || det);
-      if (titleOk && !hits) { chips.forEach(function (c) { c.classList.remove('ch-hide'); }); hits = chips.length; }
-      det.classList.toggle('ch-hide', hits === 0);
-      if (hits) { det.open = true; found += hits; }
-    });
-
-    // контейнеры без видимых карточек прячем целиком (чтобы не было пустых дыр)
-    root.querySelectorAll('.ch-grid, .ch-words, .ch-life-group').forEach(function (box) {
-      var items = box.querySelectorAll('.ch-card, .ch-topic, .ch-word');
-      var any = false;
-      items.forEach(function (i2) { if (shown(i2)) any = true; });
-      if (!any) box.classList.add('ch-hide');
-    });
-
-    // заголовки разделов: скрываем, если под ними ничего видимого не осталось
-    function hasVisible(el) {
-      if (!el || el.classList.contains('ch-hide')) return false;
-      if (!String(el.textContent || '').trim()) return false;
-      var items = el.querySelectorAll('.ch-card, .ch-topic, .ch-word, .ch-core-band');
-      if (items.length) {
-        for (var i3 = 0; i3 < items.length; i3++) {
-          if (shown(items[i3])) return true;
-        }
-        return false;
-      }
-      return true;
-    }
-    root.querySelectorAll('h3.t-group-title').forEach(function (h) {
-      var n = h.nextElementSibling, any = false;
-      while (n && n.tagName !== 'H3') {
-        if (hasVisible(n)) any = true;
-        n = n.nextElementSibling;
-      }
-      h.classList.toggle('ch-hide', !any);
-    });
-
-
-    if (info) {
-      info.textContent = found ? 'найдено: ' + found : 'ничего не нашлось';
-      info.classList.toggle('none', !found);
-    }
+      html = (window.Search && Search.panelHtml) ? Search.panelHtml(q, { limit: 30 }) : '';
+    } catch (e) { html = ''; }
+    panel.innerHTML = html || '<div class="sr sr-empty">🔎 По «' + esc(q) + '» ничего нет.</div>';
+    if (info) { info.textContent = ''; info.classList.remove('none'); }
   }
 
   function bindActions() {

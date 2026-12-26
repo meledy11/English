@@ -182,3 +182,8 @@
 .sv-dupbox.ok { border-left-color: #34a853; background: #f6fdf7; }
 .sv-dupbox-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .sv-dupbox b { color: #1b2a38; }
+/* v137: две главные кнопки сохранений */
+.sv-bulk-main { gap: 8px; }
+.sv-bulk-main .sv-btn { font-size: .95rem; padding: 11px 14px; flex: 1 1 200px; }
+.sv-autosave { font-size: .78rem; color: #6b5133; background: #fdf3de; border: 1px dashed #e2cda5; border-radius: 12px; padding: 7px 10px; margin: 6px 0 8px; line-height: 1.35; }
+.sv-more > summary { cursor: pointer; font-weight: 800; font-size: .82rem; color: #8a6b2a; margin: 4px 0 8px; }

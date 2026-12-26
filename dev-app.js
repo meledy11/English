@@ -422,6 +422,22 @@
   }
 
   /* ── рендер ───────────────────────────────────────────────────── */
+  /* ── v137: проверка приложения — по кнопке и не на весь экран ───── */
+  function diagBlock() {
+    var on = false;
+    try { on = localStorage.getItem('enDiagOnBoot') === '1'; } catch (e) {}
+    return '<div class="dv-card" data-dv-diagcard>' +
+      '<div class="dv-card-title">🩺 Проверка приложения</div>' +
+      '<div class="dv-sub">Отчёт для тестов: 36 автотестов. По умолчанию не показывается — ни при запуске приложения, ни при открытии этого раздела.</div>' +
+      '<label class="dv-check" style="display:flex;gap:8px;align-items:center;font-size:.85rem;margin:8px 0;">' +
+        '<input type="checkbox" data-dv-diagboot ' + (on ? 'checked' : '') + '> ' +
+        'показывать краткий итог проверки при запуске (маленькой плашкой, не на весь экран)</label>' +
+      '<div class="lab-btns"><button type="button" class="lab-btn primary" data-dv-diag="1">🩺 Прогнать проверку</button>' +
+        '<button type="button" class="lab-btn ghost" data-dv-diag="0" hidden>✕ Свернуть отчёт</button></div>' +
+      '<div id="diagRoot" hidden></div>' +
+      '</div>';
+  }
+
   function render() {
     var root = document.getElementById('devRoot');
     if (!root) return;
@@ -433,7 +449,7 @@
       aiBlock() +
       errorsBlock() +
       aboutBlock() +
-      '<div class="dv-card dv-card-clean"><div id="diagRoot"></div></div>' +
+      diagBlock() +
       gitBlock();
 
     if (window.Guard && Guard.estimate) {
@@ -456,10 +472,30 @@
       });
     }
 
-    if (window.Diag && Diag.render) Diag.render();
+    /* v137: отчёт сами не запускаем — только по кнопке или если так задано в настройке */
+    if (window.Diag && Diag.render && localStorage.getItem('enDiagOnBoot') === '1') Diag.render();
   }
 
   function wire(e) {
+    /* v137: отчёт проверки — по кнопке, сворачиваемый */
+    var dg = e.target.closest ? e.target.closest('[data-dv-diag]') : null;
+    if (dg) {
+      e.preventDefault();
+      var root = document.getElementById('diagRoot');
+      var run = dg.getAttribute('data-dv-diag') === '1';
+      var back = document.querySelector('[data-dv-diag="0"]');
+      var go = document.querySelector('[data-dv-diag="1"]');
+      if (!run) {
+        if (root) { root.hidden = true; root.innerHTML = ''; }
+        if (back) back.hidden = true;
+        if (go) go.hidden = false;
+        return;
+      }
+      if (root) { root.hidden = false; try { if (window.Diag && Diag.render) Diag.render(); } catch (err) {} }
+      if (back) back.hidden = false;
+      if (go) go.hidden = true;
+      return;
+    }
     var b = e.target.closest ? e.target.closest('[data-dv]') : null;
     if (!b) return;
     e.preventDefault();
@@ -467,6 +503,32 @@
   }
 
   document.addEventListener('click', wire);
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.matches || !t.matches('[data-dv-diagboot]')) return;
+    try { localStorage.setItem('enDiagOnBoot', t.checked ? '1' : '0'); } catch (err) {}
+  });
+
+  /* если в настройке включено — при запуске короткая плашка, а не отчёт на весь экран */
+  function bootReport() {
+    try { if (localStorage.getItem('enDiagOnBoot') !== '1') return; } catch (e) { return; }
+    setTimeout(function () {
+      if (!window.Diag || !Diag.run) return;
+      Promise.resolve(Diag.run()).then(function (res) {
+        var bad = 0, warn = 0;
+        (res || []).forEach(function (r) {
+          var x = r && r.res ? r.res : r;
+          if (x && x.ok) return;
+          if (x && x.warn) warn++; else bad++;
+        });
+        var msg = bad ? '🩺 Проверка: ' + bad + ' поломок — открой 🛠'
+          : (warn ? '🩺 Проверка: всё работает, ' + warn + ' совет(ов)' : '🩺 Проверка: всё в порядке');
+        try { if (window.Guard && Guard.toast) Guard.toast(msg); else console.log(msg); } catch (err) {}
+      }).catch(function () {});
+    }, 2600);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootReport);
+  else bootReport();
 
   window.Dev = { render: render, act: act };
 })();

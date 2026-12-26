@@ -281,19 +281,25 @@
       '</div></div>';
 
     var checkedCount = Object.keys(state.checked).filter(function (k) { return state.checked[k]; }).length;
-    h += '<div class="sv-bulk">' +
+    /* v137: две понятные кнопки сверху — сохранить и забрать. Остальное — в «⋯ Ещё». */
+    h += '<div class="sv-bulk sv-bulk-main">' +
+      '<button type="button" class="sv-btn primary" data-sv="git-push" title="Сохранить всё в архив на GitHub одним нажатием">💾 Сохранить сейчас</button>' +
+      '<button type="button" class="sv-btn git" data-sv="git-pull" title="Забрать историю из GitHub — все наработки и свои карточки">⬇️ Забрать всё из Git</button>' +
+      (state.msg ? '<span class="sv-msg">' + esc(state.msg) + '</span>' : '') +
+      '</div>' +
+      '<div class="sv-autosave">🔄 Автосохранение работает само: как только появляется новая наработка или слово, архив обновляется. ' +
+        'Кнопка «💾 Сохранить сейчас» — если хочешь сохранить немедленно.</div>' +
+      '<details class="sv-more"><summary>⋯ Ещё: новая запись, экспорт, импорт, вернуть слова, удаление</summary>' +
+      '<div class="sv-bulk">' +
       '<button type="button" class="sv-btn primary" data-sv="new">➕ Новая запись</button>' +
       '<button type="button" class="sv-btn" data-sv="export">📥 Экспорт в JSON</button>' +
       '<button type="button" class="sv-btn" data-sv="import" title="Загрузить архив файлом — работает без токена и без Vercel">📤 Импорт JSON</button>' +
-      '<button type="button" class="sv-btn git" data-sv="git-push" title="Отправить сохранения в архив на GitHub">⬆️ Отправить в git</button>' +
-      '<button type="button" class="sv-btn" data-sv="git-pull" title="Забрать архив из GitHub">⬇️ Забрать</button>' +
       '<button type="button" class="sv-btn" data-sv="restore-cards" title="Найти свои карточки в наработках и вернуть их в разделы и в повторение">🛟 Вернуть слова из наработок</button>' +
       '<button type="button" class="sv-btn" data-sv="check-all">☑️ Выбрать все</button>' +
       '<button type="button" class="sv-btn danger" data-sv="delete-checked"' + (checkedCount ? '' : ' disabled') + '>🗑 Удалить выбранные' + (checkedCount ? ' (' + checkedCount + ')' : '') + '</button>' +
       '<button type="button" class="sv-btn" data-sv="dup-preview" title="Удаляет только наработки, все слова которых уже есть в словаре, связках или разделах">🧹 Убрать дубли</button>' +
       '<button type="button" class="sv-btn danger ghost" data-sv="delete-all">🧨 Удалить всё</button>' +
-      (state.msg ? '<span class="sv-msg">' + esc(state.msg) + '</span>' : '') +
-      '</div>' +
+      '</div></details>' +
       '<input type="file" id="svImportFile" accept="application/json,.json" style="display:none">' +
       dupPanelHtml();
     return h;
