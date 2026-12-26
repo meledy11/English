@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T18:52:43.220Z",
+  "savedAt": "2026-12-26T19:45:24.781Z",
   "summary": {
-    "srs": 98,
-    "artifacts": 180,
+    "srs": 99,
+    "artifacts": 181,
     "myCards": 121,
-    "words": 62
+    "words": 63
   },
   "artifacts": [
+    {
+      "id": "ai:my4twt0vhzq0",
+      "type": "ai",
+      "title": "Новые слова: flu",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**flu** [fluː] — грипп · существительное\n- She's in bed with the flu. — Она лежит с гриппом.\n- 💡 Неисчисляемое: без артикля a, но с the: have the flu.\n- Родня: flu-like (похожий на грипп), flu season (сезон гриппа), stomach flu (кишечный грипп)",
+      "at": 1798314313711
+    },
     {
       "id": "ai:my4rzsg62csb",
       "type": "ai",
@@ -5218,6 +5227,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "flu",
+      "ru": "грипп",
+      "note": "Неисчисляемое: без артикля a, но с the: have the flu.",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -6850,6 +6866,43 @@
         "cat": "adjprep",
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:flu": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "flu",
+        "ru": "грипп",
+        "note": "Неисчисляемое: без артикля a, но с the: have the flu.",
+        "pos": "существительное",
+        "ipa": "[fluː]",
+        "family": [
+          {
+            "word": "flu-like",
+            "ru": "похожий на грипп",
+            "affix": ""
+          },
+          {
+            "word": "flu season",
+            "ru": "сезон гриппа",
+            "affix": ""
+          },
+          {
+            "word": "stomach flu",
+            "ru": "кишечный грипп",
+            "affix": ""
+          }
+        ],
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -6884,7 +6937,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 33
+      "2026-12-26": 34
     },
     "goal": 10,
     "reminder": {
