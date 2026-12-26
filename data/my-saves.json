@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T00:14:51.069Z",
+  "savedAt": "2026-12-26T01:04:12.427Z",
   "summary": {
-    "srs": 84,
-    "artifacts": 155,
+    "srs": 85,
+    "artifacts": 156,
     "myCards": 93,
-    "words": 49
+    "words": 50
   },
   "artifacts": [
+    {
+      "id": "ai:my3puwbtgx0k",
+      "type": "ai",
+      "title": "Новые слова: spread",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**spread** [spred] — распространять, размазывать · verb\n- She spread butter on the bread. — Она намазала масло на хлеб.\n- 💡 Пишется spread; форма прошедшего времени тоже spread.\n- Родня: spread (распространение), widespread (широко распространённый), spreadsheet (электронная таблица)",
+      "at": 1798247040041
+    },
     {
       "id": "ai:my3o2yb4a7ag",
       "type": "ai",
@@ -4141,16 +4150,6 @@
     ],
     "life": [
       {
-        "title": "use to или used to",
-        "tag": "Грамматика",
-        "emoji": "🔧",
-        "text": "«Used to» — привычка в прошлом: I used to smoke. «Be used to» — быть привычным к чему-то: I'm used to it. Не путай с «use to» — это только после did: Did you use to smoke?",
-        "ex": "I used to live in Rome, but now I'm used to London.",
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:life:my3o2yb21xa"
-      },
-      {
         "title": "Forgive и предлог for",
         "tag": "Грамматика",
         "emoji": "🤝",
@@ -4159,6 +4158,16 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:life:my3cpilkwbs"
+      },
+      {
+        "title": "use to или used to",
+        "tag": "Грамматика",
+        "emoji": "🔧",
+        "text": "«Used to» — привычка в прошлом: I used to smoke. «Be used to» — быть привычным к чему-то: I'm used to it. Не путай с «use to» — это только после did: Did you use to smoke?",
+        "ex": "I used to live in Rome, but now I'm used to London.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:life:my3o2yb21xa"
       }
     ]
   },
@@ -4503,6 +4512,13 @@
       "en": "bigle",
       "ru": "неизвестное слово; возможно, опечатка",
       "note": "Такого слова нет; проверь написание — возможно, big, bugle или beagle.",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "spread",
+      "ru": "распространять, размазывать",
+      "note": "Пишется spread; форма прошедшего времени тоже spread.",
       "box": 0,
       "due": "2026-12-26"
     }
@@ -5756,7 +5772,7 @@
       "en:crept": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 4,
+        "seen": 3,
         "ok": 0,
         "en": "crept",
         "ru": "крался, полз (прош. вр.)",
@@ -5770,8 +5786,8 @@
             "affix": ""
           },
           {
-            "word": "creeping",
-            "ru": "ползучий; ползание",
+            "word": "creepy",
+            "ru": "жуткий, жутковатый",
             "affix": ""
           },
           {
@@ -5828,6 +5844,44 @@
         "cat": "mine",
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:spread": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "spread",
+        "ru": "распространять, размазывать",
+        "note": "Пишется spread; форма прошедшего времени тоже spread.",
+        "pos": "verb",
+        "ipa": "[spred]",
+        "family": [
+          {
+            "word": "spread",
+            "ru": "распространение",
+            "affix": ""
+          },
+          {
+            "word": "widespread",
+            "ru": "широко распространённый",
+            "affix": ""
+          },
+          {
+            "word": "spreadsheet",
+            "ru": "электронная таблица",
+            "affix": ""
+          }
+        ],
+        "type": "word",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "core",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -5862,7 +5916,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 22
+      "2026-12-26": 23
     },
     "goal": 10,
     "reminder": {
