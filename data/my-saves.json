@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T18:51:13.037Z",
+  "savedAt": "2026-12-26T18:52:43.220Z",
   "summary": {
     "srs": 98,
-    "artifacts": 179,
-    "myCards": 120,
+    "artifacts": 180,
+    "myCards": 121,
     "words": 62
   },
   "artifacts": [
+    {
+      "id": "ai:my4rzsg62csb",
+      "type": "ai",
+      "title": "Моя карточка · life: figured",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** figured: не «фигурд»\n**Метка:** Произношение\n**emoji:** 🗣️\n**text:** В figured (от figure) сочетание -ure даёт звук /jə/, а -ed после /d/ читается как /ɪd/. Итог: /ˈfɪɡjəd/ — «фигьед», без «р» и без «гур».\n**ex:** I figured it out. — Я догадался.\n**tone:** c-lav",
+      "at": 1798311093702
+    },
     {
       "id": "ai:my4rxmgkvth9",
       "type": "ai",
@@ -4733,6 +4742,16 @@
       }
     ],
     "life": [
+      {
+        "title": "figured: не «фигурд»",
+        "tag": "Произношение",
+        "emoji": "🗣️",
+        "text": "В figured (от figure) сочетание -ure даёт звук /jə/, а -ed после /d/ читается как /ɪd/. Итог: /ˈfɪɡjəd/ — «фигьед», без «р» и без «гур».",
+        "ex": "I figured it out. — Я догадался.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:life:my4rzsg4kmi"
+      },
       {
         "title": "Definitely: одна ошибка, которую все делают",
         "tag": "Письмо",
