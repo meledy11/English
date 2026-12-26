@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T01:04:12.427Z",
+  "savedAt": "2026-12-26T01:07:38.452Z",
   "summary": {
     "srs": 85,
-    "artifacts": 156,
+    "artifacts": 157,
     "myCards": 93,
     "words": 50
   },
   "artifacts": [
+    {
+      "id": "ai:my3pzcdlooem",
+      "type": "ai",
+      "title": "Новые слова: spread",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**spread** [spred] — распространять; размазывать · глагол\n- She spread butter on the bread. — Она намазала масло на хлеб.\n- 💡 Формы не меняются: spread — spread — spread.\n- Родня: spread (распространение), widespread (широко распространённый), spreadsheet (электронная таблица)",
+      "at": 1798247247465
+    },
     {
       "id": "ai:my3puwbtgx0k",
       "type": "ai",
@@ -4517,8 +4526,8 @@
     },
     {
       "en": "spread",
-      "ru": "распространять, размазывать",
-      "note": "Пишется spread; форма прошедшего времени тоже spread.",
+      "ru": "распространять; размазывать",
+      "note": "Формы не меняются: spread — spread — spread.",
       "box": 0,
       "due": "2026-12-26"
     }
@@ -5848,12 +5857,12 @@
       "en:spread": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 1,
+        "seen": 3,
         "ok": 0,
         "en": "spread",
-        "ru": "распространять, размазывать",
-        "note": "Пишется spread; форма прошедшего времени тоже spread.",
-        "pos": "verb",
+        "ru": "распространять; размазывать",
+        "note": "Формы не меняются: spread — spread — spread.",
+        "pos": "глагол",
         "ipa": "[spred]",
         "family": [
           {
@@ -5875,13 +5884,17 @@
         "type": "word",
         "cats": [
           "core",
-          "topics"
+          "topics",
+          "families",
+          "synonyms"
         ],
         "kind": "word",
         "cat": "core",
         "own": 1,
         "at": "2026-12-26",
-        "fresh": true
+        "fresh": true,
+        "ex": "I spread butter on bread.",
+        "exRu": "Я намазываю масло на хлеб."
       }
     },
     "mistakes": {
@@ -5916,7 +5929,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 23
+      "2026-12-26": 25
     },
     "goal": 10,
     "reminder": {
