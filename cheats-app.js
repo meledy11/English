@@ -228,24 +228,36 @@
   }
 
   /* ➕ из выжимки: добавить всю родню сразу */
+  /* ── v139: добавляем НАБОР, а не одно слово ──────────────────────
+     Вписал «happy» → набор: unhappy, happily, happiness, unhappiness…
+     Каждое слово раскладывается в СВОИ разделы (семьи, приставки,
+     словообразование, ядро/темы…), все попадают в повторение. */
   function addFamily(word) {
     if (!window.WordDigest || !window.Memory) return;
-    var list = WordDigest.familyWords(word);
+    var base = String(word || '').trim();
+    var list = (WordDigest.set ? WordDigest.set(base) : []).slice();
     if (!list.length) return;
     var added = 0, skipped = 0, places = [];
     list.forEach(function (x) {
-      if (Memory.knows && Memory.knows(x.word)) { skipped++; return; }
-      var cats = wordPlaces(x.word).cats.filter(function (c) { return c && c !== 'dict'; });
+      var en = x.en;
+      if (Memory.knows && Memory.knows(en)) {
+        skipped++;
+        return;
+      }
+      var cats = wordPlaces(en).cats.filter(function (c) { return c && c !== 'dict'; });
       Memory.record({
-        en: x.word, ru: x.ru || '', type: 'word', cats: cats.length ? cats : null,
-        own: 1, keepType: true, note: 'родня к «' + word + '»'
+        en: en, ru: x.ru || '', type: 'word', cats: cats.length ? cats : null,
+        own: 1, keepType: true,
+        note: x.en === base ? '' : ('в наборе «' + base + '»' + (x.affix ? ' · ' + x.affix : ''))
       }, 'new');
       added++;
       cats.forEach(function (c) { if (places.indexOf(c) === -1) places.push(c); });
     });
     try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+    try { if (window.WordDigest.invalidateSet) WordDigest.invalidateSet(); } catch (e) {}
     render();
-    var msg = '✅ Добавлено: ' + added + (skipped ? ' · уже было: ' + skipped : '') +
+    var msg = '✅ Набор «' + base + '»: добавлено ' + added + ' из ' + list.length +
+      (skipped ? ' · уже было: ' + skipped : '') +
       (places.length ? ' · ' + places.map(function (c) { return CAT_LABEL[c] || c; }).join(' · ') : '');
     try { if (window.Guard && Guard.toast) Guard.toast(msg); } catch (e) {}
   }
@@ -471,7 +483,8 @@
       '<div id="addWordInfo" class="lab-info">✍️ Начни вписывать — сразу покажу всё, что известно об этом слове, и куда его можно положить.</div>' +
       '<div class="lab-digest lab-digest-main" id="addWordDigest">' + digestHtml('', true) + '</div>' +
       '<div class="lab-btns lab-btns-main">' +
-        '<button type="button" class="lab-btn primary lab-btn-big" id="addWordManual">➕ Добавить в словарь и разделы</button>' +
+        '<button type="button" class="lab-btn primary lab-btn-big" id="addWordSet">➕ Добавить весь набор</button>' +
+        '<button type="button" class="lab-btn" id="addWordManual">➕ только это слово</button>' +
         '<button type="button" class="lab-btn ghost" id="addWordList">📚 Мои слова: ' + n + '</button>' +
       '</div>' +
       '<div class="lab-addhint">Слово уйдёт в 🧠 повторение (сегодня → завтра → через 3 дня…) и в бэкап прогресса. ' +
@@ -778,10 +791,24 @@
     var first = raw.split(/[,\n]/)[0].trim();
     if (!first) {
       box.className = 'lab-info';
-      box.innerHTML = '✍️ Начни вписывать слово — сразу проверю, есть ли оно в базе и куда его определить (без ключа и без ИИ).';
+      box.innerHTML = '✍️ Начни вписывать слово — сразу соберу <b>весь набор</b>: happy → unhappy, happiness, happily… ' +
+        'и покажу, куда что ляжет (без ключа и без ИИ).';
+      var setBtn0 = document.getElementById('addWordSet');
+      if (setBtn0) setBtn0.textContent = '➕ Добавить весь набор';
       return;
     }
     digestSoon('addWordDigest', first, true);
+    /* подпись главной кнопки = сколько слов в наборе */
+    try {
+      var setList = (window.WordDigest && WordDigest.set) ? WordDigest.set(first) : [];
+      var extra = setList.filter(function (x) { return x.kind !== 'base'; });
+      var setBtn = document.getElementById('addWordSet');
+      if (setBtn) {
+        setBtn.textContent = extra.length
+          ? '➕ Добавить весь набор — ' + (extra.length + 1) + ' слов'
+          : '➕ Добавить слово в разделы';
+      }
+    } catch (e) {}
     setTimeout(applySavedCats, 200);
     var p = wordPlaces(first);
     var inSrs = false;
@@ -1114,7 +1141,7 @@
   function labHtml() {
     var prev = labPreview();
     var hasKey = !!(window.AI && AI.hasKey && AI.hasKey());
-    var h = sectionHead('🧪', 'Лаборатория слова') +
+    var h = sectionHead('🧪', 'Лаборатория слова', '') +
       '<div class="lab-steps">' +
         '<span class="lab-step">1️⃣ впиши слово</span>' +
         '<span class="lab-step">2️⃣ посмотри выжимку</span>' +
@@ -1268,6 +1295,13 @@
     if (awGo) awGo.addEventListener('click', addWordsWithAI);
     var awMan = document.getElementById('addWordManual');
     if (awMan) awMan.addEventListener('click', addWordsManual);
+    var awSet = document.getElementById('addWordSet');
+    if (awSet) awSet.addEventListener('click', function () {
+      var el = document.getElementById('addWordEn');
+      var w = String((el && el.value) || '').trim().split(/[,\n;]/)[0].trim();
+      if (!w) { addw.err = 'Сначала впиши слово — соберу весь набор: unhappy, happiness, happily…'; addRenderOnly(); return; }
+      addFamily(w);
+    });
     var awEn = document.getElementById('addWordEn');
     if (awEn) {
       var tmr = null;
@@ -2298,8 +2332,10 @@
   }
 
   function sectionHead(emoji, title, n, extra) {
+    var hasN = n !== '' && n !== null && n !== undefined;
     return '<h3 class="t-group-title">' + emoji + ' ' + title +
-      ' <span class="count">' + n + '</span>' + (extra ? ' <span class="ch-head-note">' + extra + '</span>' : '') + '</h3>';
+      (hasN ? ' <span class="count">' + n + '</span>' : '') +
+      (extra ? ' <span class="ch-head-note">' + extra + '</span>' : '') + '</h3>';
   }
 
   function wordChip(w) {

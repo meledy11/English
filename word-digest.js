@@ -386,15 +386,150 @@
     return out;
   }
 
+  /* ── v139: НАБОР СЛОВА ────────────────────────────────────────────
+     Лаборатория должна не «добавить одно слово», а собрать всю семью:
+     happy → unhappy, happiness, happily, unhappiness…  Работает без ИИ:
+     генерируем формы по приставкам/суффиксам и ОСТАВЛЯЕМ ТОЛЬКО те,
+     что реально есть в словаре приложения. */
+  var _dictSet = null, SET_CACHE = {}, _known = null;
+  function dictSet() {
+    if (_dictSet) return _dictSet;
+    var m = {};
+    try {
+      (window.Cheats && Cheats.dictWords ? Cheats.dictWords() : []).forEach(function (w) {
+        var k = norm(w && w.en);
+        if (k) m[k] = w.ru || '';
+      });
+    } catch (e) {}
+    _dictSet = m;
+    return m;
+  }
+  /* большой список слов: словарь приложения + таблица произношения (8253 слова)
+     → понимаем, существует ли сгенерированная форма вообще */
+  function knownSet() {
+    if (_known) return _known;
+    var m = {};
+    try {
+      (window.dictionary || []).forEach(function (row) {
+        var parts = String(row).split('|');
+        var k = norm(parts[0]);
+        if (k) m[k] = parts[1] || '';
+      });
+    } catch (e) {}
+    var d = dictSet();
+    Object.keys(d).forEach(function (k) { if (!m[k]) m[k] = d[k]; });
+    try {
+      var ipa = window.IPA_CMU || {};
+      Object.keys(ipa).forEach(function (k) { if (m[k] === undefined) m[k] = ''; });
+    } catch (e) {}
+    _known = m;
+    return m;
+  }
+  function exists(w) { var m = knownSet(); return m[norm(w)] !== undefined; }
+  function invalidateSet() { _dictSet = null; _known = null; SET_CACHE = {}; }
+
+  var SUF = [
+    ['-er', 'сущ.: тот, кто делает'], ['-or', 'сущ.: деятель'], ['-ist', 'сущ.: специалист'],
+    ['-ness', 'сущ.: качество'], ['-ity', 'сущ.: качество'], ['-ance', 'сущ.: состояние'],
+    ['-ment', 'сущ.: результат'], ['-ship', 'сущ.: связь/статус'], ['-tion', 'сущ.: процесс'],
+    ['-able', 'прил.: который можно'], ['-ful', 'прил.: полный чего-то'], ['-less', 'прил.: без чего-то'],
+    ['-ous', 'прил.: обладающий'], ['-ish', 'прил.: слегка такой'], ['-al', 'прил.: относящийся'],
+    ['-ly', 'наречие'], ['-ing', 'причастие / -ние'], ['-ed', 'причастие: сделанный'],
+    ['-en', 'глагол: сделать таким']
+  ];
+  var PRE = ['un', 're', 'dis', 'mis', 'over', 'under', 'pre', 'post', 'non', 'de', 'co', 'in', 'im'];
+
+  /* варианты написания при прибавлении суффикса */
+  function sufCands(stem, sfx) {
+    var core = String(sfx).replace(/^-+/, '');
+    var out = [stem + core];
+    if (/y$/.test(stem)) out.push(stem.slice(0, -1) + 'i' + core);          // happy → happiness
+    if (/e$/.test(stem)) out.push(stem.slice(0, -1) + core);                // create → creation
+    if (/[^aeiou][aeiou][bdgklmnprt]$/.test(stem)) out.push(stem + stem.slice(-1) + core); // big → bigger
+    if (/tion$/.test(core)) {
+      out.push(stem + 't' + core);                                         // act → action
+      if (/e$/.test(stem)) out.push(stem.slice(0, -1) + 'at' + core);       // create → creation
+    }
+    if (/able$/.test(core) && /e$/.test(stem)) out.push(stem.slice(0, -1) + 'able');
+    return out;
+  }
+
+  /* набор: само слово + родня из базы + сгенерированные и ПРОВЕРЕННЫЕ формы */
+  function wordSet(word) {
+    var w = norm(word);
+    if (!w) return [];
+    if (SET_CACHE[w]) return SET_CACHE[w];
+    var dict = knownSet();
+    var seen = {}, list = [];
+    function push(en, affix, kind, ru) {
+      var k = norm(en);
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      list.push({ en: en, affix: affix || '', kind: kind || 'form', ru: ru || dict[k] || '', inDict: dict[k] !== undefined });
+    }
+    push(w, '', 'base', dict[norm(w)] || '');
+    /* 1. родня из базы приложения */
+    familyWords(w).forEach(function (f) { push(f.word, '', 'family', f.ru); });
+    /* 2. корень: following → follow, unhappy → happy, running → run */
+    var root = w;
+    var tries = [];
+    SUF.forEach(function (pr) {
+      var core = String(pr[0]).replace(/^-+/, '');
+      if (w.length > core.length + 2 && w.slice(-core.length) === core) {
+        var cut = w.slice(0, w.length - core.length);
+        tries.push(cut, cut + 'e', cut.replace(/i$/, 'y'), cut + cut.slice(-1), cut + 'y');
+      }
+    });
+    var preM = w.match(/^(un|re|dis|mis|over|under|pre|post|non|de|co|in|im)/);
+    if (preM) tries.push(w.slice(preM[1].length));
+    if (/i/.test(w)) tries.push(w.replace(/i/g, 'y'));
+    for (var ti = 0; ti < tries.length; ti++) {
+      var cand = tries[ti];
+      if (cand && cand !== w && exists(cand) && cand.length >= 3) { root = cand; break; }
+    }
+    if (root !== w) push(root, '', 'root');
+    /* 3. формы от корня — только реально существующие слова */
+    var stem = root;
+    SUF.forEach(function (pr) {
+      var sfx = pr[0], hint = pr[1];
+      sufCands(stem, sfx).forEach(function (cand) {
+        if (dict[cand] !== undefined) push(cand, sfx, 'suffix', dict[cand]);
+      });
+    });
+    /* 4. приставки от корня */
+    PRE.forEach(function (pre) {
+      var cand = pre + stem;
+      var alt = pre === 'in' ? 'im' + stem : (pre === 'im' ? 'in' + stem : '');
+      if (dict[cand] !== undefined) push(cand, pre + '-', 'prefix', dict[cand]);
+      if (alt && dict[alt] !== undefined) push(alt, pre + '-', 'prefix', dict[alt]);
+    });
+    /* 5. приставка + суффикс: unhappiness */
+    PRE.slice(0, 6).forEach(function (pre) {
+      list.slice(1).forEach(function (f) {
+        if (f.kind === 'base' || f.kind === 'root') return;      // приставка + форма
+        var cand = pre + f.en;
+        if (dict[cand] !== undefined) push(cand, pre + '- + ' + f.affix, 'both', dict[cand]);
+      });
+    });
+    list.sort(function (a, b) {
+      var rank = { base: 0, root: 1, family: 2, suffix: 3, prefix: 3, both: 4, form: 5 };
+      return (rank[a.kind] || 5) - (rank[b.kind] || 5) || a.en.length - b.en.length;
+    });
+    var res = list.slice(0, 16);
+    if (Object.keys(SET_CACHE).length > 200) SET_CACHE = {};
+    SET_CACHE[w] = res;
+    return res;
+  }
+
   function chipList(list, cls) {
     return list.map(function (x) { return '<span class="wd-chip ' + (cls || '') + '">' + x + '</span>'; }).join('');
   }
   /* ➕ добавить всю родню в словарь и разделы (одна кнопка) */
   function famBtn(word) {
-    var list = familyWords(word);
+    var list = wordSet(word).filter(function (x) { return x.kind !== 'base'; });
     if (!list.length) return '';
     return '<button type="button" class="lab-btn wd-fambtn" data-wd-fam="' + esc(word) + '">' +
-      '➕ Добавить ' + list.length + ' ' + plural(list.length) + ' в словарь и разделы</button>';
+      '➕ Добавить весь набор — ' + list.length + ' ' + plural(list.length) + ' в словарь и разделы</button>';
   }
   function plural(n) {
     var m10 = n % 10, m100 = n % 100;
@@ -456,14 +591,31 @@
       h += '</tbody></table></div>';
     }
 
-    /* 4. СЕМЬЯ: как из корня собирается слово */
+    /* 4. СЕМЬЯ / НАБОР: что образуется от этого слова — с аффиксами и переводом.
+       Если в базе готовой семьи нет — собираем набор сами (v139). */
     var famChips = [];
+    var usedSet = false;
     if (d.builder && d.builder.forms.length) {
       d.builder.forms.slice(0, 8).forEach(function (f) {
-        famChips.push('<span class="wd-chip"><b>' + esc(f.word) + '</b>' + (f.affix ? ' <i>' + esc(f.affix) + '</i>' : '') +
+        famChips.push('<span class="wd-chip wd-chip-set"><b>' + esc(f.word) + '</b>' + (f.affix ? ' <i>' + esc(f.affix) + '</i>' : '') +
           (f.ru ? ' — ' + esc(f.ru) : '') + '</span>');
       });
     }
+    /* добираем сгенерированные формы, которых нет в готовой семье базы */
+    var have = {};
+    famChips.forEach(function (h) {
+      var m = /<b>([^<]+)<\/b>/.exec(h);
+      if (m) have[norm(m[1])] = 1;
+    });
+    try {
+      wordSet(d.word).forEach(function (x) {
+        if (x.kind === 'base' || have[norm(x.en)]) return;
+        usedSet = true;
+        famChips.push('<span class="wd-chip wd-chip-set"><b>' + esc(x.en) + '</b>' +
+          (x.affix ? ' <i>' + esc(x.affix) + '</i>' : (x.kind === 'root' ? ' <i>основа</i>' : '')) +
+          (x.ru ? ' — ' + esc(x.ru) : '') + '</span>');
+      });
+    } catch (e) {}
     var chainHtml = '';
     if (d.chains.length) {
       chainHtml = d.chains.map(function (c) {
@@ -474,7 +626,8 @@
     }
     if (famChips.length || chainHtml) {
       h += '<div class="wd-block"><div class="wd-cap">🌱 Семья слова' +
-        (d.builder ? ' <span class="wd-hintline">от «' + esc(d.builder.base) + '»</span>' : '') + '</div>' +
+        (d.builder ? ' <span class="wd-hintline">от «' + esc(d.builder.base) + '»</span>'
+          : (usedSet ? ' <span class="wd-hintline">что образуется от «' + esc(d.word) + '» — без ИИ</span>' : '')) + '</div>' +
         (chainHtml ? chainHtml : '') +
         (famChips.length ? '<div class="wd-chips">' + famChips.join('') + '</div>' : '') +
         famBtn(d.word) + '</div>';
@@ -584,5 +737,5 @@
   }
 
   window.WordDigest = { get: get, html: html, cats: cats, familyWords: familyWords, CAT_LABEL: CAT_LABEL,
-    secCards: secCards, secIndex: buildSecIndex };
+    secCards: secCards, secIndex: buildSecIndex, set: wordSet, invalidateSet: invalidateSet };
 })();

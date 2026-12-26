@@ -161,7 +161,26 @@
     }
     var h = '<div class="sr">';
     h += '<div class="sr-cap">🔎 «' + esc(q) + '» — ' + (m.rows.length ? 'найдено: ' + m.rows.length : 'точных совпадений нет') + '</div>';
-    if (m.rows.length) h += '<div class="sr-list">' + m.rows.map(rowHtml).join('') + '</div>';
+    /* v139: результаты сгруппированы по разделам и свёрнуты — открыт только
+       тот раздел, где нашлось лучшее совпадение. Никакого «полотна подряд». */
+    if (m.rows.length) {
+      var groups = {}, order = [];
+      m.rows.forEach(function (r) {
+        var sec = r.secs[0] || 'mine';
+        if (!groups[sec]) { groups[sec] = []; order.push(sec); }
+        groups[sec].push(r);
+      });
+      if (order.length === 1) {
+        h += '<div class="sr-list">' + m.rows.map(rowHtml).join('') + '</div>';
+      } else {
+        order.forEach(function (sec, i) {
+          var list = groups[sec];
+          h += '<details class="sr-grp"' + (i === 0 ? ' open' : '') + '>' +
+            '<summary>' + esc(label(sec)) + ' <span class="sr-grp-n">' + list.length + '</span></summary>' +
+            '<div class="sr-list">' + list.map(rowHtml).join('') + '</div></details>';
+        });
+      }
+    }
     if (m.mentions.length) {
       h += '<details class="sr-ment"><summary>🔎 упоминается ещё в ' + m.mentions.length +
         ' — открыть</summary><div class="sr-ment-list">' +
