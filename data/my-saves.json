@@ -1,14 +1,194 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T20:22:41.074Z",
+  "savedAt": "2026-12-26T21:22:08.643Z",
   "summary": {
-    "srs": 115,
-    "artifacts": 191,
+    "srs": 120,
+    "artifacts": 211,
     "myCards": 133,
     "words": 79
   },
   "artifacts": [
+    {
+      "id": "ai:my4xc2q6x14s",
+      "type": "ai",
+      "title": "Проще: No sooner … than: мгновенная связь событий",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Представь, что ты включил свет — и таракан мгновенно убежал. Вот это «только успел… как сразу» и есть наша конструкция.\n\nПравило на пальцах: в начале ставим No sooner, потом как в вопросе — вспомогательный глагол (did/had), потом кто, потом действие, а во второй части — than и второе событие. По-русски: «Не успел он войти, как зазвонил телефон». Важно: первая часть — как вопрос (did he arrive), вторая — обычная.\n\nПримеры:\nNo sooner did he arrive than it started raining. — Не успел он прийти, как пошёл дождь.\nNo sooner had she sat down than the phone rang. — Не успела она сесть, как зазвонил телефон.\nNo sooner did the door open than everyone suddenly stood up. — Не успела открыться дверь, как все внезапно встали.\n\nЛайфхак: запомни пару «no sooner … than» как неразлучников — than, а не when или that. И держи в голове картинку: первая часть звучит как вопрос (did/had + кто + глагол), вторая — как обычное предложение. Слова hardly и scarcely работают так же, но с when вместо than — их узнавай, а строить пока учись с no sooner.",
+      "at": 1798320064974
+    },
+    {
+      "id": "ai:my4xbwerl8dx",
+      "type": "ai",
+      "title": "Примеры: No sooner … than: мгновенная связь событий",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "No sooner did I see her than I remembered her name. — Как только я её увидел, сразу вспомнил её имя.\nNo sooner did we sit down than the waiter came. — Не успели мы сесть, как подошёл официант.\nNo sooner did the lesson start than my phone rang. — Не успел начаться урок, как зазвонил мой телефон.\nNo sooner had she arrived than the meeting began. — Не успела она прийти, как началось собрание.\nNo sooner had I finished the report than my boss called. — Не успел я закончить отчёт, как позвонил начальник.\nNo sooner had we sat down to dinner than my brother suddenly arrived. — Не успели мы сесть ужинать, как внезапно пришёл мой брат.",
+      "at": 1798320056787
+    },
+    {
+      "id": "ai:my4xa5zfguyi",
+      "type": "ai",
+      "title": "Примеры: should have — следовало бы",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "I should have called you. — Мне следовало позвонить тебе.\nYou should have studied more. — Тебе следовало больше заниматься.\nWe should have booked a table. — Нам следовало забронировать столик.\nHe shouldn't have said that. — Ему не следовало это говорить.\nI should have read the contract carefully. — Мне следовало внимательно прочитать договор.\nShe should have asked her parents for help. — Ей следовало попросить родителей о помощи.",
+      "at": 1798319975883
+    },
+    {
+      "id": "ai:my4x92t95gm9",
+      "type": "ai",
+      "title": "Вопрос учителю: Это не все наверное конструкции есть же еще мог бы",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Да, кроме can have есть и другие модальные конструкции со значением «мог бы». Основные: could have, might have, may have, should have, would have.\n\n💡 После модального всегда have + V3 (третья форма глагола).",
+      "at": 1798319925117
+    },
+    {
+      "id": "ai:my4x8mrbr2wn",
+      "type": "ai",
+      "title": "Вопрос учителю: Это не все наверное конструкции есть же еще мог бы",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Да, кроме can have есть и другие модальные конструкции со значением «мог бы». Основные: could have, might have, may have, should have, would have.\n\n| Конструкция | Значение | Пример |\n|---|---|---|\n| could have + V3 | мог бы (но не сделал) | I could have called you. — Я мог бы тебе позвонить. |\n| might have / may have + V3 | возможно, сделал (предположение) | He might have forgotten. — Возможно, он забыл. |\n| should have + V3 | следовало бы (укор, сожаление) | You should have told me. — Тебе следовало сказать мне. |\n| would have + V3 | сделал бы (при условии) | I would have come if I knew. — Я бы пришёл, если бы знал. |\n\n📝 She could have helped us, but she was busy. — Она могла бы нам помочь, но была занята.\n\n💡 После модального всегда have + V3 (третья форма глагола).",
+      "at": 1798319904311
+    },
+    {
+      "id": "ai:my4x7uhb8hgw",
+      "type": "ai",
+      "title": "Примеры: Can have: модальные паттерны",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "I can have forgotten your name. — Я мог забыть твоё имя.\nShe can have missed the bus. — Она могла пропустить автобус.\nHe can have left his phone at work. — Он мог оставить телефон на работе.\nIt can have rained last night. — Ночью мог пройти дождь.\nYou can have said it by mistake. — Ты мог сказать это по ошибке.\nWe can have missed the meeting. — Мы могли пропустить собрание.",
+      "at": 1798319867663
+    },
+    {
+      "id": "ai:my4x3sozxk5z",
+      "type": "ai",
+      "title": "Вопрос учителю: Это не все конструкции давай еще блок другими",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Добавляю блок конструкций с инверсией и эмфатическими оборотами — они меняют порядок слов, а не смысл.\n\n💡 После отрицания в начале — вспомогательный глагол перед подлежащим.",
+      "at": 1798319678723
+    },
+    {
+      "id": "ai:my4x3c6bilsd",
+      "type": "ai",
+      "title": "Примеры: Паттерны и конструкции предложений",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "I work in an office. — Я работаю в офисе.\nThere is a café near my house. — Рядом с моим домом есть кафе.\nMy sister wants to learn English. — Моя сестра хочет учить английский.\nWe are going to study together. — Мы собираемся учиться вместе.\nThere are two students in the classroom. — В классе два студента.\nI want to order coffee, and there is a free table. — Я хочу заказать кофе, и есть свободный столик.",
+      "at": 1798319657315
+    },
+    {
+      "id": "ai:my4x31clzbyg",
+      "type": "ai",
+      "title": "Вопрос учителю: Это не все конструкции давай еще блок другими",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Добавляю блок конструкций с инверсией и эмфатическими оборотами — они меняют порядок слов, а не смысл.\n\n| Конструкция | Порядок слов | Когда используем |\n|---|---|---|\n| Инверсия после отрицания | Never have I seen… | Эмфаза, книжный стиль |\n| It is … that | It was John who called. | Выделение члена предложения |\n| There is / There are | There are two ways. | Введение нового субъекта |\n| So / Neither + aux + subject | So do I. Neither did she. | Согласие с предыдущим |\n| Cleft: What … is | What I need is rest. | Фокус на объекте |\n\n📝 Never have I met such a patient teacher. — Никогда я не встречал такого терпеливого учителя.\n\n💡 После отрицания в начале — вспомогательный глагол перед подлежащим.",
+      "at": 1798319643285
+    },
+    {
+      "id": "ai:my4x2d3f70ud",
+      "type": "ai",
+      "title": "Вопрос учителю: Это не все конструкции",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Верно, это не все конструкции. Ниже — ещё несколько базовых паттернов, которые стоит добавить к списку.\n\n| Конструкция | Схема | Пример |\n|---|---|---|\n| There is / There are | There + be + подлежащее + место | There is a book on the table. |\n| It is + прилагательное + to + глагол | It + be + adj + to + V | It is easy to learn English. |\n| too + прилагательное + to + глагол | too + adj + to + V | He is too tired to work. |\n| enough + существительное / прилагательное + enough | enough + N / adj + enough | We have enough time. He is old enough. |\n| so + прилагательное + that | so + adj + that + clause | It was so cold that we stayed home. |\n\n📝 It is important to check the list — Важно проверить список.\n\n💡 Сначала схема, потом пример: не заучивай фразы без структуры.",
+      "at": 1798319611851
+    },
+    {
+      "id": "ai:my4x0gfhukql",
+      "type": "ai",
+      "title": "Учитель: 100 поимеров разных конструкций предложений",
+      "kind": "other",
+      "tab": "tab33",
+      "body": "Каркас — готовая рамка предложения с пропусками; меняй только подлежащее, глагол и дополнение, порядок слов не трогай.",
+      "at": 1798319522861
+    },
+    {
+      "id": "ai:my4wzpsvdy0g",
+      "type": "ai",
+      "title": "Учитель: Напиши 100 каркасов примеров предложений  с выделением цветом",
+      "kind": "other",
+      "tab": "tab33",
+      "body": "Каркас — это готовая рамка предложения с пропусками; цветом выделяй только изменяемую часть (подлежащее, глагол, дополнение), а не весь шаблон.",
+      "at": 1798319488351
+    },
+    {
+      "id": "ai:my4wyvawme23",
+      "type": "ai",
+      "title": "Учитель: Напиши 100 каркасов предложений таблично",
+      "kind": "other",
+      "tab": "tab33",
+      "body": "{\"rule\":\"Каркас — это готовая рамка с пропусками: подставляй слова, порядок слов не меняй. Ниже 100 рамок по группам.\",\"table\":{\"head\":[\"№\",\"Каркас\"],\"rows\":[[\"1–10\",\"I am ___ / You are ___ / He is ___ / It is ___ / We are ___ / They are ___ / I have ___ / I like ___ / I want ___ / I need ___\"],[\"11–20\",\"I can ___ / I must ___ / I should ___ / I will ___ / I don't ___ / Do you ___? / Is it ___? / Are they ___? / There is ___ / There are ___\"],[\"21–30\",\"I am going to ___ / I was ___ / I were ___ / I have ___ed / I had ___ / I didn't ___ / Did you ___? / I am ___ing / I was ___ing / I have been ___ing\"],[\"31–40\",\"This is my ___ / That is your ___ / These are our ___ / Those are their ___ / It's a ___ / It's not a ___ / My ___ is ___ / Your ___ are ___ / His ___ is ___ / Her ___ is ___\"],[\"41–50\",\"I think (that) ___ / I know (that) ___ / I hope (that) ___ / I'm sure (that) ___ / I'm afraid (that) ___ / It seems (that) ___ / I believe (that) ___ / I feel (that) ___ / I guess (that) ___ / I agree (that) ___\"],[\"51–60\",\"I want to ___ / I need to ___ / I try to ___ / I'd like to ___ / I'm able to ___ / I'm ready to ___ / I'm going to ___ / I have to ___ / I used to ___ / I forgot to ___\"],[\"61–70\",\"Can I ___? / Could you ___? / Would you ___? / Will you ___? / May I ___? / Do you mind ___ing? / Is it OK if I ___? / What about ___ing? / How about ___ing? / Let's ___\"],[\"71–80\",\"I'm ___ because ___ / I'm ___ when ___ / If ___, I will ___ / When ___, I ___ / Before ___, I ___ / After ___, I ___ / While ___, I ___ / Although ___, I ___ / Because ___, I ___ / So ___, I ___\"],[\"81–90\",\"There is ___ in ___ / There are ___ on ___ / I put ___ in ___ / I go to ___ by ___ / I live in ___ / I work at ___ / I'm from ___ / It's near ___ / It's next to ___ / It's between ___ and ___\"],[\"91–100\",\"I like ___ing / I enjoy ___ing / I hate ___ing / I'm good at ___ing / I'm interested in ___ing / I'm tired of ___ing / I'm thinking of ___ing / I'm afraid of ___ing /",
+      "at": 1798319448824
+    },
+    {
+      "id": "ai:my4wy11iwsv3",
+      "type": "ai",
+      "title": "Учитель: Все паттерны и конструкции предложений с примерами таблично",
+      "kind": "other",
+      "tab": "tab33",
+      "body": "Английское предложение строится по жёсткому порядку: подлежащее + глагол + дополнение. Учи не слова, а базовые каркасы и подставляй в них лексику.",
+      "at": 1798319409606
+    },
+    {
+      "id": "ai:my4wx87fhi60",
+      "type": "ai",
+      "title": "Учитель: Напиши мне конструкции предложений паттерны и как быстро запомнить с примерами",
+      "kind": "other",
+      "tab": "tab33",
+      "body": "Английское предложение строится жёстко: подлежащее + глагол + дополнение, порядок слов почти не меняется. Учи не слова, а 5–7 базовых каркасов и подставляй в них новую лексику.",
+      "at": 1798319372235
+    },
+    {
+      "id": "ai:my4wrl53y242",
+      "type": "ai",
+      "title": "Конструкция: No sooner + aux + S + V + than",
+      "kind": "cheats",
+      "tab": "tab21",
+      "body": "1) Порядок: No sooner + вспомогательный глагол (had) + подлежащее + смысловой глагол (V3) + than + вторая часть. Инверсия обязательна: had стоит перед подлежащим. Вторая часть — обычно Past Simple.\n\n2) No sooner had she sat down than the phone rang. — Как только она села, зазвонил телефон.\nNo sooner had we arrived than it started snowing. — Как только мы приехали, пошёл снег.\n\n3) Употребляется в письменной и формальной речи, для двух событий, следующих сразу одно за другим. Часто путают с hardly/scarcely... when (та же инверсия, но союз when) и с as soon as (нейтральный вариант без инверсии).",
+      "at": 1798319109063
+    },
+    {
+      "id": "ai:my4wlvy40fbt",
+      "type": "ai",
+      "title": "Конструкция: wish + past",
+      "kind": "cheats",
+      "tab": "tab21",
+      "body": "1) Порядок: подлежащее + wish + подлежащее + глагол в Past Simple (для be — were). Смысл: сейчас всё не так, как хотелось бы. \"I wish I had more time.\" — Жаль, что у меня мало времени.\n\n2) \"I wish I lived near the sea.\" — Жаль, что я не живу у моря. \"She wishes she spoke French.\" — Ей жаль, что она не говорит по-французски.\n\n3) Говорят о нереальном или нежелательном настоящем: жалоба, мечта, досада. Часто путают с \"wish + would\" (раздражение, просьба о чужом поведении: \"I wish he would stop\") и с \"wish + past perfect\" (сожаление о прошлом: \"I wish I had known\").",
+      "at": 1798318843132
+    },
+    {
+      "id": "ai:my4w4u5vffr2",
+      "type": "ai",
+      "title": "Конструкция: used to + V",
+      "kind": "cheats",
+      "tab": "tab21",
+      "body": "1) Порядок: **used to + инфинитив без to** (глагол в первой форме). Отрицание: *didn't use to + V* (без -d). Вопрос: *Did ... use to + V?* Подлежащее стоит перед used to.\n\n2) *My grandfather used to live in a village.* — Мой дедушка раньше жил в деревне.\n*She used to be very shy.* — Она раньше была очень застенчивой.\n\n3) Говорят о прошлых состояниях и привычках, которых сейчас нет. Часто путают с *be used to + V-ing* («привыкнуть к») и *get used to* («привыкать»): *I'm used to getting up early* — Я привык рано вставать. Также не путать с *would + V* — оно передаёт только повторяющиеся действия, но не состояния.",
+      "at": 1798318047668
+    },
+    {
+      "id": "ai:my4vy17xatsc",
+      "type": "ai",
+      "title": "Конструкция: can have + noun + adj",
+      "kind": "cheats",
+      "tab": "tab21",
+      "body": "1) Порядок: can + have + объект + прилагательное-состояние (ready, done, clean, open). Прилагательное стоит после объекта, а не перед ним: have it ready, не have ready it. Это не «иметь», а «сделать так, чтобы объект был в таком состоянии».\n\n2) I can have the report finished by Friday. — Я могу закончить отчёт к пятнице.\nCan you have the kids dressed in ten minutes? — Ты можешь одеть детей за десять минут?\n\n3) Говорят о результате к сроку или по просьбе: «обеспечить, чтобы что-то было сделано». Часто путают с have + объект + причастие (I had my car repaired — мне отремонтировали) и с can have + V3 (You can have left it — возможно, ты его оставил). Здесь же всегда есть объект и прилагательное состояния.",
+      "at": 1798317730221
+    },
+    {
+      "id": "ai:my4vrk7f0l07",
+      "type": "ai",
+      "title": "Конструкция: can have + obj + V3",
+      "kind": "cheats",
+      "tab": "tab21",
+      "body": "1) Порядок: can + have + объект + V3 (причастие прошедшего времени). Have здесь — «добиться, чтобы что-то сделали», объект — то, что подвергается действию, V3 — само действие. Смысл: «можно/вы можете организовать, чтобы…».\n\n2) I can have my hair cut tomorrow. — Я могу подстричься завтра.\nYou can have the documents translated by Friday. — Вы можете организовать перевод документов к пятнице.\n\n3) Говорят, когда речь о услуге, выполняемой кем-то другим (не вами). Часто путают с can have + объект + V (инфинитив) — это уже не каузатив, а «можно иметь/получить»: You can have your car parked here — «здесь можно припарковать машину» (действие совершаете вы). Также путают с must have + V3 (предположение о прошлом) — там have — вспомогательный.",
+      "at": 1798317428236
+    },
     {
       "id": "ai:my4v80zr3inj",
       "type": "ai",
@@ -5812,7 +5992,8 @@
         "type": "word",
         "cat": "life",
         "cats": [
-          "life"
+          "life",
+          "mine"
         ],
         "kind": "word",
         "own": 1,
@@ -7645,6 +7826,85 @@
         "cat": "suffix",
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:i-read-books": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "I read books.",
+        "ru": "Диктант · Паттерны и конструкции предложений",
+        "note": "",
+        "type": "sentence",
+        "at": "2026-12-27"
+      },
+      "en:could-have": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "could have",
+        "ru": "мог бы (но не сделал)",
+        "note": "урок: Can have: модальные паттерны",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "ai",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:should-have": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "should have",
+        "ru": "следовало бы",
+        "note": "урок: Can have: модальные паттерны",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "ai",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:might-have": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "might have",
+        "ru": "возможно, сделал",
+        "note": "урок: Can have: модальные паттерны",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "ai",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:would-have": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "would have",
+        "ru": "сделал бы при условии",
+        "note": "урок: Can have: модальные паттерны",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "ai",
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -7674,12 +7934,22 @@
         "count": 4,
         "at": "2026-12-24",
         "first": "2026-12-24"
+      },
+      "en:i-read-books": {
+        "en": "I read books.",
+        "ru": "Диктант · Паттерны и конструкции предложений",
+        "note": "",
+        "type": "sentence",
+        "count": 1,
+        "at": "2026-12-27",
+        "first": "2026-12-27"
       }
     },
     "activity": {
       "2026-12-26": 43,
       "2026-12-24": 52,
-      "2026-12-25": 29
+      "2026-12-25": 29,
+      "2026-12-27": 5
     },
     "goal": 20,
     "reminder": {
