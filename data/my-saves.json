@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T01:07:38.452Z",
+  "savedAt": "2026-12-26T01:08:51.420Z",
   "summary": {
     "srs": 85,
-    "artifacts": 157,
-    "myCards": 93,
+    "artifacts": 158,
+    "myCards": 94,
     "words": 50
   },
   "artifacts": [
+    {
+      "id": "ai:my3q0qt81z00",
+      "type": "ai",
+      "title": "Моя карточка · families: spread",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** spread\n**emoji:** 📤\n**Перевод:** распространять(ся); расстилать\n\n**Формы:**\n- **Слово:** spread · **affix:** корень · **Перевод:** распространение; размах · **emoji:** 📏\n- **Слово:** spreading · **affix:** -ing · **Перевод:** распространение; расползание · **emoji:** 🌊\n- **Слово:** spreader · **affix:** -er · **Перевод:** распространитель; разбрасыватель · **emoji:** 🧑‍🌾\n- **Слово:** widespread · **affix:** wide- · **Перевод:** широко распространённый · **emoji:** 🌍\n- **Слово:** overspread · **affix:** over- · **Перевод:** покрывать, застилать · **emoji:** ☁️\n- **Слово:** spreadable · **affix:** -able · **Перевод:** легко намазываемый · **emoji:** 🧈\n\n**examples:**\n- **Английский:** Rumours spread quickly through the office. · **Перевод:** Слухи быстро распространились по офису.\n- **Английский:** She spread butter on the bread. · **Перевод:** Она намазала масло на хлеб.\n**tone:** c-lav",
+      "at": 1798247312828
+    },
     {
       "id": "ai:my3pzcdlooem",
       "type": "ai",
@@ -1413,6 +1422,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "spread",
+        "emoji": "📤",
+        "ru": "распространять(ся); расстилать",
+        "forms": [
+          {
+            "word": "spread",
+            "affix": "корень",
+            "ru": "распространение; размах",
+            "emoji": "📏"
+          },
+          {
+            "word": "spreading",
+            "affix": "-ing",
+            "ru": "распространение; расползание",
+            "emoji": "🌊"
+          },
+          {
+            "word": "spreader",
+            "affix": "-er",
+            "ru": "распространитель; разбрасыватель",
+            "emoji": "🧑‍🌾"
+          },
+          {
+            "word": "widespread",
+            "affix": "wide-",
+            "ru": "широко распространённый",
+            "emoji": "🌍"
+          },
+          {
+            "word": "overspread",
+            "affix": "over-",
+            "ru": "покрывать, застилать",
+            "emoji": "☁️"
+          },
+          {
+            "word": "spreadable",
+            "affix": "-able",
+            "ru": "легко намазываемый",
+            "emoji": "🧈"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Rumours spread quickly through the office.",
+            "ru": "Слухи быстро распространились по офису."
+          },
+          {
+            "en": "She spread butter on the bread.",
+            "ru": "Она намазала масло на хлеб."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3q0qt7g97"
+      },
       {
         "base": "creature",
         "emoji": "🐾",
@@ -5857,7 +5922,7 @@
       "en:spread": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 3,
+        "seen": 4,
         "ok": 0,
         "en": "spread",
         "ru": "распространять; размазывать",
@@ -5883,13 +5948,12 @@
         ],
         "type": "word",
         "cats": [
-          "core",
-          "topics",
           "families",
-          "synonyms"
+          "core",
+          "topics"
         ],
         "kind": "word",
-        "cat": "core",
+        "cat": "families",
         "own": 1,
         "at": "2026-12-26",
         "fresh": true,
@@ -5929,7 +5993,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 25
+      "2026-12-26": 26
     },
     "goal": 10,
     "reminder": {
