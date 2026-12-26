@@ -1,7 +1,7 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T02:05:42.150Z",
+  "savedAt": "2026-12-26T09:23:12.427Z",
   "summary": {
     "srs": 95,
     "artifacts": 169,
@@ -6406,7 +6406,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "life"
         ],
         "own": 1,
         "b": 0,
