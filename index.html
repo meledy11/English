@@ -2210,6 +2210,12 @@ function verbLinksHtml(v) {
   if (!h) h = '<div class="vg-lt">🔗 Связей пока нет</div><div class="vg-ex">Загляни в «📌 Шпаргалки → 📓 Фразовые глаголы».</div>';
   return h;
 }
+function vgPlural(n, one, few, many) {
+  var n10 = n % 10, n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return one;
+  if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+  return many;
+}
 function verbBaseFiltered() {
   var list = (typeof verbs !== 'undefined') ? verbs.slice() : [];
   var qEl = document.getElementById('tableSearchInput');
@@ -2333,8 +2339,8 @@ function renderVerbsTable() {
     var total = renderVerbsTableGroups();
     if (countEl) {
       var groupsN = buildVerbGroups(verbBaseFiltered()).length;
-      countEl.textContent = 'Найдено ' + total + ' ' + (total % 10 === 1 && total % 100 !== 11 ? 'глагол' : 'глаголов')
-        + ' · ' + groupsN + ' ' + (groupsN % 10 === 1 && groupsN % 100 !== 11 ? 'группа' : 'групп')
+      countEl.textContent = 'Найдено ' + total + ' ' + vgPlural(total, 'глагол', 'глагола', 'глаголов')
+        + ' · ' + groupsN + ' ' + vgPlural(groupsN, 'группа', 'группы', 'групп')
         + (total !== verbs.length ? ' (всего в базе: ' + verbs.length + ')' : '');
     }
     return;
