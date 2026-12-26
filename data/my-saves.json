@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T19:45:24.781Z",
+  "savedAt": "2026-12-26T19:46:54.154Z",
   "summary": {
-    "srs": 99,
-    "artifacts": 181,
+    "srs": 100,
+    "artifacts": 182,
     "myCards": 121,
-    "words": 63
+    "words": 64
   },
   "artifacts": [
+    {
+      "id": "ai:my4ty27w3d40",
+      "type": "ai",
+      "title": "Новые слова: behaved",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**behaved** [bɪˈheɪvd] — вел себя (прош. вр.) · глагол (Past Simple / Past Participle от behave)\n- The children behaved well at the party. — Дети хорошо вели себя на празднике.\n- 💡 behave — правильный глагол: behaved, behaved; не путать с behave oneself.\n- Родня: behave (вести себя), behaviour (поведение), well-behaved (воспитанный, послушный)",
+      "at": 1798314372284
+    },
     {
       "id": "ai:my4twt0vhzq0",
       "type": "ai",
@@ -5234,6 +5243,13 @@
       "note": "Неисчисляемое: без артикля a, но с the: have the flu.",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "behaved",
+      "ru": "вел себя (прош. вр.)",
+      "note": "behave — правильный глагол: behaved, behaved; не путать с behave oneself.",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -6903,6 +6919,43 @@
         "cat": "mine",
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:behaved": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "behaved",
+        "ru": "вел себя (прош. вр.)",
+        "note": "behave — правильный глагол: behaved, behaved; не путать с behave oneself.",
+        "pos": "глагол (Past Simple / Past Participle от behave)",
+        "ipa": "[bɪˈheɪvd]",
+        "family": [
+          {
+            "word": "behave",
+            "ru": "вести себя",
+            "affix": ""
+          },
+          {
+            "word": "behaviour",
+            "ru": "поведение",
+            "affix": ""
+          },
+          {
+            "word": "well-behaved",
+            "ru": "воспитанный, послушный",
+            "affix": ""
+          }
+        ],
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "cat": "mine",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -6937,7 +6990,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 34
+      "2026-12-26": 35
     },
     "goal": 10,
     "reminder": {
