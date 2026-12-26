@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T09:24:42.309Z",
+  "savedAt": "2026-12-26T16:00:43.206Z",
   "summary": {
     "srs": 95,
-    "artifacts": 170,
+    "artifacts": 172,
     "myCards": 110,
     "words": 60
   },
   "artifacts": [
+    {
+      "id": "ai:my4lvjze9jwm",
+      "type": "ai",
+      "title": "Перевод: juice",
+      "kind": "trans",
+      "tab": "tab36",
+      "body": "**juice** [dʒuːs] — сок\nЧасть речи: существительное\nРазбор: Жидкость, выжатая из фруктов, овощей или ягод. В бытовом смысле — напиток из таких плодов; также сок в значении «пищеварительный сок» (желудочный сок).\nКогда говорят: Говорят о напитке: apple juice, orange juice. Не говорят «juice» о бульоне или о соусе — для них другие слова (broth, gravy, sauce).\nФормы: мн. ч.: juices; причастие/прошедшее: — (не глагол в обычном употреблении)\nСочетания: orange juice — апельсиновый сок; freshly squeezed juice — свежевыжатый сок; fruit juice — фруктовый сок; gastric juice — желудочный сок\nСинонимы: nectar — нектар, густой фруктовый напиток; squash — соковый концентрат (брит.); drink — напиток, более общее слово\nПримеры:\n- I'd like a glass of orange juice, please. — Мне, пожалуйста, стакан апельсинового сока.\n- This juice is freshly squeezed. — Этот сок свежевыжатый.\n- Children should drink water instead of sweet juices. — Детям лучше пить воду вместо сладких соков.\nЛовушка: Не переводите «сок» как «sok» или «juice» в значении «соус/подливка» — для мясного сока говорят «meat juices» или «gravy», а не просто «juice».",
+      "at": 1798300818410
+    },
+    {
+      "id": "ai:my4lu6bg16yh",
+      "type": "ai",
+      "title": "Разбор диалога: В кофейне",
+      "kind": "dialog",
+      "tab": "tab30",
+      "body": "**Уровень:** A1\n**Кратко:** Ученик понял вопрос и ответил одним коротким предложением, но допустил ошибку с артиклем и не уточнил размер и еду. Разговор прошёл нормально, но ответ был слишком кратким.\n\n**Ошибки:**\n- **Было:** I have a tea · **Нужно:** I'd like a tea, please. / Can I have a tea, please? · **Почему:** В кофейне заказ обычно оформляют через I'd like / Can I have, а не I have. Также в разговорном английском чай как напиток часто неисчисляемый: I'd like some tea / a cup of tea. · **Тип:** лексика\n\n**Полезное:**\n- **Английский:** What can I get for you today? · **Перевод:** Что вам принести сегодня?\n- **Английский:** What size would you like — small, medium, or large? · **Перевод:** Какой размер вы хотите — маленький, средний или большой?\n- **Английский:** Would you like something to eat with it? · **Перевод:** Хотите что-нибудь поесть к этому?\n\n**Что улучшить:**\n- Тренируй фразу заказа: I'd like…, please.\n- Повтори артикли a/an и неисчисляемые существительные (tea, coffee).\n- Учись отвечать на два вопроса сразу: размер + еда.\n\n**Диалог:**\nAI: Hi! What can I get for you today?\n— Hello. I have a tea\nAI: Sure! What size would you like — small, medium, or large? And would you like something to eat with it?",
+      "at": 1798300754044
+    },
     {
       "id": "ai:my47q1s4gneh",
       "type": "ai",
