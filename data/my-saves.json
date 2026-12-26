@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T18:42:35.868Z",
+  "savedAt": "2026-12-26T18:43:19.390Z",
   "summary": {
-    "srs": 97,
-    "artifacts": 175,
-    "myCards": 117,
+    "srs": 98,
+    "artifacts": 176,
+    "myCards": 118,
     "words": 62
   },
   "artifacts": [
+    {
+      "id": "ai:my4rouhtpbwh",
+      "type": "ai",
+      "title": "Моя карточка · adjprep: follow",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**adj:** followed by\n**prep:** by\n**Перевод:** за которым следует\n**ex:** The talk was followed by a short discussion.\n**exru:** После доклада последовало короткое обсуждение.\n**emoji:** ➡️\n**tone:** c-lav",
+      "at": 1798310583137
+    },
     {
       "id": "ai:my4rc1op65ao",
       "type": "ai",
@@ -3636,6 +3645,17 @@
     ],
     "adjprep": [
       {
+        "adj": "followed by",
+        "prep": "by",
+        "ru": "за которым следует",
+        "ex": "The talk was followed by a short discussion.",
+        "exru": "После доклада последовало короткое обсуждение.",
+        "emoji": "➡️",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:adjprep:my4rouhrn9g"
+      },
+      {
         "adj": "forgetful of",
         "prep": "of",
         "ru": "забывчивый в отношении чего-л.",
@@ -6749,6 +6769,23 @@
         "own": 1,
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:followed-by": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "followed by",
+        "ru": "за которым следует",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "adjprep",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -6783,7 +6820,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 32
+      "2026-12-26": 33
     },
     "goal": 10,
     "reminder": {
