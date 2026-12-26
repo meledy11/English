@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T18:33:16.430Z",
+  "savedAt": "2026-12-26T18:34:46.305Z",
   "summary": {
-    "srs": 95,
+    "srs": 96,
     "artifacts": 175,
-    "myCards": 111,
-    "words": 60
+    "myCards": 117,
+    "words": 61
   },
   "artifacts": [
     {
@@ -3649,6 +3649,42 @@
     ],
     "core": [
       {
+        "en": "follow",
+        "ru": "следовать (за), идти следом",
+        "mine": true,
+        "id": "my:core:my4rcjyaisp"
+      },
+      {
+        "en": "followable",
+        "ru": "такой, за которым можно следовать; понятный",
+        "mine": true,
+        "id": "my:core:my4rchtb4dl"
+      },
+      {
+        "en": "unfollow",
+        "ru": "отписаться",
+        "mine": true,
+        "id": "my:core:my4rch74lj2"
+      },
+      {
+        "en": "follow-up",
+        "ru": "последующее действие, повторный контакт",
+        "mine": true,
+        "id": "my:core:my4rccqbm4n"
+      },
+      {
+        "en": "following",
+        "ru": "последователи, аудитория; следующее (в списке)",
+        "mine": true,
+        "id": "my:core:my4rcb05tdh"
+      },
+      {
+        "en": "follower",
+        "ru": "последователь, подписчик",
+        "mine": true,
+        "id": "my:core:my4rcaho76l"
+      },
+      {
         "en": "undefiant",
         "ru": "непротестующий, покорный",
         "mine": true,
@@ -5080,6 +5116,13 @@
     },
     {
       "en": "defiantly",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "follow",
       "ru": "",
       "note": "",
       "box": 0,
@@ -6650,6 +6693,24 @@
         "cat": "core",
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:follow": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "follow",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "families",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -6684,7 +6745,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 30
+      "2026-12-26": 31
     },
     "goal": 10,
     "reminder": {
