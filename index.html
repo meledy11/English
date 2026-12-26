@@ -354,6 +354,78 @@ table.verbs-table { width: 100%; border-collapse: collapse; min-width: 660px; fo
   display: inline-block; margin-left: 6px; background: #ecdca8; color: #6d4c2f;
   font-size: .68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; vertical-align: middle;
 }
+/* ═══ v140: группы форм глаголов ═══ */
+.vg-pills { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 8px; }
+.vg-pill {
+  border:2px solid #d9c198; background:#fff; color:#5f451f; border-radius:999px;
+  padding:9px 14px; font-family:inherit; font-weight:800; font-size:.85rem; cursor:pointer; min-height:42px;
+}
+.vg-pill.on { background:#c49a6c; border-color:#8b5e34; color:#fff; }
+.vg-pill small { font-weight:700; opacity:.75; margin-left:4px; }
+details.vg { margin:10px 0; border:2px solid #cbad7a; border-radius:20px; background:#fff6e8; overflow:hidden; }
+details.vg > summary { list-style:none; cursor:pointer; padding:12px 14px; display:flex; gap:10px; align-items:center; min-height:52px; }
+details.vg > summary::-webkit-details-marker { display:none; }
+details.vg > summary .vg-ttl { display:flex; flex-direction:column; line-height:1.2; }
+details.vg > summary .vg-ttl b { font-size:.98rem; color:#3d2b1a; }
+details.vg > summary .vg-ttl i { font-style:normal; font-size:.76rem; color:#8b6946; font-weight:600; }
+details.vg[open] > summary { background:#f2e2c4; border-bottom:1px solid #e1cba1; }
+.vg-n { margin-left:auto; background:#dbbc87; color:#3d2b1a; border-radius:999px; padding:3px 11px; font-size:.82rem; font-weight:800; }
+.vg-sub { padding:7px 14px; font-size:.76rem; font-weight:800; color:#8b5e34; background:#fdf1d8; letter-spacing:.02em; }
+details.vg-sd { border-bottom:1px dashed #e8d5b0; }
+details.vg-sd > summary { list-style:none; cursor:pointer; padding:9px 14px; font-size:.8rem; font-weight:800;
+  color:#8b5e34; background:#fdf1d8; min-height:44px; display:flex; align-items:center; gap:8px; }
+details.vg-sd > summary::-webkit-details-marker { display:none; }
+details.vg-sd > summary::before { content:'▸'; color:#b99b6d; font-size:.9rem; }
+details.vg-sd[open] > summary::before { content:'▾'; }
+details.vg-sd[open] > summary { border-bottom:1px solid #f0dfbc; }
+.vg-sd-n { margin-left:auto; background:#efdcb8; border-radius:999px; padding:1px 9px; font-size:.75rem; }
+.vg-row { display:grid; grid-template-columns:34px minmax(90px,1fr) minmax(90px,1fr) minmax(90px,1fr) minmax(72px,.9fr) auto;
+  gap:8px; align-items:center; padding:9px 12px; border-bottom:1px dashed #e8d5b0; }
+.vg-row:last-of-type { border-bottom:0; }
+.vg-row:hover { background:#fffdf4; }
+.vg-emoji { font-size:1.15rem; text-align:center; }
+.vg-forms { display:contents; }
+.vg-form { font-weight:700; color:#3d2b1a; display:inline-flex; align-items:baseline; gap:4px; line-height:1.25; white-space:nowrap; }
+.vg-form i { font-style:normal; font-size:.7rem; color:#8b6946; font-weight:600; }
+.vg-f1 { font-weight:800; font-size:1.02rem; }
+.vg-f2 { color:#b45f06; }
+.vg-f3 { color:#7a4fa3; }
+.vg-ru { font-size:.85rem; color:#4a3520; }
+.vg-ipa { font-style:normal; color:#8b6946; font-size:.76rem; font-weight:600; }
+.vg-act { display:flex; gap:6px; justify-content:flex-end; }
+.vg-btn { min-width:38px; height:38px; border-radius:50%; border:2px solid #c49a6c; background:#fff; color:#8b5e34;
+  font-size:.85rem; font-weight:800; display:inline-flex; align-items:center; justify-content:center; padding:0 6px; cursor:pointer; font-family:inherit; }
+.vg-btn.on { background:#c49a6c; color:#fff; }
+.vg-links { padding:4px 14px 14px; background:#fffdf4; border-bottom:1px solid #e1cba1; font-size:.86rem; color:#4a3520; }
+.vg-links[hidden] { display:none; }
+.vg-lt { font-weight:800; font-size:.74rem; color:#8b5e34; text-transform:uppercase; letter-spacing:.05em; margin:12px 0 6px; }
+.vg-pv { display:flex; gap:8px; align-items:flex-start; padding:5px 0; border-bottom:1px dotted #eadfc4; }
+.vg-pv:last-child { border-bottom:0; }
+.vg-pv > span { flex:1; line-height:1.35; }
+.vg-pv b { color:#3d2b1a; }
+.vg-pv i { font-style:normal; color:#8b6946; font-size:.8rem; }
+.vg-chip { display:inline-flex; align-items:center; background:#f1e3c6; border:1px solid #d9c198; border-radius:999px;
+  padding:6px 11px; margin:3px 5px 3px 0; font-size:.82rem; font-weight:700; color:#5f451f; cursor:pointer; font-family:inherit; }
+.vg-ex { padding:3px 0; line-height:1.35; }
+.vg-ex i { font-style:normal; color:#8b6946; font-size:.8rem; display:block; }
+.vg-empty { padding:26px 14px; text-align:center; color:#8b6946; }
+/* в группах бейдж «V2 = V3» лишний — форма уже названа в заголовке группы */
+.vg-row .pattern-badge { display:none; }
+@media (max-width: 640px) {
+  .vg-row {
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"e f a" "r r r";
+    gap:2px 8px; padding:8px 12px; align-items:center;
+  }
+  .vg-emoji { grid-area:e; font-size:1rem; }
+  .vg-forms { grid-area:f; display:flex; flex-wrap:wrap; gap:1px 4px; }
+  .vg-form { font-size:.92rem; }
+  .vg-f1 { font-size:.97rem; }
+  .vg-form:nth-child(2)::before, .vg-form:nth-child(3)::before { content:'→'; color:#b99b6d; margin-right:4px; }
+  .vg-act { grid-area:a; gap:4px; }
+  .vg-btn { min-width:32px; height:32px; font-size:.74rem; }
+  .vg-ru { grid-area:r; font-size:.82rem; color:#6d4c2f; margin-top:2px; }
+}
 .show-more-btn {
   display: block; width: 100%; margin-top: 12px; background: #c49a6c; border: none;
   padding: 14px; border-radius: 999px; color: #fff; font-size: 1rem; cursor: pointer;
@@ -870,6 +942,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
             <button class="search-clear" id="clearTableSearchBtn" aria-label="Очистить поиск таблицы">✕</button>
           </div></div>
           <select id="tableSort" class="table-sort" aria-label="Сортировка таблицы">
+            <option value="groups" selected>⚖️ Группы форм и созвучий</option>
             <option value="v1">По V1 (A→Z)</option>
             <option value="v1desc">По V1 (Z→A)</option>
             <option value="trans">По переводу</option>
@@ -882,10 +955,14 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
           <button id="fullscreenTableBtn" class="speak-btn-small" type="button">📺 На весь экран</button>
           <button class="speak-btn-small" type="button" data-goto="tab2">🎴 Карточки с примерами</button>
         </div>
+        <div id="verbsPatternPills" class="vg-pills" role="group" aria-label="Фильтр по форме"></div>
         <div id="verbsTableCount" class="phrase-counter">Загрузка глаголов…</div>
         <div class="verbs-table-wrap"><div id="verbsTableWrapper"></div></div>
         <button id="verbsTableMore" class="show-more-btn" type="button" style="display:none;">Показать ещё</button>
-        <div class="table-hint">🔊 у формы — озвучить только её: сначала записанное произношение (бесплатный DictionaryAPI / Wikimedia), если его нет — английский нейроголос. Кнопка <b>▶▶</b> — все три формы подряд. На телефоне каждая строка становится карточкой. Плашка «V2 = V3» подсказывает одинаковые формы.</div>
+        <div class="table-hint">⚖️ <b>Группы форм:</b> 🟢 AAA — все три формы одинаковые (cut — cut — cut) · 🟡 AAB — первая равна второй ·
+          🟠 ABB — две последние совпадают (bring — brought — brought) · 🔵 ABA — первая равна третьей (come — came — come) ·
+          🔴 ABC — все разные (go — went — gone). Внутри группы глаголы стоят по <b>одинаковому окончанию</b> (‑ught, ‑ung, ‑ent…).<br>
+          🔗 у глагола раскрывает <b>связи</b>: фразовые глаголы, созвучные глаголы, примеры и родню слова.<br>🔊 у формы — озвучить только её: сначала записанное произношение (бесплатный DictionaryAPI / Wikimedia), если его нет — английский нейроголос. Кнопка <b>▶▶</b> — все три формы подряд. На телефоне каждая строка становится карточкой. Плашка «V2 = V3» подсказывает одинаковые формы.</div>
       </div>
     </div>
   </div>
@@ -2011,34 +2088,262 @@ function verbPatternBadge(v) {
   if (v.v1 === v.v2) return 'V1 = V2';
   return '';
 }
+/* ═══ v140: глаголы — группы одинаковых форм и созвучий ═══════════ */
+var verbsPatternFilter = 'all';
+var VG_ORDER = ['AAA', 'AAB', 'ABB', 'ABA', 'ABC'];
+var VG_META = {
+  AAA: { emoji: '🟢', title: 'AAA · все три формы одинаковые', hint: 'cut — cut — cut: запоминается сразу' },
+  AAB: { emoji: '🟡', title: 'AAB · V1 = V2', hint: 'beat — beat — beaten: меняется только третья' },
+  ABB: { emoji: '🟠', title: 'ABB · V2 = V3', hint: 'bring — brought — brought: две последние совпадают' },
+  ABA: { emoji: '🔵', title: 'ABA · V1 = V3', hint: 'come — came — come: первая и третья совпадают' },
+  ABC: { emoji: '🔴', title: 'ABC · все три разные', hint: 'go — went — gone: учим три формы' }
+};
+function verbPatternOf(v) {
+  var a = String(v.v1 || ''), b = String(v.v2 || ''), c = String(v.v3 || '');
+  if (a === b && b === c) return 'AAA';
+  if (a === b) return 'AAB';
+  if (b === c) return 'ABB';
+  if (a === c) return 'ABA';
+  return 'ABC';
+}
+/* по какой форме ищем созвучие: у ABB/AAA/ABA — по V2, у ABC — по V3 */
+function verbRhymeForm(v, p) { return String((p === 'ABC' ? v.v3 : v.v2) || ''); }
+function verbRhymeKey(v, p) {
+  var f = verbRhymeForm(v, p);
+  return f.length > 3 ? f.slice(-3) : f;
+}
+function verbPatternCounts(list) {
+  var c = { all: list.length, AAA: 0, AAB: 0, ABB: 0, ABA: 0, ABC: 0 };
+  list.forEach(function (v) { c[verbPatternOf(v)]++; });
+  return c;
+}
+/* связи: фразовые глаголы из шпаргалок и первой сотни */
+function verbPhrasal(verb) {
+  var out = [], seen = {};
+  function push(it) {
+    var key = String(it.pv || '').toLowerCase();
+    if (!key || seen[key]) return;
+    seen[key] = 1;
+    out.push({ pv: it.pv, ru: it.ru || it.mean || '', ex: it.ex || '', exru: it.exru || '' });
+  }
+  try {
+    if (typeof PHRASAL_NOTE !== 'undefined' && PHRASAL_NOTE) {
+      PHRASAL_NOTE.forEach(function (g) { if (String(g.verb) === verb) (g.items || []).forEach(push); });
+    }
+  } catch (e) {}
+  try {
+    if (typeof PHRASAL100 !== 'undefined' && PHRASAL100) {
+      PHRASAL100.forEach(function (it) {
+        if (String(it.pv || '').indexOf(verb + ' ') === 0) push(it);
+      });
+    }
+  } catch (e) {}
+  out.sort(function (a, b) { return String(a.pv).localeCompare(String(b.pv)); });
+  return out;
+}
+/* созвучные глаголы: то же окончание одной из форм */
+function verbKin(v) {
+  var p = verbPatternOf(v), k = verbRhymeKey(v, p);
+  if (!k || k.length < 2) return [];
+  var list = (typeof verbs !== 'undefined') ? verbs : [];
+  var out = [];
+  for (var i = 0; i < list.length && out.length < 12; i++) {
+    var o = list[i];
+    if (o.v1 === v.v1) continue;
+    if (verbPatternOf(o) !== p) continue;
+    if (verbRhymeKey(o, p) === k) out.push(o.v1);
+  }
+  return out;
+}
+function vgEsc(x) { return escHtml(x); }
+function verbRowHtml(v) {
+  var i1 = ipaText(v.v1);
+  var pvN = verbPhrasal(v.v1).length;
+  var all = v.v1 + ', ' + v.v2 + ', ' + v.v3;
+  return '<div class="vg-row" data-vg-row="' + vgEsc(v.v1) + '">'
+    + '<span class="vg-emoji">' + escHtml(v.emoji || '📖') + '</span>'
+    + '<span class="vg-forms">'
+    + '<span class="vg-form vg-f1">' + escHtml(v.v1) + '</span>'
+    + '<span class="vg-form vg-f2">' + escHtml(v.v2) + '</span>'
+    + '<span class="vg-form vg-f3">' + escHtml(v.v3) + '</span>'
+    + '</span>'
+    + '<span class="vg-ru">' + (i1 ? '<i class="vg-ipa">[' + vgEsc(i1) + ']</i> ' : '') + escHtml(v.trans) + '</span>'
+    + '<span class="vg-act">'
+    + '<button type="button" class="vg-btn" data-vg-say="' + vgEsc(all) + '" title="Все три формы" aria-label="Озвучить три формы: ' + vgEsc(all) + '">▶▶</button>'
+    + '<button type="button" class="vg-btn" data-vg-links="' + vgEsc(v.v1) + '" title="Связи" aria-label="Связи глагола ' + vgEsc(v.v1) + '">🔗' + (pvN ? '<sup>' + pvN + '</sup>' : '') + '</button>'
+    + '</span></div>'
+    + '<div class="vg-links" hidden></div>';
+}
+function verbLinksHtml(v) {
+  var h = '';
+  var pv = verbPhrasal(v.v1);
+  if (pv.length) {
+    h += '<div class="vg-lt">🧩 Фразовые глаголы — ' + pv.length + '</div>';
+    pv.forEach(function (it, i) {
+      h += '<div class="vg-pv"' + (i >= 6 ? ' hidden' : '') + '><button type="button" class="vg-btn" data-vg-say="' + vgEsc(it.pv) + '" aria-label="Озвучить ' + vgEsc(it.pv) + '">🔊</button>'
+        + '<span><b>' + escHtml(it.pv) + '</b> — ' + escHtml(it.ru)
+        + (it.ex ? '<br><i>' + escHtml(it.ex) + (it.exru ? ' — ' + escHtml(it.exru) : '') + '</i>' : '') + '</span></div>';
+    });
+    if (pv.length > 6) h += '<button type="button" class="vg-chip" data-vg-morepv="1">＋ показать все ' + pv.length + '</button>';
+  }
+  var kin = verbKin(v);
+  if (kin.length) {
+    h += '<div class="vg-lt">🎵 Такое же окончание</div><div>'
+      + kin.map(function (w) { return '<button type="button" class="vg-chip" data-vg-find="' + vgEsc(w) + '">' + escHtml(w) + '</button>'; }).join('')
+      + '</div>';
+  }
+  var ex = [[v.ex1, v.tr1], [v.ex2, v.tr2], [v.ex3, v.tr3]].filter(function (x) { return x[0]; });
+  if (ex.length) {
+    h += '<div class="vg-lt">💬 Примеры</div>';
+    ex.forEach(function (x) {
+      h += '<div class="vg-ex">' + escHtml(x[0]) + (x[1] ? '<i>' + escHtml(x[1]) + '</i>' : '') + '</div>';
+    });
+  }
+  var fam = [];
+  try { fam = (window.WordDigest && WordDigest.set) ? WordDigest.set(v.v1).map(function (x) { return x.en; }) : []; } catch (e) { fam = []; }
+  fam = fam.filter(function (w) { return w && w !== v.v1; }).slice(0, 10);
+  if (fam.length) {
+    h += '<div class="vg-lt">🌱 Родня слова</div><div>'
+      + fam.map(function (w) { return '<button type="button" class="vg-chip" data-vg-find="' + vgEsc(w) + '">' + escHtml(w) + '</button>'; }).join('')
+      + '</div>';
+  }
+  if (!h) h = '<div class="vg-lt">🔗 Связей пока нет</div><div class="vg-ex">Загляни в «📌 Шпаргалки → 📓 Фразовые глаголы».</div>';
+  return h;
+}
+function verbBaseFiltered() {
+  var list = (typeof verbs !== 'undefined') ? verbs.slice() : [];
+  var qEl = document.getElementById('tableSearchInput');
+  var q = qEl ? qEl.value.toLowerCase().trim() : '';
+  if (q) {
+    list = list.filter(function (v) {
+      return [v.v1, v.v2, v.v3, v.trans].some(function (x) { return x && String(x).toLowerCase().indexOf(q) !== -1; });
+    });
+  }
+  if (verbsPatternFilter !== 'all') {
+    list = list.filter(function (v) { return verbPatternOf(v) === verbsPatternFilter; });
+  }
+  return list;
+}
+function buildVerbGroups(list) {
+  var byP = {};
+  list.forEach(function (v) { var p = verbPatternOf(v); (byP[p] = byP[p] || []).push(v); });
+  var groups = [];
+  VG_ORDER.forEach(function (p) {
+    var arr = byP[p] || [];
+    if (!arr.length) return;
+    var buckets = {}, order = [];
+    arr.forEach(function (v) {
+      var k = verbRhymeKey(v, p) || '~';
+      if (!buckets[k]) { buckets[k] = []; order.push(k); }
+      buckets[k].push(v);
+    });
+    var big = [], small = [];
+    order.forEach(function (k) { (buckets[k].length >= 2 ? big : small).push(k); });
+    big.sort(function (a, b) { return buckets[b].length - buckets[a].length || String(a).localeCompare(String(b)); });
+    big.forEach(function (k) {
+      groups.push({ p: p, key: k, label: '🎵 окончание ‑' + k, rows: buckets[k] });
+    });
+    if (small.length) {
+      var rest = [];
+      small.forEach(function (k) { rest = rest.concat(buckets[k]); });
+      rest.sort(function (a, b) { return String(a.v1).localeCompare(String(b.v1)); });
+      groups.push({ p: p, key: '~', label: '🎵 без пары по окончанию — по алфавиту', rows: rest });
+    }
+  });
+  groups.forEach(function (g) {
+    g.rows.sort(function (a, b) { return String(a.v1).localeCompare(String(b.v1)); });
+  });
+  return groups;
+}
 function getFilteredVerbsForTable() {
-  const list = (typeof verbs !== 'undefined') ? verbs.slice() : [];
-  const qEl = document.getElementById('tableSearchInput');
-  const q = qEl ? qEl.value.toLowerCase().trim() : '';
-  let filtered = list;
-  if (q) filtered = list.filter(v => [v.v1, v.v2, v.v3, v.trans].some(x => x && String(x).toLowerCase().includes(q)));
-  const sortEl = document.getElementById('tableSort');
-  const mode = sortEl ? sortEl.value : 'v1';
-  if (mode === 'pattern') filtered.sort((a, b) => { const r = v => (v.v1 === v.v2 && v.v2 === v.v3) ? 0 : (v.v2 === v.v3 ? 1 : (v.v1 === v.v3 ? 2 : (v.v1 === v.v2 ? 3 : 4))); return r(a) - r(b) || String(a.v2).localeCompare(String(b.v2)) || String(a.v3).localeCompare(String(b.v3)) || String(a.v1).localeCompare(String(b.v1)); });
-  else if (mode === 'v2') filtered.sort((a, b) => String(a.v2).localeCompare(String(b.v2)) || String(a.v1).localeCompare(String(b.v1)));
-  else if (mode === 'v3') filtered.sort((a, b) => String(a.v3).localeCompare(String(b.v3)) || String(a.v1).localeCompare(String(b.v1)));
-  else if (mode === 'v2end' || mode === 'v3end') filtered.sort((a, b) => { const k = mode === 'v2end' ? 'v2' : 'v3'; const ra = String(a[k]).split('').reverse().join(''); const rb = String(b[k]).split('').reverse().join(''); return ra.localeCompare(rb) || String(a.v2).localeCompare(String(b.v2)) || String(a.v1).localeCompare(String(b.v1)); });
-  else if (mode === 'trans') filtered.sort((a, b) => String(a.trans).localeCompare(String(b.trans), 'ru'));
-  else if (mode === 'v1desc') filtered.sort((a, b) => String(b.v1).localeCompare(String(a.v1)));
-  else filtered.sort((a, b) => String(a.v1).localeCompare(String(b.v1)));
+  var filtered = verbBaseFiltered();
+  var sortEl = document.getElementById('tableSort');
+  var mode = sortEl ? sortEl.value : 'groups';
+  if (mode === 'pattern') filtered.sort(function (a, b) { var r = function (v) { var p = verbPatternOf(v); return p === 'AAA' ? 0 : p === 'ABB' ? 1 : p === 'ABA' ? 2 : p === 'AAB' ? 3 : 4; }; return r(a) - r(b) || String(a.v2).localeCompare(String(b.v2)) || String(a.v3).localeCompare(String(b.v3)) || String(a.v1).localeCompare(String(b.v1)); });
+  else if (mode === 'v2') filtered.sort(function (a, b) { return String(a.v2).localeCompare(String(b.v2)) || String(a.v1).localeCompare(String(b.v1)); });
+  else if (mode === 'v3') filtered.sort(function (a, b) { return String(a.v3).localeCompare(String(b.v3)) || String(a.v1).localeCompare(String(b.v1)); });
+  else if (mode === 'v2end' || mode === 'v3end') filtered.sort(function (a, b) { var k = mode === 'v2end' ? 'v2' : 'v3'; var ra = String(a[k]).split('').reverse().join(''); var rb = String(b[k]).split('').reverse().join(''); return ra.localeCompare(rb) || String(a.v1).localeCompare(String(b.v1)); });
+  else if (mode === 'trans') filtered.sort(function (a, b) { return String(a.trans).localeCompare(String(b.trans), 'ru'); });
+  else if (mode === 'v1desc') filtered.sort(function (a, b) { return String(b.v1).localeCompare(String(a.v1)); });
+  else filtered.sort(function (a, b) { return String(a.v1).localeCompare(String(b.v1)); });
   return filtered;
 }
+function renderVerbsPatternPills() {
+  var box = document.getElementById('verbsPatternPills');
+  if (!box) return;
+  var all = (typeof verbs !== 'undefined') ? verbs : [];
+  var c = verbPatternCounts(all);
+  var html = '<button type="button" class="vg-pill' + (verbsPatternFilter === 'all' ? ' on' : '') + '" data-vg-pattern="all">Все<small>' + c.all + '</small></button>';
+  VG_ORDER.forEach(function (p) {
+    if (!c[p]) return;
+    html += '<button type="button" class="vg-pill' + (verbsPatternFilter === p ? ' on' : '') + '" data-vg-pattern="' + p + '" title="' + VG_META[p].hint + '">'
+      + VG_META[p].emoji + ' ' + p + '<small>' + c[p] + '</small></button>';
+  });
+  box.innerHTML = html;
+}
+function renderVerbsTableGroups() {
+  var wrapper = document.getElementById('verbsTableWrapper');
+  if (!wrapper) return 0;
+  var qEl = document.getElementById('tableSearchInput');
+  var q = qEl ? qEl.value.trim() : '';
+  var filtered = verbBaseFiltered();
+  var groups = buildVerbGroups(filtered);
+  /* собираем по типу формы: [{p, rows, subs:[{label, rows}]}] */
+  var blocks = [];
+  groups.forEach(function (g) {
+    var last = blocks[blocks.length - 1];
+    if (!last || last.p !== g.p) { last = { p: g.p, subs: [], n: 0 }; blocks.push(last); }
+    last.subs.push(g);
+    last.n += g.rows.length;
+  });
+  var html = '';
+  blocks.forEach(function (b, bi) {
+    var meta = VG_META[b.p];
+    var open = q ? true : bi === 0;
+    html += '<details class="vg" data-vg-group="' + b.p + '"' + (open ? ' open' : '') + '>'
+      + '<summary><span class="vg-emoji">' + meta.emoji + '</span>'
+      + '<span class="vg-ttl"><b>' + escHtml(meta.title) + '</b><i>' + escHtml(meta.hint) + '</i></span>'
+      + '<span class="vg-n">' + b.n + '</span></summary>';
+    var multi = b.subs.length > 1;
+    b.subs.forEach(function (g, gi) {
+      var rowsHtml = g.rows.map(function (v) { return verbRowHtml(v); }).join('');
+      if (!multi) { html += rowsHtml; return; }
+      /* внутри формы созвучия тоже свёрнуты: первые три открыты, остальные по клику */
+      var openSub = q ? true : (gi < 3 && g.key !== '~');
+      html += '<details class="vg-sd"' + (openSub ? ' open' : '') + '>'
+        + '<summary>' + escHtml(g.label) + '<span class="vg-sd-n">' + g.rows.length + '</span></summary>'
+        + rowsHtml + '</details>';
+    });
+    html += '</details>';
+  });
+  wrapper.innerHTML = html || '<div class="vg-empty">😔 Ничего не найдено. Сбрось фильтр или поищи по другому слову.</div>';
+  return filtered.length;
+}
 function renderVerbsTable() {
-  const wrapper = document.getElementById('verbsTableWrapper');
+  var wrapper = document.getElementById('verbsTableWrapper');
   if (!wrapper) return;
-  const countEl = document.getElementById('verbsTableCount');
-  const moreBtn = document.getElementById('verbsTableMore');
+  var countEl = document.getElementById('verbsTableCount');
+  var moreBtn = document.getElementById('verbsTableMore');
   if (typeof verbs === 'undefined') { wrapper.innerHTML = '<div style="padding:20px;text-align:center;">⚠️ verbs.js не загружен</div>'; return; }
-  const filtered = getFilteredVerbsForTable();
-  const shownCount = Math.min(verbsTableShown, filtered.length);
+  renderVerbsPatternPills();
+  var sortEl = document.getElementById('tableSort');
+  var mode = sortEl ? sortEl.value : 'groups';
+  if (mode === 'groups') {
+    if (moreBtn) moreBtn.style.display = 'none';
+    var total = renderVerbsTableGroups();
+    if (countEl) {
+      var groupsN = buildVerbGroups(verbBaseFiltered()).length;
+      countEl.textContent = 'Найдено ' + total + ' ' + (total % 10 === 1 && total % 100 !== 11 ? 'глагол' : 'глаголов')
+        + ' · ' + groupsN + ' ' + (groupsN % 10 === 1 && groupsN % 100 !== 11 ? 'группа' : 'групп')
+        + (total !== verbs.length ? ' (всего в базе: ' + verbs.length + ')' : '');
+    }
+    return;
+  }
+  var filtered = getFilteredVerbsForTable();
+  var shownCount = Math.min(verbsTableShown, filtered.length);
   if (countEl) countEl.textContent = `Показано ${shownCount} из ${filtered.length} глаголов` + (filtered.length !== verbs.length ? ` (всего в базе: ${verbs.length})` : '');
   if (!filtered.length) {
-    wrapper.innerHTML = '<div style="padding:30px;text-align:center;">😔 Ничего не найдено. Попробуй другой запрос.</div>';
+    wrapper.innerHTML = '<div class="vg-empty">😔 Ничего не найдено. Попробуй другой запрос.</div>';
     if (moreBtn) moreBtn.style.display = 'none';
     return;
   }
@@ -2069,6 +2374,49 @@ function renderVerbsTable() {
     const hasMore = filtered.length > verbsTableShown;
     moreBtn.style.display = hasMore ? 'block' : 'none';
     if (hasMore) moreBtn.textContent = `Показать ещё (осталось: ${filtered.length - verbsTableShown})`;
+  }
+}
+function vgClickHandler(e) {
+  var say = e.target.closest('[data-vg-say]');
+  if (say) { e.preventDefault(); speakText(say.getAttribute('data-vg-say')); return; }
+  var find = e.target.closest('[data-vg-find]');
+  if (find) {
+    e.preventDefault();
+    var inp = document.getElementById('tableSearchInput');
+    if (inp) { inp.value = find.getAttribute('data-vg-find'); inp.dispatchEvent(new Event('input')); }
+    return;
+  }
+  var pill = e.target.closest('[data-vg-pattern]');
+  if (pill) {
+    e.preventDefault();
+    verbsPatternFilter = pill.getAttribute('data-vg-pattern');
+    renderVerbsTable();
+    return;
+  }
+  var morePv = e.target.closest('[data-vg-morepv]');
+  if (morePv) {
+    e.preventDefault();
+    var box0 = morePv.parentNode;
+    if (box0) {
+      Array.prototype.forEach.call(box0.querySelectorAll('.vg-pv[hidden]'), function (x) { x.hidden = false; });
+    }
+    morePv.remove();
+    return;
+  }
+  var btn = e.target.closest('[data-vg-links]');
+  if (btn) {
+    e.preventDefault();
+    var row = btn.closest('.vg-row');
+    var box = row ? row.nextElementSibling : null;
+    if (!box || !box.classList.contains('vg-links')) return;
+    if (!box.dataset.filled) {
+      var verb = (typeof verbs !== 'undefined') ? verbs.filter(function (v) { return v.v1 === btn.getAttribute('data-vg-links'); })[0] : null;
+      box.innerHTML = verb ? verbLinksHtml(verb) : '';
+      box.dataset.filled = '1';
+    }
+    var willOpen = box.hidden;
+    box.hidden = !willOpen;
+    btn.classList.toggle('on', willOpen);
   }
 }
 function showMoreVerbsTable() { verbsTableShown += VERBS_TABLE_STEP; renderVerbsTable(); }
@@ -4449,9 +4797,18 @@ function init() {
   if (vse) vse.addEventListener('change', generateExamples);
   const tsi = document.getElementById('tableSearchInput'), tsort = document.getElementById('tableSort'),
         tmore = document.getElementById('verbsTableMore'), tclear = document.getElementById('clearTableSearchBtn');
-  if (tsi) tsi.addEventListener('input', () => { verbsTableShown = 60; if (tclear) tclear.style.display = tsi.value ? 'flex' : 'none'; renderVerbsTable(); });
-  if (tsort) tsort.addEventListener('change', () => { verbsTableShown = 60; renderVerbsTable(); });
+  if (tsi && !tsi.dataset.vgBound) {
+    tsi.dataset.vgBound = '1';
+    tsi.addEventListener('input', () => { verbsTableShown = 60; if (tclear) tclear.style.display = tsi.value ? 'flex' : 'none'; renderVerbsTable(); });
+  }
+  if (tsort && !tsort.dataset.vgBound) {
+    tsort.dataset.vgBound = '1';
+    tsort.addEventListener('change', () => { verbsTableShown = 60; renderVerbsTable(); });
+  }
   if (tmore) tmore.addEventListener('click', showMoreVerbsTable);
+  const vtw = document.getElementById('verbsTableWrapper'), vpp = document.getElementById('verbsPatternPills');
+  if (vtw && !vtw.dataset.vgBound) { vtw.dataset.vgBound = '1'; vtw.addEventListener('click', vgClickHandler); }
+  if (vpp && !vpp.dataset.vgBound) { vpp.dataset.vgBound = '1'; vpp.addEventListener('click', vgClickHandler); }
   if (tclear) tclear.addEventListener('click', () => { if (tsi) { tsi.value = ''; tclear.style.display = 'none'; verbsTableShown = 60; renderVerbsTable(); tsi.focus(); } });
   window.whenTab('tab8', function () { renderCategoryFilters(); renderPhrases(); });
   const ps = document.getElementById('phraseSearchInput'), cpb = document.getElementById('clearPhraseSearchBtn');

@@ -11,6 +11,7 @@ const verbs = [
     {v1:"drink",v2:"drank",v3:"drunk",trans:"пить",emoji:"🥤",ex1:"I drink coffee.",ex2:"He drank water.",ex3:"She has drunk tea.",tr1:"Я пью кофе.",tr2:"Он выпил воду.",tr3:"Она выпила чай."},
     {v1:"eat",v2:"ate",v3:"eaten",trans:"есть",emoji:"🍎",ex1:"I eat apples.",ex2:"She ate pizza.",ex3:"I have eaten.",tr1:"Я ем яблоки.",tr2:"Она съела пиццу.",tr3:"Я поел."},
     {v1:"fall",v2:"fell",v3:"fallen",trans:"падать",emoji:"🍂",ex1:"Leaves fall.",ex2:"The tree fell.",ex3:"He has fallen.",tr1:"Листья падают.",tr2:"Дерево упало.",tr3:"Он упал."},
+    {v1:"fit",v2:"fit",v3:"fit",trans:"подходить по размеру",emoji:"📐",ex1:"These shoes fit me.",ex2:"The dress fit perfectly.",ex3:"It has fit since then.",tr1:"Эти туфли мне подходят.",tr2:"Платье сидело идеально.",tr3:"С тех пор оно подходит."},
     {v1:"feel",v2:"felt",v3:"felt",trans:"чувствовать",emoji:"❤️",ex1:"I feel good.",ex2:"She felt sad.",ex3:"I have felt this before.",tr1:"Я чувствую себя хорошо.",tr2:"Она почувствовала грусть.",tr3:"Я чувствовал это раньше."},
     {v1:"find",v2:"found",v3:"found",trans:"находить",emoji:"🔍",ex1:"I find it.",ex2:"She found her keys.",ex3:"He has found a job.",tr1:"Я нахожу это.",tr2:"Она нашла свои ключи.",tr3:"Он нашёл работу."},
     {v1:"fly",v2:"flew",v3:"flown",trans:"летать",emoji:"✈️",ex1:"Birds fly.",ex2:"The plane flew.",ex3:"I have flown to Paris.",tr1:"Птицы летают.",tr2:"Самолёт летел.",tr3:"Я летал в Париж."},
