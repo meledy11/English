@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-25T23:36:07.856Z",
+  "savedAt": "2026-12-26T00:14:51.069Z",
   "summary": {
     "srs": 84,
-    "artifacts": 154,
-    "myCards": 92,
+    "artifacts": 155,
+    "myCards": 93,
     "words": 49
   },
   "artifacts": [
+    {
+      "id": "ai:my3o2yb4a7ag",
+      "type": "ai",
+      "title": "Моя карточка · life: use",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** use to или used to\n**Метка:** Грамматика\n**emoji:** 🔧\n**text:** «Used to» — привычка в прошлом: I used to smoke. «Be used to» — быть привычным к чему-то: I'm used to it. Не путай с «use to» — это только после did: Did you use to smoke?\n**ex:** I used to live in Rome, but now I'm used to London.\n**tone:** c-lav",
+      "at": 1798244056624
+    },
     {
       "id": "ai:my3mp0k9ddb8",
       "type": "ai",
@@ -4132,6 +4141,16 @@
     ],
     "life": [
       {
+        "title": "use to или used to",
+        "tag": "Грамматика",
+        "emoji": "🔧",
+        "text": "«Used to» — привычка в прошлом: I used to smoke. «Be used to» — быть привычным к чему-то: I'm used to it. Не путай с «use to» — это только после did: Did you use to smoke?",
+        "ex": "I used to live in Rome, but now I'm used to London.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:life:my3o2yb21xa"
+      },
+      {
         "title": "Forgive и предлог for",
         "tag": "Грамматика",
         "emoji": "🤝",
@@ -5737,7 +5756,7 @@
       "en:crept": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 3,
+        "seen": 4,
         "ok": 0,
         "en": "crept",
         "ru": "крался, полз (прош. вр.)",
@@ -5751,8 +5770,8 @@
             "affix": ""
           },
           {
-            "word": "creepy",
-            "ru": "жуткий, жутковатый",
+            "word": "creeping",
+            "ru": "ползучий; ползание",
             "affix": ""
           },
           {
@@ -5843,7 +5862,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 21
+      "2026-12-26": 22
     },
     "goal": 10,
     "reminder": {
