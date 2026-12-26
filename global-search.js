@@ -151,6 +151,14 @@
       if (window.Cheats && Cheats.openSection) Cheats.openSection(sec);
     } catch (e) {}
   }
+  /* v138: выжимка открывается шторкой на весь экран, но с ВИДИМОЙ кнопкой
+     закрытия (снизу и сверху), закрытием по фону, по Esc и с блокировкой
+     прокрутки страницы под ней. Раньше ✕ уезжал под шапку и его не было. */
+  function closeWord() {
+    var d = document.getElementById('gsDigest');
+    if (d) d.classList.remove('on');
+    document.body.classList.remove('gs-lock');
+  }
   function openWord(word) {
     var d = document.getElementById('gsDigest');
     if (!d) {
@@ -162,8 +170,20 @@
     var inner = '';
     try { inner = window.WordDigest ? WordDigest.html(word, { selectable: false }) : ''; } catch (e) {}
     if (!inner) inner = 'Нет данных по слову «' + esc(word) + '».';
-    d.innerHTML = '<div class="gs-digest-box"><button type="button" class="gs-digest-x" data-gs-close="1">✕</button>' + inner + '</div>';
+    d.innerHTML =
+      '<div class="gs-digest-box" role="dialog" aria-modal="true" aria-label="Выжимка по слову">' +
+        '<div class="gs-digest-top">' +
+          '<span class="gs-digest-title">📋 ' + esc(word) + '</span>' +
+          '<button type="button" class="gs-digest-x" data-gs-close="1" aria-label="Закрыть выжимку">✕</button>' +
+        '</div>' +
+        '<div class="gs-digest-body">' + inner + '</div>' +
+        '<div class="gs-digest-foot">' +
+          '<button type="button" class="gs-digest-done" data-gs-close="1">Закрыть</button>' +
+        '</div>' +
+      '</div>';
     d.classList.add('on');
+    document.body.classList.add('gs-lock');
+    try { var b = d.querySelector('.gs-digest-body'); if (b) b.scrollTop = 0; } catch (e) {}
   }
   function openWordMeta(word) { return word; }
 
@@ -171,7 +191,9 @@
     var t = e.target;
     if (!t || !t.closest) return;
     var close = t.closest('[data-gs-close]');
-    if (close) { var d = document.getElementById('gsDigest'); if (d) d.classList.remove('on'); return; }
+    if (close) { closeWord(); return; }
+    var ov = t.closest('#gsDigest');
+    if (ov && !t.closest('.gs-digest-box')) { closeWord(); return; }   // тап по фону закрывает
     var row = t.closest('[data-gs-word]');
     if (row) {
       var sec = row.getAttribute('data-gs-sec');
@@ -215,8 +237,15 @@
 
   /* v130: словарь шпаргалок собирается порциями в простое → индекс надо пересобрать */
   try { window.addEventListener('cheatsDictReady', function () { INDEX = null; }); } catch (e) {}
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      var d = document.getElementById('gsDigest');
+      if (d && d.classList.contains('on')) closeWord();
+    }
+  });
+
   window.GlobalSearch = {
     index: build, search: search, html: html, where: where, label: label,
-    openSection: openSection, openWord: openWord
+    openSection: openSection, openWord: openWord, closeWord: closeWord
   };
 })();

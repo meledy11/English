@@ -359,9 +359,11 @@
       if (withRu) out.ru = withRu.ru;
     }
     if (!out.examples.length && out.secs.length) {
-      var withEx = out.secs.filter(function (x) { return x.ex; })[0];
+      /* берём настоящий пример, а не цепочку «care → careful → carefully» */
+      var withEx = out.secs.filter(function (x) { return x.ex && !/→/.test(x.ex); })[0];
       if (withEx) out.examples = [{ en: withEx.ex, ru: withEx.exru || '' }];
     }
+    out.examples = (out.examples || []).filter(function (x) { return x.en && !/→/.test(x.en); });
     out.inBase = !!(out.lesson || out.dict || out.verb || out.builder || out.chains.length ||
       out.linkers.length || out.pairs.length || out.cats.length || out.prefixWords.length ||
       out.roots.length || out.secs.length);
