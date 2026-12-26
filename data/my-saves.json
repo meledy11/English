@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T01:30:31.579Z",
+  "savedAt": "2026-12-26T01:38:06.273Z",
   "summary": {
     "srs": 92,
-    "artifacts": 160,
+    "artifacts": 161,
     "myCards": 100,
     "words": 57
   },
   "artifacts": [
+    {
+      "id": "ai:my3r2iqo46s7",
+      "type": "ai",
+      "title": "Конструкция: be able to + V",
+      "kind": "cheats",
+      "tab": "tab21",
+      "body": "1) Устройство: подлежащее + be (am/is/are/was/were) + able + to + глагол в начальной форме. Порядок частей фиксированный: be согласуется с подлежащим, able не меняется, после to — инфинитив без -s/-ed.\n\n2) Примеры:\n- \"We were able to finish the report before Friday.\" — Мы смогли закончить отчёт до пятницы.\n- \"He isn't able to lift that box alone.\" — Он не может поднять эту коробку один.\n\n3) Говорят, когда нужно выразить способность или возможность, особенно там, где can/could неудобны: после will, have, might, to, -ing (\"I'll be able to help\", \"being able to drive\"). Часто путают с can: can — только настоящее/прошлое (could), без инфинитива и -ing; be able to закрывает эти пробелы. Также не путать с \"be capable of + -ing\" — там другая конструкция.",
+      "at": 1798249075296
+    },
     {
       "id": "ai:my3qsqstogzw",
       "type": "ai",
