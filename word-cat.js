@@ -175,6 +175,13 @@
     var kinds = ['core', 'topics', 'families', 'synonyms', 'suffix', 'prefixes', 'phrasal'];
     for (var i = 0; i < kinds.length; i++) if (has(kinds[i], st)) return true;
     if (has(kinds[0], st + 'e') || has(kinds[0], st + 'y')) return true;
+    /* v143: частотный список слов (47 000) — иначе normal words вроде
+       liable / tract / rely не считались известными основой */
+    try {
+      if (window.WordList && window.WordList.has) {
+        if (window.WordList.has(st) || window.WordList.has(st + 'e') || window.WordList.has(st + 'y')) return true;
+      }
+    } catch (e) {}
     return false;
   }
   function byMorphology(w) {
@@ -184,6 +191,7 @@
       if (w.length > sf.length + 3 && w.slice(-sf.length) === sf) {
         var stem = w.slice(0, w.length - sf.length);
         if (knownStem(stem)) return 'suffix';
+        if (sf === 'tion' && (knownStem(stem + 't') || knownStem(stem + 'te'))) return 'suffix';
       }
     }
     for (var i = 0; i < PREFIXES.length; i++) {
@@ -218,6 +226,23 @@
       if (found.length) return { kind: 'word', cat: found[0], cats: found, why: RU_HINT[found[0]] };
       var m = byMorphology(n);
       if (m) return { kind: 'word', cat: m, cats: [m], why: RU_HINT[m] };
+      /* v143: слово есть в частотном списке → оно реальное:
+         кладём хотя бы в семьи и словообразование, а не «просто моё» */
+      try {
+        if (window.WordList && window.WordList.has(n)) {
+          var extra = [];
+          for (var q = 0; q < SUFFIXES.length; q++) {
+            var sfx = SUFFIXES[q];
+            if (n.length > sfx.length + 3 && n.slice(-sfx.length) === sfx) { extra.push('suffix'); break; }
+          }
+          for (var q2 = 0; q2 < PREFIXES.length; q2++) {
+            var pf = PREFIXES[q2];
+            if (n.length > pf.length + 3 && n.indexOf(pf) === 0) { extra.push('prefixes'); break; }
+          }
+          extra.unshift('families');
+          return { kind: 'word', cat: extra[0], cats: extra, why: 'есть в словаре английских слов' };
+        }
+      } catch (e2) {}
       return { kind: 'word', cat: 'mine', cats: ['mine'], why: RU_HINT.mine };
     }
 

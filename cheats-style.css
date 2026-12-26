@@ -1199,3 +1199,21 @@ body.night .own-table td { border-color: #2f3d4a; }
 .sr-grp[open] > summary::before { content: '▾ '; }
 .sr-grp-n { font-size: .72rem; color: #8a6b2a; background: #f6ecd6; border-radius: 999px; padding: 0 6px; margin-left: 4px; }
 .wd-chip-set { background: #eefaf1; border-color: #a9dcbb; }
+
+/* ═══ v143: поиск внутри раздела — лишнее сворачивается ═══ */
+.ch-secfilter {
+  display: flex; align-items: center; gap: 8px; margin: 10px 0 6px;
+  background: #fff; border: 2px solid #d9c198; border-radius: 999px; padding: 4px 8px 4px 12px;
+}
+.ch-secfilter-ico { font-size: .95rem; }
+.ch-secfilter-in {
+  flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: transparent;
+  font-family: inherit; font-size: .9rem; color: #3d2b1a; padding: 9px 0; min-height: 40px;
+}
+.ch-secfilter-x {
+  flex: 0 0 auto; width: 34px; height: 34px; min-width: 34px; border-radius: 50%;
+  border: 2px solid #c49a6c; background: #fff; color: #8b5e34; font-weight: 800; cursor: pointer;
+}
+.ch-secfilter-info { flex: 0 0 auto; font-size: .74rem; font-weight: 700; color: #8b6946; }
+.ch-secfilter-info.none { display: none; }
+.ch-sec-hide { display: none !important; }

@@ -192,10 +192,16 @@
   function cats(w) {
     var out = [];
     try { out = (window.WordCat && WordCat.allCats) ? WordCat.allCats(w) : []; } catch (e) { out = []; }
-    if (!out.length) { try { out = [WordCat.classify(w).cat]; } catch (e) {} }
+    if (!out.length) { try { var cc = WordCat.classify(w); out = (cc.cats || [cc.cat]).slice(); } catch (e) {} }
+    /* v143: даже если слова нет в разделах — морфология говорит,
+       куда оно годится: re- → приставки, -able → словообразование,
+       rely/reliably/reliability → семьи. Без ИИ. */
+    try { placesOf(w).forEach(function (c) { if (out.indexOf(c) === -1) out.push(c); }); } catch (e) {}
     out = out.map(function (c) { return c === 'prefixes' ? 'affixes' : c; })
       .filter(function (c) { return c && c !== 'mine'; });
-    return out;
+    /* убираем повторы после преобразования */
+    var seen = {};
+    return out.filter(function (c) { if (seen[c]) return false; seen[c] = 1; return true; });
   }
   function where(w) {
     var res = { srs: null, myCards: [], fav: false };
@@ -422,6 +428,14 @@
       var ipa = window.IPA_CMU || {};
       Object.keys(ipa).forEach(function (k) { if (m[k] === undefined) m[k] = ''; });
     } catch (e) {}
+    /* v143: частотный список (47 000 слов) — иначе «reliable», «distraction»
+       считались несуществующими и семья не собиралась */
+    try {
+      if (window.WordList && window.WordList.all) {
+        var wl = window.WordList.all();
+        Object.keys(wl).forEach(function (k) { if (m[k] === undefined) m[k] = ''; });
+      }
+    } catch (e) {}
     _known = m;
     return m;
   }
@@ -432,7 +446,9 @@
     ['-er', 'сущ.: тот, кто делает'], ['-or', 'сущ.: деятель'], ['-ist', 'сущ.: специалист'],
     ['-ness', 'сущ.: качество'], ['-ity', 'сущ.: качество'], ['-ance', 'сущ.: состояние'],
     ['-ment', 'сущ.: результат'], ['-ship', 'сущ.: связь/статус'], ['-tion', 'сущ.: процесс'],
-    ['-able', 'прил.: который можно'], ['-ful', 'прил.: полный чего-то'], ['-less', 'прил.: без чего-то'],
+    ['-able', 'прил.: который можно'], ['-ably', 'наречие от -able'], ['-ability', 'сущ.: способность'],
+    ['-ance', 'сущ.: состояние'], ['-ant', 'сущ./прил.: действующий'],
+    ['-ful', 'прил.: полный чего-то'], ['-less', 'прил.: без чего-то'],
     ['-ous', 'прил.: обладающий'], ['-ish', 'прил.: слегка такой'], ['-al', 'прил.: относящийся'],
     ['-ly', 'наречие'], ['-ing', 'причастие / -ние'], ['-ed', 'причастие: сделанный'],
     ['-en', 'глагол: сделать таким']
@@ -444,7 +460,7 @@
     var core = String(sfx).replace(/^-+/, '');
     var out = [stem + core];
     if (/y$/.test(stem)) out.push(stem.slice(0, -1) + 'i' + core);          // happy → happiness
-    if (/e$/.test(stem)) out.push(stem.slice(0, -1) + core);                // create → creation
+    if (/e$/.test(stem) && /^[aeiou]/.test(core)) out.push(stem.slice(0, -1) + core); // create → creation (не carly)
     if (/[^aeiou][aeiou][bdgklmnprt]$/.test(stem)) out.push(stem + stem.slice(-1) + core); // big → bigger
     if (/tion$/.test(core)) {
       out.push(stem + 't' + core);                                         // act → action
@@ -470,23 +486,8 @@
     push(w, '', 'base', dict[norm(w)] || '');
     /* 1. родня из базы приложения */
     familyWords(w).forEach(function (f) { push(f.word, '', 'family', f.ru); });
-    /* 2. корень: following → follow, unhappy → happy, running → run */
-    var root = w;
-    var tries = [];
-    SUF.forEach(function (pr) {
-      var core = String(pr[0]).replace(/^-+/, '');
-      if (w.length > core.length + 2 && w.slice(-core.length) === core) {
-        var cut = w.slice(0, w.length - core.length);
-        tries.push(cut, cut + 'e', cut.replace(/i$/, 'y'), cut + cut.slice(-1), cut + 'y');
-      }
-    });
-    var preM = w.match(/^(un|re|dis|mis|over|under|pre|post|non|de|co|in|im)/);
-    if (preM) tries.push(w.slice(preM[1].length));
-    if (/i/.test(w)) tries.push(w.replace(/i/g, 'y'));
-    for (var ti = 0; ti < tries.length; ti++) {
-      var cand = tries[ti];
-      if (cand && cand !== w && exists(cand) && cand.length >= 3) { root = cand; break; }
-    }
+    /* 2. корень: following → follow, unhappy → happy, distraction → distract */
+    var root = rootOf(w);
     if (root !== w) push(root, '', 'root');
     /* 3. формы от корня — только реально существующие слова */
     var stem = root;
@@ -671,12 +672,9 @@
     }
 
     /* 8. предупреждение, если слова нет в базе */
-    if (d.word && !d.inBase && !(opts.selectable && (d.cats || []).length)) {
-      h += '<div class="wd-warn">⚠️ <b>В базе приложения такого слова нет</b> — своих разделов, родни и примеров у него тоже нет. ' +
-        'По умолчанию оно уйдёт в ➕ <b>Мои слова</b>, повторение и словарь. Нужны шпаргалки — включите разделы ниже.</div>';
-    } else if (opts.selectable && !(d.cats || []).length) {
-      h += '<div class="wd-warn wd-warn-soft">ℹ️ Готового раздела в базе для этого слова нет — по умолчанию оно уйдёт ' +
-        'только в ➕ <b>Мои слова</b> и повторение. Нужны шпаргалки — нажмите «⚙️ изменить» и включите разделы.</div>';
+    if (d.word && !(d.cats || []).length) {
+      h += '<div class="wd-warn wd-warn-soft">ℹ️ Для этого слова не нашлось раздела — уйдёт в ➕ <b>Мои слова</b>, ' +
+        'повторение и словарь. Нужны шпаргалки — нажмите «⚙️ изменить» и включите разделы.</div>';
     }
 
     /* 9. КУДА ПОПАДЁТ (переключаемые чипсы — только в лаборатории) */
@@ -737,5 +735,73 @@
   }
 
   window.WordDigest = { get: get, html: html, cats: cats, familyWords: familyWords, CAT_LABEL: CAT_LABEL,
-    secCards: secCards, secIndex: buildSecIndex, set: wordSet, invalidateSet: invalidateSet };
+    secCards: secCards, secIndex: buildSecIndex, set: wordSet, invalidateSet: invalidateSet,
+    known: function (w) { return exists(w); }, root: rootOf, places: placesOf };
+
+  /* ── v143: куда положить слово, если его нет в разделах ────────────
+     Решает по морфологии и частотному списку, без ИИ:
+     reliable → 🌱 семьи (rely, reliably, reliability…), 🧬 приставки (re-),
+     словообразование (-able), ➕ мои слова, 📖 словарь. */
+  function rootOf(word) {
+    var w = norm(word);
+    if (!w) return '';
+    var tries = [];
+    SUF.forEach(function (pr) {
+      var core = String(pr[0]).replace(/^-+/, '');
+      if (w.length > core.length + 2 && w.slice(-core.length) === core) {
+        var cut = w.slice(0, w.length - core.length);
+        tries.push(cut, cut + 'e', cut.replace(/i$/, 'y'), cut + cut.slice(-1));
+        if (core === 'tion') tries.push(cut + 't', cut + 'te');   // distraction → distract
+      }
+    });
+    var preM = w.match(/^(un|re|dis|mis|over|under|pre|post|non|de|co|in|im|il|ir|inter|anti|auto|semi|sub|super|trans|out)/);
+    if (preM) tries.push(w.slice(preM[1].length));
+    /* приставочное слово: корень ищем уже у остатка (distraction → dis+tract) */
+    if (preM) {
+      var rest = w.slice(preM[1].length);
+      SUF.forEach(function (pr) {
+        var core2 = String(pr[0]).replace(/^-+/, '');
+        if (rest.length > core2.length + 2 && rest.slice(-core2.length) === core2) {
+          var cut2 = rest.slice(0, rest.length - core2.length);
+          tries.push(cut2, cut2 + 'e', cut2 + 't', cut2.replace(/i$/, 'y'));
+        }
+      });
+    }
+    if (/i/.test(w)) tries.push(w.replace(/i/g, 'y'));
+    for (var i = 0; i < tries.length; i++) {
+      var c = tries[i];
+      if (c && c !== w && c.length >= 3 && exists(c)) return c;
+    }
+    return w;
+  }
+  function placesOf(word) {
+    /* ВАЖНО: не зовём wordSet — он зовёт familyWords → get → cats → сюда,
+       получалась бесконечная рекурсия. Проверяем семью дешёвыми кандидатами. */
+    var w = norm(word);
+    var out = [];
+    if (!w) return out;
+    var preM = w.match(/^(un|re|dis|mis|over|under|pre|post|non|de|co|in|im|il|ir|inter|anti|auto|semi|sub|super|trans|out)/);
+    var sufHit = '';
+    SUF.forEach(function (pr) {
+      var core = String(pr[0]).replace(/^-+/, '');
+      if (!sufHit && w.length > core.length + 2 && w.slice(-core.length) === core) {
+        var cut = w.slice(0, w.length - core.length);
+        if (exists(cut) || exists(cut + 'e') || exists(cut + 't') || exists(cut.replace(/i$/, 'y'))) sufHit = pr[0];
+      }
+    });
+    if (preM) out.push('prefixes');
+    if (sufHit) out.push('suffix');
+    /* есть ли родня: пара сгенерированных форм, которые реально существуют */
+    var root = rootOf(w);
+    var fam = 0;
+    SUF.forEach(function (pr) {
+      var sfx = pr[0];
+      sufCands(root, sfx).forEach(function (cand) {
+        if (cand !== w && exists(cand)) fam++;
+      });
+    });
+    if (fam >= 2 || root !== w) out.push('families');
+    if (preM || sufHit) out.push('affixes');
+    return out;
+  }
 })();

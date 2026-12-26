@@ -692,7 +692,7 @@
     input.id = 'tabSearch';
     input.className = 'tab-search';
     input.setAttribute('autocomplete', 'off');
-    input.setAttribute('placeholder', '🔍 найти вкладку…');
+    input.setAttribute('placeholder', '🔍 фильтр вкладок… Enter — искать по словам');
     input.setAttribute('aria-label', 'Поиск по вкладкам');
     strip.parentNode.insertBefore(input, strip);
     function filter() {
@@ -705,12 +705,37 @@
         if (show) found++;
       });
       strip.classList.toggle('filtering', !!q);
+      /* v143: раньше при «ничего не нашлось» все вкладки прятались и оставалась
+         пустая белая полоса — выглядело как сломанный поиск по словам.
+         Теперь вкладки остаются на месте, а рядом появляется живая
+         подсказка «искать это слово по всему приложению». */
+      var hint = document.getElementById('tabSearchHint');
       if (q && found === 0) {
-        input.classList.add('none');
-        input.setAttribute('placeholder', 'ничего не нашлось — Esc, чтобы сбросить');
-      } else {
-        input.classList.remove('none');
-        input.setAttribute('placeholder', '🔍 найти вкладку…');
+        if (!hint) {
+          hint = document.createElement('button');
+          hint.type = 'button';
+          hint.id = 'tabSearchHint';
+          hint.className = 'tab-search-hint';
+          strip.parentNode.insertBefore(hint, strip);
+          hint.addEventListener('click', function () { goSearch(); });
+        }
+        hint.innerHTML = '🔎 Вкладки с таким названием нет — искать <b>«' + input.value.replace(/[<>&]/g, '') + '»</b> по словам?';
+        hint.hidden = false;
+        document.querySelectorAll('.tab-btn').forEach(function (b) { b.style.display = ''; });
+      } else if (hint) {
+        hint.hidden = true;
+      }
+      if (q) input.setAttribute('placeholder', '🔍 фильтр вкладок… Enter — искать по словам');
+      else input.setAttribute('placeholder', '🔍 фильтр вкладок… Enter — искать по словам');
+
+      function goSearch() {
+        var q0 = String(input.value || '').trim();
+        if (!q0) return;
+        openSearch();
+        input.value = '';
+        filter();
+        var f = document.getElementById('enSearchInput') || document.getElementById('chSearch');
+        if (f) { f.value = q0; f.dispatchEvent(new Event('input', { bubbles: true })); try { f.focus(); } catch (e) {} }
       }
     }
     input.addEventListener('input', filter);

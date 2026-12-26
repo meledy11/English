@@ -9,7 +9,7 @@
   'use strict';
 
   var root = null;
-  var state = { section: 'all', view: 'list' , q: '' };
+  var state = { section: 'all', view: 'list' , q: '', secQ: '' };
   var opened = {};
 
   function esc(s) {
@@ -823,16 +823,31 @@
   function wordPlaces(en) {
     if (!window.WordCat) return { found: false, cats: [], kind: 'word' };
     var r = WordCat.exists(en);
-    var cats = r.cats.slice();
+    var cats = (r.cats || []).slice();
     // плюс разделы, в которых слово реально есть (связки, лайфхаки, предлог+прил. …)
     try {
       if (window.WordDigest && WordDigest.secCards) {
         WordDigest.secCards(en).forEach(function (e) { if (cats.indexOf(e.sec) === -1) cats.push(e.sec); });
       }
     } catch (e2) {}
-    // словарь — это общее место, куда попадает всё
-    if (r.found) cats.push('dict');
-    return { found: r.found, cats: cats, kind: r.kind, why: r.why };
+    /* v143: морфология — re-/un- → приставки, -able/-ment → словообразование,
+       есть родня → семьи. Работает и для слов, которых нет в разделах. */
+    try {
+      if (window.WordDigest && WordDigest.places) {
+        WordDigest.places(en).forEach(function (c) {
+          var cc = c === 'prefixes' ? 'affixes' : c;
+          if (cats.indexOf(cc) === -1 && cats.indexOf(c) === -1) cats.push(cc);
+        });
+      }
+    } catch (e3) {}
+    /* в списке — только реальные разделы шпаргалок, без служебных id */
+    cats = cats.filter(function (c, i) {
+      return c && cats.indexOf(c) === i && (c === 'dict' || !!CAT_LABEL[c] || c === 'prefixes');
+    });
+    var known = r.found;
+    try { if (!known && window.WordDigest && WordDigest.known) known = WordDigest.known(en); } catch (e4) {}
+    if (known && cats.indexOf('dict') === -1) cats.push('dict');
+    return { found: known, cats: cats, kind: r.kind, why: r.why };
   }
   function updateAddWordInfo() {
     var box = document.getElementById('addWordInfo');
@@ -872,9 +887,9 @@
           ' Добавим в повторение, дубля в разделах не будет.');
     } else {
       box.className = 'lab-info new';
-      box.innerHTML = '🆕 <b>' + esc(first) + '</b> в базе нет — это будет <b>ваше слово</b>: ' +
-        'положу в ➕ Мои слова и в 📖 Словарь' + (p.kind === 'phrase' ? ', а фразу — в 💬 Фразы' : '') +
-        '. Категорию можно выбрать ниже.';
+      box.innerHTML = '🆕 <b>' + esc(first) + '</b> в базе нет — создам <b>свою карточку</b>: ➕ Мои слова · 📖 Словарь' +
+        (p.cats.length ? ' · ' + p.cats.map(function (c) { return esc(CAT_LABEL[c] || c); }).join(' · ') : '') +
+        (p.kind === 'phrase' ? ' · 💬 Фразы' : '') + '. Категорию можно поправить ниже.';
     }
   }
 
@@ -2765,6 +2780,84 @@
   var PAGE_STEP = 10;
   var pageShown = {};
   function pagingKey() { return state.section + '|' + (state.q || ''); }
+  /* ── v143: поиск ВНУТРИ раздела ───────────────────────────────────
+     Пишешь слово — все неподходящие карточки сворачиваются, остаётся
+     найденное. Ничего не грузим и не перерисовываем: только показ/скрытие. */
+  function secFilterHtml() {
+    var q = String(state.secQ || '');
+    return '<div class="ch-secfilter">' +
+      '<span class="ch-secfilter-ico" aria-hidden="true">🔎</span>' +
+      '<input type="text" id="chSecFilter" class="ch-secfilter-in" autocomplete="off" spellcheck="false" ' +
+        'placeholder="искать здесь: слово, перевод, -ness, re-…" aria-label="Поиск по этому разделу" value="' + esc(q) + '">' +
+      '<button type="button" class="ch-secfilter-x" data-secfilter-clear="1" aria-label="Показать все карточки"' + (q ? '' : ' hidden') + '>✕</button>' +
+      '<span class="ch-secfilter-info" id="chSecFilterInfo"></span>' +
+      '</div>';
+  }
+  function secFilterCards() {
+    var body = root && root.querySelector('#chSectionBody');
+    if (!body) return [];
+    var out = [];
+    body.querySelectorAll('.ch-grid > *, .ch-band-list > *, details.ch-core-band .ch-card').forEach(function (c) {
+      if (c.classList.contains('my-add') || c.tagName === 'BUTTON') return;
+      out.push(c);
+    });
+    return out;
+  }
+  function applySecFilter() {
+    if (!root) return;
+    var body = root.querySelector('#chSectionBody');
+    if (!body) return;
+    var q = normEn(state.secQ || '');
+    var cards = secFilterCards();
+    var info = body.querySelector('#chSecFilterInfo');
+    var x = body.querySelector('[data-secfilter-clear]');
+    if (x) x.hidden = !q;
+    if (!q) {
+      cards.forEach(function (c) { c.classList.remove('ch-sec-hide'); });
+      if (info) { info.textContent = ''; info.classList.remove('none'); }
+      try { applyPaging(); } catch (e) {}
+      return;
+    }
+    var shown = 0;
+    cards.forEach(function (c) {
+      var hit = normEn(c.textContent).indexOf(q) !== -1;
+      c.classList.toggle('ch-sec-hide', !hit);
+      c.classList.remove('ch-page-hidden');
+      if (hit) shown++;
+    });
+    /* если совпало внутри свёрнутого блока — раскрываем его */
+    body.querySelectorAll('details').forEach(function (d) {
+      if (d.classList.contains('ch-secfilter-wrap')) return;
+      var any = d.querySelector('.ch-grid > *:not(.ch-sec-hide), .ch-band-list > *:not(.ch-sec-hide), .ch-card:not(.ch-sec-hide)');
+      if (any) d.open = true;
+    });
+    if (info) {
+      info.textContent = shown ? 'найдено ' + shown + ' из ' + cards.length : 'ничего не нашлось';
+      info.classList.toggle('none', false);
+    }
+    /* листалку «＋ ещё» при поиске убираем */
+    root.querySelectorAll('.ch-page-more').forEach(function (b) { b.remove(); });
+  }
+  function bindSecFilter() {
+    if (!root) return;
+    var inp = root.querySelector('#chSecFilter');
+    if (!inp) return;
+    var tmr = null;
+    inp.addEventListener('input', function () {
+      state.secQ = inp.value;
+      if (tmr) clearTimeout(tmr);
+      tmr = setTimeout(applySecFilter, 120);
+    });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { inp.value = ''; state.secQ = ''; applySecFilter(); inp.blur(); }
+    });
+    var x = root.querySelector('[data-secfilter-clear]');
+    if (x) x.addEventListener('click', function () {
+      state.secQ = ''; inp.value = ''; applySecFilter(); inp.focus();
+    });
+    applySecFilter();
+  }
+
   function applyPaging() {
     if (!root) return;
     root.querySelectorAll('.ch-page-more').forEach(function (b) { b.remove(); });
@@ -2842,6 +2935,7 @@
       // падает по памяти, как только архив что-то перерисовал.
       ? sectionIndexHtml()
       : renderSection(state.section);
+    if (state.section !== 'all') body = secFilterHtml() + body;
     html += '<div id="chSectionBody">' + body + '</div>';
     root.innerHTML = html;
     _secIdx = null;
@@ -2850,6 +2944,7 @@
 
     try { wrapNotes(root); } catch (e) {}
     try { applyPaging(); } catch (e) {}
+    try { bindSecFilter(); } catch (e) {}
 
     root.querySelectorAll('.ch-shelf').forEach(function (d) {
       d.addEventListener('toggle', function () { setShelf(d.getAttribute('data-shelf'), d.open); });
@@ -2926,6 +3021,7 @@
       btn.addEventListener('click', function () {
         state.section = btn.getAttribute('data-ch-sec');
         state.q = '';
+        state.secQ = '';
         render();
         var t = root.getBoundingClientRect().top + window.pageYOffset - 70;
         window.scrollTo({ top: Math.max(t, 0), behavior: 'smooth' });
@@ -3911,11 +4007,12 @@
     },
     back: function () { state.view = 'list'; try { stopAll(); } catch (e) {} render(); },
     view: function () { return state.view; },
-    openSection: function (sec) {
+    openSection: function (sec, word) {
       var exists = SECTIONS.some(function (x) { return x.id === sec; });
       state.section = exists ? sec : 'core';
       state.view = 'list';
       state.q = '';                 // v137: открыли раздел — строка поиска и результаты убираются
+      state.secQ = word ? String(word) : '';   // v143: пришли за словом — остальное свернётся
       render();
       try {
         var el = document.getElementById('cheatsRoot');

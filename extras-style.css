@@ -536,3 +536,11 @@ button.ai-saved-note:hover { background: #e8f0e0; }
 .ai-key-modal-status { font-size: .82rem; margin-top: 8px; min-height: 1em; color: #2f6b4f; }
 .ai-key-modal-status.err { color: #b0563f; }
 .ai-key-modal-hint a { color: #2f6b4f; font-weight: 600; }
+
+/* v143: подсказка «искать по словам» под фильтром вкладок */
+.tab-search-hint {
+  display: block; width: 100%; margin: 6px 0 4px; padding: 10px 14px; text-align: left;
+  background: #fdf1d8; border: 2px solid #d9c198; border-radius: 14px; color: #5f451f;
+  font-family: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; min-height: 44px;
+}
+.tab-search-hint[hidden] { display: none; }

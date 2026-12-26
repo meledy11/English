@@ -212,7 +212,7 @@
   function go(sec, word) {
     try {
       if (typeof switchTab === 'function') switchTab('tab19');
-      if (window.Cheats && Cheats.openSection) Cheats.openSection(sec || 'all');
+      if (window.Cheats && Cheats.openSection) Cheats.openSection(sec || 'all', word || '');
     } catch (e) {}
     setTimeout(function () {
       var el = findCard(word);
