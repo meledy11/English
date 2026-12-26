@@ -587,7 +587,15 @@
 .addw-ok { font-size: .76rem; color: #3f6b34; background: #f1f8ee; border: 1px solid #cfe3c9; border-radius: 8px; padding: 2px 8px; }
 .addw-list { margin-top: 12px; border: 1px dashed #ded0b6; border-radius: 12px; padding: 10px 12px; }
 .addw-list-cap { font-size: .82rem; color: #8a7255; margin-bottom: 6px; }
-.addw-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid #f2e9da; font-size: .86rem; }
+.addw-row { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px solid #f2e9da; font-size: .86rem; min-width: 0; }
+.addw-row-txt { flex: 1 1 auto; min-width: 0; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.addw-row-txt .addw-row-en { overflow-wrap: anywhere; }
+/* v142: длинная фраза — двумя этажами, а не «колонками» из слов */
+.addw-row.is-long { align-items: flex-start; flex-wrap: nowrap; padding: 8px 0; }
+.addw-row.is-long .addw-row-txt { display: block; }
+.addw-row.is-long .addw-row-en { display: block; font-size: .92rem; line-height: 1.3; }
+.addw-row.is-long .addw-row-ru { display: block; margin-top: 3px; line-height: 1.3; }
+.addw-row.is-long .addw-row-box { flex: 0 0 auto; }
 .addw-row:last-child { border-bottom: 0; }
 .addw-row-en { font-weight: 700; color: #4a3623; }
 .addw-row-ru { color: #7d6a52; flex: 1; }

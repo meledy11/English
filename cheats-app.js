@@ -465,9 +465,53 @@
   /* ── ➕ новое слово: с ИИ или вручную → в повторение ───────────── */
   var addw = { busy: false, err: '', items: [], list: false, msg: '', editId: null };
 
-  function myWords() {
+  function myWordsRaw() {
     if (!window.Memory || !Memory.allCards) return [];
     return Memory.allCards().filter(function (c) { return c && (c.type === 'word' || c.type === 'new'); });
+  }
+  /* v142: одно слово/фраза — одна строка (дубли не показываем) */
+  function normEn(x) { return String(x || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function myWords() {
+    var seen = {}, out = [];
+    myWordsRaw().forEach(function (c) {
+      var k = normEn(c.en);
+      if (!k || seen[k]) return;
+      seen[k] = 1;
+      out.push(c);
+    });
+    return out;
+  }
+  /* один раз за сессию: точные копии (то же слово И тот же перевод) убираем сами */
+  function autoDedupeMyWords() {
+    try {
+      if (localStorage.getItem('enDedup:v142')) return 0;
+      localStorage.setItem('enDedup:v142', '1');
+    } catch (e) { return 0; }
+    var seen = {}, exact = [];
+    myWordsRaw().forEach(function (c) {
+      var k = normEn(c.en) + '\u0001' + normEn(c.ru);
+      if (!normEn(c.en)) return;
+      if (seen[k]) { exact.push(c.id); return; }
+      seen[k] = c;
+    });
+    if (!exact.length) return 0;
+    exact.forEach(function (id) { try { Memory.forget(id); } catch (e2) {} });
+    return exact.length;
+  }
+  /* id лишних копий (оставляем ту, что дальше в повторении) */
+  function myWordDupIds() {
+    var best = {}, dups = [];
+    myWordsRaw().forEach(function (c) {
+      var k = normEn(c.en);
+      if (!k) return;
+      if (!best[k]) { best[k] = c; return; }
+      var a = best[k], b = c;
+      var keep = ((b.box || 0) > (a.box || 0)) ? b : a;
+      var drop = (keep === a) ? b : a;
+      best[k] = keep;
+      dups.push(drop.id);
+    });
+    return dups;
   }
 
   /* ── v137: один блок «слово → выжимка → добавить» ───────────────
@@ -530,7 +574,9 @@
   }
 
   function addResultHtml() {
+    var autoRemoved = autoDedupeMyWords();
     var h = '';
+    if (autoRemoved) h += '<div class="lab-saved-msg">♻️ Убрала ' + autoRemoved + ' точных повтор' + (autoRemoved === 1 ? '' : 'а') + ' — по одному слову на карточку.</div>';
     if (addw.msg) h += '<div class="lab-saved-msg">✅ ' + esc(addw.msg) + '</div>';
     if (addw.err) h += '<div class="lab-err">⚠ ' + esc(addw.err) + '</div>';
     if (addw.items.length) {
@@ -551,8 +597,10 @@
     }
     if (addw.list) {
       var arr = myWords();
+      var dupIds = myWordDupIds();
       h += '<div class="addw-list"><div class="addw-list-cap">📚 Мои слова в повторении · ' + arr.length +
         (arr.length ? '<button type="button" class="addw-clear" data-addw-clear="1" title="Убрать все слова из повторения">🧹 очистить всё</button>' : '') +
+        (dupIds.length ? '<button type="button" class="addw-clear" data-addw-dedup="1" title="Убрать повторы: останется одна карточка">♻️ убрать дубли · ' + dupIds.length + '</button>' : '') +
         '</div>' +
         (arr.length ? arr.map(function (w) {
           if (addw.editId === w.id) {
@@ -562,9 +610,12 @@
               '<button type="button" class="addw-ok-btn" data-addw-save="' + esc(w.id) + '" title="Сохранить">✓</button>' +
               '<button type="button" class="addw-del" data-addw-cancel="1" title="Отменить">✕</button></div>';
           }
-          return '<div class="addw-row">' + sayText(w.en) +
-            '<span class="addw-row-en">' + esc(w.en) + '</span>' +
-            '<span class="addw-row-ru ru">' + esc(w.ru || '') + '</span>' +
+          var isLong = String(w.en || '').length > 26 || String(w.ru || '').length > 34;
+          return '<div class="addw-row' + (isLong ? ' is-long' : '') + '">' + sayText(w.en) +
+            '<span class="addw-row-txt">' +
+              '<span class="addw-row-en">' + esc(w.en) + '</span>' +
+              '<span class="addw-row-ru ru">' + esc(w.ru || '') + '</span>' +
+            '</span>' +
             '<span class="addw-row-box" title="Бокс повторения: чем больше, тем крепче знание">' + (w.box != null ? 'b' + w.box : '') + '</span>' +
             '<button type="button" class="addw-del addw-edit" data-addw-edit="' + esc(w.id) + '" title="Изменить слово или перевод">✏️</button>' +
             '<button type="button" class="addw-del" data-addw-del="' + esc(w.id) + '" title="Убрать из повторения">🗑</button>' +
@@ -1323,6 +1374,14 @@
     if (awBox && awBox.getAttribute('data-bound') !== '1') {
       awBox.setAttribute('data-bound', '1');
       awBox.addEventListener('click', function (e) {
+        var dd = e.target.closest ? e.target.closest('[data-addw-dedup]') : null;
+        if (dd && window.Memory) {
+          var ids = myWordDupIds();
+          ids.forEach(function (id) { try { Memory.forget(id); } catch (e2) {} });
+          addw.msg = '♻️ Убрала дубли: ' + ids.length + ' — осталось по одной карточке.';
+          addRenderOnly();
+          return;
+        }
         var del = e.target.closest ? e.target.closest('[data-addw-del]') : null;
         if (del && window.Memory) { Memory.forget(del.getAttribute('data-addw-del')); addw.msg = 'Слово убрано из повторения.'; addRenderOnly(); return; }
         var ed = e.target.closest ? e.target.closest('[data-addw-edit]') : null;
