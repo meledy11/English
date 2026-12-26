@@ -1,7 +1,7 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T01:52:10.708Z",
+  "savedAt": "2026-12-26T01:53:39.176Z",
   "summary": {
     "srs": 94,
     "artifacts": 164,
@@ -4534,13 +4534,6 @@
       "due": "2026-12-25"
     },
     {
-      "en": "forgive",
-      "ru": "",
-      "note": "вернула из наработок",
-      "box": 0,
-      "due": "2026-12-25"
-    },
-    {
       "en": "astonishing",
       "ru": "",
       "note": "вернула из наработок",
@@ -4751,20 +4744,6 @@
       "due": "2026-12-26"
     },
     {
-      "en": "spread",
-      "ru": "распространять",
-      "note": "Формы не меняются: spread — spread — spread.",
-      "box": 0,
-      "due": "2026-12-26"
-    },
-    {
-      "en": "use",
-      "ru": "",
-      "note": "вернула из наработок",
-      "box": 0,
-      "due": "2026-12-26"
-    },
-    {
       "en": "hello",
       "ru": "привет",
       "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
@@ -4803,6 +4782,27 @@
       "en": "today",
       "ru": "сегодня",
       "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "forgive",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-25"
+    },
+    {
+      "en": "spread",
+      "ru": "распространять",
+      "note": "Формы не меняются: spread — spread — spread.",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "use",
+      "ru": "",
+      "note": "вернула из наработок",
       "box": 0,
       "due": "2026-12-26"
     },
@@ -5475,22 +5475,6 @@
         "at": "2026-12-25",
         "fresh": true
       },
-      "en:forgive": {
-        "en": "forgive",
-        "ru": "",
-        "note": "вернула из наработок",
-        "type": "word",
-        "cat": "life",
-        "cats": [
-          "life"
-        ],
-        "own": 1,
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "fresh": true
-      },
       "en:astonishing": {
         "en": "astonishing",
         "ru": "",
@@ -6153,63 +6137,6 @@
         "at": "2026-12-26",
         "fresh": true
       },
-      "en:spread": {
-        "b": 0,
-        "d": "2026-12-26",
-        "seen": 5,
-        "ok": 0,
-        "en": "spread",
-        "ru": "распространять",
-        "note": "Формы не меняются: spread — spread — spread.",
-        "pos": "глагол",
-        "ipa": "[spred]",
-        "family": [
-          {
-            "word": "spread",
-            "ru": "распространение",
-            "affix": ""
-          },
-          {
-            "word": "widespread",
-            "ru": "широко распространённый",
-            "affix": ""
-          },
-          {
-            "word": "spreadsheet",
-            "ru": "электронная таблица",
-            "affix": ""
-          }
-        ],
-        "type": "word",
-        "cats": [
-          "core",
-          "topics",
-          "life"
-        ],
-        "kind": "word",
-        "cat": "core",
-        "own": 1,
-        "at": "2026-12-26",
-        "fresh": true,
-        "ex": "I spread butter on bread.",
-        "exRu": "Я намазываю масло на хлеб."
-      },
-      "en:use": {
-        "en": "use",
-        "ru": "",
-        "note": "вернула из наработок",
-        "type": "word",
-        "cat": "life",
-        "cats": [
-          "life"
-        ],
-        "own": 1,
-        "b": 0,
-        "d": "2026-12-26",
-        "seen": 1,
-        "ok": 0,
-        "fresh": true
-      },
       "en:hello": {
         "en": "hello",
         "ru": "привет",
@@ -6317,6 +6244,77 @@
         "ok": 0,
         "fresh": true
       },
+      "en:forgive": {
+        "en": "forgive",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:spread": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 5,
+        "ok": 0,
+        "en": "spread",
+        "ru": "распространять",
+        "note": "Формы не меняются: spread — spread — spread.",
+        "pos": "глагол",
+        "ipa": "[spred]",
+        "family": [
+          {
+            "word": "spread",
+            "ru": "распространение",
+            "affix": ""
+          },
+          {
+            "word": "widespread",
+            "ru": "широко распространённый",
+            "affix": ""
+          },
+          {
+            "word": "spreadsheet",
+            "ru": "электронная таблица",
+            "affix": ""
+          }
+        ],
+        "type": "word",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "cat": "mine",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true,
+        "ex": "I spread butter on bread.",
+        "exRu": "Я намазываю масло на хлеб."
+      },
+      "en:use": {
+        "en": "use",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
       "en:difinitely": {
         "b": 0,
         "d": "2026-12-26",
@@ -6328,24 +6326,11 @@
         "affix": "-ly",
         "type": "word",
         "cats": [
-          "core",
-          "topics",
-          "aux",
-          "hubs",
-          "phrasal",
-          "families",
-          "suffix",
-          "affixes",
-          "synonyms",
-          "false",
-          "life",
-          "adjprep",
-          "linkers",
-          "traps"
+          "mine"
         ],
         "kind": "word",
         "own": 1,
-        "cat": "core",
+        "cat": "mine",
         "at": "2026-12-26",
         "fresh": true
       },
@@ -6360,23 +6345,10 @@
         "affix": "-ly",
         "type": "word",
         "cats": [
-          "families",
-          "affixes",
-          "core",
-          "topics",
-          "aux",
-          "hubs",
-          "phrasal",
-          "suffix",
-          "synonyms",
-          "false",
-          "life",
-          "adjprep",
-          "linkers",
-          "traps"
+          "mine"
         ],
         "kind": "word",
-        "cat": "families",
+        "cat": "mine",
         "own": 1,
         "at": "2026-12-26",
         "fresh": true
