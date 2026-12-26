@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T22:01:14.243Z",
+  "savedAt": "2026-12-26T22:02:52.340Z",
   "summary": {
     "srs": 142,
-    "artifacts": 215,
-    "myCards": 136,
+    "artifacts": 216,
+    "myCards": 137,
     "words": 97
   },
   "artifacts": [
+    {
+      "id": "ai:my4yt29tikqx",
+      "type": "ai",
+      "title": "Моя карточка · linkers: let",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** let\n**Перевод:** пусть; давай(те)\n**Заметка:** Берут, чтобы предложить действие или выразить пожелание: let + объект + инфинитив без to. В связках встречается в let alone — «не говоря уже о».\n**ex:** Let's take a break, let alone finish the report.\n**exru:** Давай сделаем перерыв, не говоря уже о том, чтобы закончить отчёт.\n**emoji:** 🙌\n**fn:** добавить мысль\n**tone:** c-lav",
+      "at": 1798322537153
+    },
     {
       "id": "ai:my4yrh5bzyw1",
       "type": "ai",
@@ -4283,6 +4292,18 @@
     ],
     "linkers": [
       {
+        "en": "let",
+        "ru": "пусть; давай(те)",
+        "note": "Берут, чтобы предложить действие или выразить пожелание: let + объект + инфинитив без to. В связках встречается в let alone — «не говоря уже о».",
+        "ex": "Let's take a break, let alone finish the report.",
+        "exru": "Давай сделаем перерыв, не говоря уже о том, чтобы закончить отчёт.",
+        "emoji": "🙌",
+        "fn": "добавить мысль",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my4yt29q0oo"
+      },
+      {
         "en": "follow",
         "ru": "следовать (за)",
         "note": "как связка почти не используется; в значении «затем» — только в составе as follows / it follows that, а не отдельным словом между частями предложения",
@@ -6123,13 +6144,6 @@
       "due": "2026-12-27"
     },
     {
-      "en": "inlet",
-      "ru": "",
-      "note": "в наборе «let» · in-",
-      "box": 0,
-      "due": "2026-12-27"
-    },
-    {
       "en": "letter",
       "ru": "письмо",
       "note": "в наборе «let» · -er",
@@ -6140,6 +6154,13 @@
       "en": "letting",
       "ru": "",
       "note": "в наборе «let» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "inlet",
+      "ru": "",
+      "note": "в наборе «let» · in-",
       "box": 0,
       "due": "2026-12-27"
     }
@@ -8571,24 +8592,6 @@
         "at": "2026-12-27",
         "fresh": true
       },
-      "en:inlet": {
-        "b": 0,
-        "d": "2026-12-27",
-        "seen": 1,
-        "ok": 0,
-        "en": "inlet",
-        "ru": "",
-        "note": "в наборе «let» · in-",
-        "type": "word",
-        "cat": "families",
-        "cats": [
-          "families"
-        ],
-        "kind": "word",
-        "own": 1,
-        "at": "2026-12-27",
-        "fresh": true
-      },
       "en:letter": {
         "b": 0,
         "d": "2026-12-27",
@@ -8621,6 +8624,24 @@
         "cat": "suffix",
         "cats": [
           "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:inlet": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "inlet",
+        "ru": "",
+        "note": "в наборе «let» · in-",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
         ],
         "kind": "word",
         "own": 1,
