@@ -133,6 +133,25 @@
   border-radius: 999px; padding: 0 6px; margin: 2px 0;
 }
 .ch-fam-ru { font-size: .76rem; color: #6b5133; line-height: 1.25; }
+/* v136: своё слово помечено внутри родной карточки, а не дублирует её */
+.ch-fam-item.ch-fam-own { background: #eefaf1; border-color: #a9dcbb; }
+.ch-fam-mine {
+  display: inline-block; margin-left: 5px; vertical-align: middle;
+  font-size: .6rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+  color: #23663c; background: #d4f2de; border: 1px solid #a9dcbb; border-radius: 999px; padding: 0 5px;
+}
+.ch-fam-ownbtns { display: flex; gap: 5px; margin-top: 5px; }
+.ch-fam-ownbtns .addw-edit, .ch-fam-ownbtns .ch-x {
+  width: 26px; height: 26px; min-width: 0; min-height: 0; padding: 0; font-size: .72rem; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid #e2c9a0; background: #fffdf7; border-radius: 8px; cursor: pointer;
+}
+.ch-fam-ownbtns .ch-x { color: #a4453a; border-color: #e6b7ae; }
+.ch-tag.ch-tag-mine { background: #d4f2de; color: #23663c; border-color: #a9dcbb; }
+@media (max-width: 520px) {
+  .ch-fam-mine { font-size: .56rem; padding: 0 4px; }
+  .ch-fam-ownbtns .addw-edit, .ch-fam-ownbtns .ch-x { width: 24px; height: 24px; }
+}
 .ch-fam-btns .t-say-btn { min-width: 0 !important; min-height: 0 !important; width: 24px; height: 24px; padding: 0; font-size: .68rem; }
 
 /* ── синонимы ────────────────────────────────────────────────────── */

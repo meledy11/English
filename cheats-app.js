@@ -1383,10 +1383,10 @@
         '<button type="button" class="ai-mini" data-ai-family data-base="' + esc(f.base) + '" data-ru="' + esc(f.ru) + '" ' +
         'data-forms="' + esc(f.forms.map(function (x) { return x.word + ' (' + x.affix + ')'; }).join(', ')) + '" ' +
         'title="ИИ: как из корня собирается вся семья" onclick="event.stopPropagation();window.aiFamilyBtn(this)">🤖</button>') +
-        (f.ownCard
+        (f.ownCard && (f.ownWords ? f.ownWords.length === 1 : true)
           ? '<button type="button" class="addw-del addw-edit" data-own-edit="' + esc(f.id) + '" title="Изменить перевод или раздел">✏️</button>' +
             '<button type="button" class="ch-x" data-own-move="' + esc(f.id) + '" title="Убрать из этого раздела — останется в «Мои слова»">✕</button>'
-          : (f.mine ? mineChip('families', f.id) : '')) +
+          : (!f.ownCard && f.mine ? mineChip('families', f.id) : '')) +
         (f.ownCard ? '' :
         vaultBtn('Семья слова «' + f.base + '»', vaultPut('family:' + f.base.toLowerCase(),
           '**Семья слова «' + f.base + '»** — ' + (f.ru || '') + '\n\n' +
@@ -1403,11 +1403,21 @@
     html += '<div class="ch-fam-grid">';
     f.forms.forEach(function (x) {
       var w = String(x.word).replace(/'/g, "\\'");
-      html += '<div class="ch-fam-item" onclick="speakText(\'' + w + '\')" title="Прослушать">' +
+      var own = null;
+      (f.ownWords || []).forEach(function (o) {
+        if (String(o.en).toLowerCase() === String(x.word).toLowerCase()) own = o;
+      });
+      html += '<div class="ch-fam-item' + (own ? ' ch-fam-own' : '') + '" onclick="speakText(\'' + w + '\')" title="Прослушать">' +
         '<span class="ch-fam-emoji">' + (x.emoji || '•') + '</span>' +
-        '<div class="ch-fam-body"><div class="ch-fam-word">' + esc(x.word) + '</div>' +
+        '<div class="ch-fam-body"><div class="ch-fam-word">' + esc(x.word) +
+          (own ? '<span class="ch-fam-mine">моё</span>' : '') + '</div>' +
         '<div class="ch-fam-affix">' + esc(x.affix) + '</div>' +
-        '<div class="ch-fam-ru ru">' + esc(x.ru) + '</div></div>' +
+        '<div class="ch-fam-ru ru">' + esc(x.ru) + '</div>' +
+        (own ? '<div class="ch-fam-ownbtns">' +
+          '<button type="button" class="addw-del addw-edit" data-own-edit="' + esc(own.id) + '" title="Изменить перевод или раздел">✏️</button>' +
+          '<button type="button" class="ch-x" data-own-move="' + esc(own.id) + '" title="Убрать из этого раздела — останется в «Мои слова»">✕</button>' +
+        '</div>' : '') +
+        '</div>' +
         (window.WordSrs ? WordSrs.btn(x.word, x.ru, 'wsr-in-card', 'families') : '') + '</div>';
     });
     html += '</div>';
@@ -1517,11 +1527,12 @@
     html += '<div class="ch-head">' + sticker(emoji || '🔗', 'c-mint') +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(l.en) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(l.ru) + '</span>' +
-      (fn ? ' <span class="ch-tag">' + esc(fn) + '</span>' : '') + '</div></div>' +
+      (fn ? ' <span class="ch-tag">' + esc(fn) + '</span>' : '') +
+      ((l.ownCard || l.ownMark) ? ' <span class="ch-tag ch-tag-mine">моё</span>' : '') + '</div></div>' +
       '<div class="ch-headbtns">' +
-      (l.ownCard
-        ? '<button type="button" class="addw-del addw-edit" data-own-edit="' + esc(l.id) + '" title="Изменить">✏️</button>' +
-          '<button type="button" class="ch-x" data-own-move="' + esc(l.id) + '" title="Убрать из этого раздела">✕</button>'
+      ((l.ownCard || l.ownMark)
+        ? '<button type="button" class="addw-del addw-edit" data-own-edit="' + esc(l.ownCard ? l.id : l.ownMark) + '" title="Изменить">✏️</button>' +
+          '<button type="button" class="ch-x" data-own-move="' + esc(l.ownCard ? l.id : l.ownMark) + '" title="Убрать из этого раздела">✕</button>'
         : (l.mine ? mineChip('linkers', l.id) : '')) +
       fav({ id: 'cheat:linker:' + slug(l.en), type: 'other', title: l.en, subtitle: 'Связка · ' + l.ru, translation: l.ru, speakText: l.en, note: 'Связки' }) +
       say(l.en) + '</div></div>';
@@ -2064,7 +2075,9 @@
       d.examples.slice(0, 2).forEach(function (e) { if (e && e.en) exs.push({ en: e.en, ru: e.ru || '' }); });
     }
     if (!ru && d && d.secs && d.secs[0] && d.secs[0].ex) exs.push({ en: d.secs[0].ex, ru: d.secs[0].exru || '' });
-    return { base: w.en, emoji: w.emoji || '🌱', ru: ru, tone: 'c-mint', forms: forms, examples: exs, ownCard: 1, mine: 1, id: w.id };
+    var root = String((d && d.base) || w.en || '').toLowerCase();   // v136: корень семьи — ключ склейки
+    return { base: w.en, root: root, emoji: w.emoji || '🌱', ru: ru, tone: 'c-mint', forms: forms,
+      examples: exs, ownCard: 1, mine: 1, id: w.id };
   }
   /* своё слово в «Связках» → родная карточка связки (слово · перевод · когда
      использовать · пример), как у встроенных, только с ✏️ и ✕ */
@@ -2092,6 +2105,42 @@
       var cats = (c.cats && c.cats.length) ? c.cats : [c.cat];
       return cats.indexOf('families') !== -1;
     }).map(ownFamObj);
+  }
+
+  /* v136: одно слово семьи = одна карточка.
+     Если семья уже есть в разделе (встроенная или «моя») — своё слово помечаем
+     внутри неё (✏️ ✕ на форме), а не рисуем вторую такую же карточку. */
+  function ownFamilyPlan(famMain, myFam) {
+    var marks = {}, extra = [], seen = {};
+    var known = {};
+    famMain.concat(myFam).forEach(function (f) {
+      var b = String((f && f.base) || '').toLowerCase();
+      if (b) known[b] = 1;
+    });
+    ownFamilyCards().forEach(function (o) {
+      var k = String(o.root || o.base || '').toLowerCase();
+      if (known[k]) {                                   // семья уже нарисована — только пометка
+        (marks[k] = marks[k] || []).push({ en: o.base, id: o.id, ru: o.ru });
+        return;
+      }
+      var tgt = seen[k];                                // вторая своя карточка той же семьи
+      if (tgt) {
+        tgt.ownWords.push({ en: o.base, id: o.id, ru: o.ru });
+        o.forms.forEach(function (f2) {                 // добираем формы, которых не было
+          var has = tgt.forms.some(function (x) { return String(x.word).toLowerCase() === String(f2.word).toLowerCase(); });
+          if (!has) tgt.forms.push(f2);
+        });
+        if (!tgt.ru && o.ru) tgt.ru = o.ru;
+        (o.examples || []).forEach(function (e2) {
+          var has = tgt.examples.some(function (x) { return x.en === e2.en; });
+          if (!has && tgt.examples.length < 2) tgt.examples.push(e2);
+        });
+        return;
+      }
+      o.ownWords = [{ en: o.base, id: o.id, ru: o.ru }];
+      seen[k] = o; extra.push(o);
+    });
+    return { extra: extra, marks: marks };
   }
 
   function ownTableRows(sec, arr) {
@@ -2325,13 +2374,27 @@
       var famMain = famAllList.filter(function (f) { return f.source !== 'приставка' && f.source !== 'суффикс'; });
       var famAffix = famAllList.filter(function (f) { return f.source === 'приставка' || f.source === 'суффикс'; });
       var myFam = myAll('families');
-      var htmlF = sectionHead('🌱', 'Семьи слов и цепочки', famMain.length + famAffix.length + myFam.length) +
+      var plan = ownFamilyPlan(famMain, myFam);          // v136: без дублей семей
+      var withMarks = function (f) {
+        var m = plan.marks[String((f && f.base) || '').toLowerCase()];
+        if (!m) return f;
+        var forms = (f.forms || []).slice();
+        m.forEach(function (o) {                       // своё слово может не входить в формы встроенной семьи
+          var has = forms.some(function (x) { return String(x.word).toLowerCase() === String(o.en).toLowerCase(); });
+          if (!has) forms.unshift({ word: o.en, affix: guessAffix(o.en), ru: o.ru || '' });
+        });
+        return Object.assign({}, f, { ownWords: m, forms: forms });
+      };
+      var famCards = plan.extra.concat(famMain.map(withMarks), myFam.map(withMarks));
+      famCards.sort(function (a, b) {                    // семьи с моими словами — первыми
+        return (b.ownWords ? 1 : 0) - (a.ownWords ? 1 : 0);
+      });
+      var htmlF = sectionHead('🌱', 'Семьи слов и цепочки', famAffix.length + famCards.length) +
         '<div class="t-note">🌱 <b>Одно ядро — вся семья:</b> press → impress, compress, pressure; port → export, import, portable. ' +
         'Здесь <b>всё вместе и без дублей</b>: семьи из шпаргалок + цепочки слов из латинских корней. ' +
         'Цепочки приставок и суффиксов — в блоке ниже (они же разобраны в 🧬 «Приставки и корни»).</div>' +
         myCardBar('families') +
-        '<div class="ch-grid">' + ownFamilyCards().map(familyCard).join('') +
-        famMain.concat(myFam).map(familyCard).join('') + '</div>';
+        '<div class="ch-grid">' + famCards.map(familyCard).join('') + '</div>';
       if (famAffix.length) {
         htmlF += '<details class="ch-core-band"><summary><span class="ch-core-title">🧬 Цепочки приставок и суффиксов</span>' +
           '<span class="ch-core-count">' + famAffix.length + '</span></summary>' +
@@ -2380,15 +2443,27 @@
     }
     if (id === 'linkers') {
       var LK = linkerAll();
+      var ownLAll = ownLinkerList();                     // v136: без дублей связок
+      var ownLinkMap = {};
+      ownLAll.forEach(function (o) { ownLinkMap[String(o.en || '').trim().toLowerCase()] = o.id; });
       var totalL = LK.reduce(function (n, g) { return n + g.items.length; }, 0);
       var htmlL = sectionHead('🔗', 'Связки для письма и речи', totalL) +
         '<div class="t-note">🔗 <b>Одна мысль — разные связки.</b> Эссе: moreover, therefore, whereas. Речь: also, so, but. ' +
         'Сюда же <b>добавлены связки из вкладки «Приставки»</b> (эссе, речь, вводные слова) — те, которых тут не было.</div>';
       LK.forEach(function (g) {
         htmlL += '<div class="ch-life-group"><div class="ch-life-cap">' + g.emoji + ' ' + esc(g.fn) + ' · ' + g.items.length + '</div>' +
-          '<div class="ch-grid">' + g.items.map(function (l) { return linkerCard(l, g.fn, g.emoji); }).join('') + '</div></div>';
+          '<div class="ch-grid">' + g.items.map(function (l) {
+            var k = String(l.en || '').trim().toLowerCase();
+            return linkerCard(ownLinkMap[k] ? Object.assign({}, l, { ownMark: ownLinkMap[k] }) : l, g.fn, g.emoji);
+          }).join('') + '</div></div>';
       });
-      var ownL = ownLinkerList();
+      var ownL = ownLAll.filter(function (o) {
+        var k = String(o.en || '').trim().toLowerCase();
+        var dup = LK.some(function (g) {
+          return (g.items || []).some(function (x) { return String(x.en || '').trim().toLowerCase() === k; });
+        });
+        return !dup;
+      });
       if (ownL.length) {
         htmlL += '<div class="ch-life-group"><div class="ch-life-cap">➕ Мои связки · ' + ownL.length + '</div>' +
           '<div class="ch-grid">' + ownL.map(function (l) { return linkerCard(l, 'моя связка', l.emoji); }).join('') + '</div></div>';
@@ -2566,7 +2641,8 @@
     root.querySelectorAll('.ch-page-more').forEach(function (b) { b.remove(); });
     // v135: свои карточки (и таблица своих слов) не прячем — они всегда видны
     var cards = Array.prototype.slice.call(root.querySelectorAll('.ch-card')).filter(function (c) {
-      return !(c.classList.contains('my-card') || c.classList.contains('ch-own') || c.closest('.own-strip'));
+      return !(c.classList.contains('my-card') || c.classList.contains('ch-own') ||
+        c.closest('.own-strip') || c.querySelector('[data-own-edit],[data-own-move]'));
     });
     if (!cards.length) return;
     if (String(state.q || '').trim()) {          // при поиске показываем всё найденное
