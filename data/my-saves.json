@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T16:00:43.206Z",
+  "savedAt": "2026-12-26T18:29:52.814Z",
   "summary": {
     "srs": 95,
-    "artifacts": 172,
-    "myCards": 110,
+    "artifacts": 173,
+    "myCards": 111,
     "words": 60
   },
   "artifacts": [
+    {
+      "id": "ai:my4r7nz5vu5z",
+      "type": "ai",
+      "title": "Моя карточка · families: Following",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** follow\n**emoji:** 👣\n**Перевод:** следовать\n\n**Формы:**\n- **Слово:** following · **affix:** -ing · **Перевод:** следующий; слежение · **emoji:** ➡️\n- **Слово:** follower · **affix:** -er · **Перевод:** последователь, подписчик · **emoji:** 👥\n- **Слово:** follow-up · **affix:** -up · **Перевод:** повторный контакт, напоминание · **emoji:** 📞\n- **Слово:** unfollow · **affix:** un- · **Перевод:** отписаться · **emoji:** 🚫\n- **Слово:** followable · **affix:** -able · **Перевод:** такой, за которым можно следить · **emoji:** 👀\n- **Слово:** followership · **affix:** -ship · **Перевод:** последователи, ведомые · **emoji:** 🧑‍🤝‍🧑\n\n**examples:**\n- **Английский:** Follow the instructions carefully. · **Перевод:** Внимательно следуйте инструкциям.\n- **Английский:** She has thousands of followers online. · **Перевод:** У неё тысячи подписчиков в сети.\n**tone:** c-lav",
+      "at": 1798309781538
+    },
     {
       "id": "ai:my4lvjze9jwm",
       "type": "ai",
@@ -1548,6 +1557,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "follow",
+        "emoji": "👣",
+        "ru": "следовать",
+        "forms": [
+          {
+            "word": "following",
+            "affix": "-ing",
+            "ru": "следующий; слежение",
+            "emoji": "➡️"
+          },
+          {
+            "word": "follower",
+            "affix": "-er",
+            "ru": "последователь, подписчик",
+            "emoji": "👥"
+          },
+          {
+            "word": "follow-up",
+            "affix": "-up",
+            "ru": "повторный контакт, напоминание",
+            "emoji": "📞"
+          },
+          {
+            "word": "unfollow",
+            "affix": "un-",
+            "ru": "отписаться",
+            "emoji": "🚫"
+          },
+          {
+            "word": "followable",
+            "affix": "-able",
+            "ru": "такой, за которым можно следить",
+            "emoji": "👀"
+          },
+          {
+            "word": "followership",
+            "affix": "-ship",
+            "ru": "последователи, ведомые",
+            "emoji": "🧑‍🤝‍🧑"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Follow the instructions carefully.",
+            "ru": "Внимательно следуйте инструкциям."
+          },
+          {
+            "en": "She has thousands of followers online.",
+            "ru": "У неё тысячи подписчиков в сети."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my4r7nz3nqg"
+      },
       {
         "base": "defy",
         "emoji": "✊",
