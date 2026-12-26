@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T18:43:19.390Z",
+  "savedAt": "2026-12-26T18:44:49.718Z",
   "summary": {
     "srs": 98,
-    "artifacts": 176,
-    "myCards": 118,
+    "artifacts": 177,
+    "myCards": 119,
     "words": 62
   },
   "artifacts": [
+    {
+      "id": "ai:my4rqb4d4i2x",
+      "type": "ai",
+      "title": "Моя карточка · linkers: follow",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** follow\n**Перевод:** следовать (за)\n**Заметка:** как связка почти не используется; в значении «затем» — только в составе as follows / it follows that, а не отдельным словом между частями предложения\n**ex:** The steps are as follows: mix, wait, then bake.\n**exru:** Шаги такие: смешать, подождать, затем испечь.\n**emoji:** ➡️\n**fn:** добавить мысль\n**tone:** c-lav",
+      "at": 1798310651341
+    },
     {
       "id": "ai:my4rouhtpbwh",
       "type": "ai",
@@ -3630,6 +3639,18 @@
       }
     ],
     "linkers": [
+      {
+        "en": "follow",
+        "ru": "следовать (за)",
+        "note": "как связка почти не используется; в значении «затем» — только в составе as follows / it follows that, а не отдельным словом между частями предложения",
+        "ex": "The steps are as follows: mix, wait, then bake.",
+        "exru": "Шаги такие: смешать, подождать, затем испечь.",
+        "emoji": "➡️",
+        "fn": "добавить мысль",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my4rqb4b5w9"
+      },
       {
         "en": "forget it",
         "ru": "забудь, не бери в голову",
