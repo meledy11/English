@@ -2830,6 +2830,7 @@
     root.querySelectorAll('[data-ch-sec]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.section = btn.getAttribute('data-ch-sec');
+        state.q = '';
         render();
         var t = root.getBoundingClientRect().top + window.pageYOffset - 70;
         window.scrollTo({ top: Math.max(t, 0), behavior: 'smooth' });
@@ -3819,6 +3820,7 @@
       var exists = SECTIONS.some(function (x) { return x.id === sec; });
       state.section = exists ? sec : 'core';
       state.view = 'list';
+      state.q = '';                 // v137: открыли раздел — строка поиска и результаты убираются
       render();
       try {
         var el = document.getElementById('cheatsRoot');
