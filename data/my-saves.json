@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T01:58:41.790Z",
+  "savedAt": "2026-12-26T02:00:11.893Z",
   "summary": {
     "srs": 94,
-    "artifacts": 165,
-    "myCards": 103,
+    "artifacts": 166,
+    "myCards": 104,
     "words": 59
   },
   "artifacts": [
+    {
+      "id": "ai:my3ruoc5sx0a",
+      "type": "ai",
+      "title": "Моя карточка · families: defiantly",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** defy\n**emoji:** ✊\n**Перевод:** бросать вызов, не подчиняться\n\n**Формы:**\n- **Слово:** defiant · **affix:** -ant · **Перевод:** непокорный, вызывающий · **emoji:** 😠\n- **Слово:** defiantly · **affix:** -ant + -ly · **Перевод:** непокорно, вызывающе · **emoji:** 😤\n- **Слово:** defiance · **affix:** -ance · **Перевод:** неповиновение, вызов · **emoji:** 🚫\n- **Слово:** defying · **affix:** -ing · **Перевод:** бросающий вызов · **emoji:** ⚡\n- **Слово:** defied · **affix:** -ed · **Перевод:** бросил вызов · **emoji:** 🗯️\n- **Слово:** defies · **affix:** -es · **Перевод:** бросает вызов · **emoji:** 🔀\n\n**examples:**\n- **Английский:** She defiantly refused to answer. · **Перевод:** Она вызывающе отказалась отвечать.\n- **Английский:** He spoke defiantly to the manager. · **Перевод:** Он непокорно говорил с менеджером.\n**tone:** c-lav",
+      "at": 1798250388917
+    },
     {
       "id": "ai:my3rszc6cad8",
       "type": "ai",
@@ -1485,6 +1494,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "defy",
+        "emoji": "✊",
+        "ru": "бросать вызов, не подчиняться",
+        "forms": [
+          {
+            "word": "defiant",
+            "affix": "-ant",
+            "ru": "непокорный, вызывающий",
+            "emoji": "😠"
+          },
+          {
+            "word": "defiantly",
+            "affix": "-ant + -ly",
+            "ru": "непокорно, вызывающе",
+            "emoji": "😤"
+          },
+          {
+            "word": "defiance",
+            "affix": "-ance",
+            "ru": "неповиновение, вызов",
+            "emoji": "🚫"
+          },
+          {
+            "word": "defying",
+            "affix": "-ing",
+            "ru": "бросающий вызов",
+            "emoji": "⚡"
+          },
+          {
+            "word": "defied",
+            "affix": "-ed",
+            "ru": "бросил вызов",
+            "emoji": "🗯️"
+          },
+          {
+            "word": "defies",
+            "affix": "-es",
+            "ru": "бросает вызов",
+            "emoji": "🔀"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She defiantly refused to answer.",
+            "ru": "Она вызывающе отказалась отвечать."
+          },
+          {
+            "en": "He spoke defiantly to the manager.",
+            "ru": "Он непокорно говорил с менеджером."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3ruoc1gyl"
+      },
       {
         "base": "definite",
         "emoji": "✅",
