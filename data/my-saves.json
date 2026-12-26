@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T20:00:20.030Z",
+  "savedAt": "2026-12-26T20:13:33.088Z",
   "summary": {
-    "srs": 101,
+    "srs": 109,
     "artifacts": 184,
     "myCards": 122,
-    "words": 65
+    "words": 73
   },
   "artifacts": [
     {
@@ -4868,6 +4868,62 @@
   },
   "words": [
     {
+      "en": "press",
+      "ru": "нажимать",
+      "note": "в наборе «impress»",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "express",
+      "ru": "выражать",
+      "note": "в наборе «impress»",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "depress",
+      "ru": "угнетать",
+      "note": "в наборе «impress»",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "compress",
+      "ru": "сжимать",
+      "note": "в наборе «impress»",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "pressing",
+      "ru": "неотложный",
+      "note": "в наборе «impress»",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "pressure",
+      "ru": "давление",
+      "note": "в наборе «impress»",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "pressed",
+      "ru": "",
+      "note": "в наборе «impress» · -ed",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "impress",
+      "ru": "впечатлить",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
       "en": "reliable",
       "ru": "надёжный",
       "note": "rely on smb — полагаться; reliable — тот, на кого можно положиться",
@@ -5325,10 +5381,165 @@
   ],
   "memory": {
     "srs": {
+      "en:press": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "press",
+        "ru": "нажимать",
+        "note": "в наборе «impress»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "phrasal",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:express": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "express",
+        "ru": "выражать",
+        "note": "в наборе «impress»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:depress": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "depress",
+        "ru": "угнетать",
+        "note": "в наборе «impress»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:compress": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "compress",
+        "ru": "сжимать",
+        "note": "в наборе «impress»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:pressing": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "pressing",
+        "ru": "неотложный",
+        "note": "в наборе «impress»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:pressure": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "pressure",
+        "ru": "давление",
+        "note": "в наборе «impress»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:pressed": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "pressed",
+        "ru": "",
+        "note": "в наборе «impress» · -ed",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:impress": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "impress",
+        "ru": "впечатлить",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
       "en:reliable": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 2,
+        "seen": 1,
         "ok": 0,
         "en": "reliable",
         "ru": "надёжный",
@@ -5342,8 +5553,6 @@
         "own": 1,
         "at": "2026-12-26",
         "fresh": true,
-        "pos": "прилагательное",
-        "ipa": "[rɪˈlaɪəbl]",
         "family": [
           {
             "word": "rely",
@@ -5360,7 +5569,9 @@
             "ru": "ненадёжный",
             "affix": ""
           }
-        ]
+        ],
+        "pos": "прилагательное",
+        "ipa": "[rɪˈlaɪəbl]"
       },
       "en:thank-you-very-much": {
         "b": 1,
