@@ -1,14 +1,77 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T20:13:33.088Z",
+  "savedAt": "2026-12-26T20:22:41.074Z",
   "summary": {
-    "srs": 109,
-    "artifacts": 184,
-    "myCards": 122,
-    "words": 73
+    "srs": 115,
+    "artifacts": 191,
+    "myCards": 133,
+    "words": 79
   },
   "artifacts": [
+    {
+      "id": "ai:my4v80zr3inj",
+      "type": "ai",
+      "title": "Моя карточка · adjprep: reliable",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**adj:** reliable\n**prep:** for\n**Перевод:** надёжный для чего-л.\n**ex:** This source is reliable for historical facts.\n**exru:** Этот источник надёжен для исторических фактов.\n**emoji:** 🔒\n**tone:** c-lav",
+      "at": 1798316516872
+    },
+    {
+      "id": "ai:my4v7afz6k6g",
+      "type": "ai",
+      "title": "Моя карточка · life: reliable",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** reliable: ударение и -able\n**Метка:** Произношение\n**emoji:** 🔊\n**text:** Ударение падает на -li-: re-LI-a-ble, а не на первый слог. Суффикс -able не меняет ударение основы: rely → reliable, но compare → comparable (ударение на -par-).\n**ex:** She is a reliable colleague — we can always count on her. (Она надёжный коллега — на неё всегда можно положиться.)\n**tone:** c-lav",
+      "at": 1798316482463
+    },
+    {
+      "id": "ai:my4v6qov4yrc",
+      "type": "ai",
+      "title": "Моя карточка · suffix: reliable",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**badge:** -able\n**emoji:** 🔧\n**Тема:** глагол → прилагательное\n**Перевод:** суффикс -able/-ible образует прилагательное со значением «который можно…», «поддающийся действию»\n\n**pairs:**\n- **Из:** rely · **В:** reliable · **Перевод:** полагаться → надёжный\n- **Из:** read · **В:** readable · **Перевод:** читать → читаемый, удобочитаемый\n- **Из:** wash · **В:** washable · **Перевод:** стирать → стирающийся, моющийся\n- **Из:** accept · **В:** acceptable · **Перевод:** принимать → приемлемый\n- **Из:** break · **В:** breakable · **Перевод:** ломать → бьющийся, ломкий\n- **Из:** afford · **В:** affordable · **Перевод:** позволить себе → доступный по цене\n**tone:** c-lav",
+      "at": 1798316456864
+    },
+    {
+      "id": "ai:my4v2xiqopcx",
+      "type": "ai",
+      "title": "Все превращения слова: reliable",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**root:** rely (глагол «полагаться»), основа -li-\n**Часть речи:** прил\n**Значение:** надёжный, заслуживающий доверия\n\n**family:**\n- **Слово:** rely · **Часть речи:** глаг · **Перевод:** полагаться, рассчитывать · **affix:** база без суффикса\n- **Слово:** reliance · **Часть речи:** сущ · **Перевод:** опора, доверие, зависимость · **affix:** -ance\n- **Слово:** reliability · **Часть речи:** сущ · **Перевод:** надёжность · **affix:** -ity (от reliable)\n- **Слово:** reliably · **Часть речи:** нареч · **Перевод:** надёжно · **affix:** -ly\n- **Слово:** unreliable · **Часть речи:** прил · **Перевод:** ненадёжный · **affix:** un-\n- **Слово:** unreliability · **Часть речи:** сущ · **Перевод:** ненадёжность · **affix:** un- + -ity\n- **Слово:** reliable · **Часть речи:** прил · **Перевод:** надёжный · **affix:** -able\n**Правило:** Глагол rely → прилагательное на -able (reliable) → существительное на -ity (reliability) → наречие на -ly (reliably); отрицание — приставка un- (unreliable). Существительное со значением «доверие» — -ance (reliance).\n**trap:** rely пишется с одной l, а reliable/reliance — тоже с одной l: не *relliable. И -able здесь не «способный к действию» в буквальном смысле: reliable = «такой, на кого можно положиться», а не «способный полагаться».",
+      "at": 1798316279090
+    },
+    {
+      "id": "ai:my4v2nkejttv",
+      "type": "ai",
+      "title": "Лаборатория слова: reliable",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** reliable\n**Часть речи:** прилагательное\n**Значение:** надёжный\n**Пример:** She is a reliable friend. — Она надёжный друг.\n**Почему:** Слово существует целиком: -able — суффикс прилагательного от глагола rely (полагаться), приставки нет.\n\n**close:**\n- **Слово:** rely · **Перевод:** полагаться\n- **Слово:** reliability · **Перевод:** надёжность\n- **Слово:** unreliable · **Перевод:** ненадёжный\n**Заметка:** rely + -able = reliable; -able часто даёт «который можно…»",
+      "at": 1798316266190
+    },
+    {
+      "id": "ai:my4v1onb6dft",
+      "type": "ai",
+      "title": "Лаборатория слова: realiable",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** нет\n**Верно:** reliable\n**Часть речи:** прилагательное\n**Значение:** надёжный\n**Пример:** She is a reliable friend. — Она надёжный друг.\n**Почему:** Слово realiable не существует: в reliable суффикс -able присоединяется к глаголу rely, а не к real.\n\n**close:**\n- **Слово:** reliable · **Перевод:** надёжный\n- **Слово:** realizable · **Перевод:** осуществимый\n- **Слово:** real · **Перевод:** реальный\n**Заметка:** rely → reliable: -able к глаголу, не к real.",
+      "at": 1798316220936
+    },
+    {
+      "id": "ai:my4uz8876mu5",
+      "type": "ai",
+      "title": "Моя карточка · families: Realiable",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** rely\n**emoji:** 🤝\n**Перевод:** полагаться\n\n**Формы:**\n- **Слово:** reliable · **affix:** -able · **Перевод:** надёжный · **emoji:** ✅\n- **Слово:** reliably · **affix:** -ably · **Перевод:** надёжно · **emoji:** 🔧\n- **Слово:** reliability · **affix:** -ability · **Перевод:** надёжность · **emoji:** 🛡️\n- **Слово:** unreliable · **affix:** un- · **Перевод:** ненадёжный · **emoji:** ⚠️\n- **Слово:** reliance · **affix:** -ance · **Перевод:** опора, зависимость · **emoji:** 🧱\n- **Слово:** relied · **affix:** -ed · **Перевод:** полагался · **emoji:** 📌\n\n**examples:**\n- **Английский:** She is a reliable colleague. · **Перевод:** Она надёжный коллега.\n- **Английский:** We rely on his advice. · **Перевод:** Мы полагаемся на его советы.\n**tone:** c-lav",
+      "at": 1798316106343
+    },
     {
       "id": "ai:my4uf83y2zlk",
       "type": "ai",
@@ -1656,6 +1719,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "rely",
+        "emoji": "🤝",
+        "ru": "полагаться",
+        "forms": [
+          {
+            "word": "reliable",
+            "affix": "-able",
+            "ru": "надёжный",
+            "emoji": "✅"
+          },
+          {
+            "word": "reliably",
+            "affix": "-ably",
+            "ru": "надёжно",
+            "emoji": "🔧"
+          },
+          {
+            "word": "reliability",
+            "affix": "-ability",
+            "ru": "надёжность",
+            "emoji": "🛡️"
+          },
+          {
+            "word": "unreliable",
+            "affix": "un-",
+            "ru": "ненадёжный",
+            "emoji": "⚠️"
+          },
+          {
+            "word": "reliance",
+            "affix": "-ance",
+            "ru": "опора, зависимость",
+            "emoji": "🧱"
+          },
+          {
+            "word": "relied",
+            "affix": "-ed",
+            "ru": "полагался",
+            "emoji": "📌"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She is a reliable colleague.",
+            "ru": "Она надёжный коллега."
+          },
+          {
+            "en": "We rely on his advice.",
+            "ru": "Мы полагаемся на его советы."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my4uz883j4q"
+      },
       {
         "base": "fine",
         "emoji": "💰",
@@ -3355,6 +3474,47 @@
     ],
     "suffix": [
       {
+        "badge": "-able",
+        "emoji": "🔧",
+        "title": "глагол → прилагательное",
+        "ru": "суффикс -able/-ible образует прилагательное со значением «который можно…», «поддающийся действию»",
+        "pairs": [
+          {
+            "from": "rely",
+            "to": "reliable",
+            "ru": "полагаться → надёжный"
+          },
+          {
+            "from": "read",
+            "to": "readable",
+            "ru": "читать → читаемый, удобочитаемый"
+          },
+          {
+            "from": "wash",
+            "to": "washable",
+            "ru": "стирать → стирающийся, моющийся"
+          },
+          {
+            "from": "accept",
+            "to": "acceptable",
+            "ru": "принимать → приемлемый"
+          },
+          {
+            "from": "break",
+            "to": "breakable",
+            "ru": "ломать → бьющийся, ломкий"
+          },
+          {
+            "from": "afford",
+            "to": "affordable",
+            "ru": "позволить себе → доступный по цене"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:suffix:my4v6qos14e"
+      },
+      {
         "badge": "-tion",
         "emoji": "📝",
         "title": "глагол → существительное",
@@ -3775,6 +3935,17 @@
     ],
     "adjprep": [
       {
+        "adj": "reliable",
+        "prep": "for",
+        "ru": "надёжный для чего-л.",
+        "ex": "This source is reliable for historical facts.",
+        "exru": "Этот источник надёжен для исторических фактов.",
+        "emoji": "🔒",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:adjprep:my4v80zpw51"
+      },
+      {
         "adj": "followed by",
         "prep": "by",
         "ru": "за которым следует",
@@ -3798,6 +3969,48 @@
       }
     ],
     "core": [
+      {
+        "en": "unreliability",
+        "ru": "ненадёжность",
+        "mine": true,
+        "id": "my:core:my4v361yn09"
+      },
+      {
+        "en": "unreliable",
+        "ru": "ненадёжный",
+        "mine": true,
+        "id": "my:core:my4v35j9ru6"
+      },
+      {
+        "en": "reliably",
+        "ru": "надёжно",
+        "mine": true,
+        "id": "my:core:my4v34bl6gr"
+      },
+      {
+        "en": "reliability",
+        "ru": "надёжность",
+        "mine": true,
+        "id": "my:core:my4v33htbbm"
+      },
+      {
+        "en": "reliance",
+        "ru": "опора, доверие, зависимость",
+        "mine": true,
+        "id": "my:core:my4v32aaivq"
+      },
+      {
+        "en": "rely",
+        "ru": "полагаться, рассчитывать",
+        "mine": true,
+        "id": "my:core:my4v31m986l"
+      },
+      {
+        "en": "reliable",
+        "ru": "надёжный",
+        "mine": true,
+        "id": "my:core:my4v1uvg1y2"
+      },
       {
         "en": "figured",
         "ru": "узорчатый, фигурный; а также «понял, сообразил» (разг.) или «вычислил»",
@@ -4825,6 +5038,16 @@
     ],
     "life": [
       {
+        "title": "reliable: ударение и -able",
+        "tag": "Произношение",
+        "emoji": "🔊",
+        "text": "Ударение падает на -li-: re-LI-a-ble, а не на первый слог. Суффикс -able не меняет ударение основы: rely → reliable, но compare → comparable (ударение на -par-).",
+        "ex": "She is a reliable colleague — we can always count on her. (Она надёжный коллега — на неё всегда можно положиться.)",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:life:my4v7afxuss"
+      },
+      {
         "title": "figured: не «фигурд»",
         "tag": "Произношение",
         "emoji": "🗣️",
@@ -5377,6 +5600,48 @@
       "note": "behave — правильный глагол: behaved, behaved; не путать с behave oneself.",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "realiable",
+      "ru": "",
+      "note": "в наборе «Realiable»",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "readable",
+      "ru": "читать → читаемый, удобочитаемый",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "washable",
+      "ru": "стирать → стирающийся, моющийся",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "acceptable",
+      "ru": "принимать → приемлемый",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "breakable",
+      "ru": "ломать → бьющийся, ломкий",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "affordable",
+      "ru": "позволить себе → доступный по цене",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -5539,15 +5804,15 @@
       "en:reliable": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 1,
+        "seen": 2,
         "ok": 0,
         "en": "reliable",
         "ru": "надёжный",
         "note": "rely on smb — полагаться; reliable — тот, на кого можно положиться",
         "type": "word",
-        "cat": "mine",
+        "cat": "life",
         "cats": [
-          "mine"
+          "life"
         ],
         "kind": "word",
         "own": 1,
@@ -5571,7 +5836,8 @@
           }
         ],
         "pos": "прилагательное",
-        "ipa": "[rɪˈlaɪəbl]"
+        "ipa": "[rɪˈlaɪəbl]",
+        "affix": "-able"
       },
       "en:thank-you-very-much": {
         "b": 1,
@@ -7275,6 +7541,110 @@
         "cat": "mine",
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:realiable": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "realiable",
+        "ru": "",
+        "note": "в наборе «Realiable»",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:readable": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "readable",
+        "ru": "читать → читаемый, удобочитаемый",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:washable": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "washable",
+        "ru": "стирать → стирающийся, моющийся",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "suffix"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:acceptable": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "acceptable",
+        "ru": "принимать → приемлемый",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "suffix"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:breakable": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "breakable",
+        "ru": "ломать → бьющийся, ломкий",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "suffix"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-26",
+        "fresh": true
+      },
+      "en:affordable": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "affordable",
+        "ru": "позволить себе → доступный по цене",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "suffix"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -7307,7 +7677,7 @@
       }
     },
     "activity": {
-      "2026-12-26": 36,
+      "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29
     },
