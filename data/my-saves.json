@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T21:57:39.036Z",
+  "savedAt": "2026-12-26T21:59:10.081Z",
   "summary": {
-    "srs": 134,
+    "srs": 138,
     "artifacts": 214,
     "myCards": 135,
-    "words": 89
+    "words": 93
   },
   "artifacts": [
     {
@@ -6021,6 +6021,34 @@
       "note": "",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "maker",
+      "ru": "",
+      "note": "в наборе «make» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "making",
+      "ru": "",
+      "note": "в наборе «make» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "remake",
+      "ru": "",
+      "note": "в наборе «make» · re-",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "make",
+      "ru": "делать, создавать",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "memory": {
@@ -8350,6 +8378,84 @@
         "cat": "suffix",
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:maker": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "maker",
+        "ru": "",
+        "note": "в наборе «make» · -er",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:making": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "making",
+        "ru": "",
+        "note": "в наборе «make» · -ing",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:remake": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "remake",
+        "ru": "",
+        "note": "в наборе «make» · re-",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:make": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "make",
+        "ru": "делать, создавать",
+        "note": "",
+        "type": "word",
+        "cat": "synonyms",
+        "cats": [
+          "synonyms",
+          "core",
+          "topics",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -8394,7 +8500,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 19
+      "2026-12-27": 23
     },
     "goal": 20,
     "reminder": {
