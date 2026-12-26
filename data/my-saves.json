@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T21:59:10.081Z",
+  "savedAt": "2026-12-26T22:01:14.243Z",
   "summary": {
-    "srs": 138,
-    "artifacts": 214,
-    "myCards": 135,
-    "words": 93
+    "srs": 142,
+    "artifacts": 215,
+    "myCards": 136,
+    "words": 97
   },
   "artifacts": [
+    {
+      "id": "ai:my4yrh5bzyw1",
+      "type": "ai",
+      "title": "Моя карточка · families: let",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** let\n**emoji:** ✅\n**Перевод:** позволять\n\n**Формы:**\n- **Слово:** let · **affix:** корень · **Перевод:** позволять, разрешать · **emoji:** ✅\n- **Слово:** lets · **affix:** -s · **Перевод:** позволяет (3-е л. ед. ч.) · **emoji:** 👍\n- **Слово:** letting · **affix:** -ting · **Перевод:** позволение, позволяя · **emoji:** 🔓\n- **Слово:** letdown · **affix:** let + down · **Перевод:** разочарование · **emoji:** 😞\n- **Слово:** outlet · **affix:** out + let · **Перевод:** розетка; торговая точка · **emoji:** 🔌\n- **Слово:** inlet · **affix:** in + let · **Перевод:** вход, проток · **emoji:** 🚪\n\n**examples:**\n- **Английский:** Let me help you. · **Перевод:** Позволь мне помочь тебе.\n- **Английский:** She let the cat out. · **Перевод:** Она выпустила кошку.\n**tone:** c-lav",
+      "at": 1798322463119
+    },
     {
       "id": "ai:my4ym3hfz7um",
       "type": "ai",
@@ -1926,6 +1935,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "let",
+        "emoji": "✅",
+        "ru": "позволять",
+        "forms": [
+          {
+            "word": "let",
+            "affix": "корень",
+            "ru": "позволять, разрешать",
+            "emoji": "✅"
+          },
+          {
+            "word": "lets",
+            "affix": "-s",
+            "ru": "позволяет (3-е л. ед. ч.)",
+            "emoji": "👍"
+          },
+          {
+            "word": "letting",
+            "affix": "-ting",
+            "ru": "позволение, позволяя",
+            "emoji": "🔓"
+          },
+          {
+            "word": "letdown",
+            "affix": "let + down",
+            "ru": "разочарование",
+            "emoji": "😞"
+          },
+          {
+            "word": "outlet",
+            "affix": "out + let",
+            "ru": "розетка; торговая точка",
+            "emoji": "🔌"
+          },
+          {
+            "word": "inlet",
+            "affix": "in + let",
+            "ru": "вход, проток",
+            "emoji": "🚪"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Let me help you.",
+            "ru": "Позволь мне помочь тебе."
+          },
+          {
+            "en": "She let the cat out.",
+            "ru": "Она выпустила кошку."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my4yrh58x42"
+      },
       {
         "base": "both",
         "emoji": "👥",
@@ -6049,6 +6114,34 @@
       "note": "",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "let",
+      "ru": "позволять",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "inlet",
+      "ru": "",
+      "note": "в наборе «let» · in-",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "letter",
+      "ru": "письмо",
+      "note": "в наборе «let» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "letting",
+      "ru": "",
+      "note": "в наборе «let» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "memory": {
@@ -8456,6 +8549,83 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:let": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "let",
+        "ru": "позволять",
+        "note": "",
+        "ex": "My parents let me go.",
+        "exRu": "Родители разрешают мне пойти.",
+        "type": "word",
+        "cats": [
+          "core",
+          "families"
+        ],
+        "kind": "word",
+        "cat": "core",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:inlet": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "inlet",
+        "ru": "",
+        "note": "в наборе «let» · in-",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:letter": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "letter",
+        "ru": "письмо",
+        "note": "в наборе «let» · -er",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "topics",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:letting": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "letting",
+        "ru": "",
+        "note": "в наборе «let» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -8500,7 +8670,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 23
+      "2026-12-27": 27
     },
     "goal": 20,
     "reminder": {
