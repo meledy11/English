@@ -1,14 +1,32 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T22:52:45.644Z",
+  "savedAt": "2026-12-26T23:03:58.481Z",
   "summary": {
-    "srs": 166,
-    "artifacts": 217,
+    "srs": 170,
+    "artifacts": 219,
     "myCards": 137,
-    "words": 99
+    "words": 103
   },
   "artifacts": [
+    {
+      "id": "ai:my50xnokoeao",
+      "type": "ai",
+      "title": "Проще: Be able to / have to / used to: паттерны предложений",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Представь, что у тебя три разные «коробочки» для действий: в одной лежит «умею», в другой — «надо», в третьей — «раньше делал, а теперь нет». Каждая коробочка открывается по-своему.\n\nПравило на пальцах. Be able to — это «умею/могу». Ставим be в нужную форму (am/is/are/was/were) и добавляем able to + глагол. Have to — это «надо/приходится». Have меняется на has/had, дальше to + глагол. Used to — это «раньше делал (а сейчас нет)». Здесь used to + глагол, и оно НЕ меняется по лицам. Отрицание: be able to → not able to (I'm not able to...); have to → don't/doesn't/didn't have to; used to → didn't use to (без -d!). Вопрос: Are you able to...? Do you have to...? Did you use to...?\n\nПримеры. I am able to swim. — Я умею плавать. She has to work on Saturday. — Ей приходится работать в субботу. We used to live in a village. — Раньше мы жили в деревне.\n\nЛайфхак: в вопросах и отрицаниях с used to буква d «убегает» — did you use to, didn't use to. А с have to наоборот: в отрицании и вопросе появляется do/does/did, а have остаётся голым: Do you have to...?",
+      "at": 1798326110756
+    },
+    {
+      "id": "ai:my50xi2mou54",
+      "type": "ai",
+      "title": "Примеры: Be able to / have to / used to: паттерны предложений",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "I am able to swim. — Я умею плавать.\nI have to work today. — Мне нужно работать сегодня.\nShe used to live in Moscow. — Раньше она жила в Москве.\nAre you able to come at six? — Ты сможешь прийти в шесть?\nWe don't have to pay now. — Нам не нужно платить сейчас.\nDid he use to study here? — Он раньше здесь учился?",
+      "at": 1798326103486
+    },
     {
       "id": "ai:my50fze03mdx",
       "type": "ai",
@@ -6186,6 +6204,34 @@
       "note": "вернула из наработок",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "necessary",
+      "ru": "необходимый",
+      "note": "урок: Be able to / have to / used to: паттерны предложений",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "obligation",
+      "ru": "обязанность",
+      "note": "урок: Be able to / have to / used to: паттерны предложений",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "ability",
+      "ru": "способность",
+      "note": "урок: Be able to / have to / used to: паттерны предложений",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "habit",
+      "ru": "привычка",
+      "note": "урок: Be able to / have to / used to: паттерны предложений",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "memory": {
@@ -8952,6 +8998,77 @@
         "seen": 1,
         "ok": 0,
         "fresh": true
+      },
+      "en:necessary": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "necessary",
+        "ru": "необходимый",
+        "note": "урок: Be able to / have to / used to: паттерны предложений",
+        "type": "word",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "ai",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:obligation": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "obligation",
+        "ru": "обязанность",
+        "note": "урок: Be able to / have to / used to: паттерны предложений",
+        "type": "word",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "cat": "ai",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:ability": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "ability",
+        "ru": "способность",
+        "note": "урок: Be able to / have to / used to: паттерны предложений",
+        "type": "word",
+        "cats": [
+          "families",
+          "core"
+        ],
+        "kind": "word",
+        "cat": "ai",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:habit": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "habit",
+        "ru": "привычка",
+        "note": "урок: Be able to / have to / used to: паттерны предложений",
+        "type": "word",
+        "cats": [
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "ai",
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -9014,7 +9131,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 54
+      "2026-12-27": 58
     },
     "goal": 20,
     "reminder": {
