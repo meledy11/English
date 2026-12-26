@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T02:01:41.505Z",
+  "savedAt": "2026-12-26T02:03:16.725Z",
   "summary": {
     "srs": 95,
-    "artifacts": 168,
-    "myCards": 104,
+    "artifacts": 169,
+    "myCards": 110,
     "words": 60
   },
   "artifacts": [
+    {
+      "id": "ai:my3ryuxo7jru",
+      "type": "ai",
+      "title": "Слово: defiantly",
+      "kind": "cheats",
+      "tab": "tab13",
+      "body": "**defiantly** — вызывающе, дерзко, наперекор.\n\n1. He stared at the teacher defiantly. — Он вызывающе посмотрел на учителя.\n2. She defiantly refused to apologize. — Она дерзко отказалась извиняться.\n3. The kid defiantly crossed his arms. — Мальчишка вызывающе скрестил руки.\n\n**Ошибка:** путают с *definitely* («определённо») — они похожи по написанию, но не по смыслу. «He defiantly agreed» ≠ «He definitely agreed».\n\n**Синоним:** *boldly* (смело, дерзко) — но *defiantly* всегда подразумевает вызов, сопротивление.",
+      "at": 1798250584092
+    },
     {
       "id": "ai:my3rx2xz3mq7",
       "type": "ai",
@@ -3529,6 +3538,42 @@
       }
     ],
     "core": [
+      {
+        "en": "undefiant",
+        "ru": "непротестующий, покорный",
+        "mine": true,
+        "id": "my:core:my3rxhp7hqu"
+      },
+      {
+        "en": "defying",
+        "ru": "бросающий вызов (прич.)",
+        "mine": true,
+        "id": "my:core:my3rxfltbxe"
+      },
+      {
+        "en": "defiantly",
+        "ru": "дерзко, вызывающе",
+        "mine": true,
+        "id": "my:core:my3rxdjbk4v"
+      },
+      {
+        "en": "defiant",
+        "ru": "непокорный, вызывающий",
+        "mine": true,
+        "id": "my:core:my3rxbitijl"
+      },
+      {
+        "en": "defiance",
+        "ru": "неповиновение, вызов",
+        "mine": true,
+        "id": "my:core:my3rxages08"
+      },
+      {
+        "en": "defy",
+        "ru": "бросать вызов, не подчиняться",
+        "mine": true,
+        "id": "my:core:my3rx9ht0nf"
+      },
       {
         "en": "overspread",
         "ru": "покрывать, застилать",
