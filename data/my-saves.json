@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T01:11:48.636Z",
+  "savedAt": "2026-12-26T01:15:28.145Z",
   "summary": {
-    "srs": 85,
+    "srs": 92,
     "artifacts": 158,
     "myCards": 94,
-    "words": 50
+    "words": 57
   },
   "artifacts": [
     {
@@ -1422,62 +1422,6 @@
   ],
   "myCards": {
     "families": [
-      {
-        "base": "spread",
-        "emoji": "📤",
-        "ru": "распространять(ся); расстилать",
-        "forms": [
-          {
-            "word": "spread",
-            "affix": "корень",
-            "ru": "распространение; размах",
-            "emoji": "📏"
-          },
-          {
-            "word": "spreading",
-            "affix": "-ing",
-            "ru": "распространение; расползание",
-            "emoji": "🌊"
-          },
-          {
-            "word": "spreader",
-            "affix": "-er",
-            "ru": "распространитель; разбрасыватель",
-            "emoji": "🧑‍🌾"
-          },
-          {
-            "word": "widespread",
-            "affix": "wide-",
-            "ru": "широко распространённый",
-            "emoji": "🌍"
-          },
-          {
-            "word": "overspread",
-            "affix": "over-",
-            "ru": "покрывать, застилать",
-            "emoji": "☁️"
-          },
-          {
-            "word": "spreadable",
-            "affix": "-able",
-            "ru": "легко намазываемый",
-            "emoji": "🧈"
-          }
-        ],
-        "examples": [
-          {
-            "en": "Rumours spread quickly through the office.",
-            "ru": "Слухи быстро распространились по офису."
-          },
-          {
-            "en": "She spread butter on the bread.",
-            "ru": "Она намазала масло на хлеб."
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:families:my3q0qt7g97"
-      },
       {
         "base": "creature",
         "emoji": "🐾",
@@ -2903,6 +2847,62 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:families:my1prhcm4vw"
+      },
+      {
+        "base": "spread",
+        "emoji": "📤",
+        "ru": "распространять(ся); расстилать",
+        "forms": [
+          {
+            "word": "spread",
+            "affix": "корень",
+            "ru": "распространение; размах",
+            "emoji": "📏"
+          },
+          {
+            "word": "spreading",
+            "affix": "-ing",
+            "ru": "распространение; расползание",
+            "emoji": "🌊"
+          },
+          {
+            "word": "spreader",
+            "affix": "-er",
+            "ru": "распространитель; разбрасыватель",
+            "emoji": "🧑‍🌾"
+          },
+          {
+            "word": "widespread",
+            "affix": "wide-",
+            "ru": "широко распространённый",
+            "emoji": "🌍"
+          },
+          {
+            "word": "overspread",
+            "affix": "over-",
+            "ru": "покрывать, застилать",
+            "emoji": "☁️"
+          },
+          {
+            "word": "spreadable",
+            "affix": "-able",
+            "ru": "легко намазываемый",
+            "emoji": "🧈"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Rumours spread quickly through the office.",
+            "ru": "Слухи быстро распространились по офису."
+          },
+          {
+            "en": "She spread butter on the bread.",
+            "ru": "Она намазала масло на хлеб."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3q0qt7g97"
       }
     ],
     "suffix": [
@@ -4224,16 +4224,6 @@
     ],
     "life": [
       {
-        "title": "Forgive и предлог for",
-        "tag": "Грамматика",
-        "emoji": "🤝",
-        "text": "Глагол forgive требует прямого дополнения (кого) и предлога for (за что): forgive somebody for something. Без for после него не ставят «за»: не «forgive me my mistake», а «forgive me for my mistake».",
-        "ex": "She forgave him for lying. — Она простила его за ложь.",
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:life:my3cpilkwbs"
-      },
-      {
         "title": "use to или used to",
         "tag": "Грамматика",
         "emoji": "🔧",
@@ -4242,6 +4232,16 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:life:my3o2yb21xa"
+      },
+      {
+        "title": "Forgive и предлог for",
+        "tag": "Грамматика",
+        "emoji": "🤝",
+        "text": "Глагол forgive требует прямого дополнения (кого) и предлога for (за что): forgive somebody for something. Без for после него не ставят «за»: не «forgive me my mistake», а «forgive me for my mistake».",
+        "ex": "She forgave him for lying. — Она простила его за ложь.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:life:my3cpilkwbs"
       }
     ]
   },
@@ -4593,6 +4593,55 @@
       "en": "spread",
       "ru": "распространять; размазывать",
       "note": "Формы не меняются: spread — spread — spread.",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "use",
+      "ru": "",
+      "note": "вернула из наработок",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "hello",
+      "ru": "привет",
+      "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "name",
+      "ru": "имя",
+      "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "friend",
+      "ru": "друг",
+      "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "student",
+      "ru": "студент",
+      "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "teacher",
+      "ru": "учитель",
+      "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+      "box": 0,
+      "due": "2026-12-26"
+    },
+    {
+      "en": "today",
+      "ru": "сегодня",
+      "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
       "box": 0,
       "due": "2026-12-26"
     }
@@ -4952,7 +5001,8 @@
         "cat": "families",
         "cats": [
           "families",
-          "synonyms"
+          "synonyms",
+          "hubs"
         ],
         "own": 1,
         "at": "2026-12-25",
@@ -5356,7 +5406,8 @@
         "note": "Формы: burst – burst – burst, без -ed. Часто с into: burst into tears.",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "kind": "word",
         "own": 1,
@@ -5374,7 +5425,8 @@
         "note": "",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "core"
         ],
         "kind": "word",
         "cat": "mine",
@@ -5388,7 +5440,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "core"
         ],
         "own": 1,
         "b": 0,
@@ -5404,7 +5457,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "core"
         ],
         "own": 1,
         "b": 0,
@@ -5424,7 +5478,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "topics"
         ],
         "own": 1,
         "at": "2026-12-25",
@@ -5437,7 +5492,8 @@
         "type": "word",
         "cat": "mine",
         "cats": [
-          "mine"
+          "mine",
+          "topics"
         ],
         "own": 1,
         "b": 0,
@@ -5650,7 +5706,8 @@
         "note": "figure out = понять, разобраться; figure как глагол — «считать, полагать»",
         "type": "word",
         "cats": [
-          "topics"
+          "topics",
+          "families"
         ],
         "kind": "word",
         "cat": "topics",
@@ -5689,7 +5746,8 @@
         "note": "Исчисляемое: a creature, creatures; не путать с create (создавать).",
         "type": "word",
         "cats": [
-          "mine"
+          "mine",
+          "families"
         ],
         "kind": "word",
         "own": 1,
@@ -5846,7 +5904,7 @@
       "en:crept": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 3,
+        "seen": 4,
         "ok": 0,
         "en": "crept",
         "ru": "крался, полз (прош. вр.)",
@@ -5860,8 +5918,8 @@
             "affix": ""
           },
           {
-            "word": "creepy",
-            "ru": "жуткий, жутковатый",
+            "word": "creeping",
+            "ru": "ползучий; ползание",
             "affix": ""
           },
           {
@@ -5872,7 +5930,8 @@
         ],
         "type": "word",
         "cats": [
-          "hubs"
+          "hubs",
+          "topics"
         ],
         "kind": "word",
         "own": 1,
@@ -5959,6 +6018,129 @@
         "fresh": true,
         "ex": "I spread butter on bread.",
         "exRu": "Я намазываю масло на хлеб."
+      },
+      "en:use": {
+        "en": "use",
+        "ru": "",
+        "note": "вернула из наработок",
+        "type": "word",
+        "cat": "life",
+        "cats": [
+          "life"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:hello": {
+        "en": "hello",
+        "ru": "привет",
+        "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:name": {
+        "en": "name",
+        "ru": "имя",
+        "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "prefixes",
+          "core",
+          "topics"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:friend": {
+        "en": "friend",
+        "ru": "друг",
+        "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "core",
+          "topics"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:student": {
+        "en": "student",
+        "ru": "студент",
+        "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:teacher": {
+        "en": "teacher",
+        "ru": "учитель",
+        "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix",
+          "core",
+          "topics"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
+      },
+      "en:today": {
+        "en": "today",
+        "ru": "сегодня",
+        "note": "вернула из урока: Урок: Я есть! Местоимения и am / is / are",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "own": 1,
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "fresh": true
       }
     },
     "mistakes": {
