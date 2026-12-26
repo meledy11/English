@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T19:46:54.154Z",
+  "savedAt": "2026-12-26T19:48:23.997Z",
   "summary": {
     "srs": 100,
-    "artifacts": 182,
-    "myCards": 121,
+    "artifacts": 183,
+    "myCards": 122,
     "words": 64
   },
   "artifacts": [
+    {
+      "id": "ai:my4u01qer6uw",
+      "type": "ai",
+      "title": "Моя карточка · families: fined",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** fine\n**emoji:** 💰\n**Перевод:** штраф; штрафовать\n\n**Формы:**\n- **Слово:** fine · **affix:** корень · **Перевод:** штраф; штрафовать · **emoji:** 💰\n- **Слово:** fined · **affix:** -d · **Перевод:** оштрафованный · **emoji:** ⚖️\n- **Слово:** fines · **affix:** -s · **Перевод:** штрафы; штрафует · **emoji:** 📄\n- **Слово:** fining · **affix:** -ing · **Перевод:** штрафование · **emoji:** ✍️\n- **Слово:** finable · **affix:** -able · **Перевод:** наказуемый штрафом · **emoji:** 🚫\n- **Слово:** finer · **affix:** -er · **Перевод:** тоньше; лучше (сравн. от fine) · **emoji:** 🔍\n**tone:** c-lav",
+      "at": 1798314464966
+    },
     {
       "id": "ai:my4ty27w3d40",
       "type": "ai",
@@ -1638,6 +1647,52 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "fine",
+        "emoji": "💰",
+        "ru": "штраф; штрафовать",
+        "forms": [
+          {
+            "word": "fine",
+            "affix": "корень",
+            "ru": "штраф; штрафовать",
+            "emoji": "💰"
+          },
+          {
+            "word": "fined",
+            "affix": "-d",
+            "ru": "оштрафованный",
+            "emoji": "⚖️"
+          },
+          {
+            "word": "fines",
+            "affix": "-s",
+            "ru": "штрафы; штрафует",
+            "emoji": "📄"
+          },
+          {
+            "word": "fining",
+            "affix": "-ing",
+            "ru": "штрафование",
+            "emoji": "✍️"
+          },
+          {
+            "word": "finable",
+            "affix": "-able",
+            "ru": "наказуемый штрафом",
+            "emoji": "🚫"
+          },
+          {
+            "word": "finer",
+            "affix": "-er",
+            "ru": "тоньше; лучше (сравн. от fine)",
+            "emoji": "🔍"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my4u01qabvx"
+      },
       {
         "base": "follow",
         "emoji": "👣",
