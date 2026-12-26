@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T21:54:34.583Z",
+  "savedAt": "2026-12-26T21:56:09.024Z",
   "summary": {
-    "srs": 120,
-    "artifacts": 212,
-    "myCards": 133,
-    "words": 79
+    "srs": 122,
+    "artifacts": 213,
+    "myCards": 134,
+    "words": 81
   },
   "artifacts": [
+    {
+      "id": "ai:my4ykyej7hsh",
+      "type": "ai",
+      "title": "Моя карточка · families: both",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** both\n**emoji:** 👥\n**Перевод:** оба, обе\n\n**Формы:**\n- **Слово:** both · **affix:** корень · **Перевод:** оба, обе · **emoji:** 👥\n- **Слово:** both of · **affix:** of · **Перевод:** оба из (кого-то/чего-то) · **emoji:** 🔢\n- **Слово:** both sides · **affix:** side · **Перевод:** обе стороны · **emoji:** ⚖️\n- **Слово:** both ways · **affix:** way · **Перевод:** в обоих направлениях · **emoji:** ↔️\n- **Слово:** both hands · **affix:** hand · **Перевод:** обе руки · **emoji:** 🙌\n- **Слово:** both parents · **affix:** parent · **Перевод:** оба родителя · **emoji:** 👨‍👩‍👦\n\n**examples:**\n- **Английский:** Both answers are correct. · **Перевод:** Оба ответа правильные.\n- **Английский:** I like both of them. · **Перевод:** Они мне оба нравятся.\n**tone:** c-lav",
+      "at": 1798322158891
+    },
     {
       "id": "ai:my4yixjnph4t",
       "type": "ai",
@@ -1908,6 +1917,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "both",
+        "emoji": "👥",
+        "ru": "оба, обе",
+        "forms": [
+          {
+            "word": "both",
+            "affix": "корень",
+            "ru": "оба, обе",
+            "emoji": "👥"
+          },
+          {
+            "word": "both of",
+            "affix": "of",
+            "ru": "оба из (кого-то/чего-то)",
+            "emoji": "🔢"
+          },
+          {
+            "word": "both sides",
+            "affix": "side",
+            "ru": "обе стороны",
+            "emoji": "⚖️"
+          },
+          {
+            "word": "both ways",
+            "affix": "way",
+            "ru": "в обоих направлениях",
+            "emoji": "↔️"
+          },
+          {
+            "word": "both hands",
+            "affix": "hand",
+            "ru": "обе руки",
+            "emoji": "🙌"
+          },
+          {
+            "word": "both parents",
+            "affix": "parent",
+            "ru": "оба родителя",
+            "emoji": "👨‍👩‍👦"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Both answers are correct.",
+            "ru": "Оба ответа правильные."
+          },
+          {
+            "en": "I like both of them.",
+            "ru": "Они мне оба нравятся."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my4ykyegwvz"
+      },
       {
         "base": "rely",
         "emoji": "🤝",
@@ -5831,6 +5896,20 @@
       "note": "",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "bother",
+      "ru": "",
+      "note": "в наборе «both» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "both",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "memory": {
@@ -7914,6 +7993,44 @@
         "cat": "ai",
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:bother": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "bother",
+        "ru": "",
+        "note": "в наборе «both» · -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:both": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "both",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -7958,7 +8075,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 5
+      "2026-12-27": 7
     },
     "goal": 20,
     "reminder": {
