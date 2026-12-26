@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T22:02:52.340Z",
+  "savedAt": "2026-12-26T22:48:16.381Z",
   "summary": {
-    "srs": 142,
-    "artifacts": 216,
+    "srs": 164,
+    "artifacts": 217,
     "myCards": 137,
     "words": 97
   },
   "artifacts": [
+    {
+      "id": "ai:my50fze03mdx",
+      "type": "ai",
+      "title": "Упражнения по моему тексту: Yesterday I go to the shop with my friend. We buyed a lot of",
+      "kind": "razbor",
+      "tab": "tab29",
+      "body": "\n**Пропуски:**\n- **Предложение:** Yesterday I ___ to the shop with my friend. · **Ответ:** go · **Подсказка:** в тексте стоит форма настоящего времени, хотя есть Yesterday — нужна форма прошедшего времени\n- **Предложение:** We ___ a lot of food and then we was cooking dinner. · **Ответ:** buyed · **Подсказка:** неправильный глагол: форма прошедшего времени образуется не через -ed\n- **Предложение:** We buyed a lot of food and then we ___ cooking dinner. · **Ответ:** was · **Подсказка:** подлежащее we — нужна форма прошедшего времени глагола be для множественного числа\n- **Предложение:** I very ___ this day because I am agree that weekend is the best time. · **Ответ:** like · **Подсказка:** в тексте наречие very стоит перед глаголом; в английском порядке слов так нельзя — проверь, какое слово здесь лишнее по смыслу\n- **Предложение:** Next week we will go to the park if the weather ___ be good. · **Ответ:** will · **Подсказка:** в придаточном условия после if будущее время не используется\n\n**Вопросы:**\n- **Вопрос:** Where did the friends go yesterday? · **Варианты:** to the park / to the shop / to the cinema / to the market · **Верно:** 1 · **Почему:** В тексте: «Yesterday I go to the shop with my friend» — речь о магазине.\n- **Вопрос:** What did they do after buying food? · **Варианты:** they went to the park / they cooked dinner / they watched a film / they went home · **Верно:** 1 · **Почему:** В тексте: «then we was cooking dinner» — они готовили ужин.\n- **Вопрос:** Why does the author like this day? · **Варианты:** because the weather was good / because weekend is the best time / because the food was cheap / because the friend came to visit · **Верно:** 1 · **Почему:** В тексте: «I am agree that weekend is the best time» — автор согласен, что выходные — лучшее время.\n- **Вопрос:** When will they go to the park? · **Варианты:** next week / yesterday / this weekend / next month · **Верно:** 0 · **Почему:** В тексте: «Next week we will go to the park» — на следующей неделе.\n\n**Слова:**\n- **Английский:** shop · **Перевод:** магазин\n- **Английский:** food · **Перевод:** еда, продукты\n- **Английский:** dinner · **Перевод:** ужин\n- **Английский:** weekend · **Перевод:** выходные\n- **Английский:** weather · **Перевод:** погода",
+      "at": 1798325286121
+    },
     {
       "id": "ai:my4yt29tikqx",
       "type": "ai",
@@ -6373,48 +6382,48 @@
         "at": "2026-12-24"
       },
       "en:a": {
-        "b": 1,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 1,
+        "b": 3,
+        "d": "2027-01-03",
+        "seen": 3,
+        "ok": 3,
         "en": "a",
         "ru": "неопределённый артикль",
         "note": "article",
         "type": "dictionary",
-        "at": "2026-12-24"
+        "at": "2026-12-27"
       },
       "en:able": {
         "b": 1,
-        "d": "2026-12-25",
-        "seen": 1,
+        "d": "2026-12-28",
+        "seen": 2,
         "ok": 0,
         "en": "able",
         "ru": "способный",
         "note": "adjective",
         "type": "dictionary",
-        "at": "2026-12-24"
+        "at": "2026-12-27"
       },
       "en:about": {
         "b": 1,
-        "d": "2026-12-25",
-        "seen": 1,
+        "d": "2026-12-28",
+        "seen": 2,
         "ok": 0,
         "en": "about",
         "ru": "о, около",
         "note": "preposition",
         "type": "dictionary",
-        "at": "2026-12-24"
+        "at": "2026-12-27"
       },
       "en:above": {
         "b": 1,
-        "d": "2026-12-25",
-        "seen": 1,
+        "d": "2026-12-28",
+        "seen": 2,
         "ok": 0,
         "en": "above",
         "ru": "над",
         "note": "preposition",
         "type": "dictionary",
-        "at": "2026-12-24"
+        "at": "2026-12-27"
       },
       "en:since": {
         "b": 1,
@@ -8647,6 +8656,248 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:undertake": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "undertake",
+        "ru": "предпринимать, брать на себя",
+        "note": "undertake — undertook — undertaken 📋",
+        "type": "verbs",
+        "at": "2026-12-27"
+      },
+      "en:smart": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 1,
+        "en": "smart",
+        "ru": "умный",
+        "note": "adjective",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:i-guess-so": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "I guess so.",
+        "ru": "Наверное.",
+        "note": "Повседневные",
+        "type": "phrases",
+        "at": "2026-12-27"
+      },
+      "en:this-tea-is-very-good": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 1,
+        "en": "This tea is very good.",
+        "ru": "Этот чай очень хороший.",
+        "note": "very — очень",
+        "type": "sentences",
+        "at": "2026-12-27"
+      },
+      "en:at": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "at",
+        "ru": "в точке; в точное время",
+        "note": "",
+        "type": "table",
+        "at": "2026-12-27"
+      },
+      "en:in-january": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "in January",
+        "ru": "в январе",
+        "note": "",
+        "type": "table",
+        "at": "2026-12-27"
+      },
+      "en:abroad": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "abroad",
+        "ru": "за границей",
+        "note": "adverb",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:accept": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "accept",
+        "ru": "принимать",
+        "note": "verb",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:accident": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "accident",
+        "ru": "авария",
+        "note": "noun",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:account": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "account",
+        "ru": "счёт",
+        "note": "noun",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:achieve": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "achieve",
+        "ru": "достигать",
+        "note": "verb",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:across": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "across",
+        "ru": "через",
+        "note": "preposition",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:act": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "act",
+        "ru": "действовать",
+        "note": "verb",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:action": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "action",
+        "ru": "действие",
+        "note": "noun",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:active": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "active",
+        "ru": "активный",
+        "note": "adjective",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:activity": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "activity",
+        "ru": "деятельность",
+        "note": "noun",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:actor": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 1,
+        "en": "actor",
+        "ru": "актёр",
+        "note": "noun",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:actually": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "actually",
+        "ru": "на самом деле",
+        "note": "adverb",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:add": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "add",
+        "ru": "добавлять",
+        "note": "verb",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:address": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 1,
+        "en": "address",
+        "ru": "адрес",
+        "note": "noun",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:admit": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "admit",
+        "ru": "признавать",
+        "note": "verb",
+        "type": "dictionary",
+        "at": "2026-12-27"
+      },
+      "en:adult": {
+        "b": 1,
+        "d": "2026-12-28",
+        "seen": 1,
+        "ok": 0,
+        "en": "adult",
+        "ru": "взрослый",
+        "note": "noun",
+        "type": "dictionary",
+        "at": "2026-12-27"
       }
     },
     "mistakes": {
@@ -8685,13 +8936,31 @@
         "count": 1,
         "at": "2026-12-27",
         "first": "2026-12-27"
+      },
+      "en:at": {
+        "en": "at",
+        "ru": "в точке; в точное время",
+        "note": "",
+        "type": "table",
+        "count": 1,
+        "at": "2026-12-27",
+        "first": "2026-12-27"
+      },
+      "en:in-january": {
+        "en": "in January",
+        "ru": "в январе",
+        "note": "",
+        "type": "table",
+        "count": 1,
+        "at": "2026-12-27",
+        "first": "2026-12-27"
       }
     },
     "activity": {
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 27
+      "2026-12-27": 54
     },
     "goal": 20,
     "reminder": {
