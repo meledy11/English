@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T19:58:50.782Z",
+  "savedAt": "2026-12-26T20:00:20.030Z",
   "summary": {
     "srs": 101,
-    "artifacts": 183,
+    "artifacts": 184,
     "myCards": 122,
     "words": 65
   },
   "artifacts": [
+    {
+      "id": "ai:my4uf83y2zlk",
+      "type": "ai",
+      "title": "Новые слова: reliable",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**reliable** [rɪˈlaɪəbl] — надёжный · прилагательное\n- She is a reliable colleague. — Она надёжный коллега.\n- 💡 rely on smb — полагаться; reliable — тот, на кого можно положиться\n- Родня: rely (полагаться), reliability (надёжность), unreliable (ненадёжный)",
+      "at": 1798315173070
+    },
     {
       "id": "ai:my4u01qer6uw",
       "type": "ai",
@@ -4860,8 +4869,8 @@
   "words": [
     {
       "en": "reliable",
-      "ru": "",
-      "note": "",
+      "ru": "надёжный",
+      "note": "rely on smb — полагаться; reliable — тот, на кого можно положиться",
       "box": 0,
       "due": "2026-12-26"
     },
@@ -5319,11 +5328,11 @@
       "en:reliable": {
         "b": 0,
         "d": "2026-12-26",
-        "seen": 1,
+        "seen": 2,
         "ok": 0,
         "en": "reliable",
-        "ru": "",
-        "note": "",
+        "ru": "надёжный",
+        "note": "rely on smb — полагаться; reliable — тот, на кого можно положиться",
         "type": "word",
         "cat": "mine",
         "cats": [
@@ -5332,7 +5341,26 @@
         "kind": "word",
         "own": 1,
         "at": "2026-12-26",
-        "fresh": true
+        "fresh": true,
+        "pos": "прилагательное",
+        "ipa": "[rɪˈlaɪəbl]",
+        "family": [
+          {
+            "word": "rely",
+            "ru": "полагаться",
+            "affix": ""
+          },
+          {
+            "word": "reliability",
+            "ru": "надёжность",
+            "affix": ""
+          },
+          {
+            "word": "unreliable",
+            "ru": "ненадёжный",
+            "affix": ""
+          }
+        ]
       },
       "en:thank-you-very-much": {
         "b": 1,
@@ -7068,7 +7096,7 @@
       }
     },
     "activity": {
-      "2026-12-26": 35,
+      "2026-12-26": 36,
       "2026-12-24": 52,
       "2026-12-25": 29
     },
