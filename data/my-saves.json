@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T01:48:03.308Z",
+  "savedAt": "2026-12-26T01:50:13.539Z",
   "summary": {
-    "srs": 93,
-    "artifacts": 162,
-    "myCards": 100,
-    "words": 58
+    "srs": 94,
+    "artifacts": 163,
+    "myCards": 101,
+    "words": 59
   },
   "artifacts": [
+    {
+      "id": "ai:my3ri347mw4e",
+      "type": "ai",
+      "title": "Моя карточка · families: definitely",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** definite\n**emoji:** ✅\n**Перевод:** определённый, явный\n\n**Формы:**\n- **Слово:** definitely · **affix:** -ly · **Перевод:** определённо, точно · **emoji:** 💯\n- **Слово:** definite · **affix:** корень · **Перевод:** определённый, явный · **emoji:** ✅\n- **Слово:** indefinite · **affix:** in- · **Перевод:** неопределённый · **emoji:** ❓\n- **Слово:** indefinitely · **affix:** in- + -ly · **Перевод:** бессрочно, на неопределённый срок · **emoji:** ⏳\n- **Слово:** definition · **affix:** -ition · **Перевод:** определение · **emoji:** 📖\n- **Слово:** definiteness · **affix:** -ness · **Перевод:** определённость · **emoji:** 🎯\n\n**examples:**\n- **Английский:** I will definitely come. · **Перевод:** Я точно приду.\n- **Английский:** The plan is still indefinite. · **Перевод:** План всё ещё неопределённый.\n**tone:** c-lav",
+      "at": 1798249801543
+    },
     {
       "id": "ai:my3rf8k42a6k",
       "type": "ai",
@@ -1458,6 +1467,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "definite",
+        "emoji": "✅",
+        "ru": "определённый, явный",
+        "forms": [
+          {
+            "word": "definitely",
+            "affix": "-ly",
+            "ru": "определённо, точно",
+            "emoji": "💯"
+          },
+          {
+            "word": "definite",
+            "affix": "корень",
+            "ru": "определённый, явный",
+            "emoji": "✅"
+          },
+          {
+            "word": "indefinite",
+            "affix": "in-",
+            "ru": "неопределённый",
+            "emoji": "❓"
+          },
+          {
+            "word": "indefinitely",
+            "affix": "in- + -ly",
+            "ru": "бессрочно, на неопределённый срок",
+            "emoji": "⏳"
+          },
+          {
+            "word": "definition",
+            "affix": "-ition",
+            "ru": "определение",
+            "emoji": "📖"
+          },
+          {
+            "word": "definiteness",
+            "affix": "-ness",
+            "ru": "определённость",
+            "emoji": "🎯"
+          }
+        ],
+        "examples": [
+          {
+            "en": "I will definitely come.",
+            "ru": "Я точно приду."
+          },
+          {
+            "en": "The plan is still indefinite.",
+            "ru": "План всё ещё неопределённый."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my3ri3454lh"
+      },
       {
         "base": "creature",
         "emoji": "🐾",
@@ -4728,6 +4793,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-26"
+    },
+    {
+      "en": "definitely",
+      "ru": "определённо",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-26"
     }
   ],
   "memory": {
@@ -6257,6 +6329,38 @@
         "cat": "core",
         "at": "2026-12-26",
         "fresh": true
+      },
+      "en:definitely": {
+        "b": 0,
+        "d": "2026-12-26",
+        "seen": 1,
+        "ok": 0,
+        "en": "definitely",
+        "ru": "определённо",
+        "note": "",
+        "affix": "-ly",
+        "type": "word",
+        "cats": [
+          "families",
+          "affixes",
+          "core",
+          "topics",
+          "aux",
+          "hubs",
+          "phrasal",
+          "suffix",
+          "synonyms",
+          "false",
+          "life",
+          "adjprep",
+          "linkers",
+          "traps"
+        ],
+        "kind": "word",
+        "cat": "families",
+        "own": 1,
+        "at": "2026-12-26",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -6291,7 +6395,7 @@
     "activity": {
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-26": 28
+      "2026-12-26": 29
     },
     "goal": 10,
     "reminder": {
