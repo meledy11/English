@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T21:56:09.024Z",
+  "savedAt": "2026-12-26T21:57:39.036Z",
   "summary": {
-    "srs": 122,
-    "artifacts": 213,
-    "myCards": 134,
-    "words": 81
+    "srs": 134,
+    "artifacts": 214,
+    "myCards": 135,
+    "words": 89
   },
   "artifacts": [
+    {
+      "id": "ai:my4ym3hfz7um",
+      "type": "ai",
+      "title": "Моя карточка · suffix: both",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**badge:** -th\n**emoji:** 🔢\n**Тема:** прилагательное → существительное\n**Перевод:** образует существительное от прилагательного (часто с изменением корня)\n\n**pairs:**\n- **Из:** wide · **В:** width · **Перевод:** широкий → ширина\n- **Из:** long · **В:** length · **Перевод:** длинный → длина\n- **Из:** strong · **В:** strength · **Перевод:** сильный → сила\n- **Из:** deep · **В:** depth · **Перевод:** глубокий → глубина\n- **Из:** warm · **В:** warmth · **Перевод:** тёплый → тепло\n- **Из:** true · **В:** truth · **Перевод:** истинный → правда\n- **Из:** grow · **В:** growth · **Перевод:** расти → рост\n**tone:** c-lav",
+      "at": 1798322212131
+    },
     {
       "id": "ai:my4ykyej7hsh",
       "type": "ai",
@@ -3728,6 +3737,52 @@
     ],
     "suffix": [
       {
+        "badge": "-th",
+        "emoji": "🔢",
+        "title": "прилагательное → существительное",
+        "ru": "образует существительное от прилагательного (часто с изменением корня)",
+        "pairs": [
+          {
+            "from": "wide",
+            "to": "width",
+            "ru": "широкий → ширина"
+          },
+          {
+            "from": "long",
+            "to": "length",
+            "ru": "длинный → длина"
+          },
+          {
+            "from": "strong",
+            "to": "strength",
+            "ru": "сильный → сила"
+          },
+          {
+            "from": "deep",
+            "to": "depth",
+            "ru": "глубокий → глубина"
+          },
+          {
+            "from": "warm",
+            "to": "warmth",
+            "ru": "тёплый → тепло"
+          },
+          {
+            "from": "true",
+            "to": "truth",
+            "ru": "истинный → правда"
+          },
+          {
+            "from": "grow",
+            "to": "growth",
+            "ru": "расти → рост"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:suffix:my4ym3hbdcz"
+      },
+      {
         "badge": "-able",
         "emoji": "🔧",
         "title": "глагол → прилагательное",
@@ -5910,6 +5965,62 @@
       "note": "",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "truth",
+      "ru": "истинный → правда",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "width",
+      "ru": "широкий → ширина",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "length",
+      "ru": "длинный → длина",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "strength",
+      "ru": "сильный → сила",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "depth",
+      "ru": "глубокий → глубина",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "warmth",
+      "ru": "тёплый → тепло",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "growth",
+      "ru": "расти → рост",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "endless",
+      "ru": "бесконечный",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "memory": {
@@ -8031,6 +8142,214 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:truth": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "truth",
+        "ru": "истинный → правда",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:width": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "width",
+        "ru": "широкий → ширина",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:length": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "length",
+        "ru": "длинный → длина",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:strength": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "strength",
+        "ru": "сильный → сила",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:depth": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "depth",
+        "ru": "глубокий → глубина",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:warmth": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "warmth",
+        "ru": "тёплый → тепло",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:growth": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "growth",
+        "ru": "расти → рост",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:useful-useless": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "useful / useless",
+        "ru": "полезный / бесполезный",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:helpful-helpless": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "helpful / helpless",
+        "ru": "отзывчивый / беспомощный",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:careful-careless": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "careful / careless",
+        "ru": "осторожный / небрежный",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:hopeful-hopeless": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "hopeful / hopeless",
+        "ru": "с надеждой / безнадёжный",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "hubs"
+        ],
+        "kind": "phrase",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:endless": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "endless",
+        "ru": "бесконечный",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "cat": "suffix",
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -8075,7 +8394,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 7
+      "2026-12-27": 19
     },
     "goal": 20,
     "reminder": {
