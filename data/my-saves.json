@@ -1,14 +1,23 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T01:55:14.007Z",
+  "savedAt": "2026-12-26T01:58:41.790Z",
   "summary": {
     "srs": 94,
-    "artifacts": 164,
-    "myCards": 102,
+    "artifacts": 165,
+    "myCards": 103,
     "words": 59
   },
   "artifacts": [
+    {
+      "id": "ai:my3rszc6cad8",
+      "type": "ai",
+      "title": "Моя карточка · false: definitely",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**w:** definitely\n**Перевод:** определённо, точно, наверняка\n**Заметка:** Русские часто читают «дефинитли» и путают с «defiantly» (дерзко, вызывающе) — пишется похоже, но смысл совсем другой.\n**emoji:** ✅\n**ex:** I'll definitely be there at eight.\n**exru:** Я точно буду там в восемь.\n**tone:** c-lav",
+      "at": 1798250309862
+    },
     {
       "id": "ai:my3rkkhfyqcy",
       "type": "ai",
@@ -3374,6 +3383,17 @@
       }
     ],
     "false": [
+      {
+        "w": "definitely",
+        "ru": "определённо, точно, наверняка",
+        "note": "Русские часто читают «дефинитли» и путают с «defiantly» (дерзко, вызывающе) — пишется похоже, но смысл совсем другой.",
+        "emoji": "✅",
+        "ex": "I'll definitely be there at eight.",
+        "exru": "Я точно буду там в восемь.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:false:my3rszc3vl7"
+      },
       {
         "w": "forgot",
         "ru": "забыл (прош. вр. от forget)",
