@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T14:46:34.137Z",
+  "savedAt": "2026-12-27T14:53:41.688Z",
   "summary": {
     "srs": 263,
-    "artifacts": 357,
-    "myCards": 278,
+    "artifacts": 358,
+    "myCards": 279,
     "words": 190,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my5yxi5dvupq",
+      "type": "ai",
+      "title": "Моя карточка · affixes: fight",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тип:** root\n**affix:** -fight-\n**emoji:** 🥊\n**Значение:** корень со значением «борьба, драка»\n**Заметка:** Встречается в сложных словах: firefight, gunfight, dogfight; отдельно fight — и глагол, и существительное.\n\n**Слова:**\n- **Слово:** fight · **trans:** драться, бой · **ex:** They had a fight after school.\n- **Слово:** fighter · **trans:** боец, истребитель · **ex:** He is a professional fighter.\n- **Слово:** firefight · **trans:** перестрелка · **ex:** The soldiers were caught in a firefight.\n- **Слово:** gunfight · **trans:** перестрелка из пистолетов · **ex:** The film ends with a gunfight in the street.\n- **Слово:** dogfight · **trans:** собачья драка; воздушный бой · **ex:** Two pilots got into a dogfight.\n- **Слово:** fighting · **trans:** драка, бои · **ex:** The fighting stopped at dawn.\n**root:** fight\n**tone:** c-lav",
+      "at": 1798383210529
+    },
     {
       "id": "ai:my5yn38fmr7m",
       "type": "ai",
@@ -9875,6 +9884,49 @@
       }
     ],
     "affixes": [
+      {
+        "kind": "root",
+        "affix": "-fight-",
+        "emoji": "🥊",
+        "meaning": "корень со значением «борьба, драка»",
+        "note": "Встречается в сложных словах: firefight, gunfight, dogfight; отдельно fight — и глагол, и существительное.",
+        "words": [
+          {
+            "word": "fight",
+            "trans": "драться, бой",
+            "ex": "They had a fight after school."
+          },
+          {
+            "word": "fighter",
+            "trans": "боец, истребитель",
+            "ex": "He is a professional fighter."
+          },
+          {
+            "word": "firefight",
+            "trans": "перестрелка",
+            "ex": "The soldiers were caught in a firefight."
+          },
+          {
+            "word": "gunfight",
+            "trans": "перестрелка из пистолетов",
+            "ex": "The film ends with a gunfight in the street."
+          },
+          {
+            "word": "dogfight",
+            "trans": "собачья драка; воздушный бой",
+            "ex": "Two pilots got into a dogfight."
+          },
+          {
+            "word": "fighting",
+            "trans": "драка, бои",
+            "ex": "The fighting stopped at dawn."
+          }
+        ],
+        "root": "fight",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:affixes:my5yxi5ax3d"
+      },
       {
         "kind": "suffix",
         "affix": "-ly",
