@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:25:47.169Z",
+  "savedAt": "2026-12-27T01:27:17.268Z",
   "summary": {
     "srs": 178,
-    "artifacts": 228,
-    "myCards": 146,
+    "artifacts": 229,
+    "myCards": 147,
     "words": 110,
     "lessons": 2
   },
   "artifacts": [
+    {
+      "id": "ai:my5630oziif5",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: leder",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** leader\n**emoji:** 👑\n**Перевод:** лидер, руководитель\n\n**items:**\n- **w:** head · **Перевод:** глава, старший по должности · **ex:** She is the head of the department.\n- **w:** chief · **Перевод:** начальник, главный (часто в организации) · **ex:** He is the chief of the local police.\n- **w:** boss · **Перевод:** начальник, шеф (разговорно) · **ex:** My boss asked me to stay late.\n- **w:** director · **Перевод:** директор, руководитель (должность) · **ex:** The director approved the new budget.\n- **w:** manager · **Перевод:** менеджер, управляющий · **ex:** The manager runs the whole team.\n**tone:** c-lav",
+      "at": 1798334758980
+    },
     {
       "id": "ai:my55tfll8l6e",
       "type": "ai",
@@ -4289,6 +4298,41 @@
       }
     ],
     "synonyms": [
+      {
+        "base": "leader",
+        "emoji": "👑",
+        "ru": "лидер, руководитель",
+        "items": [
+          {
+            "w": "head",
+            "ru": "глава, старший по должности",
+            "ex": "She is the head of the department."
+          },
+          {
+            "w": "chief",
+            "ru": "начальник, главный (часто в организации)",
+            "ex": "He is the chief of the local police."
+          },
+          {
+            "w": "boss",
+            "ru": "начальник, шеф (разговорно)",
+            "ex": "My boss asked me to stay late."
+          },
+          {
+            "w": "director",
+            "ru": "директор, руководитель (должность)",
+            "ex": "The director approved the new budget."
+          },
+          {
+            "w": "manager",
+            "ru": "менеджер, управляющий",
+            "ex": "The manager runs the whole team."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:synonyms:my5630owllo"
+      },
       {
         "base": "forgot",
         "emoji": "🤦",
