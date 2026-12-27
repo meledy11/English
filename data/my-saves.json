@@ -1,15 +1,78 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T12:12:13.162Z",
+  "savedAt": "2026-12-27T13:41:26.216Z",
   "summary": {
-    "srs": 249,
-    "artifacts": 328,
-    "myCards": 245,
-    "words": 177,
+    "srs": 250,
+    "artifacts": 335,
+    "myCards": 257,
+    "words": 178,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5wcl2nsqtw",
+      "type": "ai",
+      "title": "Моя карточка · hubs: rebuld",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** rebuild\n**emoji:** 🔧\n\n**items:**\n- **w:** rebuild a house · **Перевод:** перестроить дом · **ex:** They had to rebuild the house after the flood.\n- **w:** rebuild trust · **Перевод:** восстановить доверие · **ex:** It takes years to rebuild trust after a betrayal.\n- **w:** rebuild the economy · **Перевод:** восстановить экономику · **ex:** The government promised to rebuild the economy.\n- **w:** rebuild from scratch · **Перевод:** отстроить с нуля · **ex:** The city was rebuilt from scratch after the war.\n- **w:** rebuild a relationship · **Перевод:** восстановить отношения · **ex:** He tried to rebuild his relationship with his son.\n- **w:** rebuild confidence · **Перевод:** вернуть уверенность · **ex:** Small wins help rebuild confidence.\n**tone:** c-lav\n**forWord:** rebuld",
+      "at": 1798378875311
+    },
+    {
+      "id": "ai:my5wck87i891",
+      "type": "ai",
+      "title": "Моя карточка · aux: rebuld",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** did\n**emoji:** 🛠️\n**who:** I / he / they\n**whoRu:** со всеми лицами одинаково (did не меняется)\n**sense:** нужен для вопросов и отрицаний в Past Simple.\n\n**rules:**\n- did + глагол в начальной форме: Did you rebuild it?\n- отрицание: did not (didn't) + глагол в начальной форме\n- в утверждении did не используется: I rebuilt it.\n\n**examples:**\n- **h:** Did you rebuild the engine? · **hl:** Did · **Перевод:** Ты перебрал двигатель?\n- **h:** He didn't rebuild the wall. · **hl:** didn't · **Перевод:** Он не перестраивал стену.\n**tone:** c-lav\n**forWord:** rebuld",
+      "at": 1798378874215
+    },
+    {
+      "id": "ai:my5wcja61y74",
+      "type": "ai",
+      "title": "Моя карточка · core: rebuld",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** rebuild\n**Перевод:** перестроить, восстановить\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** rebuld",
+      "at": 1798378872990
+    },
+    {
+      "id": "ai:my5wcit93ef8",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: rebuld",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** rebuild\n**emoji:** 🔨\n**Перевод:** перестроить, восстановить\n\n**items:**\n- **w:** reconstruct · **Перевод:** восстановить по частям, воссоздать · **ex:** They reconstructed the bridge from old photos.\n- **w:** restore · **Перевод:** вернуть в прежнее состояние · **ex:** The church was restored after the fire.\n- **w:** renovate · **Перевод:** отремонтировать, обновить (здание) · **ex:** We renovated the kitchen last summer.\n- **w:** remodel · **Перевод:** переделать планировку, перестроить · **ex:** They remodeled the house into two flats.\n- **w:** reassemble · **Перевод:** собрать заново (из частей) · **ex:** He reassembled the engine after cleaning it.\n**tone:** c-lav\n**forWord:** rebuld",
+      "at": 1798378872381
+    },
+    {
+      "id": "ai:my5wchv5g9s3",
+      "type": "ai",
+      "title": "Моя карточка · topics: rebuld",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Перестройка и ремонт\n**emoji:** 🔨\n\n**items:**\n- **Английский:** rebuild · **Перевод:** перестроить, отстроить заново\n- **Английский:** renovate · **Перевод:** ремонтировать, обновлять\n- **Английский:** renovation · **Перевод:** ремонт, реконструкция\n- **Английский:** remodel · **Перевод:** переделывать, переоборудовать\n- **Английский:** refurbish · **Перевод:** обновлять, отделывать заново\n- **Английский:** restore · **Перевод:** реставрировать, восстанавливать\n- **Английский:** demolish · **Перевод:** сносить, разрушать\n- **Английский:** extension · **Перевод:** пристройка, расширение\n- **Английский:** contractor · **Перевод:** подрядчик\n- **Английский:** blueprint · **Перевод:** чертёж, план\n**tone:** c-lav\n**forWord:** rebuld",
+      "at": 1798378871153
+    },
+    {
+      "id": "ai:my5wcgu62s2n",
+      "type": "ai",
+      "title": "Моя карточка · families: rebuld",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** build\n**emoji:** 🏗️\n**Перевод:** строить\n\n**Формы:**\n- **Слово:** rebuild · **affix:** re- · **Перевод:** перестраивать, восстанавливать · **emoji:** 🔨\n- **Слово:** builder · **affix:** -er · **Перевод:** строитель · **emoji:** 👷\n- **Слово:** building · **affix:** -ing · **Перевод:** здание; строительство · **emoji:** 🏢\n- **Слово:** built · **affix:** корень · **Перевод:** построенный; построил (past/participle) · **emoji:** ✅\n- **Слово:** unbuilt · **affix:** un- · **Перевод:** непостроенный · **emoji:** 🚧\n- **Слово:** rebuilding · **affix:** re- + -ing · **Перевод:** перестройка, восстановление · **emoji:** 🛠️\n\n**examples:**\n- **Английский:** They plan to rebuild the old bridge. · **Перевод:** Они планируют перестроить старый мост.\n- **Английский:** The building was built in 1920. · **Перевод:** Здание было построено в 1920 году.\n**tone:** c-lav\n**forWord:** rebuld",
+      "at": 1798378869822
+    },
+    {
+      "id": "ai:my5t6oxn276u",
+      "type": "ai",
+      "title": "Все превращения слова: hardly",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**root:** hard\n**Часть речи:** нареч\n**Значение:** едва, почти не; с трудом\n\n**family:**\n- **Слово:** hard · **Часть речи:** прил · **Перевод:** твёрдый; трудный; суровый · **affix:** база (без аффикса)\n- **Слово:** hard · **Часть речи:** нареч · **Перевод:** усердно, сильно, с трудом · **affix:** база (без аффикса)\n- **Слово:** hardly · **Часть речи:** нареч · **Перевод:** едва, почти не · **affix:** -ly\n- **Слово:** hardship · **Часть речи:** сущ · **Перевод:** лишения, трудности · **affix:** -ship\n- **Слово:** hardness · **Часть речи:** сущ · **Перевод:** твёрдость, жёсткость · **affix:** -ness\n- **Слово:** harden · **Часть речи:** глаг · **Перевод:** затвердевать, закалять · **affix:** -en\n- **Слово:** hardy · **Часть речи:** прил · **Перевод:** выносливый, стойкий · **affix:** -y\n- **Слово:** hardware · **Часть речи:** сущ · **Перевод:** аппаратное обеспечение; скобяные товары · **affix:** сложение hard + ware\n**Правило:** От прилагательного hard: -ly даёт наречие, -ness и -ship — существительные, -en — глагол, -y — прилагательное. Суффикс -ly здесь не «образует наречие от прилагательного по смыслу», а меняет значение: hard «сильно/усердно» → hardly «едва».\n**trap:** hardly — не «твёрдо» и не «усердно»: это «едва, почти не» (I hardly know him — я его почти не знаю). «Усердно» — это hard. И hardly ever = «почти никогда», а не «едва когда-то».",
+      "at": 1798373561531
+    },
     {
       "id": "ai:my5t5v5dxov8",
       "type": "ai",
@@ -2954,6 +3017,63 @@
   "myCards": {
     "families": [
       {
+        "base": "build",
+        "emoji": "🏗️",
+        "ru": "строить",
+        "forms": [
+          {
+            "word": "rebuild",
+            "affix": "re-",
+            "ru": "перестраивать, восстанавливать",
+            "emoji": "🔨"
+          },
+          {
+            "word": "builder",
+            "affix": "-er",
+            "ru": "строитель",
+            "emoji": "👷"
+          },
+          {
+            "word": "building",
+            "affix": "-ing",
+            "ru": "здание; строительство",
+            "emoji": "🏢"
+          },
+          {
+            "word": "built",
+            "affix": "корень",
+            "ru": "построенный; построил (past/participle)",
+            "emoji": "✅"
+          },
+          {
+            "word": "unbuilt",
+            "affix": "un-",
+            "ru": "непостроенный",
+            "emoji": "🚧"
+          },
+          {
+            "word": "rebuilding",
+            "affix": "re- + -ing",
+            "ru": "перестройка, восстановление",
+            "emoji": "🛠️"
+          }
+        ],
+        "examples": [
+          {
+            "en": "They plan to rebuild the old bridge.",
+            "ru": "Они планируют перестроить старый мост."
+          },
+          {
+            "en": "The building was built in 1920.",
+            "ru": "Здание было построено в 1920 году."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "rebuld",
+        "mine": true,
+        "id": "my:families:my5wcgu2kdl"
+      },
+      {
         "base": "hard",
         "emoji": "🔥",
         "ru": "твёрдый; трудный",
@@ -5650,6 +5770,42 @@
     ],
     "synonyms": [
       {
+        "base": "rebuild",
+        "emoji": "🔨",
+        "ru": "перестроить, восстановить",
+        "items": [
+          {
+            "w": "reconstruct",
+            "ru": "восстановить по частям, воссоздать",
+            "ex": "They reconstructed the bridge from old photos."
+          },
+          {
+            "w": "restore",
+            "ru": "вернуть в прежнее состояние",
+            "ex": "The church was restored after the fire."
+          },
+          {
+            "w": "renovate",
+            "ru": "отремонтировать, обновить (здание)",
+            "ex": "We renovated the kitchen last summer."
+          },
+          {
+            "w": "remodel",
+            "ru": "переделать планировку, перестроить",
+            "ex": "They remodeled the house into two flats."
+          },
+          {
+            "w": "reassemble",
+            "ru": "собрать заново (из частей)",
+            "ex": "He reassembled the engine after cleaning it."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "rebuld",
+        "mine": true,
+        "id": "my:synonyms:my5wcit61oy"
+      },
+      {
         "base": "relief",
         "emoji": "😮‍💨",
         "ru": "облегчение",
@@ -6370,6 +6526,51 @@
     ],
     "core": [
       {
+        "en": "rebuild",
+        "ru": "перестроить, восстановить",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "rebuld",
+        "mine": true,
+        "id": "my:core:my5wcja3yl8"
+      },
+      {
+        "en": "hardware",
+        "ru": "аппаратное обеспечение; скобяные товары",
+        "mine": true,
+        "id": "my:core:my5t70roxgu"
+      },
+      {
+        "en": "hardy",
+        "ru": "выносливый, стойкий",
+        "mine": true,
+        "id": "my:core:my5t6zi7ryt"
+      },
+      {
+        "en": "harden",
+        "ru": "затвердевать, закалять",
+        "mine": true,
+        "id": "my:core:my5t6ynvrx3"
+      },
+      {
+        "en": "hardness",
+        "ru": "твёрдость, жёсткость",
+        "mine": true,
+        "id": "my:core:my5t6x1p70x"
+      },
+      {
+        "en": "hardship",
+        "ru": "лишения, трудности",
+        "mine": true,
+        "id": "my:core:my5t6vnunix"
+      },
+      {
+        "en": "hard",
+        "ru": "твёрдый; трудный; суровый",
+        "mine": true,
+        "id": "my:core:my5t6tgif3h"
+      },
+      {
         "en": "hardly",
         "ru": "едва, почти не",
         "emoji": "✨",
@@ -7012,6 +7213,56 @@
       }
     ],
     "topics": [
+      {
+        "title": "Перестройка и ремонт",
+        "emoji": "🔨",
+        "items": [
+          {
+            "en": "rebuild",
+            "ru": "перестроить, отстроить заново"
+          },
+          {
+            "en": "renovate",
+            "ru": "ремонтировать, обновлять"
+          },
+          {
+            "en": "renovation",
+            "ru": "ремонт, реконструкция"
+          },
+          {
+            "en": "remodel",
+            "ru": "переделывать, переоборудовать"
+          },
+          {
+            "en": "refurbish",
+            "ru": "обновлять, отделывать заново"
+          },
+          {
+            "en": "restore",
+            "ru": "реставрировать, восстанавливать"
+          },
+          {
+            "en": "demolish",
+            "ru": "сносить, разрушать"
+          },
+          {
+            "en": "extension",
+            "ru": "пристройка, расширение"
+          },
+          {
+            "en": "contractor",
+            "ru": "подрядчик"
+          },
+          {
+            "en": "blueprint",
+            "ru": "чертёж, план"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "rebuld",
+        "mine": true,
+        "id": "my:topics:my5wchv3ysn"
+      },
       {
         "title": "Hardly — едва, почти не",
         "emoji": "🤏",
@@ -7667,6 +7918,34 @@
     "aux": [
       {
         "aux": "did",
+        "emoji": "🛠️",
+        "who": "I / he / they",
+        "whoRu": "со всеми лицами одинаково (did не меняется)",
+        "sense": "нужен для вопросов и отрицаний в Past Simple.",
+        "rules": [
+          "did + глагол в начальной форме: Did you rebuild it?",
+          "отрицание: did not (didn't) + глагол в начальной форме",
+          "в утверждении did не используется: I rebuilt it."
+        ],
+        "examples": [
+          {
+            "h": "Did you rebuild the engine?",
+            "hl": "Did",
+            "ru": "Ты перебрал двигатель?"
+          },
+          {
+            "h": "He didn't rebuild the wall.",
+            "hl": "didn't",
+            "ru": "Он не перестраивал стену."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "rebuld",
+        "mine": true,
+        "id": "my:aux:my5wck85yit"
+      },
+      {
+        "aux": "did",
         "emoji": "⏪",
         "who": "I / he / they — все одинаково",
         "whoRu": "не согласуется с лицом: did для всех",
@@ -7886,6 +8165,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "rebuild",
+        "emoji": "🔧",
+        "items": [
+          {
+            "w": "rebuild a house",
+            "ru": "перестроить дом",
+            "ex": "They had to rebuild the house after the flood."
+          },
+          {
+            "w": "rebuild trust",
+            "ru": "восстановить доверие",
+            "ex": "It takes years to rebuild trust after a betrayal."
+          },
+          {
+            "w": "rebuild the economy",
+            "ru": "восстановить экономику",
+            "ex": "The government promised to rebuild the economy."
+          },
+          {
+            "w": "rebuild from scratch",
+            "ru": "отстроить с нуля",
+            "ex": "The city was rebuilt from scratch after the war."
+          },
+          {
+            "w": "rebuild a relationship",
+            "ru": "восстановить отношения",
+            "ex": "He tried to rebuild his relationship with his son."
+          },
+          {
+            "w": "rebuild confidence",
+            "ru": "вернуть уверенность",
+            "ex": "Small wins help rebuild confidence."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "rebuld",
+        "mine": true,
+        "id": "my:hubs:my5wcl2jefl"
+      },
       {
         "title_en": "relief",
         "emoji": "😌",
@@ -10343,6 +10662,13 @@
     {
       "en": "hardly",
       "ru": "едва",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "rebuld",
+      "ru": "",
       "note": "",
       "box": 0,
       "due": "2026-12-27"
@@ -15237,6 +15563,30 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:rebuld": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "rebuld",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "affixes",
+          "families",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -15299,7 +15649,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 138
+      "2026-12-27": 139
     },
     "goal": 20,
     "reminder": {
