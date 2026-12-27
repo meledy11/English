@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:34:46.521Z",
+  "savedAt": "2026-12-27T01:37:45.981Z",
   "summary": {
     "srs": 186,
-    "artifacts": 231,
-    "myCards": 149,
+    "artifacts": 232,
+    "myCards": 150,
     "words": 118,
     "lessons": 2
   },
   "artifacts": [
+    {
+      "id": "ai:my56hw3wyoyj",
+      "type": "ai",
+      "title": "Моя карточка · linkers: care",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** in case\n**Перевод:** на случай если / чтобы\n**Заметка:** берут, когда действие делают заранее как страховку от возможной ситуации; после in case — обычное предложение без will\n**ex:** Take an umbrella in case it rains.\n**exru:** Возьми зонт на случай, если пойдёт дождь.\n**emoji:** ☔\n**fn:** причина\n**tone:** c-lav",
+      "at": 1798335452876
+    },
     {
       "id": "ai:my567h2585mc",
       "type": "ai",
@@ -4564,6 +4573,18 @@
       }
     ],
     "linkers": [
+      {
+        "en": "in case",
+        "ru": "на случай если / чтобы",
+        "note": "берут, когда действие делают заранее как страховку от возможной ситуации; после in case — обычное предложение без will",
+        "ex": "Take an umbrella in case it rains.",
+        "exru": "Возьми зонт на случай, если пойдёт дождь.",
+        "emoji": "☔",
+        "fn": "причина",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my56hw3tm6p"
+      },
       {
         "en": "first of all",
         "ru": "прежде всего",
