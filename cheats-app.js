@@ -1333,10 +1333,13 @@
       }
       if (enEl) enEl.value = '';
       if (ruEl) ruEl.value = '';
+      /* сразу показываем карточку: переключаем подвкладку на её вид */
+      try { affState.tab = kindA; } catch (e) {}
       render();
       var msgA = document.querySelector('[data-my-msg="affixes"]');
       if (msgA) msgA.innerHTML = addedA
-        ? '✅ Карточка «' + esc(en) + '» добавлена в «Приставки и корни» — она в списке ниже.'
+        ? '✅ Карточка «' + esc(en) + '» добавлена — она ниже, в подвкладке «' +
+          esc({ prefix: 'Приставки', suffix: 'Суффиксы', root: 'Корни' }[kindA] || kindA) + '».'
         : '⚠ Не получилось сохранить карточку.';
       return;
     }
@@ -1524,6 +1527,9 @@
       if (window.AI && AI.saveArt) {
         AI.saveArt('ai', 'Моя карточка · ' + sec + ': ' + word, AI.objToText ? AI.objToText(data) : JSON.stringify(data), 'tab19');
       }
+      /* 🧬 аффиксы: сразу открываем подвкладку созданного вида — иначе карточка
+         «теряется» на другой подвкладке, и кажется, что её не создали */
+      if (sec === 'affixes') { try { affState.tab = affKindOf(data); } catch (e) {} }
       render();
       var again = document.querySelector('[data-my-msg="' + sec + '"]');
       if (again) {
@@ -1533,6 +1539,8 @@
         var hasTok = false;
         try { hasTok = !!(window.GitSync && GitSync.state && GitSync.state().token); } catch (e) {}
         again.textContent = '✅ Карточка добавлена — она ниже, вместе со встроенными.' +
+          (sec === 'affixes' ? ' Подвкладка открыта автоматически: «' +
+            esc({ prefix: 'Приставки', suffix: 'Суффиксы', root: 'Корни' }[affKindOf(data)] || affKindOf(data)) + '».' : '') +
           (hasTok ? ' В архив git отправится автоматически.'
                   : ' ⚠️ В архив git не уедет, пока не вставишь токен в «☁️ Сохранения» — пока карточка только в этом браузере.');
       }
@@ -3502,7 +3510,7 @@
     var body = root && root.querySelector('#chSectionBody');
     if (!body) return [];
     var out = [];
-    body.querySelectorAll('.ch-grid > *, .ch-band-list > *, details.ch-core-band .ch-card').forEach(function (c) {
+    body.querySelectorAll('.ch-grid > *, .ch-band-list > *, details.ch-core-band .ch-card, .aff-card').forEach(function (c) {
       if (c.classList.contains('my-add') || c.tagName === 'BUTTON') return;
       out.push(c);
     });
@@ -3533,7 +3541,7 @@
     /* если совпало внутри свёрнутого блока — раскрываем его */
     body.querySelectorAll('details').forEach(function (d) {
       if (d.classList.contains('ch-secfilter-wrap')) return;
-      var any = d.querySelector('.ch-grid > *:not(.ch-sec-hide), .ch-band-list > *:not(.ch-sec-hide), .ch-card:not(.ch-sec-hide)');
+      var any = d.querySelector('.ch-grid > *:not(.ch-sec-hide), .ch-band-list > *:not(.ch-sec-hide), .ch-card:not(.ch-sec-hide), .aff-card:not(.ch-sec-hide)');
       if (any) d.open = true;
     });
     if (info) {
