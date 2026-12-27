@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T00:55:13.851Z",
+  "savedAt": "2026-12-27T01:18:42.723Z",
   "summary": {
     "srs": 175,
-    "artifacts": 226,
-    "myCards": 140,
+    "artifacts": 228,
+    "myCards": 146,
     "words": 108,
     "lessons": 2
   },
   "artifacts": [
+    {
+      "id": "ai:my55tfll8l6e",
+      "type": "ai",
+      "title": "Лаборатория слова: make",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** make\n**Часть речи:** глагол\n**Значение:** делать, создавать\n**Пример:** I make breakfast every morning — Я готовлю завтрак каждое утро\n**Почему:** Слово без приставки и суффикса, поэтому разбирать нечего: это чистая основа.\n**Заметка:** make — неправильный глагол: make — made — made.",
+      "at": 1798334311737
+    },
     {
       "id": "ai:my54z8ey81ji",
       "type": "ai",
@@ -18,6 +27,15 @@
       "tab": "tab33",
       "body": "I get up at seven. — Я встаю в семь.\nShe gets on the bus. — Она садится в автобус.\nWe get off at the next stop. — Мы выходим на следующей остановке.\nI get along with my sister. — Я хорошо лажу с сестрой.\nHe got over his cold quickly. — Он быстро оправился от простуды.\nAt work I get along with everyone, and I get up early. — На работе я со всеми лажу и встаю рано.",
       "at": 1798332902746
+    },
+    {
+      "id": "ai:my54fmxuj5hp",
+      "type": "ai",
+      "title": "Лаборатория слова: meet",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** meet\n**Часть речи:** глагол\n**Значение:** встречать(ся), знакомиться\n**Пример:** Nice to meet you. — Приятно познакомиться.\n**Почему:** Слово без приставки и суффикса, поэтому разбирать нечего: meet — самостоятельная основа.\n**Заметка:** meet — meet — met: неправильный глагол, 3 формы.",
+      "at": 1798331988450
     },
     {
       "id": "ai:my54esd77bf8",
@@ -2036,6 +2054,108 @@
   "myCards": {
     "families": [
       {
+        "base": "outside",
+        "emoji": "🚪",
+        "ru": "снаружи; вне; на улице; внешний",
+        "forms": [
+          {
+            "word": "outside",
+            "affix": "корень",
+            "ru": "снаружи; вне; внешний",
+            "emoji": "🚪"
+          },
+          {
+            "word": "outsider",
+            "affix": "-er",
+            "ru": "посторонний; аутсайдер",
+            "emoji": "👤"
+          },
+          {
+            "word": "outside",
+            "affix": "корень",
+            "ru": "на улице (наречие)",
+            "emoji": "🌤️"
+          },
+          {
+            "word": "outsides",
+            "affix": "-s",
+            "ru": "наружные стороны (мн. ч.)",
+            "emoji": "📄"
+          },
+          {
+            "word": "outside of",
+            "affix": "of",
+            "ru": "за пределами; вне",
+            "emoji": "➡️"
+          },
+          {
+            "word": "outsider",
+            "affix": "-er",
+            "ru": "чужак",
+            "emoji": "🚶"
+          }
+        ],
+        "examples": [
+          {
+            "en": "It's cold outside.",
+            "ru": "На улице холодно."
+          },
+          {
+            "en": "He waited outside the door.",
+            "ru": "Он ждал снаружи у двери."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my542k2tn4d"
+      },
+      {
+        "base": "commute",
+        "emoji": "🚆",
+        "ru": "ездить на работу (и обратно); пригородная поездка",
+        "forms": [
+          {
+            "word": "commute",
+            "affix": "корень",
+            "ru": "ездить на работу; поездка на работу",
+            "emoji": "🚆"
+          },
+          {
+            "word": "commuter",
+            "affix": "-er",
+            "ru": "тот, кто ездит на работу; пригородный пассажир",
+            "emoji": "🧑‍💼"
+          },
+          {
+            "word": "commuting",
+            "affix": "-ing",
+            "ru": "ежедневные поездки на работу",
+            "emoji": "🔁"
+          },
+          {
+            "word": "commuted",
+            "affix": "-ed",
+            "ru": "ездил на работу (прош. время)",
+            "emoji": "⏪"
+          },
+          {
+            "word": "commutes",
+            "affix": "-s",
+            "ru": "ездит на работу (3-е лицо)",
+            "emoji": "➡️"
+          },
+          {
+            "word": "commutable",
+            "affix": "-able",
+            "ru": "до которого можно добраться на работу (о расстоянии)",
+            "emoji": "📍"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my53zxk932t"
+      },
+      {
         "base": "let",
         "emoji": "✅",
         "ru": "позволять",
@@ -3898,108 +4018,6 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:families:my3q0qt7g97"
-      },
-      {
-        "base": "outside",
-        "emoji": "🚪",
-        "ru": "снаружи; вне; на улице; внешний",
-        "forms": [
-          {
-            "word": "outside",
-            "affix": "корень",
-            "ru": "снаружи; вне; внешний",
-            "emoji": "🚪"
-          },
-          {
-            "word": "outsider",
-            "affix": "-er",
-            "ru": "посторонний; аутсайдер",
-            "emoji": "👤"
-          },
-          {
-            "word": "outside",
-            "affix": "корень",
-            "ru": "на улице (наречие)",
-            "emoji": "🌤️"
-          },
-          {
-            "word": "outsides",
-            "affix": "-s",
-            "ru": "наружные стороны (мн. ч.)",
-            "emoji": "📄"
-          },
-          {
-            "word": "outside of",
-            "affix": "of",
-            "ru": "за пределами; вне",
-            "emoji": "➡️"
-          },
-          {
-            "word": "outsider",
-            "affix": "-er",
-            "ru": "чужак",
-            "emoji": "🚶"
-          }
-        ],
-        "examples": [
-          {
-            "en": "It's cold outside.",
-            "ru": "На улице холодно."
-          },
-          {
-            "en": "He waited outside the door.",
-            "ru": "Он ждал снаружи у двери."
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:families:my542k2tn4d"
-      },
-      {
-        "base": "commute",
-        "emoji": "🚆",
-        "ru": "ездить на работу (и обратно); пригородная поездка",
-        "forms": [
-          {
-            "word": "commute",
-            "affix": "корень",
-            "ru": "ездить на работу; поездка на работу",
-            "emoji": "🚆"
-          },
-          {
-            "word": "commuter",
-            "affix": "-er",
-            "ru": "тот, кто ездит на работу; пригородный пассажир",
-            "emoji": "🧑‍💼"
-          },
-          {
-            "word": "commuting",
-            "affix": "-ing",
-            "ru": "ежедневные поездки на работу",
-            "emoji": "🔁"
-          },
-          {
-            "word": "commuted",
-            "affix": "-ed",
-            "ru": "ездил на работу (прош. время)",
-            "emoji": "⏪"
-          },
-          {
-            "word": "commutes",
-            "affix": "-s",
-            "ru": "ездит на работу (3-е лицо)",
-            "emoji": "➡️"
-          },
-          {
-            "word": "commutable",
-            "affix": "-able",
-            "ru": "до которого можно добраться на работу (о расстоянии)",
-            "emoji": "📍"
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:families:my53zxk932t"
       }
     ],
     "suffix": [
@@ -4485,6 +4503,18 @@
     ],
     "linkers": [
       {
+        "en": "outside",
+        "ru": "вне, за пределами; кроме",
+        "note": "как связка: outside (of) + сущ. — «за пределами чего-то», часто с оттенком исключения; в значении «кроме» книжное/формальное",
+        "ex": "Outside of work, he has few interests.",
+        "exru": "За пределами работы у него мало интересов.",
+        "emoji": "🚪",
+        "fn": "добавить мысль",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my5478dg16m"
+      },
+      {
         "en": "let",
         "ru": "пусть; давай(те)",
         "note": "Берут, чтобы предложить действие или выразить пожелание: let + объект + инфинитив без to. В связках встречается в let alone — «не говоря уже о».",
@@ -4519,18 +4549,6 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:linkers:my3b93d4126"
-      },
-      {
-        "en": "outside",
-        "ru": "вне, за пределами; кроме",
-        "note": "как связка: outside (of) + сущ. — «за пределами чего-то», часто с оттенком исключения; в значении «кроме» книжное/формальное",
-        "ex": "Outside of work, he has few interests.",
-        "exru": "За пределами работы у него мало интересов.",
-        "emoji": "🚪",
-        "fn": "добавить мысль",
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:linkers:my5478dg16m"
       }
     ],
     "adjprep": [
@@ -4569,6 +4587,42 @@
       }
     ],
     "core": [
+      {
+        "en": "meet-and-greet",
+        "ru": "приём знакомства, встреча с публикой",
+        "mine": true,
+        "id": "my:core:my54fak8m08"
+      },
+      {
+        "en": "unmet",
+        "ru": "неудовлетворённый, невыполненный (unmet needs)",
+        "mine": true,
+        "id": "my:core:my54fa1oisa"
+      },
+      {
+        "en": "meetness",
+        "ru": "уместность, подобающесть (устар.)",
+        "mine": true,
+        "id": "my:core:my54f7wpv40"
+      },
+      {
+        "en": "meetly",
+        "ru": "подобающе, как подобает (устар.)",
+        "mine": true,
+        "id": "my:core:my54f7aj8w3"
+      },
+      {
+        "en": "meet",
+        "ru": "спортивная встреча, соревнование (track meet)",
+        "mine": true,
+        "id": "my:core:my54f4tp41i"
+      },
+      {
+        "en": "meeting",
+        "ru": "встреча, собрание",
+        "mine": true,
+        "id": "my:core:my54f3rsd1e"
+      },
       {
         "en": "unreliability",
         "ru": "ненадёжность",
