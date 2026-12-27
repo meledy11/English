@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T10:45:53.917Z",
+  "savedAt": "2026-12-27T10:47:08.738Z",
   "summary": {
     "srs": 226,
-    "artifacts": 272,
-    "myCards": 197,
+    "artifacts": 273,
+    "myCards": 198,
     "words": 154,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5q4f2pnrxf",
+      "type": "ai",
+      "title": "Моя карточка · families: beget",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** beget\n**emoji:** 👶\n**Перевод:** порождать, давать начало\n\n**Формы:**\n- **Слово:** beget · **affix:** корень · **Перевод:** порождать, давать начало · **emoji:** 👶\n- **Слово:** begot · **affix:** корень (Past Simple) · **Перевод:** породил · **emoji:** ⏪\n- **Слово:** begotten · **affix:** корень (Past Participle) · **Перевод:** порождённый · **emoji:** 📜\n- **Слово:** begetting · **affix:** -ting (герундий) · **Перевод:** порождение · **emoji:** 🔄\n- **Слово:** begat · **affix:** корень (архаич. Past Simple) · **Перевод:** породил (устар.) · **emoji:** 📖\n\n**examples:**\n- **Английский:** Violence begets violence. · **Перевод:** Насилие порождает насилие.\n- **Английский:** Poverty begets crime. · **Перевод:** Бедность порождает преступность.\n**tone:** c-lav",
+      "at": 1798368416593
+    },
     {
       "id": "ai:my5q0wee469n",
       "type": "ai",
@@ -2449,6 +2458,56 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "beget",
+        "emoji": "👶",
+        "ru": "порождать, давать начало",
+        "forms": [
+          {
+            "word": "beget",
+            "affix": "корень",
+            "ru": "порождать, давать начало",
+            "emoji": "👶"
+          },
+          {
+            "word": "begot",
+            "affix": "корень (Past Simple)",
+            "ru": "породил",
+            "emoji": "⏪"
+          },
+          {
+            "word": "begotten",
+            "affix": "корень (Past Participle)",
+            "ru": "порождённый",
+            "emoji": "📜"
+          },
+          {
+            "word": "begetting",
+            "affix": "-ting (герундий)",
+            "ru": "порождение",
+            "emoji": "🔄"
+          },
+          {
+            "word": "begat",
+            "affix": "корень (архаич. Past Simple)",
+            "ru": "породил (устар.)",
+            "emoji": "📖"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Violence begets violence.",
+            "ru": "Насилие порождает насилие."
+          },
+          {
+            "en": "Poverty begets crime.",
+            "ru": "Бедность порождает преступность."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my5q4f2l3xb"
+      },
       {
         "base": "fling",
         "emoji": "🤾",
