@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:42:12.987Z",
+  "savedAt": "2026-12-27T09:45:18.552Z",
   "summary": {
-    "srs": 219,
+    "srs": 220,
     "artifacts": 261,
     "myCards": 188,
-    "words": 150,
+    "words": 151,
     "lessons": 3
   },
   "artifacts": [
@@ -7940,6 +7940,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "disdrink",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "lessons": [
@@ -12213,6 +12220,25 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:disdrink": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "disdrink",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -12275,7 +12301,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 108
+      "2026-12-27": 109
     },
     "goal": 20,
     "reminder": {
