@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:40:42.886Z",
+  "savedAt": "2026-12-27T09:42:12.987Z",
   "summary": {
     "srs": 219,
-    "artifacts": 260,
-    "myCards": 187,
+    "artifacts": 261,
+    "myCards": 188,
     "words": 150,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5ns73ul52d",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: drink",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** drink\n**ipa:** drɪŋk\n**Перевод:** пить\n**emoji:** 🥤\n\n**items:**\n- **pv:** drink up · **Перевод:** допить, выпить до конца · **ex:** Drink up, we're leaving. · **exru:** Допей, мы уходим.\n- **pv:** drink to · **Перевод:** выпить за (тост) · **ex:** Let's drink to your new job. · **exru:** Давай выпьем за твою новую работу.\n- **pv:** drink down · **Перевод:** выпить залпом, осушить · **ex:** He drank down the whole glass. · **exru:** Он осушил весь стакан.\n- **pv:** drink in · **Перевод:** впитывать, жадно воспринимать · **ex:** She drank in every word he said. · **exru:** Она жадно ловила каждое его слово.\n- **pv:** drink away · **Перевод:** пропивать, заливать (горе) · **ex:** He drank away all his savings. · **exru:** Он пропил все свои сбережения.\n- **pv:** drink off · **Перевод:** выпить залпом, одним глотком · **ex:** He drank off the medicine in one go. · **exru:** Он выпил лекарство одним глотком.\n**tone:** c-lav",
+      "at": 1798364487162
+    },
     {
       "id": "ai:my5np3m71vtu",
       "type": "ai",
@@ -6545,6 +6554,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "drink",
+        "ipa": "drɪŋk",
+        "ru": "пить",
+        "emoji": "🥤",
+        "items": [
+          {
+            "pv": "drink up",
+            "ru": "допить, выпить до конца",
+            "ex": "Drink up, we're leaving.",
+            "exru": "Допей, мы уходим."
+          },
+          {
+            "pv": "drink to",
+            "ru": "выпить за (тост)",
+            "ex": "Let's drink to your new job.",
+            "exru": "Давай выпьем за твою новую работу."
+          },
+          {
+            "pv": "drink down",
+            "ru": "выпить залпом, осушить",
+            "ex": "He drank down the whole glass.",
+            "exru": "Он осушил весь стакан."
+          },
+          {
+            "pv": "drink in",
+            "ru": "впитывать, жадно воспринимать",
+            "ex": "She drank in every word he said.",
+            "exru": "Она жадно ловила каждое его слово."
+          },
+          {
+            "pv": "drink away",
+            "ru": "пропивать, заливать (горе)",
+            "ex": "He drank away all his savings.",
+            "exru": "Он пропил все свои сбережения."
+          },
+          {
+            "pv": "drink off",
+            "ru": "выпить залпом, одним глотком",
+            "ex": "He drank off the medicine in one go.",
+            "exru": "Он выпил лекарство одним глотком."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my5ns73rgc5"
+      },
       {
         "verb": "upset",
         "ipa": "ʌpˈset",
