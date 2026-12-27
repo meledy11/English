@@ -232,10 +232,16 @@
      Вписал «happy» → набор: unhappy, happily, happiness, unhappiness…
      Каждое слово раскладывается в СВОИ разделы (семьи, приставки,
      словообразование, ядро/темы…), все попадают в повторение. */
-  function addFamily(word) {
+  function addFamily(word, only) {
     if (!window.WordDigest || !window.Memory) return;
     var base = String(word || '').trim();
     var list = (WordDigest.set ? WordDigest.set(base) : []).slice();
+    /* галочки из выжимки: база остаётся всегда, остальное — только отмеченное */
+    if (only && only.length) {
+      var keep = {};
+      only.forEach(function (x) { keep[normEn(x)] = 1; });
+      list = list.filter(function (x) { return x.kind === 'base' || keep[normEn(x.en)]; });
+    }
     if (!list.length) return;
     var added = 0, skipped = 0, places = [], addedNames = [];
     list.forEach(function (x) {
@@ -269,7 +275,39 @@
     if (!t) return;
     e.preventDefault();
     e.stopPropagation();
-    addFamily(t.getAttribute('data-wd-fam'));
+    var box = t.closest('.wd-block') || t.closest('.lab-add') || document;
+    var marks = box.querySelectorAll('[data-wd-pick]');
+    var picks = [];
+    marks.forEach(function (inp) { if (inp.checked) picks.push(inp.getAttribute('data-wd-pick')); });
+    addFamily(t.getAttribute('data-wd-fam'), marks.length ? picks : null);
+  }, true);
+
+  /* «все» / «никуда» для галочек набора + живой счётчик на кнопке */
+  function syncFamBtn(box) {
+    var btn = box.querySelector('.wd-fambtn');
+    if (!btn) return;
+    var all = box.querySelectorAll('[data-wd-pick]');
+    if (!all.length) return;
+    var on = 0;
+    all.forEach(function (i) { if (i.checked) on++; });
+    btn.textContent = on ? ('➕ Добавить выбранное — ' + on + ' из ' + all.length)
+      : '➕ Ничего не отмечено — поставь галочки';
+    if ('disabled' in btn) btn.disabled = !on;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-wd-pickall]') : null;
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    var on = b.getAttribute('data-wd-pickall') === '1';
+    var box = b.closest('.wd-block') || document;
+    box.querySelectorAll('[data-wd-pick]').forEach(function (i) { i.checked = on; });
+    syncFamBtn(box);
+  }, true);
+  document.addEventListener('change', function (e) {
+    var i = e.target;
+    if (!i || !i.getAttribute || !i.getAttribute('data-wd-pick')) return;
+    syncFamBtn(i.closest('.wd-block') || document);
   }, true);
 
   /* 📋 выжимка по слову — локально, без ключа ИИ */
@@ -467,6 +505,8 @@
 
   /* ── ➕ новое слово: с ИИ или вручную → в повторение ───────────── */
   var addw = { busy: false, err: '', items: [], list: false, msg: '', editId: null };
+  var MY_LIST_CAP = 60;          // сколько своих слов рисуем за раз
+  var addwShown = 0;             // «＋ показать ещё»
 
   function myWordsRaw() {
     if (!window.Memory || !Memory.allCards) return [];
@@ -628,11 +668,21 @@
     if (addw.list) {
       var arr = myWords();
       var dupIds = myWordDupIds();
+      var arrAll = arr.length;
+      var q = String(addw.q || '').toLowerCase().trim();
+      if (q) {
+        arr = arr.filter(function (w) {
+          return (String(w.en || '') + ' ' + String(w.ru || '') + ' ' + String(w.note || '')).toLowerCase().indexOf(q) !== -1;
+        });
+      }
+      var cap = q ? 999 : (addwShown || MY_LIST_CAP);
       h += '<div class="addw-list"><div class="addw-list-cap">📚 Мои слова в повторении · ' + arr.length +
         (arr.length ? '<button type="button" class="addw-clear" data-addw-clear="1" title="Убрать все слова из повторения">🧹 очистить всё</button>' : '') +
         (dupIds.length ? '<button type="button" class="addw-clear" data-addw-dedup="1" title="Убрать повторы: останется одна карточка">♻️ убрать дубли · ' + dupIds.length + '</button>' : '') +
+        (arrAll > 12 ? '<input type="search" id="addwFind" class="addw-find" placeholder="🔍 найти своё слово" autocomplete="off" value="' + esc(addw.q || '') + '">' : '') +
+        '<span class="addw-found">' + (q ? 'найдено: ' + arr.length + ' из ' + arrAll : '') + '</span>' +
         '</div>' +
-        (arr.length ? arr.map(function (w) {
+        (arr.length ? arr.slice(0, cap).map(function (w) {
           if (addw.editId === w.id) {
             return '<div class="addw-row is-edit">' +
               '<input type="text" class="addw-in addw-in-en" value="' + esc(w.en) + '" spellcheck="false" placeholder="английский">' +
@@ -651,10 +701,39 @@
             '<button type="button" class="addw-del" data-addw-del="' + esc(w.id) + '" title="Убрать из повторения">🗑</button>' +
             '</div>';
         }).join('') : '<div class="addw-empty">Пока пусто — добавь первое слово выше.</div>') +
+        (arrAll > cap && !q ? '<button type="button" class="my-more" data-addw-more="1">＋ показать ещё ' +
+          Math.min(MY_LIST_CAP, arrAll - cap) + ' · показано ' + cap + ' из ' + arrAll + '</button>' : '') +
         '</div>';
     }
     return h;
   }
+
+  /* «＋ показать ещё» в списке своих слов */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-addw-more]') : null;
+    if (!b) return;
+    e.preventDefault();
+    e.stopPropagation();
+    addwShown = (addwShown || MY_LIST_CAP) + MY_LIST_CAP;
+    addRenderOnly();
+  }, true);
+  /* поиск по своим словам — фильтр прямо в списке, без перерисовки */
+  var findTimer = null;
+  document.addEventListener('input', function (e) {
+    var inp = e.target;
+    if (!inp || inp.id !== 'addwFind') return;
+    var val = inp.value;
+    if (findTimer) clearTimeout(findTimer);
+    findTimer = setTimeout(function () {
+      addw.q = val;
+      addRenderOnly();
+      var again = document.getElementById('addwFind');
+      if (again) {
+        again.focus();
+        try { again.setSelectionRange(val.length, val.length); } catch (er) {}
+      }
+    }, 170);
+  }, true);
 
   function addRenderOnly() {
     var box = document.querySelector('.lab-addresult');
@@ -1415,7 +1494,14 @@
     if (awList) awList.addEventListener('click', function () { addw.list = !addw.list; addRenderOnly(); });
     var awEn = document.getElementById('addWordEn');
     if (awEn) awEn.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); addWordsWithAI(); }
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      /* Enter — самое частое действие: добавить набор/слово из базы.
+         Ctrl/⌘+Enter — разбор через ИИ (нужен ключ). */
+      if (e.ctrlKey || e.metaKey) { addWordsWithAI(); return; }
+      var fam = document.querySelector('.lab-add .wd-fambtn, #addWordDigest .wd-fambtn');
+      if (fam && !fam.disabled) { fam.click(); return; }
+      addWordsManual();
     });
     var awBox = document.querySelector('.lab-addresult');
     if (awBox && awBox.getAttribute('data-bound') !== '1') {
@@ -1585,7 +1671,7 @@
       });
       html += '<div class="ch-fam-item' + (own ? ' ch-fam-own' : '') + '" onclick="speakText(\'' + w + '\')" title="Прослушать">' +
         '<span class="ch-fam-emoji">' + (x.emoji || '•') + '</span>' +
-        '<div class="ch-fam-body"><div class="ch-fam-word">' + esc(x.word) +
+        '<div class="ch-fam-body"><div class="ch-fam-word"><span class="ch-fam-txt">' + esc(x.word) + '</span>' +
           (own ? '<span class="ch-fam-mine">моё</span>' : '') + '</div>' +
         '<div class="ch-fam-affix">' + esc(x.affix) + '</div>' +
         '<div class="ch-fam-ru ru">' + esc(x.ru) + '</div>' +
@@ -2235,9 +2321,69 @@
     return out;
   }
 
+  /* ключ склейки: если в разделе УЖЕ есть готовая семья с таким корнем
+     (happy, care, press…), свои слова помечаются внутри неё, а не рисуют
+     вторую такую же карточку */
+  var _famBaseCache = null, _famBaseLen = -1;
+  /* «unhappily» → unhappy → happy: снимаем известные приставки и суффиксы,
+     чтобы своё слово приклеилось к готовой семье, а не открыло новую карточку */
+  var FAM_PRE = ['un', 're', 'dis', 'mis', 'over', 'under', 'pre', 'post', 'non', 'de', 'co',
+    'in', 'im', 'il', 'ir', 'inter', 'anti', 'auto', 'semi', 'sub', 'super', 'trans', 'out'];
+  var FAM_SUF = ['ness', 'lessly', 'ously', 'fully', 'ation', 'ition', 'ment', 'ship', 'hood',
+    'less', 'ful', 'ous', 'ive', 'able', 'ible', 'ally', 'ity', 'tion', 'sion', 'ism', 'ist',
+    'ize', 'ise', 'ing', 'est', 'ers', 'er', 'ed', 'ly', 'al', 'ic', 'ies', 'ied', 's'];
+  function morphCands(w) {
+    if (!w || w.length < 5) return [];
+    var out = [];
+    FAM_PRE.forEach(function (pre) {
+      if (w.indexOf(pre) !== 0 || w.length - pre.length < 3) return;
+      var rest = w.slice(pre.length);
+      out.push(rest);
+      FAM_SUF.forEach(function (sfx) {
+        if (rest.length - sfx.length >= 3 && rest.slice(-sfx.length) === sfx) {
+          var cut = rest.slice(0, rest.length - sfx.length);
+          out.push(cut, cut + 'e', cut.replace(/i$/, 'y'));
+        }
+      });
+    });
+    FAM_SUF.forEach(function (sfx) {
+      if (w.length - sfx.length < 3 || w.slice(-sfx.length) !== sfx) return;
+      var cut = w.slice(0, w.length - sfx.length);
+      out.push(cut, cut + 'e', cut.replace(/i$/, 'y'));
+      FAM_PRE.forEach(function (pre) {
+        if (cut.indexOf(pre) === 0 && cut.length - pre.length >= 3) out.push(cut.slice(pre.length));
+      });
+    });
+    return out;
+  }
+  function famBaseKey(word, setBase, dictBase) {
+    try {
+      var list = famAll();
+      if (!_famBaseCache || _famBaseLen !== list.length) {
+        _famBaseCache = {}; 
+        list.forEach(function (f) { var b = String((f && f.base) || '').toLowerCase(); if (b) _famBaseCache[b] = 1; });
+        _famBaseLen = list.length;
+      }
+    } catch (e) { _famBaseCache = _famBaseCache || {}; }
+    var w = String(word || '').toLowerCase();
+    var cands = [String(setBase || '').toLowerCase(), String(dictBase || '').toLowerCase(), w]
+      .concat(morphCands(w), morphCands(String(setBase || '').toLowerCase()));
+    var best = '';
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      if (c && _famBaseCache[c] && c.length > best.length) best = c;
+    }
+    return best || w || '';
+  }
+
   /* своё слово → карточка семьи ровно в том же виде, что встроенные:
      корень + формы с аффиксами и переводами + примеры */
+  var _ownFamMemo = {};
   function ownFamObj(w) {
+    /* кэш: у каждой своей карточки разбор по базе стоит дорого,
+       а «🌱 Семьи» перерисовывается часто */
+    var ck = [w.id || '', w.en || '', w.ru || '', w.note || '', String(_famBaseLen)].join('|');
+    if (_ownFamMemo[ck]) return _ownFamMemo[ck];
     var d = null;
     try { d = (window.WordDigest && WordDigest.get) ? WordDigest.get(w.en) : null; } catch (e) { d = null; }
     var ru = w.ru || (d && d.ru) || (d && d.secs && d.secs[0] && d.secs[0].ru) || '';
@@ -2251,9 +2397,15 @@
       d.examples.slice(0, 2).forEach(function (e) { if (e && e.en) exs.push({ en: e.en, ru: e.ru || '' }); });
     }
     if (!ru && d && d.secs && d.secs[0] && d.secs[0].ex) exs.push({ en: d.secs[0].ex, ru: d.secs[0].exru || '' });
-    var root = String((d && d.base) || w.en || '').toLowerCase();   // v136: корень семьи — ключ склейки
-    return { base: w.en, root: root, emoji: w.emoji || '🌱', ru: ru, tone: 'c-mint', forms: forms,
+    /* набор из лаборатории = одна семья: у всех слов набора общий ключ,
+       поэтому в «🌱 Семьи» они собираются в ОДНУ карточку, а не в шесть */
+    var setBase = /^в наборе «([^»]+)»/.exec(String(w.note || ''));
+    var root = famBaseKey(w.en, setBase ? setBase[1] : '', (d && d.base) || '');
+    var res = { base: w.en, root: root, emoji: w.emoji || '🌱', ru: ru, tone: 'c-mint', forms: forms,
       examples: exs, ownCard: 1, mine: 1, id: w.id };
+    if (Object.keys(_ownFamMemo).length > 500) _ownFamMemo = {};
+    _ownFamMemo[ck] = res;
+    return res;
   }
   /* своё слово в «Связках» → родная карточка связки (слово · перевод · когда
      использовать · пример), как у встроенных, только с ✏️ и ✕ */
@@ -2286,7 +2438,7 @@
   /* v136: одно слово семьи = одна карточка.
      Если семья уже есть в разделе (встроенная или «моя») — своё слово помечаем
      внутри неё (✏️ ✕ на форме), а не рисуем вторую такую же карточку. */
-  var FAM_CAP = 40;             // сколько карточек семей рисуем за раз
+  var FAM_CAP = 24;             // сколько карточек семей рисуем за раз (первый экран — быстрее)
   var famShown = {};            // сколько уже показали по кнопке
 
   function ownFamilyPlan(famMain, myFam) {
@@ -2566,9 +2718,14 @@
         });
         return Object.assign({}, f, { ownWords: m, forms: forms });
       };
+      var markOf = function (f) {
+        return plan.marks[String((f && (f.base || f.en)) || '').toLowerCase()];
+      };
       var famCards = plan.extra.concat(famMain.map(withMarks), myFam.map(withMarks));
+      famCards.forEach(function (f) { if (markOf(f)) f.mineMarked = 1; });
       famCards.sort(function (a, b) {                    // семьи с моими словами — первыми
-        return (b.ownWords ? 1 : 0) - (a.ownWords ? 1 : 0);
+        var an = (a.ownWords || a.mineMarked) ? 1 : 0, bn = (b.ownWords || b.mineMarked) ? 1 : 0;
+        return bn - an;
       });
       var cap = famShown['families'] || FAM_CAP;              // v137: рисуем порциями
       var capCards = famCards.slice(0, cap);

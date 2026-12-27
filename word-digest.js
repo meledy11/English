@@ -526,9 +526,25 @@
     return list.map(function (x) { return '<span class="wd-chip ' + (cls || '') + '">' + x + '</span>'; }).join('');
   }
   /* ➕ добавить всю родню в словарь и разделы (одна кнопка) */
-  function famBtn(word) {
+  function famBtn(word, selectable) {
     var list = wordSet(word).filter(function (x) { return x.kind !== 'base'; });
     if (!list.length) return '';
+    if (selectable) {
+      /* в лаборатории набор можно проверить: каждое слово с галочкой,
+         кнопка считает только отмеченные */
+      return '<div class="wd-picks">' +
+        '<div class="wd-picks-cap">Проверь набор: сними галочку — слово не добавится' +
+          '<button type="button" class="wd-allbtn" data-wd-pickall="1">все</button>' +
+          '<button type="button" class="wd-allbtn" data-wd-pickall="0">никуда</button></div>' +
+        list.map(function (x) {
+          return '<label class="wd-pick"><input type="checkbox" data-wd-pick="' + esc(x.en) + '" checked>' +
+            '<span class="wd-pick-w"><b>' + esc(x.en) + '</b>' +
+            (x.affix ? ' <i>' + esc(x.affix) + '</i>' : (x.kind === 'root' ? ' <i>основа</i>' : '')) + '</span>' +
+            '<span class="wd-pick-ru ru">' + esc(x.ru || '') + '</span></label>';
+        }).join('') + '</div>' +
+        '<button type="button" class="lab-btn wd-fambtn" data-wd-fam="' + esc(word) + '">' +
+        '➕ Добавить выбранное — ' + list.length + ' ' + plural(list.length) + '</button>';
+    }
     return '<button type="button" class="lab-btn wd-fambtn" data-wd-fam="' + esc(word) + '">' +
       '➕ Добавить весь набор — ' + list.length + ' ' + plural(list.length) + ' в словарь и разделы</button>';
   }
@@ -631,7 +647,7 @@
           : (usedSet ? ' <span class="wd-hintline">что образуется от «' + esc(d.word) + '» — без ИИ</span>' : '')) + '</div>' +
         (chainHtml ? chainHtml : '') +
         (famChips.length ? '<div class="wd-chips">' + famChips.join('') + '</div>' : '') +
-        famBtn(d.word) + '</div>';
+        famBtn(d.word, opts.selectable) + '</div>';
     }
 
     /* 5. КАК МЕНЯЕТСЯ (глагол) */

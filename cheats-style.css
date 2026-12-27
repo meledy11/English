@@ -1245,3 +1245,35 @@ body.night .own-table td { border-color: #2f3d4a; }
   .ch-lab-entry { background: linear-gradient(135deg, #12332f, #0f2a27); border-color: #1f524d; color: #8fe0d6; }
   .ch-lab-entry small { color: #9dbfba; }
 }
+
+/* ── ✅ галочки набора в лаборатории ──────────────────────────────── */
+.wd-picks { margin: 8px 0 6px; display: grid; gap: 4px; }
+.wd-picks-cap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .78rem; color: #6b6154; }
+.wd-pick { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 8px;
+  padding: 6px 10px; border-radius: 10px; background: #fdfbf4; border: 1px solid #e6dcc6; cursor: pointer; }
+.wd-pick input { width: 18px; height: 18px; accent-color: #0f8d83; }
+.wd-pick-w { font-size: .92rem; color: #2f2a22; overflow: hidden; text-overflow: ellipsis; }
+.wd-pick-w i { font-style: normal; font-size: .74rem; color: #9a8c72; }
+.wd-pick-ru { font-size: .8rem; color: #6b6154; text-align: right; }
+.wd-pick input:not(:checked) ~ .wd-pick-w { opacity: .45; }
+.wd-fambtn[disabled] { opacity: .55; }
+@media (prefers-color-scheme: dark) {
+  .wd-picks-cap { color: #b9ad99; }
+  .wd-pick { background: #22201c; border-color: #3a352c; }
+  .wd-pick-w { color: #efe6d6; }
+  .wd-pick-ru { color: #b9ad99; }
+}
+
+/* длинное слово в семье не рвётся посередине из-за метки «моё» */
+.ch-fam-word { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.ch-fam-txt { white-space: nowrap; }
+.ch-fam-mine { flex: 0 0 auto; }
+
+/* поиск внутри «📚 Мои слова» */
+.addw-find { flex: 1 1 100%; margin-top: 6px; padding: 8px 12px; border-radius: 10px;
+  border: 1.5px solid #e0d5bd; background: #fdfbf4; font-family: inherit; font-size: .85rem; color: #3a332a; }
+.addw-found { font-size: .78rem; color: #7a6f5e; font-weight: 700; }
+@media (prefers-color-scheme: dark) {
+  .addw-find { background: #22201c; border-color: #3a352c; color: #efe6d6; }
+  .addw-found { color: #b9ad99; }
+}
