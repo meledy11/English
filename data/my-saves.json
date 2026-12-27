@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:33:09.351Z",
+  "savedAt": "2026-12-27T09:34:40.028Z",
   "summary": {
     "srs": 215,
-    "artifacts": 257,
-    "myCards": 178,
+    "artifacts": 258,
+    "myCards": 179,
     "words": 147,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5nij7jsuwx",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: upset",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** upset\n**ipa:** ʌpˈset\n**Перевод:** опрокидывать; расстраивать\n**emoji:** 😟\n\n**items:**\n- **pv:** upset the apple cart · **Перевод:** испортить всё дело, нарушить планы · **ex:** He upset the apple cart by quitting right before the launch. · **exru:** Он всё испортил, уволившись прямо перед запуском.\n- **pv:** upset the balance · **Перевод:** нарушить равновесие · **ex:** One late payment can upset the balance of the budget. · **exru:** Один просроченный платёж может нарушить баланс бюджета.\n- **pv:** upset the status quo · **Перевод:** поколебать существующий порядок · **ex:** The new law upset the status quo in the industry. · **exru:** Новый закон поколебал существующий порядок в отрасли.\n- **pv:** upset the odds · **Перевод:** нарушить расклад, изменить шансы · **ex:** The injury upset the odds for the final. · **exru:** Травма изменила расклад перед финалом.\n- **pv:** upset the plan · **Перевод:** сорвать план · **ex:** The storm upset our plan to sail at dawn. · **exru:** Шторм сорвал наш план выйти под парусом на рассвете.\n- **pv:** upset the stomach · **Перевод:** расстроить желудок · **ex:** Too much coffee upsets my stomach. · **exru:** От слишком большого количества кофе у меня расстраивается желудок.\n**tone:** c-lav",
+      "at": 1798364036287
+    },
     {
       "id": "ai:my5nh0511cu3",
       "type": "ai",
@@ -6435,6 +6444,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "upset",
+        "ipa": "ʌpˈset",
+        "ru": "опрокидывать; расстраивать",
+        "emoji": "😟",
+        "items": [
+          {
+            "pv": "upset the apple cart",
+            "ru": "испортить всё дело, нарушить планы",
+            "ex": "He upset the apple cart by quitting right before the launch.",
+            "exru": "Он всё испортил, уволившись прямо перед запуском."
+          },
+          {
+            "pv": "upset the balance",
+            "ru": "нарушить равновесие",
+            "ex": "One late payment can upset the balance of the budget.",
+            "exru": "Один просроченный платёж может нарушить баланс бюджета."
+          },
+          {
+            "pv": "upset the status quo",
+            "ru": "поколебать существующий порядок",
+            "ex": "The new law upset the status quo in the industry.",
+            "exru": "Новый закон поколебал существующий порядок в отрасли."
+          },
+          {
+            "pv": "upset the odds",
+            "ru": "нарушить расклад, изменить шансы",
+            "ex": "The injury upset the odds for the final.",
+            "exru": "Травма изменила расклад перед финалом."
+          },
+          {
+            "pv": "upset the plan",
+            "ru": "сорвать план",
+            "ex": "The storm upset our plan to sail at dawn.",
+            "exru": "Шторм сорвал наш план выйти под парусом на рассвете."
+          },
+          {
+            "pv": "upset the stomach",
+            "ru": "расстроить желудок",
+            "ex": "Too much coffee upsets my stomach.",
+            "exru": "От слишком большого количества кофе у меня расстраивается желудок."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my5nij7gq1x"
+      },
       {
         "verb": "few",
         "ipa": "fjuː",
