@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:14:10.712Z",
+  "savedAt": "2026-12-27T09:18:11.761Z",
   "summary": {
     "srs": 204,
-    "artifacts": 247,
-    "myCards": 166,
+    "artifacts": 248,
+    "myCards": 167,
     "words": 136,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5my2n4g5b6",
+      "type": "ai",
+      "title": "Моя карточка · traps: few",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**wrong:** I have few friends, so I'm not lonely.\n**right:** I have a few friends, so I'm not lonely.\n**Перевод:** У меня есть несколько друзей, поэтому мне не одиноко.\n**Почему:** few без артикля значит «мало, почти нет», а a few — «несколько, но достаточно».\n**emoji:** 🤏\n**tone:** c-lav",
+      "at": 1798363081696
+    },
     {
       "id": "ai:my5mskze18jq",
       "type": "ai",
@@ -4808,6 +4817,16 @@
       }
     ],
     "traps": [
+      {
+        "wrong": "I have few friends, so I'm not lonely.",
+        "right": "I have a few friends, so I'm not lonely.",
+        "ru": "У меня есть несколько друзей, поэтому мне не одиноко.",
+        "why": "few без артикля значит «мало, почти нет», а a few — «несколько, но достаточно».",
+        "emoji": "🤏",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:traps:my5my2n1zf7"
+      },
       {
         "wrong": "The news spreaded quickly.",
         "right": "The news spread quickly.",
