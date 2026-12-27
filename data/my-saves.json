@@ -1,15 +1,69 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T11:28:32.749Z",
+  "savedAt": "2026-12-27T11:47:17.187Z",
   "summary": {
-    "srs": 239,
-    "artifacts": 303,
-    "myCards": 220,
-    "words": 167,
+    "srs": 242,
+    "artifacts": 309,
+    "myCards": 226,
+    "words": 170,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5s9s3v9s2k",
+      "type": "ai",
+      "title": "Моя карточка · hubs: squeeze",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** squeeze\n**emoji:** 🤏\n\n**items:**\n- **w:** squeeze in · **Перевод:** втиснуть, выкроить время · **ex:** I can squeeze in a quick call before lunch.\n- **w:** squeeze out · **Перевод:** выжать, выдавить · **ex:** She squeezed out the last bit of toothpaste.\n- **w:** squeeze through · **Перевод:** протиснуться · **ex:** We squeezed through the crowd to the exit.\n- **w:** squeeze into · **Перевод:** втиснуться во что-то · **ex:** He squeezed into the last seat on the bus.\n- **w:** squeeze past · **Перевод:** протиснуться мимо · **ex:** Excuse me, can I squeeze past you?\n- **w:** squeeze sb dry · **Перевод:** выжать все соки из кого-то · **ex:** The landlord squeezed us dry with the rent.\n**tone:** c-lav\n**forWord:** squeeze",
+      "at": 1798372025995
+    },
+    {
+      "id": "ai:my5s9r2x2iwc",
+      "type": "ai",
+      "title": "Моя карточка · aux: squeeze",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** squeeze\n**emoji:** 🤏\n**who:** I / you / we / they\n**whoRu:** не вспомогательный глагол: обычный смысловой глагол, согласуется с подлежащим по лицу и числу\n**sense:** Нужен, когда речь о сжатии, выжимании или о нехватке места/времени.\n\n**rules:**\n- squeeze — смысловой глагол, не auxiliary: вопросы и отрицания строятся через do/does/did\n- 3-е лицо ед. ч.: he/she/it squeezes\n- прошедшее: squeezed; в значении «втиснуться» часто squeeze in / squeeze into\n\n**examples:**\n- **h:** She squeezes the lemon into the glass. · **hl:** squeezes · **Перевод:** Она выжимает лимон в стакан.\n- **h:** We squeezed into the last bus. · **hl:** squeezed · **Перевод:** Мы втиснулись в последний автобус.\n**tone:** c-lav\n**forWord:** squeeze",
+      "at": 1798372024665
+    },
+    {
+      "id": "ai:my5s9pw7p47e",
+      "type": "ai",
+      "title": "Моя карточка · core: squeeze",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** squeeze\n**Перевод:** сжимать, выжимать\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** squeeze",
+      "at": 1798372023127
+    },
+    {
+      "id": "ai:my5s9p9g6t82",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: squeeze",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** squeeze\n**emoji:** 🤏\n**Перевод:** сжимать, выжимать\n\n**items:**\n- **w:** press · **Перевод:** давить, прижимать (ровное давление) · **ex:** Press the button firmly.\n- **w:** squash · **Перевод:** расплющить, раздавить (до деформации) · **ex:** He squashed the can flat.\n- **w:** crush · **Перевод:** раздавить, размозжить (с силой, до разрушения) · **ex:** The car was crushed by the truck.\n- **w:** pinch · **Перевод:** ущипнуть, зажать между пальцами · **ex:** She pinched my arm.\n- **w:** wring · **Перевод:** выкручивать, отжимать (мокрое) · **ex:** Wring out the towel.\n**tone:** c-lav\n**forWord:** squeeze",
+      "at": 1798372022308
+    },
+    {
+      "id": "ai:my5s9o7chu2b",
+      "type": "ai",
+      "title": "Моя карточка · topics: squeeze",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Squeeze — сжимать, выжимать\n**emoji:** 🤏\n\n**items:**\n- **Английский:** squeeze · **Перевод:** сжимать, выжимать\n- **Английский:** squeeze in · **Перевод:** втиснуться, успеть втиснуть\n- **Английский:** squeeze out · **Перевод:** выдавить, выжать\n- **Английский:** squeeze through · **Перевод:** протиснуться\n- **Английский:** squeeze past · **Перевод:** протиснуться мимо\n- **Английский:** squeeze into · **Перевод:** втиснуться во что-то\n- **Английский:** squeeze a lemon · **Перевод:** выжать лимон\n- **Английский:** squeeze someone's hand · **Перевод:** сжать кому-то руку\n- **Английский:** tight squeeze · **Перевод:** теснота, мало места\n- **Английский:** squeeze budget · **Перевод:** урезать бюджет\n**tone:** c-lav\n**forWord:** squeeze",
+      "at": 1798372020936
+    },
+    {
+      "id": "ai:my5s9nadh9zy",
+      "type": "ai",
+      "title": "Моя карточка · families: squeeze",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** squeeze\n**emoji:** 🤏\n**Перевод:** сжимать, выжимать\n\n**Формы:**\n- **Слово:** squeeze · **affix:** корень · **Перевод:** сжимать, выжимать · **emoji:** 🤏\n- **Слово:** squeezer · **affix:** -er · **Перевод:** соковыжималка · **emoji:** 🍋\n- **Слово:** squeezable · **affix:** -able · **Перевод:** сжимаемый, поддающийся сжатию · **emoji:** 🧴\n- **Слово:** squeeze · **affix:** корень · **Перевод:** сжатие, давка · **emoji:** 🫂\n- **Слово:** squeezed · **affix:** -ed · **Перевод:** сжатый, выжатый · **emoji:** 🧃\n- **Слово:** squeezing · **affix:** -ing · **Перевод:** сжимание, выжимание · **emoji:** ✊\n\n**examples:**\n- **Английский:** She squeezed the lemon into the glass. · **Перевод:** Она выжала лимон в стакан.\n- **Английский:** We squeezed through the crowd to the exit. · **Перевод:** Мы протиснулись сквозь толпу к выходу.\n**tone:** c-lav\n**forWord:** squeeze",
+      "at": 1798372019749
+    },
     {
       "id": "ai:my5rlo2x8u35",
       "type": "ai",
@@ -2729,6 +2783,63 @@
   "myCards": {
     "families": [
       {
+        "base": "squeeze",
+        "emoji": "🤏",
+        "ru": "сжимать, выжимать",
+        "forms": [
+          {
+            "word": "squeeze",
+            "affix": "корень",
+            "ru": "сжимать, выжимать",
+            "emoji": "🤏"
+          },
+          {
+            "word": "squeezer",
+            "affix": "-er",
+            "ru": "соковыжималка",
+            "emoji": "🍋"
+          },
+          {
+            "word": "squeezable",
+            "affix": "-able",
+            "ru": "сжимаемый, поддающийся сжатию",
+            "emoji": "🧴"
+          },
+          {
+            "word": "squeeze",
+            "affix": "корень",
+            "ru": "сжатие, давка",
+            "emoji": "🫂"
+          },
+          {
+            "word": "squeezed",
+            "affix": "-ed",
+            "ru": "сжатый, выжатый",
+            "emoji": "🧃"
+          },
+          {
+            "word": "squeezing",
+            "affix": "-ing",
+            "ru": "сжимание, выжимание",
+            "emoji": "✊"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She squeezed the lemon into the glass.",
+            "ru": "Она выжала лимон в стакан."
+          },
+          {
+            "en": "We squeezed through the crowd to the exit.",
+            "ru": "Мы протиснулись сквозь толпу к выходу."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "squeeze",
+        "mine": true,
+        "id": "my:families:my5s9naaea3"
+      },
+      {
         "base": "wring",
         "emoji": "💦",
         "ru": "выкручивать, выжимать",
@@ -5206,6 +5317,42 @@
     ],
     "synonyms": [
       {
+        "base": "squeeze",
+        "emoji": "🤏",
+        "ru": "сжимать, выжимать",
+        "items": [
+          {
+            "w": "press",
+            "ru": "давить, прижимать (ровное давление)",
+            "ex": "Press the button firmly."
+          },
+          {
+            "w": "squash",
+            "ru": "расплющить, раздавить (до деформации)",
+            "ex": "He squashed the can flat."
+          },
+          {
+            "w": "crush",
+            "ru": "раздавить, размозжить (с силой, до разрушения)",
+            "ex": "The car was crushed by the truck."
+          },
+          {
+            "w": "pinch",
+            "ru": "ущипнуть, зажать между пальцами",
+            "ex": "She pinched my arm."
+          },
+          {
+            "w": "wring",
+            "ru": "выкручивать, отжимать (мокрое)",
+            "ex": "Wring out the towel."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "squeeze",
+        "mine": true,
+        "id": "my:synonyms:my5s9p9cz4y"
+      },
+      {
         "base": "wring",
         "emoji": "💧",
         "ru": "выжимать, выкручивать",
@@ -5816,6 +5963,15 @@
       }
     ],
     "core": [
+      {
+        "en": "squeeze",
+        "ru": "сжимать, выжимать",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "squeeze",
+        "mine": true,
+        "id": "my:core:my5s9pw46o0"
+      },
       {
         "en": "wring",
         "ru": "выжимать, выкручивать",
@@ -6433,6 +6589,56 @@
     ],
     "topics": [
       {
+        "title": "Squeeze — сжимать, выжимать",
+        "emoji": "🤏",
+        "items": [
+          {
+            "en": "squeeze",
+            "ru": "сжимать, выжимать"
+          },
+          {
+            "en": "squeeze in",
+            "ru": "втиснуться, успеть втиснуть"
+          },
+          {
+            "en": "squeeze out",
+            "ru": "выдавить, выжать"
+          },
+          {
+            "en": "squeeze through",
+            "ru": "протиснуться"
+          },
+          {
+            "en": "squeeze past",
+            "ru": "протиснуться мимо"
+          },
+          {
+            "en": "squeeze into",
+            "ru": "втиснуться во что-то"
+          },
+          {
+            "en": "squeeze a lemon",
+            "ru": "выжать лимон"
+          },
+          {
+            "en": "squeeze someone's hand",
+            "ru": "сжать кому-то руку"
+          },
+          {
+            "en": "tight squeeze",
+            "ru": "теснота, мало места"
+          },
+          {
+            "en": "squeeze budget",
+            "ru": "урезать бюджет"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "squeeze",
+        "mine": true,
+        "id": "my:topics:my5s9o79vtu"
+      },
+      {
         "title": "Отжим и выкручивание",
         "emoji": "🧺",
         "items": [
@@ -6920,6 +7126,34 @@
     ],
     "aux": [
       {
+        "aux": "squeeze",
+        "emoji": "🤏",
+        "who": "I / you / we / they",
+        "whoRu": "не вспомогательный глагол: обычный смысловой глагол, согласуется с подлежащим по лицу и числу",
+        "sense": "Нужен, когда речь о сжатии, выжимании или о нехватке места/времени.",
+        "rules": [
+          "squeeze — смысловой глагол, не auxiliary: вопросы и отрицания строятся через do/does/did",
+          "3-е лицо ед. ч.: he/she/it squeezes",
+          "прошедшее: squeezed; в значении «втиснуться» часто squeeze in / squeeze into"
+        ],
+        "examples": [
+          {
+            "h": "She squeezes the lemon into the glass.",
+            "hl": "squeezes",
+            "ru": "Она выжимает лимон в стакан."
+          },
+          {
+            "h": "We squeezed into the last bus.",
+            "hl": "squeezed",
+            "ru": "Мы втиснулись в последний автобус."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "squeeze",
+        "mine": true,
+        "id": "my:aux:my5s9r2ultf"
+      },
+      {
         "aux": "wring",
         "emoji": "🧺",
         "who": "I / he / they",
@@ -7056,6 +7290,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "squeeze",
+        "emoji": "🤏",
+        "items": [
+          {
+            "w": "squeeze in",
+            "ru": "втиснуть, выкроить время",
+            "ex": "I can squeeze in a quick call before lunch."
+          },
+          {
+            "w": "squeeze out",
+            "ru": "выжать, выдавить",
+            "ex": "She squeezed out the last bit of toothpaste."
+          },
+          {
+            "w": "squeeze through",
+            "ru": "протиснуться",
+            "ex": "We squeezed through the crowd to the exit."
+          },
+          {
+            "w": "squeeze into",
+            "ru": "втиснуться во что-то",
+            "ex": "He squeezed into the last seat on the bus."
+          },
+          {
+            "w": "squeeze past",
+            "ru": "протиснуться мимо",
+            "ex": "Excuse me, can I squeeze past you?"
+          },
+          {
+            "w": "squeeze sb dry",
+            "ru": "выжать все соки из кого-то",
+            "ex": "The landlord squeezed us dry with the rent."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "squeeze",
+        "mine": true,
+        "id": "my:hubs:my5s9s3s16x"
+      },
       {
         "title_en": "wring",
         "emoji": "💧",
@@ -9210,6 +9484,27 @@
       "note": "",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "squeezed",
+      "ru": "",
+      "note": "в наборе «squeeze» · -ed",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "squeezing",
+      "ru": "",
+      "note": "в наборе «squeeze» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "squeeze",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "lessons": [
@@ -9670,7 +9965,8 @@
     "enFavorites:v1": "[{\"id\":\"cheat:trap:i-have-a-few-friends-so-i-m-not-lonely\",\"type\":\"other\",\"title\":\"I have a few friends, so I'm not lonely.\",\"subtitle\":\"Русская ловушка\",\"translation\":\"I have few friends, so I'm not lonely.\",\"speakText\":\"I have a few friends, so I'm not lonely.\",\"note\":\"Русские ловушки\",\"addedAt\":1798363102505},{\"id\":\"ai:семья-слова-outside-\",\"type\":\"other\",\"title\":\"Семья слова «OUTSIDE»\",\"subtitle\":\"Ответ ИИ\",\"translation\":\"1) Семья слова - outside = out + side: «вне» + «сторона» → «снаружи, вне». - outside — предлог места: outside the house «вне дома». - outsid\",\"speakText\":\"Семья слова «OUTSIDE»\",\"note\":\"ИИ · 27.12.2026\",\"addedAt\":1798331567102},{\"id\":\"save:ai:my542du5opn0\",\"type\":\"other\",\"title\":\"Перевод: outside\",\"subtitle\":\"Моё сохранение ИИ\",\"translation\":\"outside [ˌaʊtˈsaɪd] — снаружи; вне; на улице; внешний Часть речи: наречие, предлог, прилагательное, существительное Разбор: Основное значение — «снаружи, вне помещения»: находиться, идти, ждать снаруж\",\"speakText\":\"Перевод: outside\",\"note\":\"27 дек., 03:29\",\"addedAt\":1798331449602}]",
     "enCheatsShelves:v1": "{\"words\":true,\"practice\":true,\"tools\":true}",
     "enTrans:v1": "[{\"at\":1798331370123,\"q\":\"outside\",\"dir\":\"en-ru\",\"data\":{\"src\":\"outside\",\"en\":\"outside\",\"ru\":\"снаружи; вне; на улице; внешний\",\"ipa\":\"[ˌaʊtˈsaɪd]\",\"pos\":\"наречие, предлог, прилагательное, существительное\",\"kind\":\"word\",\"meaning\":\"Основное значение — «снаружи, вне помещения»: находиться, идти, ждать снаружи. Как предлог — «за пределами чего-либо» (outside the building — вне здания). Как прилагательное — «внешний, наружный» (outside wall — наружная стена).\",\"usage\":\"Говорят о положении вне здания или за границей чего-либо. Не используют для «за границей страны» в значении «за рубежом» — там нужно abroad.\",\"forms\":\"мн. ч. — outsides (редко); -ing и прошедшего времени нет (не глагол в этом значении)\",\"collocations\":[\"outside the box — нестандартно, вне шаблона\",\"from the outside — со стороны, снаружи\",\"outside world — внешний мир\",\"outside chance — маловероятный шанс\"],\"synonyms\":[\"outdoors — на открытом воздухе (только про помещение/природу)\",\"beyond — за пределами (книжнее, с абстрактными границами)\",\"external — внешний (о свойствах, не о местоположении)\"],\"examples\":[{\"en\":\"Let's wait outside.\",\"ru\":\"Давай подождём снаружи.\"},{\"en\":\"The shop is just outside the city.\",\"ru\":\"Магазин находится сразу за городом.\"},{\"en\":\"We need an outside opinion.\",\"ru\":\"Нам нужно мнение со стороны.\"}],\"trap\":\"Не переводите «outside» как «за границей»: «он живёт за границей» — he lives abroad, а не he lives outside.\"}},{\"at\":1798331299109,\"q\":\"commute\",\"dir\":\"en-ru\",\"data\":{\"src\":\"commute\",\"en\":\"commute\",\"ru\":\"ездить на работу (и обратно); пригородная поездка\",\"ipa\":\"[kəˈmjuːt]\",\"pos\":\"глагол; также существительное\",\"kind\":\"word\",\"meaning\":\"Как глагол: регулярно ездить на работу или учёбу из пригорода в город и обратно. Как существительное: сама такая поездка («a long commute»). Оттенок — именно регулярная маятниковая дорога, а не разовая поездка.\",\"usage\":\"Говорят о ежедневных поездках на работу/учёбу, особенно из пригорода. Не используют для разового путешествия или для поездки в отпуск — там travel, trip, go.\",\"forms\":\"commuted, commuting; мн. ч. commutes\",\"collocations\":[\"commute to work — ездить на работу\",\"a long commute — долгая дорога (на работу)\",\"daily commute — ежедневная поездка\",\"commute by train — ездить на электричке\"],\"synonyms\":[\"travel — общее «путешествовать», без регулярности\",\"get to work — нейтрально «добираться до работы»\",\"drive — только если за рулём\"],\"examples\":[{\"en\":\"I commute to London every day.\",\"ru\":\"Я каждый день езжу в Лондон на работу.\"},{\"en\":\"Her commute takes over an hour.\",\"ru\":\"Дорога на работу занимает у неё больше часа.\"},{\"en\":\"He commutes by train.\",\"ru\":\"Он ездит на работу на электричке.\"}],\"trap\":\"Не переводите «commute» как «коммутировать» и не путайте с «communicate» — по-русски это просто «ездить на работу».\"}},{\"at\":1798331246877,\"q\":\"commute\",\"dir\":\"en-ru\",\"data\":{\"src\":\"commute\",\"en\":\"commute\",\"ru\":\"ездить на работу (и обратно); пригородная поездка\",\"ipa\":\"[kəˈmjuːt]\",\"pos\":\"глагол; также существительное\",\"kind\":\"word\",\"meaning\":\"Как глагол: регулярно ездить на работу или учёбу из пригорода в город и обратно. Как существительное: сама такая поездка («a long commute»). Оттенок — именно регулярная маятниковая дорога, а не разовая поездка.\",\"usage\":\"Говорят о ежедневных поездках на работу/учёбу, особенно из пригорода. Не используют для разового путешествия или для поездки в отпуск — там travel, trip, go.\",\"forms\":\"commuted, commuting; мн. ч. commutes\",\"collocations\":[\"commute to work — ездить на работу\",\"a long commute — долгая дорога (на работу)\",\"daily commute — ежедневная поездка\",\"commute by train — ездить на электричке\"],\"synonyms\":[\"travel — общее «путешествовать», без регулярности\",\"get to work — нейтрально «добираться до работы»\",\"drive — только если за рулём\"],\"examples\":[{\"en\":\"I commute to London every day.\",\"ru\":\"Я каждый день езжу в Лондон на работу.\"},{\"en\":\"Her commute takes over an hour.\",\"ru\":\"Дорога на работу занимает у неё больше часа.\"},{\"en\":\"He commutes by train.\",\"ru\":\"Он ездит на работу на электричке.\"}],\"trap\":\"Не переводите «commute» как «коммутировать» и не путайте с «communicate» — по-русски это просто «ездить на работу».\"}}]",
-    "enTalk:v1": "{\"scene\":\"free\",\"level\":\"A2\",\"topic\":\"мои выходные\",\"msgs\":[{\"who\":\"ai\",\"en\":\"Hi! Tell me about your weekend. What did you do on Saturday?\",\"ru\":\"Привет! Расскажи мне о своих выходных. Что ты делал в субботу?\",\"task\":\"Ответь 2–3 простыми предложениями о субботе.\"}],\"review\":null}"
+    "enTalk:v1": "{\"scene\":\"free\",\"level\":\"A2\",\"topic\":\"мои выходные\",\"msgs\":[{\"who\":\"ai\",\"en\":\"Hi! Tell me about your weekend. What did you do on Saturday?\",\"ru\":\"Привет! Расскажи мне о своих выходных. Что ты делал в субботу?\",\"task\":\"Ответь 2–3 простыми предложениями о субботе.\"}],\"review\":null}",
+    "enAddWordCats:v1": "{\"lock\":true,\"cats\":[\"families\",\"topics\",\"synonyms\",\"core\",\"aux\",\"hubs\",\"phrasal\",\"suffix\",\"affixes\",\"false\",\"life\",\"adjprep\",\"linkers\",\"traps\"]}"
   },
   "memory": {
     "srs": {
@@ -13882,6 +14178,69 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:squeezed": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "squeezed",
+        "ru": "",
+        "note": "в наборе «squeeze» · -ed",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:squeezing": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "squeezing",
+        "ru": "",
+        "note": "в наборе «squeeze» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:squeeze": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "squeeze",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -13944,7 +14303,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 128
+      "2026-12-27": 131
     },
     "goal": 20,
     "reminder": {
