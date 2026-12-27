@@ -73,8 +73,24 @@
         add(c.en, c.ru || '', c.cat === 'mine' || !c.cat ? 'mine' : (c.cat || 'mine'), c.type === 'phrase' ? 'фраза' : 'моё слово');
       });
     } catch (err) {}
+    /* 5б. свои карточки разделов (включая ИИ-комплекты из лаборатории) —
+       иначе созданная карточка видна только внутри своего раздела */
     try {
-      (window.MyCards && MyCards.all ? [] : []).forEach(function () {});
+      if (window.MyCards && MyCards.all && MyCards.sections) {
+        MyCards.sections.forEach(function (sec) {
+          (MyCards.all(sec) || []).forEach(function (x) {
+            if (!x) return;
+            var en = x.base || x.en || x.w || x.adj || x.aux || x.verb || x.badge || x.title_en || x.title || x.affix || x.root || '';
+            add(en, x.ru || x.meaning || x.right || '', sec, 'моя карточка');
+            ['items', 'pairs', 'words'].forEach(function (k) {
+              (x[k] || []).forEach(function (it) {
+                if (!it) return;
+                add(it.w || it.word || it.to || it.pv || '', it.ru || it.trans || '', sec, 'моя карточка');
+              });
+            });
+          });
+        });
+      }
     } catch (err) {}
     INDEX = out;
     return out;
@@ -237,6 +253,9 @@
 
   /* v130: словарь шпаргалок собирается порциями в простое → индекс надо пересобрать */
   try { window.addEventListener('cheatsDictReady', function () { INDEX = null; }); } catch (e) {}
+  /* новые слова и карточки (вкл. ИИ-комплекты лаборатории) — индекс сбрасываем,
+     перестроится лениво при следующем поиске */
+  document.addEventListener('en-progress-refresh', function () { INDEX = null; });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       var d = document.getElementById('gsDigest');

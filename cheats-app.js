@@ -244,6 +244,9 @@
       list = list.filter(function (x) { return x.kind === 'base' || keep[normEn(x.en)]; });
     }
     if (!list.length) return;
+    /* цели ИИ-комплекта фиксируем ДО render(): после перерисовки формы
+       включённые в выжимке разделы ещё не применены к новым чипсам */
+    var famTargets = labAiTargets(famCatSel);
     var added = 0, skipped = 0, places = [], addedNames = [];
     list.forEach(function (x) {
       var en = x.en;
@@ -272,7 +275,6 @@
     try { if (window.Guard && Guard.toast) Guard.toast(msg); } catch (e) {}
     /* v152: если раздел выбран сама (категория или включён в выжимке) — карточка
        раздела для базового слова соберётся с ИИ сразу; уже есть — не вызываем */
-    var famTargets = labAiTargets(famCatSel);
     if (famTargets.length && added > 0 && addw.done) {
       addw.done.aiNote = '🤖 Собираю карточку в выбранный раздел…';
       addRenderOnly();
@@ -3628,7 +3630,7 @@
     var body = root && root.querySelector('#chSectionBody');
     if (!body) return [];
     var out = [];
-    body.querySelectorAll('.ch-grid > *, .ch-band-list > *, details.ch-core-band .ch-card, .aff-card, .ch-mine-list > *').forEach(function (c) {
+    body.querySelectorAll('.ch-grid > *, .ch-band-list > *, details.ch-core-band .ch-card, .aff-card, .ch-mine-list > *, .ch-topic, .my-card, details.ch-core-band .ch-word, .own-table tbody tr').forEach(function (c) {
       if (c.classList.contains('my-add') || c.tagName === 'BUTTON') return;
       out.push(c);
     });
@@ -3659,7 +3661,7 @@
     /* если совпало внутри свёрнутого блока — раскрываем его */
     body.querySelectorAll('details').forEach(function (d) {
       if (d.classList.contains('ch-secfilter-wrap')) return;
-      var any = d.querySelector('.ch-grid > *:not(.ch-sec-hide), .ch-band-list > *:not(.ch-sec-hide), .ch-card:not(.ch-sec-hide), .aff-card:not(.ch-sec-hide), .ch-mine-list > *:not(.ch-sec-hide)');
+      var any = d.querySelector('.ch-grid > *:not(.ch-sec-hide), .ch-band-list > *:not(.ch-sec-hide), .ch-card:not(.ch-sec-hide), .aff-card:not(.ch-sec-hide), .ch-mine-list > *:not(.ch-sec-hide), .ch-topic:not(.ch-sec-hide), .my-card:not(.ch-sec-hide), .ch-core-band .ch-word:not(.ch-sec-hide), .own-table tbody tr:not(.ch-sec-hide)');
       if (any) d.open = true;
     });
     if (info) {
