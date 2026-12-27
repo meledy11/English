@@ -1,15 +1,69 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T16:17:43.465Z",
+  "savedAt": "2026-12-27T16:27:48.372Z",
   "summary": {
-    "srs": 275,
-    "artifacts": 394,
-    "myCards": 324,
-    "words": 202,
+    "srs": 279,
+    "artifacts": 400,
+    "myCards": 330,
+    "words": 206,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my62ajns90jn",
+      "type": "ai",
+      "title": "Моя карточка · hubs: hang",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** hang\n**emoji:** 🪝\n\n**items:**\n- **w:** hang out · **Перевод:** тусоваться, проводить время · **ex:** We hang out at the park on Sundays.\n- **w:** hang up · **Перевод:** повесить трубку; повесить одежду · **ex:** She hung up before I could answer.\n- **w:** hang on · **Перевод:** подождать; держаться · **ex:** Hang on, I'll be right back.\n- **w:** hang around · **Перевод:** слоняться, торчать без дела · **ex:** They hang around the mall after school.\n- **w:** hang over · **Перевод:** нависать; оставаться с похмелья · **ex:** A question mark hangs over the deal.\n- **w:** get the hang of · **Перевод:** освоиться, набить руку · **ex:** It took me a week to get the hang of it.\n**tone:** c-lav\n**forWord:** hang",
+      "at": 1798388857864
+    },
+    {
+      "id": "ai:my62aimpdl4r",
+      "type": "ai",
+      "title": "Моя карточка · aux: hang",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** hang\n**emoji:** 🪢\n**who:** I / he / they\n**whoRu:** не согласуется по лицу: форма hang одинакова для всех подлежащих\n**sense:** Нужен в конструкции «hang + причастие прошедшего времени» (be hung / be hanged), чтобы сказать, что что-то повешено или кого-то повесили.\n\n**rules:**\n- Правильные формы: hang – hung – hung (вешать предмет); hang – hanged – hanged (казнить через повешение).\n- Вспомогательный be согласуется с подлежащим: is hung / are hung / was hanged.\n- В значении «висеть» hang непереходный и вспомогательного не требует: The picture hangs on the wall.\n\n**examples:**\n- **h:** The painting is hung above the fireplace. · **hl:** is hung · **Перевод:** Картина повешена над камином.\n- **h:** He was hanged for murder in 1890. · **hl:** was hanged · **Перевод:** Его повесили за убийство в 1890 году.\n**tone:** c-lav\n**forWord:** hang",
+      "at": 1798388856529
+    },
+    {
+      "id": "ai:my62ahdzmsyk",
+      "type": "ai",
+      "title": "Моя карточка · core: hang",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** hang\n**Перевод:** вешать; висеть\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** hang",
+      "at": 1798388854919
+    },
+    {
+      "id": "ai:my62agqisbh6",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: hang",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** hang\n**emoji:** 🪝\n**Перевод:** вешать; висеть\n\n**items:**\n- **w:** suspend · **Перевод:** подвешивать (официально, часто на время) · **ex:** The lamp was suspended from the ceiling.\n- **w:** dangle · **Перевод:** болтаться, свисать (свободно) · **ex:** A key dangled from his belt.\n- **w:** hang up · **Перевод:** повесить (одежду, трубку) · **ex:** Hang up your coat, please.\n- **w:** droop · **Перевод:** поникать, обвисать (от усталости, тяжести) · **ex:** The flowers drooped in the heat.\n- **w:** drape · **Перевод:** драпировать, небрежно накинуть · **ex:** She draped a scarf over her shoulders.\n**tone:** c-lav\n**forWord:** hang",
+      "at": 1798388854074
+    },
+    {
+      "id": "ai:my62afpj218d",
+      "type": "ai",
+      "title": "Моя карточка · topics: hang",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Глагол hang: вешать и висеть\n**emoji:** 🪝\n\n**items:**\n- **Английский:** hang · **Перевод:** вешать; висеть\n- **Английский:** hang up · **Перевод:** повесить; положить трубку\n- **Английский:** hang out · **Перевод:** тусоваться; проводить время\n- **Английский:** hang on · **Перевод:** подождать; держаться\n- **Английский:** hang around · **Перевод:** слоняться без дела\n- **Английский:** hang over · **Перевод:** нависать; висеть над\n- **Английский:** hang back · **Перевод:** держаться в стороне\n- **Английский:** hang together · **Перевод:** держаться вместе\n- **Английский:** hanger · **Перевод:** вешалка\n- **Английский:** hanging · **Перевод:** подвесной; висящий\n**tone:** c-lav\n**forWord:** hang",
+      "at": 1798388852743
+    },
+    {
+      "id": "ai:my62aerebg6t",
+      "type": "ai",
+      "title": "Моя карточка · families: hang",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** hang\n**emoji:** 🪝\n**Перевод:** вешать; висеть\n\n**Формы:**\n- **Слово:** hang · **affix:** корень · **Перевод:** вешать; висеть · **emoji:** 🪝\n- **Слово:** hanger · **affix:** -er · **Перевод:** вешалка · **emoji:** 👔\n- **Слово:** hanging · **affix:** -ing · **Перевод:** подвешивание; висящий · **emoji:** 🪢\n- **Слово:** hangover · **affix:** hang + over · **Перевод:** похмелье · **emoji:** 🤕\n- **Слово:** overhang · **affix:** over- · **Перевод:** нависать; выступ · **emoji:** 🏔️\n- **Слово:** hangout · **affix:** hang + out · **Перевод:** место встреч; тусовка · **emoji:** ☕\n- **Слово:** hang glider · **affix:** hang + glide + -er · **Перевод:** дельтаплан · **emoji:** 🪂\n\n**examples:**\n- **Английский:** Hang your coat on the hook. · **Перевод:** Повесь пальто на крючок.\n- **Английский:** The picture is hanging on the wall. · **Перевод:** Картина висит на стене.\n**tone:** c-lav\n**forWord:** hang",
+      "at": 1798388851514
+    },
     {
       "id": "ai:my61wsspj7cg",
       "type": "ai",
@@ -3548,6 +3602,69 @@
   "myCards": {
     "families": [
       {
+        "base": "hang",
+        "emoji": "🪝",
+        "ru": "вешать; висеть",
+        "forms": [
+          {
+            "word": "hang",
+            "affix": "корень",
+            "ru": "вешать; висеть",
+            "emoji": "🪝"
+          },
+          {
+            "word": "hanger",
+            "affix": "-er",
+            "ru": "вешалка",
+            "emoji": "👔"
+          },
+          {
+            "word": "hanging",
+            "affix": "-ing",
+            "ru": "подвешивание; висящий",
+            "emoji": "🪢"
+          },
+          {
+            "word": "hangover",
+            "affix": "hang + over",
+            "ru": "похмелье",
+            "emoji": "🤕"
+          },
+          {
+            "word": "overhang",
+            "affix": "over-",
+            "ru": "нависать; выступ",
+            "emoji": "🏔️"
+          },
+          {
+            "word": "hangout",
+            "affix": "hang + out",
+            "ru": "место встреч; тусовка",
+            "emoji": "☕"
+          },
+          {
+            "word": "hang glider",
+            "affix": "hang + glide + -er",
+            "ru": "дельтаплан",
+            "emoji": "🪂"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Hang your coat on the hook.",
+            "ru": "Повесь пальто на крючок."
+          },
+          {
+            "en": "The picture is hanging on the wall.",
+            "ru": "Картина висит на стене."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "hang",
+        "mine": true,
+        "id": "my:families:my62aeral1j"
+      },
+      {
         "base": "cling",
         "emoji": "🧲",
         "ru": "цепляться, прилипать",
@@ -6657,6 +6774,42 @@
     ],
     "synonyms": [
       {
+        "base": "hang",
+        "emoji": "🪝",
+        "ru": "вешать; висеть",
+        "items": [
+          {
+            "w": "suspend",
+            "ru": "подвешивать (официально, часто на время)",
+            "ex": "The lamp was suspended from the ceiling."
+          },
+          {
+            "w": "dangle",
+            "ru": "болтаться, свисать (свободно)",
+            "ex": "A key dangled from his belt."
+          },
+          {
+            "w": "hang up",
+            "ru": "повесить (одежду, трубку)",
+            "ex": "Hang up your coat, please."
+          },
+          {
+            "w": "droop",
+            "ru": "поникать, обвисать (от усталости, тяжести)",
+            "ex": "The flowers drooped in the heat."
+          },
+          {
+            "w": "drape",
+            "ru": "драпировать, небрежно накинуть",
+            "ex": "She draped a scarf over her shoulders."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "hang",
+        "mine": true,
+        "id": "my:synonyms:my62agqeo68"
+      },
+      {
         "base": "throw",
         "emoji": "🤾",
         "ru": "бросать, швырять",
@@ -7703,6 +7856,15 @@
     ],
     "core": [
       {
+        "en": "hang",
+        "ru": "вешать; висеть",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "hang",
+        "mine": true,
+        "id": "my:core:my62ahdv8j6"
+      },
+      {
         "en": "fling",
         "ru": "швырнуть; роман",
         "emoji": "✨",
@@ -8564,6 +8726,56 @@
       }
     ],
     "topics": [
+      {
+        "title": "Глагол hang: вешать и висеть",
+        "emoji": "🪝",
+        "items": [
+          {
+            "en": "hang",
+            "ru": "вешать; висеть"
+          },
+          {
+            "en": "hang up",
+            "ru": "повесить; положить трубку"
+          },
+          {
+            "en": "hang out",
+            "ru": "тусоваться; проводить время"
+          },
+          {
+            "en": "hang on",
+            "ru": "подождать; держаться"
+          },
+          {
+            "en": "hang around",
+            "ru": "слоняться без дела"
+          },
+          {
+            "en": "hang over",
+            "ru": "нависать; висеть над"
+          },
+          {
+            "en": "hang back",
+            "ru": "держаться в стороне"
+          },
+          {
+            "en": "hang together",
+            "ru": "держаться вместе"
+          },
+          {
+            "en": "hanger",
+            "ru": "вешалка"
+          },
+          {
+            "en": "hanging",
+            "ru": "подвесной; висящий"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "hang",
+        "mine": true,
+        "id": "my:topics:my62afpfc7z"
+      },
       {
         "title": "Fling — бросок и роман",
         "emoji": "🎯",
@@ -9600,6 +9812,34 @@
     ],
     "aux": [
       {
+        "aux": "hang",
+        "emoji": "🪢",
+        "who": "I / he / they",
+        "whoRu": "не согласуется по лицу: форма hang одинакова для всех подлежащих",
+        "sense": "Нужен в конструкции «hang + причастие прошедшего времени» (be hung / be hanged), чтобы сказать, что что-то повешено или кого-то повесили.",
+        "rules": [
+          "Правильные формы: hang – hung – hung (вешать предмет); hang – hanged – hanged (казнить через повешение).",
+          "Вспомогательный be согласуется с подлежащим: is hung / are hung / was hanged.",
+          "В значении «висеть» hang непереходный и вспомогательного не требует: The picture hangs on the wall."
+        ],
+        "examples": [
+          {
+            "h": "The painting is hung above the fireplace.",
+            "hl": "is hung",
+            "ru": "Картина повешена над камином."
+          },
+          {
+            "h": "He was hanged for murder in 1890.",
+            "hl": "was hanged",
+            "ru": "Его повесили за убийство в 1890 году."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "hang",
+        "mine": true,
+        "id": "my:aux:my62aimm1no"
+      },
+      {
         "aux": "fling",
         "emoji": "🤾",
         "who": "I / he / they",
@@ -10044,6 +10284,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "hang",
+        "emoji": "🪝",
+        "items": [
+          {
+            "w": "hang out",
+            "ru": "тусоваться, проводить время",
+            "ex": "We hang out at the park on Sundays."
+          },
+          {
+            "w": "hang up",
+            "ru": "повесить трубку; повесить одежду",
+            "ex": "She hung up before I could answer."
+          },
+          {
+            "w": "hang on",
+            "ru": "подождать; держаться",
+            "ex": "Hang on, I'll be right back."
+          },
+          {
+            "w": "hang around",
+            "ru": "слоняться, торчать без дела",
+            "ex": "They hang around the mall after school."
+          },
+          {
+            "w": "hang over",
+            "ru": "нависать; оставаться с похмелья",
+            "ex": "A question mark hangs over the deal."
+          },
+          {
+            "w": "get the hang of",
+            "ru": "освоиться, набить руку",
+            "ex": "It took me a week to get the hang of it."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "hang",
+        "mine": true,
+        "id": "my:hubs:my62ajnpsbf"
+      },
       {
         "title_en": "fling",
         "emoji": "🤾",
@@ -13141,6 +13421,34 @@
     {
       "en": "fling",
       "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "hanger",
+      "ru": "",
+      "note": "в наборе «hang» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "hanged",
+      "ru": "",
+      "note": "в наборе «hang» · -ed",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "hanging",
+      "ru": "",
+      "note": "в наборе «hang» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "hang",
+      "ru": "вешать",
       "note": "",
       "box": 0,
       "due": "2026-12-27"
@@ -18757,6 +19065,89 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:hanger": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "hanger",
+        "ru": "",
+        "note": "в наборе «hang» · -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:hanged": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "hanged",
+        "ru": "",
+        "note": "в наборе «hang» · -ed",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:hanging": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "hanging",
+        "ru": "",
+        "note": "в наборе «hang» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:hang": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "hang",
+        "ru": "вешать",
+        "note": "",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "families",
+          "topics",
+          "synonyms",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -18828,7 +19219,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 164
+      "2026-12-27": 168
     },
     "goal": 20,
     "reminder": {
