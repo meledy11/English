@@ -3582,7 +3582,7 @@
     var body = root && root.querySelector('#chSectionBody');
     if (!body) return [];
     var out = [];
-    body.querySelectorAll('.ch-grid > *, .ch-band-list > *, details.ch-core-band .ch-card, .aff-card').forEach(function (c) {
+    body.querySelectorAll('.ch-grid > *, .ch-band-list > *, details.ch-core-band .ch-card, .aff-card, .ch-mine-list > *').forEach(function (c) {
       if (c.classList.contains('my-add') || c.tagName === 'BUTTON') return;
       out.push(c);
     });
@@ -3613,7 +3613,7 @@
     /* если совпало внутри свёрнутого блока — раскрываем его */
     body.querySelectorAll('details').forEach(function (d) {
       if (d.classList.contains('ch-secfilter-wrap')) return;
-      var any = d.querySelector('.ch-grid > *:not(.ch-sec-hide), .ch-band-list > *:not(.ch-sec-hide), .ch-card:not(.ch-sec-hide), .aff-card:not(.ch-sec-hide)');
+      var any = d.querySelector('.ch-grid > *:not(.ch-sec-hide), .ch-band-list > *:not(.ch-sec-hide), .ch-card:not(.ch-sec-hide), .aff-card:not(.ch-sec-hide), .ch-mine-list > *:not(.ch-sec-hide)');
       if (any) d.open = true;
     });
     if (info) {
