@@ -1,15 +1,78 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T11:10:59.779Z",
+  "savedAt": "2026-12-27T11:12:40.993Z",
   "summary": {
-    "srs": 228,
-    "artifacts": 279,
-    "myCards": 191,
-    "words": 156,
+    "srs": 231,
+    "artifacts": 286,
+    "myCards": 203,
+    "words": 159,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5r1asbcmri",
+      "type": "ai",
+      "title": "Моя карточка · linkers: become",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** become\n**Перевод:** становиться\n**Заметка:** глагол-связка: берут, когда говорят о переходе в новое состояние или роль; после него — существительное или прилагательное, без to be\n**ex:** She became a doctor.\n**exru:** Она стала врачом.\n**emoji:** 🔄\n**fn:** добавить мысль\n**tone:** c-lav",
+      "at": 1798369950683
+    },
+    {
+      "id": "ai:my5r19uxunqi",
+      "type": "ai",
+      "title": "Моя карточка · adjprep: become",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**adj:** become of\n**prep:** of\n**Перевод:** случиться с кем-либо, стать с кем-либо\n**ex:** What will become of us?\n**exru:** Что с нами станет?\n**emoji:** ❓\n**tone:** c-lav",
+      "at": 1798369949481
+    },
+    {
+      "id": "ai:my5r199kr5mp",
+      "type": "ai",
+      "title": "Моя карточка · life: become",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** become — не «становиться» в процессе\n**Метка:** Грамматика\n**emoji:** 🔄\n**text:** Become описывает результат перехода, а не процесс: «стал кем-то/каким-то». Для процесса «становиться постепенно» чаще get или grow. После become — существительное или прилагательное, без to be.\n**ex:** She became a doctor. He got tired quickly.\n**tone:** c-lav",
+      "at": 1798369948712
+    },
+    {
+      "id": "ai:my5r18h1nbih",
+      "type": "ai",
+      "title": "Моя карточка · aux: become",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** become\n**emoji:** 🔄\n**who:** I / you / we / they (he / she / it — becomes)\n**whoRu:** согласуется с подлежащим: he/she/it → becomes, остальные → become\n**sense:** глагол-связка «становиться»: называет новое состояние или роль подлежащего\n\n**rules:**\n- become + существительное или прилагательное: become a doctor, become tired\n- после become не ставится to: become famous, а не become to famous\n- вспомогательный do/does в вопросах и отрицаниях: Does he become angry? He doesn't become angry\n\n**examples:**\n- **h:** She became a teacher last year. · **hl:** became · **Перевод:** В прошлом году она стала учительницей.\n- **h:** The weather is becoming colder. · **hl:** becoming · **Перевод:** Погода становится холоднее.\n**tone:** c-lav",
+      "at": 1798369947685
+    },
+    {
+      "id": "ai:my5r17dbk4c1",
+      "type": "ai",
+      "title": "Моя карточка · hubs: become",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** become\n**emoji:** 🔄\n\n**items:**\n- **w:** become a doctor · **Перевод:** стать врачом · **ex:** She became a doctor at 26.\n- **w:** become famous · **Перевод:** стать известным · **ex:** He became famous overnight.\n- **w:** become clear · **Перевод:** стать ясным, выясниться · **ex:** It soon became clear that he was lying.\n- **w:** become aware of · **Перевод:** осознать, узнать о · **ex:** She became aware of the risk too late.\n- **w:** become accustomed to · **Перевод:** привыкнуть к · **ex:** They became accustomed to the noise.\n- **w:** become involved in · **Перевод:** втянуться, участвовать в · **ex:** He became involved in local politics.\n**tone:** c-lav",
+      "at": 1798369946255
+    },
+    {
+      "id": "ai:my5r16i0cp3y",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: become",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** become\n**ipa:** /bɪˈkʌm/\n**Перевод:** становиться, делаться\n**emoji:** 🔄\n\n**items:**\n- **pv:** become of · **Перевод:** случаться с кем-либо, статься · **ex:** What will become of us? · **exru:** Что с нами станет?\n- **pv:** become aware of · **Перевод:** осознать, узнать о · **ex:** She became aware of a strange smell. · **exru:** Она почувствовала странный запах.\n- **pv:** become accustomed to · **Перевод:** привыкнуть к · **ex:** He soon became accustomed to the noise. · **exru:** Он скоро привык к шуму.\n- **pv:** become involved in · **Перевод:** ввязаться, включиться в · **ex:** They became involved in a long dispute. · **exru:** Они ввязались в долгий спор.\n- **pv:** become known as · **Перевод:** стать известным как · **ex:** The city became known as a centre of art. · **exru:** Город стал известен как центр искусства.\n- **pv:** become used to · **Перевод:** привыкнуть к · **ex:** I became used to getting up early. · **exru:** Я привык рано вставать.\n**tone:** c-lav",
+      "at": 1798369945128
+    },
+    {
+      "id": "ai:my5qzf4py3h0",
+      "type": "ai",
+      "title": "Все превращения слова: become",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**root:** come\n**Часть речи:** глаг\n**Значение:** становиться, делаться; (редко) подходить, быть к лицу\n\n**family:**\n- **Слово:** becoming · **Часть речи:** прил · **Перевод:** подходящий, идущий (к лицу); приличествующий · **affix:** -ing\n- **Слово:** becomingly · **Часть речи:** нареч · **Перевод:** подобающе, прилично · **affix:** -ly\n- **Слово:** unbecoming · **Часть речи:** прил · **Перевод:** неподобающий, неподходящий; не идущий к лицу · **affix:** un- + -ing\n- **Слово:** unbecomingly · **Часть речи:** нареч · **Перевод:** неподобающе · **affix:** un- + -ing + -ly\n- **Слово:** becomingness · **Часть речи:** сущ · **Перевод:** уместность, пристойность · **affix:** -ing + -ness\n- **Слово:** unbecomingness · **Часть речи:** сущ · **Перевод:** неуместность, непристойность · **affix:** un- + -ing + -ness\n**Правило:** От глагола на -ing образуется прилагательное (becoming), от него наречие через -ly и существительное через -ness; отрицание даёт приставка un-. Существительного *becomement/*becomance нет — от become почти нет «глагольных» производных.\n**trap:** become — неправильный глагол: become – became – become (не *becomed). И becoming как прилагательное значит «подходящий/идущий к лицу», а не «становящийся»; в значении «становление» употребляется becoming только в философском контексте.",
+      "at": 1798369863001
+    },
     {
       "id": "ai:my5qz3oa64ew",
       "type": "ai",
@@ -5217,6 +5280,18 @@
     ],
     "linkers": [
       {
+        "en": "become",
+        "ru": "становиться",
+        "note": "глагол-связка: берут, когда говорят о переходе в новое состояние или роль; после него — существительное или прилагательное, без to be",
+        "ex": "She became a doctor.",
+        "exru": "Она стала врачом.",
+        "emoji": "🔄",
+        "fn": "добавить мысль",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my5r1as53pv"
+      },
+      {
         "en": "in case",
         "ru": "на случай если",
         "note": "берут, когда действие делают заранее как страховку от возможной ситуации; после in case — обычное предложение без will",
@@ -5327,6 +5402,17 @@
     ],
     "adjprep": [
       {
+        "adj": "become of",
+        "prep": "of",
+        "ru": "случиться с кем-либо, стать с кем-либо",
+        "ex": "What will become of us?",
+        "exru": "Что с нами станет?",
+        "emoji": "❓",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:adjprep:my5r19uvibt"
+      },
+      {
         "adj": "bet on",
         "prep": "on",
         "ru": "уверенный в чём-л.; делающий ставку на",
@@ -5372,6 +5458,42 @@
       }
     ],
     "core": [
+      {
+        "en": "unbecomingness",
+        "ru": "неуместность, непристойность",
+        "mine": true,
+        "id": "my:core:my5qzorarc4"
+      },
+      {
+        "en": "becomingness",
+        "ru": "уместность, пристойность",
+        "mine": true,
+        "id": "my:core:my5qzngaw4t"
+      },
+      {
+        "en": "unbecomingly",
+        "ru": "неподобающе",
+        "mine": true,
+        "id": "my:core:my5qzmf8l58"
+      },
+      {
+        "en": "unbecoming",
+        "ru": "неподобающий, неподходящий; не идущий к лицу",
+        "mine": true,
+        "id": "my:core:my5qzlny6cc"
+      },
+      {
+        "en": "becomingly",
+        "ru": "подобающе, прилично",
+        "mine": true,
+        "id": "my:core:my5qzjxw2ga"
+      },
+      {
+        "en": "becoming",
+        "ru": "подходящий, идущий (к лицу); приличествующий",
+        "mine": true,
+        "id": "my:core:my5qzjb973d"
+      },
       {
         "en": "drinkware",
         "ru": "посуда для напитков",
@@ -6314,6 +6436,33 @@
     ],
     "aux": [
       {
+        "aux": "become",
+        "emoji": "🔄",
+        "who": "I / you / we / they (he / she / it — becomes)",
+        "whoRu": "согласуется с подлежащим: he/she/it → becomes, остальные → become",
+        "sense": "глагол-связка «становиться»: называет новое состояние или роль подлежащего",
+        "rules": [
+          "become + существительное или прилагательное: become a doctor, become tired",
+          "после become не ставится to: become famous, а не become to famous",
+          "вспомогательный do/does в вопросах и отрицаниях: Does he become angry? He doesn't become angry"
+        ],
+        "examples": [
+          {
+            "h": "She became a teacher last year.",
+            "hl": "became",
+            "ru": "В прошлом году она стала учительницей."
+          },
+          {
+            "h": "The weather is becoming colder.",
+            "hl": "becoming",
+            "ru": "Погода становится холоднее."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:aux:my5r18gy7e3"
+      },
+      {
         "aux": "bet",
         "emoji": "🤝",
         "who": "I / you / we / they (и he/she/it в разговорной речи)",
@@ -6369,6 +6518,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "become",
+        "emoji": "🔄",
+        "items": [
+          {
+            "w": "become a doctor",
+            "ru": "стать врачом",
+            "ex": "She became a doctor at 26."
+          },
+          {
+            "w": "become famous",
+            "ru": "стать известным",
+            "ex": "He became famous overnight."
+          },
+          {
+            "w": "become clear",
+            "ru": "стать ясным, выясниться",
+            "ex": "It soon became clear that he was lying."
+          },
+          {
+            "w": "become aware of",
+            "ru": "осознать, узнать о",
+            "ex": "She became aware of the risk too late."
+          },
+          {
+            "w": "become accustomed to",
+            "ru": "привыкнуть к",
+            "ex": "They became accustomed to the noise."
+          },
+          {
+            "w": "become involved in",
+            "ru": "втянуться, участвовать в",
+            "ex": "He became involved in local politics."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my5r17d8z62"
+      },
       {
         "title_en": "meet",
         "emoji": "🤝",
@@ -6527,6 +6715,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "become",
+        "ipa": "/bɪˈkʌm/",
+        "ru": "становиться, делаться",
+        "emoji": "🔄",
+        "items": [
+          {
+            "pv": "become of",
+            "ru": "случаться с кем-либо, статься",
+            "ex": "What will become of us?",
+            "exru": "Что с нами станет?"
+          },
+          {
+            "pv": "become aware of",
+            "ru": "осознать, узнать о",
+            "ex": "She became aware of a strange smell.",
+            "exru": "Она почувствовала странный запах."
+          },
+          {
+            "pv": "become accustomed to",
+            "ru": "привыкнуть к",
+            "ex": "He soon became accustomed to the noise.",
+            "exru": "Он скоро привык к шуму."
+          },
+          {
+            "pv": "become involved in",
+            "ru": "ввязаться, включиться в",
+            "ex": "They became involved in a long dispute.",
+            "exru": "Они ввязались в долгий спор."
+          },
+          {
+            "pv": "become known as",
+            "ru": "стать известным как",
+            "ex": "The city became known as a centre of art.",
+            "exru": "Город стал известен как центр искусства."
+          },
+          {
+            "pv": "become used to",
+            "ru": "привыкнуть к",
+            "ex": "I became used to getting up early.",
+            "exru": "Я привык рано вставать."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my5r16hxoru"
+      },
       {
         "verb": "bet",
         "ipa": "bet",
@@ -6858,6 +7093,16 @@
       }
     ],
     "life": [
+      {
+        "title": "become — не «становиться» в процессе",
+        "tag": "Грамматика",
+        "emoji": "🔄",
+        "text": "Become описывает результат перехода, а не процесс: «стал кем-то/каким-то». Для процесса «становиться постепенно» чаще get или grow. После become — существительное или прилагательное, без to be.",
+        "ex": "She became a doctor. He got tired quickly.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:life:my5r199hplw"
+      },
       {
         "title": "reliable: ударение и -able",
         "tag": "Произношение",
@@ -8170,6 +8415,27 @@
       "en": "betting",
       "ru": "",
       "note": "в наборе «bet» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "becoming",
+      "ru": "",
+      "note": "в наборе «become» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "unbecoming",
+      "ru": "",
+      "note": "в наборе «become» · un- + -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "become",
+      "ru": "",
+      "note": "",
       "box": 0,
       "due": "2026-12-27"
     }
@@ -12629,6 +12895,67 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:becoming": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "becoming",
+        "ru": "",
+        "note": "в наборе «become» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:unbecoming": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "unbecoming",
+        "ru": "",
+        "note": "в наборе «become» · un- + -ing",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:become": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "become",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -12691,7 +13018,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 117
+      "2026-12-27": 120
     },
     "goal": 20,
     "reminder": {
