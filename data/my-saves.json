@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T10:25:15.554Z",
+  "savedAt": "2026-12-27T10:26:30.680Z",
   "summary": {
     "srs": 220,
-    "artifacts": 261,
-    "myCards": 179,
+    "artifacts": 262,
+    "myCards": 181,
     "words": 151,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5pcvgqlmlf",
+      "type": "ai",
+      "title": "Моя карточка · affixes: drink",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тип:** root\n**affix:** -drink-\n**emoji:** 🥤\n**Значение:** пить, напиток\n**Заметка:** Корень drink даёт глагол и существительное; формы неправильные: drink – drank – drunk, а не *drinked.\n\n**Слова:**\n- **Слово:** drink · **trans:** пить; напиток · **ex:** I drink coffee every morning.\n- **Слово:** drinker · **trans:** тот, кто пьёт (обычно алкоголь) · **ex:** He's not much of a drinker.\n- **Слово:** drinking · **trans:** питьё; распитие · **ex:** Drinking and driving is dangerous.\n- **Слово:** drinkable · **trans:** пригодный для питья · **ex:** The water here is drinkable.\n- **Слово:** soft drink · **trans:** безалкогольный напиток · **ex:** Would you like a soft drink?\n- **Слово:** drink up · **trans:** допить, выпить до конца · **ex:** Drink up, we're leaving.\n**root:** drink\n**tone:** c-lav",
+      "at": 1798367131467
+    },
     {
       "id": "ai:my5ns73ul52d",
       "type": "ai",
@@ -6462,7 +6471,96 @@
         "mine": true,
         "id": "my:life:my3cpilkwbs"
       }
-    ]
+    ],
+    "affixes": [
+      {
+        "kind": "root",
+        "affix": "-drink-",
+        "emoji": "🥤",
+        "meaning": "пить, напиток",
+        "note": "Корень drink даёт глагол и существительное; формы неправильные: drink – drank – drunk, а не *drinked.",
+        "words": [
+          {
+            "word": "drink",
+            "trans": "пить; напиток",
+            "ex": "I drink coffee every morning."
+          },
+          {
+            "word": "drinker",
+            "trans": "тот, кто пьёт (обычно алкоголь)",
+            "ex": "He's not much of a drinker."
+          },
+          {
+            "word": "drinking",
+            "trans": "питьё; распитие",
+            "ex": "Drinking and driving is dangerous."
+          },
+          {
+            "word": "drinkable",
+            "trans": "пригодный для питья",
+            "ex": "The water here is drinkable."
+          },
+          {
+            "word": "soft drink",
+            "trans": "безалкогольный напиток",
+            "ex": "Would you like a soft drink?"
+          },
+          {
+            "word": "drink up",
+            "trans": "допить, выпить до конца",
+            "ex": "Drink up, we're leaving."
+          }
+        ],
+        "root": "drink",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:affixes:my5pdfnh0co"
+      },
+      {
+        "kind": "root",
+        "affix": "-drink-",
+        "emoji": "🥤",
+        "meaning": "пить, напиток",
+        "note": "Корень drink даёт глагол и существительное; формы неправильные: drink – drank – drunk, а не *drinked.",
+        "words": [
+          {
+            "word": "drink",
+            "trans": "пить; напиток",
+            "ex": "I drink coffee every morning."
+          },
+          {
+            "word": "drinker",
+            "trans": "тот, кто пьёт (обычно алкоголь)",
+            "ex": "He's not much of a drinker."
+          },
+          {
+            "word": "drinking",
+            "trans": "питьё; распитие",
+            "ex": "Drinking and driving is dangerous."
+          },
+          {
+            "word": "drinkable",
+            "trans": "пригодный для питья",
+            "ex": "The water here is drinkable."
+          },
+          {
+            "word": "soft drink",
+            "trans": "безалкогольный напиток",
+            "ex": "Would you like a soft drink?"
+          },
+          {
+            "word": "drink up",
+            "trans": "допить, выпить до конца",
+            "ex": "Drink up, we're leaving."
+          }
+        ],
+        "root": "drink",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:affixes:my5pcvgnpsx"
+      }
+    ],
+    "phrases": []
   },
   "words": [
     {
