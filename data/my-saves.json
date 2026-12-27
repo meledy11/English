@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:30:10.382Z",
+  "savedAt": "2026-12-27T09:31:39.311Z",
   "summary": {
     "srs": 215,
-    "artifacts": 255,
-    "myCards": 175,
+    "artifacts": 256,
+    "myCards": 177,
     "words": 147,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5nfazkmggv",
+      "type": "ai",
+      "title": "Моя карточка · families: upset",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** upset\n**emoji:** 😟\n**Перевод:** расстроенный; огорчать\n\n**Формы:**\n- **Слово:** upset · **affix:** корень · **Перевод:** расстроенный; огорчать · **emoji:** 😟\n- **Слово:** upsetting · **affix:** -ting · **Перевод:** огорчительный, расстраивающий · **emoji:** 😞\n- **Слово:** upsettingly · **affix:** -ly · **Перевод:** огорчительно · **emoji:** 😔\n- **Слово:** upset · **affix:** корень · **Перевод:** расстройство (желудка) · **emoji:** 🤢\n- **Слово:** upsets · **affix:** -s · **Перевод:** огорчает; огорчения · **emoji:** 😖\n\n**examples:**\n- **Английский:** She was upset about the news. · **Перевод:** Она была расстроена из-за новостей.\n- **Английский:** It was an upsetting experience. · **Перевод:** Это был огорчительный опыт.\n**tone:** c-lav",
+      "at": 1798363885664
+    },
     {
       "id": "ai:my5nd9gvidbs",
       "type": "ai",
@@ -2296,6 +2305,56 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "upset",
+        "emoji": "😟",
+        "ru": "расстроенный; огорчать",
+        "forms": [
+          {
+            "word": "upset",
+            "affix": "корень",
+            "ru": "расстроенный; огорчать",
+            "emoji": "😟"
+          },
+          {
+            "word": "upsetting",
+            "affix": "-ting",
+            "ru": "огорчительный, расстраивающий",
+            "emoji": "😞"
+          },
+          {
+            "word": "upsettingly",
+            "affix": "-ly",
+            "ru": "огорчительно",
+            "emoji": "😔"
+          },
+          {
+            "word": "upset",
+            "affix": "корень",
+            "ru": "расстройство (желудка)",
+            "emoji": "🤢"
+          },
+          {
+            "word": "upsets",
+            "affix": "-s",
+            "ru": "огорчает; огорчения",
+            "emoji": "😖"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She was upset about the news.",
+            "ru": "Она была расстроена из-за новостей."
+          },
+          {
+            "en": "It was an upsetting experience.",
+            "ru": "Это был огорчительный опыт."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my5nfazhu7c"
+      },
       {
         "base": "cast",
         "emoji": "🎭",
@@ -5132,6 +5191,12 @@
       }
     ],
     "core": [
+      {
+        "en": "upsetness",
+        "ru": "расстроенность (редко)",
+        "mine": true,
+        "id": "my:core:my5ndq5mqjt"
+      },
       {
         "en": "upsetter",
         "ru": "тот, кто расстраивает; сенсационный победитель",
