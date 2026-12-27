@@ -3187,7 +3187,9 @@
     if (id === 'families' || id === 'linkers') return '';   // эти разделы рисуют свои слова родными карточками
     var arr = ownForCat(id);
     if (!arr.length) return '';
-    var shown = arr.slice(0, ownExpanded[id] ? arr.length : OWN_SHOW);
+    /* при поиске по разделу показываем всех своих — иначе слова за порцией
+       полосы поиск не находит */
+    var shown = (ownExpanded[id] || state.secQ) ? arr : arr.slice(0, OWN_SHOW);
     return '<details class="own-strip-box"' + (ownStripOpen[id] ? ' open' : '') + ' data-own-strip="' + esc(id) + '">' +
       '<summary class="own-strip-sum"><span class="own-strip-t">➕ Мои слова в этом разделе</span>' +
       '<span class="own-strip-n">' + arr.length + '</span>' +
@@ -3197,7 +3199,7 @@
       '<div class="own-table-wrap"><table class="own-table">' +
         '<thead><tr><th>слово</th><th>перевод</th><th>что это</th><th>пример</th><th>родня</th><th></th></tr></thead>' +
         '<tbody>' + ownTableRows(id, shown) + '</tbody></table></div>' +
-      (arr.length > OWN_SHOW && !ownExpanded[id]
+      (arr.length > OWN_SHOW && !ownExpanded[id] && !state.secQ
         ? '<button type="button" class="my-more" data-own-more="' + esc(id) + '">＋ ещё ' +
           Math.min(OWN_SHOW, arr.length - OWN_SHOW) + ' своих · показано ' + OWN_SHOW + ' из ' + arr.length + '</button>'
         : '') +
@@ -3411,17 +3413,28 @@
         var an = (a.ownWords || a.mineMarked) ? 1 : 0, bn = (b.ownWords || b.mineMarked) ? 1 : 0;
         return bn - an;
       });
-      var cap = famShown['families'] || FAM_CAP;              // v137: рисуем порциями
+      /* v137: рисуем порциями. НО: при активном поиске по разделу — всё (иначе
+         поиск не находит карточки за порцией), а свои карточки — всегда в DOM:
+         раньше своя карточка семьи была в конце списка за порцией и поиск по
+         разделу её «не видел» вовсе */
+      var cap = (famShown['families'] === 'all' || state.secQ) ? famCards.length : (famShown['families'] || FAM_CAP);
       var capCards = famCards.slice(0, cap);
+      if (capCards.length < famCards.length) {
+        var ownFamSet = {};
+        plan.extra.concat(myFam).forEach(function (f) { ownFamSet[f] = 1; });
+        famCards.forEach(function (f) {
+          if (ownFamSet[f] && capCards.indexOf(f) === -1) capCards.push(f);
+        });
+      }
       var htmlF = sectionHead('🌱', 'Семьи слов и цепочки', famAffix.length + famCards.length) +
         '<div class="t-note">🌱 <b>Одно ядро — вся семья:</b> press → impress, compress, pressure; port → export, import, portable. ' +
         'Здесь <b>всё вместе и без дублей</b>: семьи из шпаргалок + цепочки слов из латинских корней. ' +
         'Цепочки приставок и суффиксов — в блоке ниже (они же разобраны в 🧬 «Приставки и корни»).</div>' +
         myCardBar('families') +
         '<div class="ch-grid">' + capCards.map(familyCard).join('') + '</div>' +
-        (famCards.length > cap
+        (famCards.length > capCards.length
           ? '<button type="button" class="my-more" data-fam-more="1">＋ показать ещё ' +
-              Math.min(FAM_CAP, famCards.length - cap) + ' семей · показано ' + cap + ' из ' + famCards.length + '</button>'
+              Math.min(FAM_CAP, famCards.length - capCards.length) + ' семей · показано ' + capCards.length + ' из ' + famCards.length + '</button>'
           : '');
       if (famAffix.length) {
         htmlF += '<details class="ch-core-band"><summary><span class="ch-core-title">🧬 Цепочки приставок и суффиксов</span>' +
@@ -3676,6 +3689,9 @@
      Пишешь слово — все неподходящие карточки сворачиваются, остаётся
      найденное. Ничего не грузим и не перерисовываем: только показ/скрытие. */
   function secFilterHtml() {
+    /* в лаборатории поля «поиск по разделу» нет: там своё поле ввода слова —
+       прежнее поле только сбивало с толку и всегда отвечало «ничего не нашлось» */
+    if (state.section === 'lab') return '';
     var q = String(state.secQ || '');
     return '<div class="ch-secfilter">' +
       '<span class="ch-secfilter-ico" aria-hidden="true">🔎</span>' +
@@ -3738,7 +3754,25 @@
     inp.addEventListener('input', function () {
       state.secQ = inp.value;
       if (tmr) clearTimeout(tmr);
-      tmr = setTimeout(applySecFilter, 120);
+      tmr = setTimeout(function () {
+        applySecFilter();
+        /* поиск не находит то, чего нет в DOM: «Семьи» и полосы своих слов
+           рендерятся порциями. При непустом запросе раскрываем порции один раз
+           и перерисовываем раздел, возвращая фокус в поле поиска */
+        if (!String(state.secQ || '').trim() || !root) return;
+        var famMore = root.querySelector('[data-fam-more]');
+        var ownMores = root.querySelectorAll('[data-own-more]');
+        if (!famMore && !ownMores.length) return;
+        if (famMore) famShown['families'] = 'all';
+        ownMores.forEach(function (b) { ownExpanded[b.getAttribute('data-own-more')] = 1; });
+        render();
+        var inp2 = root.querySelector('#chSecFilter');
+        if (inp2) {
+          inp2.focus();
+          try { inp2.setSelectionRange(inp2.value.length, inp2.value.length); } catch (e) {}
+        }
+        applySecFilter();
+      }, 120);
     });
     inp.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { inp.value = ''; state.secQ = ''; applySecFilter(); inp.blur(); }

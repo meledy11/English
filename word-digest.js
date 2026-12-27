@@ -659,7 +659,8 @@
     var out = wdLine(head, x.ru || x.meaning || x.right || x.sense || '', x.note || '', x.ex || '', x.exru || '', false);
     ['items', 'pairs', 'words'].forEach(function (k) {
       out += wdLines(x[k] || [], function (it) {
-        return wdLine(it.w || it.word || it.pv || it.to || '', it.ru || it.trans || '', '', it.ex || '', it.exru || '', false);
+        /* у карточек тем пункты — {en, ru}: без it.en выжимка показывала только перевод */
+        return wdLine(it.w || it.word || it.en || it.pv || it.to || '', it.ru || it.trans || '', '', it.ex || '', it.exru || '', false);
       }, 14);
     });
     return out;
