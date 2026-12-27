@@ -1,13 +1,13 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T00:11:12.264Z",
+  "savedAt": "2026-12-27T00:19:53.818Z",
   "summary": {
     "srs": 170,
     "artifacts": 219,
     "myCards": 137,
     "words": 103,
-    "lessons": 0
+    "lessons": 1
   },
   "artifacts": [
     {
@@ -6235,8 +6235,159 @@
       "due": "2026-12-27"
     }
   ],
-  "lessons": [],
+  "lessons": [
+    {
+      "id": "gen-bup684-my53psr",
+      "emoji": "🎯",
+      "level": "A2",
+      "mins": 10,
+      "tag": "-ing или to",
+      "title": "Герундий и инфинитив",
+      "goal": "выбирать между -ing и to после глаголов и предлогов",
+      "anchor": "🪝 <b>Якорь:</b> «хочу — to, люблю — -ing»: желание тянет вперёд (to), привычка тянется (-ing).",
+      "blocks": [
+        {
+          "h": "Шаг 1. Что это",
+          "p": "<b>Инфинитив</b> = to + глагол: to swim — плавать. <b>Герундий</b> = глагол + -ing, работает как существительное: swimming — плавание."
+        },
+        {
+          "h": "Шаг 2. После глаголов",
+          "p": "Одни глаголы требуют <b>to</b> (want, decide, plan), другие — <b>-ing</b> (enjoy, finish, mind). Учить парами: want to go — enjoy going."
+        },
+        {
+          "h": "Шаг 3. После предлогов",
+          "p": "После предлога всегда <b>-ing</b>: good at cooking — хорош в готовке; interested in reading — интересующийся чтением. После <b>to</b> как предлога тоже -ing: look forward to seeing."
+        }
+      ],
+      "table": {
+        "cap": "Глагол → что после него",
+        "head": [
+          "Глагол",
+          "Форма + пример"
+        ],
+        "rows": [
+          [
+            "want / decide / plan",
+            "to + V: I want to sleep — хочу спать"
+          ],
+          [
+            "enjoy / finish / mind",
+            "V-ing: I enjoy reading — люблю читать"
+          ],
+          [
+            "предлог (at, in, of)",
+            "V-ing: good at singing — хорошо поёт"
+          ],
+          [
+            "make / let",
+            "V без to: let me go — дай мне уйти"
+          ]
+        ]
+      },
+      "rules": [
+        "<b>Хочу, решаю, планирую</b> → to + глагол: decide to stay — решить остаться.",
+        "<b>Нравится, закончил, не против</b> → -ing: finish working — закончить работать.",
+        "<b>После любого предлога</b> → -ing: before leaving — перед уходом."
+      ],
+      "traps": [
+        "<b>stop to smoke</b> — остановиться, чтобы закурить; <b>stop smoking</b> — бросить курить. Смысл разный.",
+        "После <b>make/let</b> — без to: let him go — дай ему уйти (не «to go»)."
+      ],
+      "links": [],
+      "words": [
+        {
+          "en": "enjoy",
+          "ru": "наслаждаться",
+          "pre": "en-",
+          "suf": ""
+        },
+        {
+          "en": "decide",
+          "ru": "решать",
+          "pre": "de-",
+          "suf": ""
+        },
+        {
+          "en": "finish",
+          "ru": "заканчивать",
+          "pre": "",
+          "suf": ""
+        },
+        {
+          "en": "swimming",
+          "ru": "плавание",
+          "pre": "",
+          "suf": "-ing"
+        },
+        {
+          "en": "reading",
+          "ru": "чтение",
+          "pre": "",
+          "suf": "-ing"
+        }
+      ],
+      "speak": [
+        {
+          "en": "I want to learn English.",
+          "ru": "Я хочу учить английский."
+        },
+        {
+          "en": "I enjoy listening to music.",
+          "ru": "Мне нравится слушать музыку."
+        },
+        {
+          "en": "She is good at cooking.",
+          "ru": "Она хорошо готовит."
+        }
+      ],
+      "dictation": [
+        "I want to go home.",
+        "I enjoy reading books.",
+        "He decided to stay.",
+        "She is good at singing."
+      ],
+      "drills": [
+        {
+          "k": "choose",
+          "q": "I enjoy ___ to music.",
+          "opts": [
+            "to listen",
+            "listening",
+            "listen"
+          ],
+          "a": 1,
+          "why": "enjoy требует -ing"
+        },
+        {
+          "k": "choose",
+          "q": "She decided ___ a new job.",
+          "opts": [
+            "finding",
+            "to find",
+            "find"
+          ],
+          "a": 1,
+          "why": "decide требует to"
+        },
+        {
+          "k": "fill",
+          "q": "He is interested in ___ (learn) Spanish.",
+          "a": "learning",
+          "why": "после предлога in — -ing"
+        },
+        {
+          "k": "ruen",
+          "ru": "Я хочу спать.",
+          "a": "I want to sleep.",
+          "why": "want + to + глагол"
+        }
+      ],
+      "topic": "Герундий и инфинитив",
+      "made": "2026-12-27T00:19:42.945Z"
+    }
+  ],
   "state": {
+    "enTeacherCustom:v1": "[{\"id\":\"gen-bup684-my53psr\",\"emoji\":\"🎯\",\"level\":\"A2\",\"mins\":10,\"tag\":\"-ing или to\",\"title\":\"Герундий и инфинитив\",\"goal\":\"выбирать между -ing и to после глаголов и предлогов\",\"anchor\":\"🪝 <b>Якорь:</b> «хочу — to, люблю — -ing»: желание тянет вперёд (to), привычка тянется (-ing).\",\"blocks\":[{\"h\":\"Шаг 1. Что это\",\"p\":\"<b>Инфинитив</b> = to + глагол: to swim — плавать. <b>Герундий</b> = глагол + -ing, работает как существительное: swimming — плавание.\"},{\"h\":\"Шаг 2. После глаголов\",\"p\":\"Одни глаголы требуют <b>to</b> (want, decide, plan), другие — <b>-ing</b> (enjoy, finish, mind). Учить парами: want to go — enjoy going.\"},{\"h\":\"Шаг 3. После предлогов\",\"p\":\"После предлога всегда <b>-ing</b>: good at cooking — хорош в готовке; interested in reading — интересующийся чтением. После <b>to</b> как предлога тоже -ing: look forward to seeing.\"}],\"table\":{\"cap\":\"Глагол → что после него\",\"head\":[\"Глагол\",\"Форма + пример\"],\"rows\":[[\"want / decide / plan\",\"to + V: I want to sleep — хочу спать\"],[\"enjoy / finish / mind\",\"V-ing: I enjoy reading — люблю читать\"],[\"предлог (at, in, of)\",\"V-ing: good at singing — хорошо поёт\"],[\"make / let\",\"V без to: let me go — дай мне уйти\"]]},\"rules\":[\"<b>Хочу, решаю, планирую</b> → to + глагол: decide to stay — решить остаться.\",\"<b>Нравится, закончил, не против</b> → -ing: finish working — закончить работать.\",\"<b>После любого предлога</b> → -ing: before leaving — перед уходом.\"],\"traps\":[\"<b>stop to smoke</b> — остановиться, чтобы закурить; <b>stop smoking</b> — бросить курить. Смысл разный.\",\"После <b>make/let</b> — без to: let him go — дай ему уйти (не «to go»).\"],\"links\":[],\"words\":[{\"en\":\"enjoy\",\"ru\":\"наслаждаться\",\"pre\":\"en-\",\"suf\":\"\"},{\"en\":\"decide\",\"ru\":\"решать\",\"pre\":\"de-\",\"suf\":\"\"},{\"en\":\"finish\",\"ru\":\"заканчивать\",\"pre\":\"\",\"suf\":\"\"},{\"en\":\"swimming\",\"ru\":\"плавание\",\"pre\":\"\",\"suf\":\"-ing\"},{\"en\":\"reading\",\"ru\":\"чтение\",\"pre\":\"\",\"suf\":\"-ing\"}],\"speak\":[{\"en\":\"I want to learn English.\",\"ru\":\"Я хочу учить английский.\"},{\"en\":\"I enjoy listening to music.\",\"ru\":\"Мне нравится слушать музыку.\"},{\"en\":\"She is good at cooking.\",\"ru\":\"Она хорошо готовит.\"}],\"dictation\":[\"I want to go home.\",\"I enjoy reading books.\",\"He decided to stay.\",\"She is good at singing.\"],\"drills\":[{\"k\":\"choose\",\"q\":\"I enjoy ___ to music.\",\"opts\":[\"to listen\",\"listening\",\"listen\"],\"a\":1,\"why\":\"enjoy требует -ing\"},{\"k\":\"choose\",\"q\":\"She decided ___ a new job.\",\"opts\":[\"finding\",\"to find\",\"find\"],\"a\":1,\"why\":\"decide требует to\"},{\"k\":\"fill\",\"q\":\"He is interested in ___ (learn) Spanish.\",\"a\":\"learning\",\"why\":\"после предлога in — -ing\"},{\"k\":\"ruen\",\"ru\":\"Я хочу спать.\",\"a\":\"I want to sleep.\",\"why\":\"want + to + глагол\"}],\"topic\":\"Герундий и инфинитив\",\"made\":\"2026-12-27T00:19:42.945Z\"}]",
     "enCheatsShelves:v1": "{\"words\":true,\"practice\":true,\"tools\":true}"
   },
   "memory": {
