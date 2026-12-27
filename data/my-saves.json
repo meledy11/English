@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:31:39.311Z",
+  "savedAt": "2026-12-27T09:33:09.351Z",
   "summary": {
     "srs": 215,
-    "artifacts": 256,
-    "myCards": 177,
+    "artifacts": 257,
+    "myCards": 178,
     "words": 147,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5nh0511cu3",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: upset",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** upset\n**emoji:** 😞\n**Перевод:** расстроенный, огорчённый\n\n**items:**\n- **w:** sad · **Перевод:** грустный, общее состояние · **ex:** She felt sad after the news.\n- **w:** distressed · **Перевод:** сильно расстроенный, под давлением · **ex:** He was distressed by the exam results.\n- **w:** hurt · **Перевод:** задетый, обиженный · **ex:** I was hurt by his words.\n- **w:** disappointed · **Перевод:** разочарованный · **ex:** We were disappointed with the film.\n- **w:** annoyed · **Перевод:** раздражённый, недовольный · **ex:** She was annoyed by the noise.\n**tone:** c-lav",
+      "at": 1798363964917
+    },
     {
       "id": "ai:my5nfazkmggv",
       "type": "ai",
@@ -4765,6 +4774,41 @@
       }
     ],
     "synonyms": [
+      {
+        "base": "upset",
+        "emoji": "😞",
+        "ru": "расстроенный, огорчённый",
+        "items": [
+          {
+            "w": "sad",
+            "ru": "грустный, общее состояние",
+            "ex": "She felt sad after the news."
+          },
+          {
+            "w": "distressed",
+            "ru": "сильно расстроенный, под давлением",
+            "ex": "He was distressed by the exam results."
+          },
+          {
+            "w": "hurt",
+            "ru": "задетый, обиженный",
+            "ex": "I was hurt by his words."
+          },
+          {
+            "w": "disappointed",
+            "ru": "разочарованный",
+            "ex": "We were disappointed with the film."
+          },
+          {
+            "w": "annoyed",
+            "ru": "раздражённый, недовольный",
+            "ex": "She was annoyed by the noise."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:synonyms:my5nh04xr2l"
+      },
       {
         "base": "leader",
         "emoji": "👑",
