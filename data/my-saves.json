@@ -1,15 +1,42 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T11:47:17.187Z",
+  "savedAt": "2026-12-27T11:48:46.352Z",
   "summary": {
     "srs": 242,
-    "artifacts": 309,
-    "myCards": 226,
+    "artifacts": 312,
+    "myCards": 229,
     "words": 170,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5sbekth8as",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: squeeze",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** squeeze\n**ipa:** /skwiːz/\n**Перевод:** сжимать, выжимать\n**emoji:** 🤏\n\n**items:**\n- **pv:** squeeze in · **Перевод:** втиснуть, найти время · **ex:** I can squeeze you in at four. · **exru:** Я могу втиснуть тебя на четыре часа.\n- **pv:** squeeze out · **Перевод:** выжать, выдавить · **ex:** She squeezed out the last bit of toothpaste. · **exru:** Она выдавила последний кусочек пасты.\n- **pv:** squeeze through · **Перевод:** протиснуться · **ex:** We squeezed through the crowd. · **exru:** Мы протиснулись сквозь толпу.\n- **pv:** squeeze into · **Перевод:** втиснуться во что-то · **ex:** He squeezed into the crowded bus. · **exru:** Он втиснулся в переполненный автобус.\n- **pv:** squeeze past · **Перевод:** протиснуться мимо · **ex:** Excuse me, can I squeeze past? · **exru:** Извините, можно протиснуться мимо?\n- **pv:** squeeze up · **Перевод:** подвинуться, потесниться · **ex:** Squeeze up, there's room for one more. · **exru:** Подвиньтесь, тут есть место ещё для одного.\n**tone:** c-lav\n**forWord:** squeeze",
+      "at": 1798372101773
+    },
+    {
+      "id": "ai:my5sbd8fr7xr",
+      "type": "ai",
+      "title": "Моя карточка · life: squeeze",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Squeeze: три значения\n**Метка:** Грамматика\n**emoji:** 🤏\n**text:** Squeeze — «сжать, выжать»: squeeze a lemon. Ещё «втиснуться»: squeeze into the bus. И «едва успеть»: squeeze in a meeting — впихнуть встречу в расписание.\n**ex:** Can you squeeze in a quick call before lunch?\n**tone:** c-lav\n**forWord:** squeeze",
+      "at": 1798372100031
+    },
+    {
+      "id": "ai:my5sbcg333y1",
+      "type": "ai",
+      "title": "Моя карточка · adjprep: squeeze",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**adj:** squeezed for\n**prep:** for\n**Перевод:** стеснённый в (чём-л.), испытывающий нехватку (чего-л.)\n**ex:** We're squeezed for time, so let's keep it short.\n**exru:** Нас поджимает время, так что давайте коротко.\n**emoji:** ⏳\n**tone:** c-lav\n**forWord:** squeeze",
+      "at": 1798372099011
+    },
     {
       "id": "ai:my5s9s3v9s2k",
       "type": "ai",
@@ -5896,6 +5923,18 @@
     ],
     "adjprep": [
       {
+        "adj": "squeezed for",
+        "prep": "for",
+        "ru": "стеснённый в (чём-л.), испытывающий нехватку (чего-л.)",
+        "ex": "We're squeezed for time, so let's keep it short.",
+        "exru": "Нас поджимает время, так что давайте коротко.",
+        "emoji": "⏳",
+        "tone": "c-lav",
+        "forWord": "squeeze",
+        "mine": true,
+        "id": "my:adjprep:my5sbcfv22p"
+      },
+      {
         "adj": "wring from",
         "prep": "from",
         "ru": "вырывать, вымогать у кого-л.",
@@ -7606,6 +7645,54 @@
     ],
     "phrasal": [
       {
+        "verb": "squeeze",
+        "ipa": "/skwiːz/",
+        "ru": "сжимать, выжимать",
+        "emoji": "🤏",
+        "items": [
+          {
+            "pv": "squeeze in",
+            "ru": "втиснуть, найти время",
+            "ex": "I can squeeze you in at four.",
+            "exru": "Я могу втиснуть тебя на четыре часа."
+          },
+          {
+            "pv": "squeeze out",
+            "ru": "выжать, выдавить",
+            "ex": "She squeezed out the last bit of toothpaste.",
+            "exru": "Она выдавила последний кусочек пасты."
+          },
+          {
+            "pv": "squeeze through",
+            "ru": "протиснуться",
+            "ex": "We squeezed through the crowd.",
+            "exru": "Мы протиснулись сквозь толпу."
+          },
+          {
+            "pv": "squeeze into",
+            "ru": "втиснуться во что-то",
+            "ex": "He squeezed into the crowded bus.",
+            "exru": "Он втиснулся в переполненный автобус."
+          },
+          {
+            "pv": "squeeze past",
+            "ru": "протиснуться мимо",
+            "ex": "Excuse me, can I squeeze past?",
+            "exru": "Извините, можно протиснуться мимо?"
+          },
+          {
+            "pv": "squeeze up",
+            "ru": "подвинуться, потесниться",
+            "ex": "Squeeze up, there's room for one more.",
+            "exru": "Подвиньтесь, тут есть место ещё для одного."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "squeeze",
+        "mine": true,
+        "id": "my:phrasal:my5sbekq9sh"
+      },
+      {
         "verb": "wring",
         "ipa": "rɪŋ",
         "ru": "выкручивать, отжимать; вымогать",
@@ -8030,6 +8117,17 @@
       }
     ],
     "life": [
+      {
+        "title": "Squeeze: три значения",
+        "tag": "Грамматика",
+        "emoji": "🤏",
+        "text": "Squeeze — «сжать, выжать»: squeeze a lemon. Ещё «втиснуться»: squeeze into the bus. И «едва успеть»: squeeze in a meeting — впихнуть встречу в расписание.",
+        "ex": "Can you squeeze in a quick call before lunch?",
+        "tone": "c-lav",
+        "forWord": "squeeze",
+        "mine": true,
+        "id": "my:life:my5sbd8bcbh"
+      },
       {
         "title": "wring: неправильный глагол",
         "tag": "Грамматика",
@@ -14235,7 +14333,10 @@
           "synonyms",
           "core",
           "aux",
-          "hubs"
+          "hubs",
+          "adjprep",
+          "life",
+          "phrasal"
         ],
         "kind": "word",
         "own": 1,
