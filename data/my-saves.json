@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:18:42.723Z",
+  "savedAt": "2026-12-27T01:24:17.122Z",
   "summary": {
-    "srs": 175,
+    "srs": 177,
     "artifacts": 228,
     "myCards": 146,
-    "words": 108,
+    "words": 110,
     "lessons": 2
   },
   "artifacts": [
@@ -6499,6 +6499,20 @@
       "note": "в наборе «dic» · -tion",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "lead",
+      "ru": "вести",
+      "note": "в наборе «leader»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "leaded",
+      "ru": "",
+      "note": "в наборе «leader» · -ed",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "lessons": [
@@ -9762,6 +9776,45 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:lead": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "lead",
+        "ru": "вести",
+        "note": "в наборе «leader»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:leaded": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "leaded",
+        "ru": "",
+        "note": "в наборе «leader» · -ed",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -9824,7 +9877,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 63
+      "2026-12-27": 65
     },
     "goal": 20,
     "reminder": {
