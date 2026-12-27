@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T14:31:52.261Z",
+  "savedAt": "2026-12-27T14:40:16.259Z",
   "summary": {
-    "srs": 260,
-    "artifacts": 350,
-    "myCards": 266,
-    "words": 187,
+    "srs": 263,
+    "artifacts": 351,
+    "myCards": 267,
+    "words": 190,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my5yg9cijj7l",
+      "type": "ai",
+      "title": "Моя карточка · core: fight",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** fight\n**Перевод:** драться; бой\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** fight",
+      "at": 1798382405970
+    },
     {
       "id": "ai:my5xxnjj3khg",
       "type": "ai",
@@ -6769,6 +6778,15 @@
     ],
     "core": [
       {
+        "en": "fight",
+        "ru": "драться; бой",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "fight",
+        "mine": true,
+        "id": "my:core:my5yg9cawpm"
+      },
+      {
         "en": "think",
         "ru": "думать",
         "emoji": "✨",
@@ -11120,6 +11138,27 @@
     },
     {
       "en": "think",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "fighter",
+      "ru": "",
+      "note": "в наборе «fight» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "fighting",
+      "ru": "",
+      "note": "в наборе «fight» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "fight",
       "ru": "",
       "note": "",
       "box": 0,
@@ -16391,6 +16430,69 @@
         ],
         "kind": "phrase",
         "at": "2026-12-27"
+      },
+      "en:fighter": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "fighter",
+        "ru": "",
+        "note": "в наборе «fight» · -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:fighting": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "fighting",
+        "ru": "",
+        "note": "в наборе «fight» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:fight": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "fight",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "topics",
+          "families",
+          "hubs",
+          "synonyms",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -16462,7 +16564,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 149
+      "2026-12-27": 152
     },
     "goal": 20,
     "reminder": {
