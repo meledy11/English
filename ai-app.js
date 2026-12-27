@@ -64,6 +64,12 @@
     var s = settings();
     Object.keys(patch || {}).forEach(function (k) { s[k] = patch[k]; });
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+    /* ключ вставили/убрали — формы с кнопкой «🤖 Карточка с ИИ» должны перерисоваться сами */
+    try {
+      if (patch && Object.prototype.hasOwnProperty.call(patch, 'key')) {
+        document.dispatchEvent(new CustomEvent('en-ai-key', { detail: { has: !!s.key } }));
+      }
+    } catch (e) {}
     return s;
   }
   function hasKey() { return !!settings().key; }

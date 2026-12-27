@@ -1301,7 +1301,7 @@
       '<div class="my-add-row">' +
         '<button type="button" class="lab-btn primary my-add-manual" data-my-manual="' + esc(sec) + '">📌 Добавить без ИИ</button>' +
         (hasKey ? '<button type="button" class="lab-btn my-add-go" data-my-go="' + esc(sec) + '">🤖 Карточка с ИИ</button>' :
-          '<span class="my-addhint-inline">🤖 с примерами — после ключа</span>') +
+          '<button type="button" class="lab-btn my-add-go" data-my-nokey="' + esc(sec) + '">🤖 Сначала ключ ИИ — вставить</button>') +
       '</div>' +
       '<div class="my-addmsg" data-my-msg="' + esc(sec) + '"></div>' +
       '</div>';
@@ -1547,6 +1547,14 @@
   }
 
   function myCardWire() {
+    /* ключа нет — кнопка сама открывает ввод ключа, а не висит мёртвой подсказкой */
+    document.querySelectorAll('[data-my-nokey]').forEach(function (b) {
+      if (b.getAttribute('data-bound') === '1') return;
+      b.setAttribute('data-bound', '1');
+      b.addEventListener('click', function () {
+        try { if (window.AI && AI.askKey) AI.askKey(); } catch (e) {}
+      });
+    });
     document.querySelectorAll('[data-my-go]').forEach(function (b) {
       if (b.getAttribute('data-bound') === '1') return;
       b.setAttribute('data-bound', '1');
@@ -2648,6 +2656,13 @@
      перерисовать раздел, иначе свои карточки появятся лишь после перезагрузки */
   document.addEventListener('en-progress-refresh', function (e) {
     if (e && e.detail && e.detail.fromPull) { try { render(); } catch (err) {} }
+  });
+  /* ключ ИИ вставили/убрали — кнопка «🤖 Карточка с ИИ» в формах должна обновиться сама */
+  document.addEventListener('en-ai-key', function () {
+    try {
+      var tab = document.querySelector('.tab-content.active');
+      if (tab && tab.id === 'tab19') render();
+    } catch (e) {}
   });
 
   /* одна своя карточка: тот же вид, что у встроенных */
