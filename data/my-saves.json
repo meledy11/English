@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T02:03:34.009Z",
+  "savedAt": "2026-12-27T09:08:00.088Z",
   "summary": {
     "srs": 202,
-    "artifacts": 239,
-    "myCards": 154,
+    "artifacts": 240,
+    "myCards": 155,
     "words": 134,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5mkxf69qnw",
+      "type": "ai",
+      "title": "Моя карточка · families: flu",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** flu\n**emoji:** 🤒\n**Перевод:** грипп\n\n**Формы:**\n- **Слово:** flu · **affix:** корень · **Перевод:** грипп · **emoji:** 🤒\n- **Слово:** flu-like · **affix:** -like · **Перевод:** похожий на грипп · **emoji:** 🤧\n- **Слово:** flu season · **affix:** сочетание · **Перевод:** сезон гриппа · **emoji:** 🗓️\n- **Слово:** flu shot · **affix:** сочетание · **Перевод:** прививка от гриппа · **emoji:** 💉\n- **Слово:** flu virus · **affix:** сочетание · **Перевод:** вирус гриппа · **emoji:** 🦠\n- **Слово:** flu symptoms · **affix:** сочетание · **Перевод:** симптомы гриппа · **emoji:** 🌡️\n- **Слово:** stomach flu · **affix:** сочетание · **Перевод:** кишечный грипп (разг.) · **emoji:** 🤢\n\n**examples:**\n- **Английский:** I caught the flu last winter. · **Перевод:** Прошлой зимой я подхватил грипп.\n- **Английский:** Flu season starts in October. · **Перевод:** Сезон гриппа начинается в октябре.\n**tone:** c-lav",
+      "at": 1798362468402
+    },
     {
       "id": "ai:my579wxn3luw",
       "type": "ai",
@@ -2152,6 +2161,68 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "flu",
+        "emoji": "🤒",
+        "ru": "грипп",
+        "forms": [
+          {
+            "word": "flu",
+            "affix": "корень",
+            "ru": "грипп",
+            "emoji": "🤒"
+          },
+          {
+            "word": "flu-like",
+            "affix": "-like",
+            "ru": "похожий на грипп",
+            "emoji": "🤧"
+          },
+          {
+            "word": "flu season",
+            "affix": "сочетание",
+            "ru": "сезон гриппа",
+            "emoji": "🗓️"
+          },
+          {
+            "word": "flu shot",
+            "affix": "сочетание",
+            "ru": "прививка от гриппа",
+            "emoji": "💉"
+          },
+          {
+            "word": "flu virus",
+            "affix": "сочетание",
+            "ru": "вирус гриппа",
+            "emoji": "🦠"
+          },
+          {
+            "word": "flu symptoms",
+            "affix": "сочетание",
+            "ru": "симптомы гриппа",
+            "emoji": "🌡️"
+          },
+          {
+            "word": "stomach flu",
+            "affix": "сочетание",
+            "ru": "кишечный грипп (разг.)",
+            "emoji": "🤢"
+          }
+        ],
+        "examples": [
+          {
+            "en": "I caught the flu last winter.",
+            "ru": "Прошлой зимой я подхватил грипп."
+          },
+          {
+            "en": "Flu season starts in October.",
+            "ru": "Сезон гриппа начинается в октябре."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my5mkxf392g"
+      },
       {
         "base": "outside",
         "emoji": "🚪",
