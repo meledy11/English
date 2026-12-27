@@ -1,15 +1,60 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T14:45:05.128Z",
+  "savedAt": "2026-12-27T14:46:34.137Z",
   "summary": {
     "srs": 263,
-    "artifacts": 352,
-    "myCards": 273,
+    "artifacts": 357,
+    "myCards": 278,
     "words": 190,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my5yn38fmr7m",
+      "type": "ai",
+      "title": "Моя карточка · hubs: fight",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** fight\n**emoji:** 🥊\n\n**items:**\n- **w:** fight for · **Перевод:** бороться за · **ex:** They fight for better pay.\n- **w:** fight against · **Перевод:** бороться против · **ex:** We fight against pollution.\n- **w:** fight back · **Перевод:** давать отпор · **ex:** She fought back tears.\n- **w:** fight off · **Перевод:** отбиваться от · **ex:** He fought off the attackers.\n- **w:** fight over · **Перевод:** ссориться из-за · **ex:** They fight over money.\n- **w:** fight with · **Перевод:** ссориться с; драться с · **ex:** He fought with his brother.\n**tone:** c-lav\n**forWord:** fight",
+      "at": 1798382724639
+    },
+    {
+      "id": "ai:my5yn253csa8",
+      "type": "ai",
+      "title": "Моя карточка · aux: fight",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** did\n**emoji:** 🥊\n**who:** I / he / they\n**whoRu:** со всеми лицами одинаково (did не меняется)\n**sense:** Нужен для вопросов и отрицаний в Past Simple.\n\n**rules:**\n- did + смысловой глагол в начальной форме: Did you fight?\n- Отрицание: did not (didn't) + глагол в начальной форме\n- В утверждении did не используется: He fought.\n\n**examples:**\n- **h:** Did they fight yesterday? · **hl:** Did · **Перевод:** Они дрались вчера?\n- **h:** He didn't fight with anyone. · **hl:** didn't · **Перевод:** Он ни с кем не дрался.\n**tone:** c-lav\n**forWord:** fight",
+      "at": 1798382723223
+    },
+    {
+      "id": "ai:my5yn19bu6yq",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: fight",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** fight\n**emoji:** 🥊\n**Перевод:** драться; бороться\n\n**items:**\n- **w:** battle · **Перевод:** битва, крупное сражение · **ex:** The two armies battled for control of the city.\n- **w:** combat · **Перевод:** вести бой, сражаться (формально, о войне) · **ex:** Soldiers trained to combat the enemy in close quarters.\n- **w:** struggle · **Перевод:** бороться с трудностями, вырываться · **ex:** She struggled to open the heavy door.\n- **w:** clash · **Перевод:** столкнуться, схлестнуться · **ex:** Protesters clashed with police outside the building.\n- **w:** quarrel · **Перевод:** ссориться, пререкаться (на словах) · **ex:** They quarrelled about money again last night.\n**tone:** c-lav\n**forWord:** fight",
+      "at": 1798382722079
+    },
+    {
+      "id": "ai:my5yn05i8h5p",
+      "type": "ai",
+      "title": "Моя карточка · topics: fight",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Драка и ссора\n**emoji:** 🥊\n\n**items:**\n- **Английский:** fight · **Перевод:** драка; драться\n- **Английский:** argue · **Перевод:** ссориться, спорить\n- **Английский:** quarrel · **Перевод:** ссора, ссориться\n- **Английский:** punch · **Перевод:** удар кулаком; ударить\n- **Английский:** hit · **Перевод:** ударить, удар\n- **Английский:** kick · **Перевод:** пинок; пнуть\n- **Английский:** slap · **Перевод:** пощёчина; дать пощёчину\n- **Английский:** push · **Перевод:** толчок; толкнуть\n- **Английский:** break up a fight · **Перевод:** разнять драку\n- **Английский:** make up · **Перевод:** помириться\n- **Английский:** get into a fight · **Перевод:** ввязаться в драку\n- **Английский:** bully · **Перевод:** задирать, травить\n**tone:** c-lav\n**forWord:** fight",
+      "at": 1798382720646
+    },
+    {
+      "id": "ai:my5ymz7cwyif",
+      "type": "ai",
+      "title": "Моя карточка · families: fight",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** fight\n**emoji:** 🥊\n**Перевод:** драться; бой\n\n**Формы:**\n- **Слово:** fight · **affix:** корень · **Перевод:** драться; бой · **emoji:** 🥊\n- **Слово:** fighter · **affix:** -er · **Перевод:** боец; истребитель · **emoji:** 🥋\n- **Слово:** fighting · **affix:** -ing · **Перевод:** драка; бои · **emoji:** 🤼\n- **Слово:** fought · **affix:** корень (неправ. форма) · **Перевод:** дрался; сражался (past) · **emoji:** ⏪\n- **Слово:** firefight · **affix:** fire- · **Перевод:** перестрелка · **emoji:** 🔫\n- **Слово:** fightback · **affix:** -back · **Перевод:** отпор; ответный удар · **emoji:** ↩️\n**tone:** c-lav\n**forWord:** fight",
+      "at": 1798382719416
+    },
     {
       "id": "ai:my5ym6a8x0el",
       "type": "ai",
@@ -3170,6 +3215,53 @@
   "myCards": {
     "families": [
       {
+        "base": "fight",
+        "emoji": "🥊",
+        "ru": "драться; бой",
+        "forms": [
+          {
+            "word": "fight",
+            "affix": "корень",
+            "ru": "драться; бой",
+            "emoji": "🥊"
+          },
+          {
+            "word": "fighter",
+            "affix": "-er",
+            "ru": "боец; истребитель",
+            "emoji": "🥋"
+          },
+          {
+            "word": "fighting",
+            "affix": "-ing",
+            "ru": "драка; бои",
+            "emoji": "🤼"
+          },
+          {
+            "word": "fought",
+            "affix": "корень (неправ. форма)",
+            "ru": "дрался; сражался (past)",
+            "emoji": "⏪"
+          },
+          {
+            "word": "firefight",
+            "affix": "fire-",
+            "ru": "перестрелка",
+            "emoji": "🔫"
+          },
+          {
+            "word": "fightback",
+            "affix": "-back",
+            "ru": "отпор; ответный удар",
+            "emoji": "↩️"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "fight",
+        "mine": true,
+        "id": "my:families:my5ymz78oyt"
+      },
+      {
         "base": "build",
         "emoji": "🏗️",
         "ru": "строить",
@@ -5970,6 +6062,42 @@
     ],
     "synonyms": [
       {
+        "base": "fight",
+        "emoji": "🥊",
+        "ru": "драться; бороться",
+        "items": [
+          {
+            "w": "battle",
+            "ru": "битва, крупное сражение",
+            "ex": "The two armies battled for control of the city."
+          },
+          {
+            "w": "combat",
+            "ru": "вести бой, сражаться (формально, о войне)",
+            "ex": "Soldiers trained to combat the enemy in close quarters."
+          },
+          {
+            "w": "struggle",
+            "ru": "бороться с трудностями, вырываться",
+            "ex": "She struggled to open the heavy door."
+          },
+          {
+            "w": "clash",
+            "ru": "столкнуться, схлестнуться",
+            "ex": "Protesters clashed with police outside the building."
+          },
+          {
+            "w": "quarrel",
+            "ru": "ссориться, пререкаться (на словах)",
+            "ex": "They quarrelled about money again last night."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "fight",
+        "mine": true,
+        "id": "my:synonyms:my5yn197fi7"
+      },
+      {
         "base": "think",
         "emoji": "🤔",
         "ru": "думать",
@@ -7529,6 +7657,64 @@
     ],
     "topics": [
       {
+        "title": "Драка и ссора",
+        "emoji": "🥊",
+        "items": [
+          {
+            "en": "fight",
+            "ru": "драка; драться"
+          },
+          {
+            "en": "argue",
+            "ru": "ссориться, спорить"
+          },
+          {
+            "en": "quarrel",
+            "ru": "ссора, ссориться"
+          },
+          {
+            "en": "punch",
+            "ru": "удар кулаком; ударить"
+          },
+          {
+            "en": "hit",
+            "ru": "ударить, удар"
+          },
+          {
+            "en": "kick",
+            "ru": "пинок; пнуть"
+          },
+          {
+            "en": "slap",
+            "ru": "пощёчина; дать пощёчину"
+          },
+          {
+            "en": "push",
+            "ru": "толчок; толкнуть"
+          },
+          {
+            "en": "break up a fight",
+            "ru": "разнять драку"
+          },
+          {
+            "en": "make up",
+            "ru": "помириться"
+          },
+          {
+            "en": "get into a fight",
+            "ru": "ввязаться в драку"
+          },
+          {
+            "en": "bully",
+            "ru": "задирать, травить"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "fight",
+        "mine": true,
+        "id": "my:topics:my5yn05ep00"
+      },
+      {
         "title": "Глагол think",
         "emoji": "🤔",
         "items": [
@@ -8290,6 +8476,34 @@
     ],
     "aux": [
       {
+        "aux": "did",
+        "emoji": "🥊",
+        "who": "I / he / they",
+        "whoRu": "со всеми лицами одинаково (did не меняется)",
+        "sense": "Нужен для вопросов и отрицаний в Past Simple.",
+        "rules": [
+          "did + смысловой глагол в начальной форме: Did you fight?",
+          "Отрицание: did not (didn't) + глагол в начальной форме",
+          "В утверждении did не используется: He fought."
+        ],
+        "examples": [
+          {
+            "h": "Did they fight yesterday?",
+            "hl": "Did",
+            "ru": "Они дрались вчера?"
+          },
+          {
+            "h": "He didn't fight with anyone.",
+            "hl": "didn't",
+            "ru": "Он ни с кем не дрался."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "fight",
+        "mine": true,
+        "id": "my:aux:my5yn24zp74"
+      },
+      {
         "aux": "think",
         "emoji": "🤔",
         "who": "I / you / we / they",
@@ -8566,6 +8780,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "fight",
+        "emoji": "🥊",
+        "items": [
+          {
+            "w": "fight for",
+            "ru": "бороться за",
+            "ex": "They fight for better pay."
+          },
+          {
+            "w": "fight against",
+            "ru": "бороться против",
+            "ex": "We fight against pollution."
+          },
+          {
+            "w": "fight back",
+            "ru": "давать отпор",
+            "ex": "She fought back tears."
+          },
+          {
+            "w": "fight off",
+            "ru": "отбиваться от",
+            "ex": "He fought off the attackers."
+          },
+          {
+            "w": "fight over",
+            "ru": "ссориться из-за",
+            "ex": "They fight over money."
+          },
+          {
+            "w": "fight with",
+            "ru": "ссориться с; драться с",
+            "ex": "He fought with his brother."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "fight",
+        "mine": true,
+        "id": "my:hubs:my5yn38b7xj"
+      },
       {
         "title_en": "think",
         "emoji": "🤔",
