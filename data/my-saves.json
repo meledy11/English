@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:22:42.073Z",
+  "savedAt": "2026-12-27T09:24:18.806Z",
   "summary": {
     "srs": 205,
-    "artifacts": 251,
-    "myCards": 169,
+    "artifacts": 252,
+    "myCards": 170,
     "words": 137,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5n5xt0ok9t",
+      "type": "ai",
+      "title": "Моя карточка · families: cast",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** cast\n**emoji:** 🎭\n**Перевод:** бросать; актёрский состав; гипс\n\n**Формы:**\n- **Слово:** cast · **affix:** корень · **Перевод:** бросать; состав (актёров); гипс · **emoji:** 🎭\n- **Слово:** casting · **affix:** -ing · **Перевод:** кастинг; литьё · **emoji:** 🎬\n- **Слово:** broadcast · **affix:** broad- · **Перевод:** транслировать; трансляция · **emoji:** 📡\n- **Слово:** podcast · **affix:** pod- · **Перевод:** подкаст · **emoji:** 🎙️\n- **Слово:** forecast · **affix:** fore- · **Перевод:** прогноз; предсказывать · **emoji:** 🌦️\n- **Слово:** outcast · **affix:** out- · **Перевод:** изгой · **emoji:** 🚪\n- **Слово:** typecast · **affix:** type- · **Перевод:** закреплять амплуа · **emoji:** 🎞️\n\n**examples:**\n- **Английский:** The cast of the play was excellent. · **Перевод:** Актёрский состав пьесы был превосходным.\n- **Английский:** They broadcast the match live. · **Перевод:** Они транслировали матч в прямом эфире.\n**tone:** c-lav",
+      "at": 1798363448676
+    },
     {
       "id": "ai:my5n3v3fjagx",
       "type": "ai",
@@ -2260,6 +2269,68 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "cast",
+        "emoji": "🎭",
+        "ru": "бросать; актёрский состав; гипс",
+        "forms": [
+          {
+            "word": "cast",
+            "affix": "корень",
+            "ru": "бросать; состав (актёров); гипс",
+            "emoji": "🎭"
+          },
+          {
+            "word": "casting",
+            "affix": "-ing",
+            "ru": "кастинг; литьё",
+            "emoji": "🎬"
+          },
+          {
+            "word": "broadcast",
+            "affix": "broad-",
+            "ru": "транслировать; трансляция",
+            "emoji": "📡"
+          },
+          {
+            "word": "podcast",
+            "affix": "pod-",
+            "ru": "подкаст",
+            "emoji": "🎙️"
+          },
+          {
+            "word": "forecast",
+            "affix": "fore-",
+            "ru": "прогноз; предсказывать",
+            "emoji": "🌦️"
+          },
+          {
+            "word": "outcast",
+            "affix": "out-",
+            "ru": "изгой",
+            "emoji": "🚪"
+          },
+          {
+            "word": "typecast",
+            "affix": "type-",
+            "ru": "закреплять амплуа",
+            "emoji": "🎞️"
+          }
+        ],
+        "examples": [
+          {
+            "en": "The cast of the play was excellent.",
+            "ru": "Актёрский состав пьесы был превосходным."
+          },
+          {
+            "en": "They broadcast the match live.",
+            "ru": "Они транслировали матч в прямом эфире."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my5n5xsyidh"
+      },
       {
         "base": "few",
         "emoji": "🔢",
