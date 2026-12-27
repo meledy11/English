@@ -14,13 +14,14 @@
 //   clear()             — снести все (для тестов)
 //
 // Разделы: core, topics, aux, hubs, phrasal, families, suffix, synonyms,
-//           false, traps, linkers, adjprep, life.
+//           false, traps, linkers, adjprep, life, affixes (приставки/корни),
+//           phrases (фразы — сюда ИИ кладёт карточку целиком).
 // ═══════════════════════════════════════════════════════════════════
 (function () {
   'use strict';
 
   var KEY = 'enMyCards:v1';
-  var SECTIONS = ['core', 'topics', 'aux', 'hubs', 'phrasal', 'families', 'suffix', 'synonyms', 'false', 'traps', 'linkers', 'adjprep', 'life'];
+  var SECTIONS = ['core', 'topics', 'aux', 'hubs', 'phrasal', 'families', 'suffix', 'synonyms', 'false', 'traps', 'linkers', 'adjprep', 'life', 'affixes', 'phrases'];
 
   function read() {
     var d = null;

@@ -97,7 +97,7 @@
     html += '<div class="ch-head">' + sticker(a.emoji, a.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(a.aux) + '</h3>' +
       '<div class="ch-sub"><span class="ch-who">' + esc(a.who) + '</span> <span class="ch-ru ru">' + esc(a.whoRu) + '</span></div></div>' +
-      '<div class="ch-headbtns">' + (a.mine ? mineChip('aux', a.id) : '') +
+      '<div class="ch-headbtns">' + (a.mine ? myDelChip('aux', a.id) : '') +
       fav({ id: 'cheat:' + slug(a.aux), type: 'other', title: a.aux, subtitle: a.who, translation: a.whoRu, speakText: a.aux, note: 'Вспомогательный глагол' }) +
       say(a.aux) + '</div></div>';
     html += '<div class="ch-sense ru">💡 ' + esc(a.sense) + '</div>';
@@ -113,7 +113,7 @@
 
   function hubCard(p) {
     var title = String(p.title_en || p.id || '');
-    var mineHead = p.mine ? mineChip('hubs', p.id) : '';
+    var mineHead = p.mine ? myDelChip('hubs', p.id) : '';
     var emoji = p.emoji || EMOJI_BY_HUB[title.toLowerCase()] || '🎁';
     var items = p.items || [];
     var html = '<article class="ch-card ch-hub' + (p.mine ? ' my-card' : '') + '">';
@@ -140,7 +140,7 @@
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(g.verb) + '</h3>' +
       '<div class="ch-sub">' + (g.ipa ? '<span class="ch-ipa">[' + esc(g.ipa) + ']</span> ' : '') +
         '<span class="ch-ru ru">' + esc(g.ru) + '</span></div></div>' +
-      '<div class="ch-headbtns">' + (g.mine ? mineChip('phrasal', g.id) : '') +
+      '<div class="ch-headbtns">' + (g.mine ? myDelChip('phrasal', g.id) : '') +
         '<span class="ch-badge">' + g.items.length + '</span>' + say(g.verb) + '</div></div>';
     playMap['pv:' + g.id] = g.items.map(function (it) { return String(it.ex); });
     html += '<button type="button" class="ch-play" data-ch-play="pv:' + g.id + '">🔊 Прослушать всё</button>';
@@ -1073,7 +1073,7 @@
   function myAll(sec) {
     return (window.MyCards && MyCards.all) ? MyCards.all(sec) : [];
   }
-  function mineChip(sec, id) {
+  function myDelChip(sec, id) {
     if (!id) return '';
     return '<button type="button" class="my-del" data-my-del="' + esc(sec + '|' + id) +
       '" title="Это моя карточка — удалить">✕ моя</button>';
@@ -1092,6 +1092,8 @@
     aux: 'вспомогательный глагол, например: do, have',
     hubs: 'ядро сочетаний, например: get, make',
     phrasal: 'глагол, например: take, look',
+    affixes: 'приставка, суффикс или корень: re-, -ness, port',
+    phrases: 'фраза целиком, например: take a nap, as soon as',
     life: 'тема лайфхака, например: произношение -ed'
   };
   var MY_SECTION_TIP = {
@@ -1107,6 +1109,8 @@
     aux: 'ИИ объяснит, где нужен этот глагол, с правилами и примерами.',
     hubs: 'ИИ соберёт 5–6 сочетаний с этим ядром.',
     phrasal: 'ИИ соберёт 5–6 фразовых глаголов от этого глагола.',
+    affixes: 'ИИ сделает карточку: что значит, с какими словами живёт, примеры.',
+    phrases: 'ИИ добавит фразу с переводом и примером — в «Фразы» и в повторение.',
     life: 'ИИ сформулирует правило-лайфхак с примером.'
   };
 
@@ -1140,9 +1144,34 @@
     var en = enEl ? String(enEl.value || '').trim() : '';
     var ru = ruEl ? String(ruEl.value || '').trim() : '';
     if (!en) { if (msg) msg.innerHTML = '⚠ Напиши слово или фразу.'; return; }
+    /* 🧬 приставки/корни руками: своя карточка аффикса, а не слово в повторение.
+       Вид угадываем по дефисам: -ness → суффикс, re- → приставка, port → корень. */
+    if (sec === 'affixes') {
+      var cleanAff = en.replace(/^-+|-+$/g, '');
+      var kindA = (en.charAt(0) === '-') ? 'suffix'
+        : (en.charAt(en.length - 1) === '-' ? 'prefix' : 'root');
+      var addedA = null;
+      if (window.MyCards && MyCards.add) {
+        addedA = MyCards.add('affixes', {
+          kind: kindA,
+          affix: kindA === 'root' ? ('-' + cleanAff + '-') : en,
+          root: kindA === 'root' ? cleanAff : '',
+          meaning: ru, words: [], emoji: kindA === 'root' ? '🌿' : '🔤'
+        });
+      }
+      if (enEl) enEl.value = '';
+      if (ruEl) ruEl.value = '';
+      render();
+      var msgA = document.querySelector('[data-my-msg="affixes"]');
+      if (msgA) msgA.innerHTML = addedA
+        ? '✅ Карточка «' + esc(en) + '» добавлена в «Приставки и корни» — она в списке ниже.'
+        : '⚠ Не получилось сохранить карточку.';
+      return;
+    }
     var kind = 'word';
     if (window.WordCat) { try { kind = WordCat.classify(en).kind; } catch (e) {} }
     if (kind === 'text') kind = 'phrase';
+    if (sec === 'phrases') kind = 'phrase';   // во «Фразах» всё — фразы, хоть из одного слова
     var allEl = document.getElementById('myAddAll_' + sec);
     var cats = [sec];
     if (!allEl || allEl.checked) {
@@ -1174,7 +1203,8 @@
     families: ['base'], suffix: ['badge', 'pairs'], synonyms: ['base', 'items'],
     false: ['w', 'ru'], traps: ['wrong', 'right'], linkers: ['en', 'ru'],
     adjprep: ['adj', 'prep'], core: ['en', 'ru'], topics: ['title', 'items'],
-    aux: ['aux'], hubs: ['title_en', 'items'], phrasal: ['verb', 'items'], life: ['title', 'text']
+    aux: ['aux'], hubs: ['title_en', 'items'], phrasal: ['verb', 'items'], life: ['title', 'text'],
+    affixes: ['affix', 'words']
   };
   function cardFits(sec, d) {
     var req = MY_CARD_REQ[sec] || [];
@@ -1263,10 +1293,39 @@
     AI.customCard(sec, word).then(function (d) {
       myBusy[sec] = false;
       var data = d && d.data ? d.data : d;
-      var hasField = data && ['base', 'badge', 'w', 'right', 'en', 'adj', 'aux', 'verb', 'title', 'title_en', 'tag']
+      /* 🧬 аффиксы: ИИ мог прислать корень отдельным полем — приводим к общему виду */
+      if (sec === 'affixes' && data && typeof data === 'object') {
+        if (!data.affix && data.root) { data.affix = '-' + String(data.root).replace(/^-+|-+$/g, '') + '-'; data.kind = 'root'; }
+        if (!data.root && data.affix) data.root = String(data.affix).replace(/^-+|-+$/g, '');
+        if (Array.isArray(data.words)) {
+          data.words = data.words.map(function (w) {
+            return { word: (w && (w.word || w.en)) || '', trans: (w && (w.trans || w.ru)) || '', ex: (w && w.ex) || '' };
+          }).filter(function (w) { return w.word; });
+        }
+      }
+      var hasField = data && ['base', 'badge', 'w', 'right', 'en', 'adj', 'aux', 'verb', 'title', 'title_en', 'tag', 'affix', 'root']
         .some(function (k) { return data[k]; });
       if (!data || data.raw || !hasField) {
         say('ИИ ответил непонятно — попробуй другое слово.', true);
+        return;
+      }
+      /* 💬 фразы с ИИ: карточка-строка в повторение (тип phrase) — так она сразу
+         видна во вкладке «Фразы», уходит в архив вместе с памятью и не дублируется */
+      if (sec === 'phrases') {
+        var phEn = String((data && data.en) || word || '').trim();
+        if (!phEn) { say('ИИ не прислал фразу — попробуй ещё раз.', true); return; }
+        if (window.Memory && Memory.record) {
+          Memory.record({ en: phEn, ru: String(data.ru || '').trim(), type: 'phrase', cat: 'phrases',
+            ex: data.ex || '', exRu: data.exru || '', note: data.note || '', emoji: data.emoji || '💬',
+            pos: 'фраза', own: 1, keepType: true }, 'new');
+        }
+        if (window.AI && AI.saveArt) {
+          AI.saveArt('ai', 'Моя фраза: ' + phEn, AI.objToText ? AI.objToText(data) : JSON.stringify(data), 'tab19');
+        }
+        render();
+        var phAgain = document.querySelector('[data-my-msg="phrases"]');
+        if (phAgain) { phAgain.className = 'my-addmsg ok'; phAgain.textContent = '✅ Фраза добавлена — она в списке «Фразы» ниже и в повторении.'; }
+        try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
         return;
       }
       if (!cardFits(sec, data)) {
@@ -1283,7 +1342,16 @@
       }
       render();
       var again = document.querySelector('[data-my-msg="' + sec + '"]');
-      if (again) { again.className = 'my-addmsg ok'; again.textContent = '✅ Карточка добавлена — она ниже, вместе со встроенными.'; }
+      if (again) {
+        again.className = 'my-addmsg ok';
+        /* честно про архив: с токеном карточка сама уедет в git (ветка saves),
+           без токена она пока только в этом браузере */
+        var hasTok = false;
+        try { hasTok = !!(window.GitSync && GitSync.state && GitSync.state().token); } catch (e) {}
+        again.textContent = '✅ Карточка добавлена — она ниже, вместе со встроенными.' +
+          (hasTok ? ' В архив git отправится автоматически.'
+                  : ' ⚠️ В архив git не уедет, пока не вставишь токен в «☁️ Сохранения» — пока карточка только в этом браузере.');
+      }
       try {
         var card = document.querySelector('.ch-card.my-card');
         if (card) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
@@ -1861,7 +1929,7 @@
         (f.ownCard && (f.ownWords ? f.ownWords.length === 1 : true)
           ? '<button type="button" class="addw-del addw-edit" data-own-edit="' + esc(f.id) + '" title="Изменить перевод или раздел">✏️</button>' +
             '<button type="button" class="ch-x" data-own-move="' + esc(f.id) + '" title="Убрать из этого раздела — останется в «Мои слова»">✕</button>'
-          : (!f.ownCard && f.mine ? mineChip('families', f.id) : '')) +
+          : (!f.ownCard && f.mine ? myDelChip('families', f.id) : '')) +
         (f.ownCard ? '' :
         vaultBtn('Семья слова «' + f.base + '»', vaultPut('family:' + f.base.toLowerCase(),
           '**Семья слова «' + f.base + '»** — ' + (f.ru || '') + '\n\n' +
@@ -1917,7 +1985,7 @@
         '<button type="button" class="ai-mini" data-ai-suff data-badge="' + esc(set.badge) + '" data-title="' + esc(set.title) + '" ' +
         'data-ru="' + esc(set.ru) + '" data-pairs="' + esc(set.pairs.slice(0, 6).map(function (p) { return p.from + '→' + p.to; }).join(', ')) + '" ' +
         'title="ИИ: правило аффикса и когда его не используют" onclick="event.stopPropagation();window.aiSuffBtn(this)">🤖</button>' +
-        (set.mine ? mineChip('suffix', set.id) : '') +
+        (set.mine ? myDelChip('suffix', set.id) : '') +
         vaultBtn('Словообразование ' + set.badge + ' — ' + set.title, vaultPut('suffix:' + String(set.badge).toLowerCase(),
           '**Словообразование ' + set.badge + '** — ' + (set.title || '') + ' · ' + (set.ru || '') + '\n\n' +
           set.pairs.map(function (p2) {
@@ -1951,7 +2019,7 @@
         '<button type="button" class="ai-mini" data-ai-syn data-base="' + esc(s.base) + '" data-ru="' + esc(s.ru) + '" ' +
         'data-items="' + esc(s.items.map(function (x) { return x.w + ' (' + x.ru + ')'; }).join(', ')) + '" ' +
         'title="ИИ: оттенки смысла — когда какое слово" onclick="event.stopPropagation();window.aiSynBtn(this)">🤖</button>' +
-        (s.mine ? mineChip('synonyms', s.id) : '') +
+        (s.mine ? myDelChip('synonyms', s.id) : '') +
         fav({ id: 'cheat:syn:' + slug(s.base), type: 'other', title: s.base, subtitle: 'Синонимы', translation: s.ru, speakText: s.base, note: 'Синонимы' }) + say(s.base) + '</div></div>';
     html += '<div class="ch-syn-list">';
     s.items.forEach(function (it) {
@@ -1973,7 +2041,7 @@
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(f.w) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(f.ru) + '</span></div></div>' +
       '<div class="ch-headbtns">' +
-      (f.mine ? mineChip('false', f.id) : '') +
+      (f.mine ? myDelChip('false', f.id) : '') +
       fav({ id: 'cheat:false:' + slug(f.w), type: 'other', title: f.w, subtitle: 'Ложный друг', translation: f.ru, speakText: f.w, note: 'Ложные друзья' }) +
       say(f.w) + '</div></div>';
     html += '<div class="ch-false-trap">⚠ ' + esc(f.note) + '</div>';
@@ -1988,7 +2056,7 @@
     html += '<div class="ch-head">' + sticker(h.emoji, h.tone) +
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(h.title) + '</h3>' +
       '<div class="ch-sub"><span class="ch-tag">' + esc(h.tag) + '</span></div></div>' +
-      '<div class="ch-headbtns">' + (h.mine ? mineChip('life', h.id) : '') +
+      '<div class="ch-headbtns">' + (h.mine ? myDelChip('life', h.id) : '') +
       fav({ id: 'cheat:life:' + slug(h.title), type: 'other', title: h.title, subtitle: 'Лайфхак · ' + h.tag, translation: h.text, speakText: h.ex, note: 'Лайфхак' }) +
       '</div></div>';
     html += '<div class="ch-life-text">' + esc(h.text) + '</div>';
@@ -2008,7 +2076,7 @@
       ((l.ownCard || l.ownMark)
         ? '<button type="button" class="addw-del addw-edit" data-own-edit="' + esc(l.ownCard ? l.id : l.ownMark) + '" title="Изменить">✏️</button>' +
           '<button type="button" class="ch-x" data-own-move="' + esc(l.ownCard ? l.id : l.ownMark) + '" title="Убрать из этого раздела">✕</button>'
-        : (l.mine ? mineChip('linkers', l.id) : '')) +
+        : (l.mine ? myDelChip('linkers', l.id) : '')) +
       fav({ id: 'cheat:linker:' + slug(l.en), type: 'other', title: l.en, subtitle: 'Связка · ' + l.ru, translation: l.ru, speakText: l.en, note: 'Связки' }) +
       say(l.en) + '</div></div>';
     if (l.note) html += '<div class="ch-linker-note">📌 ' + esc(l.note) + '</div>';
@@ -2026,7 +2094,7 @@
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(t.ru) + '</h3>' +
       '<div class="ch-sub"><span class="ch-tag">русская ловушка</span></div></div>' +
       '<div class="ch-headbtns">' +
-      (t.mine ? mineChip('traps', t.id) : '') +
+      (t.mine ? myDelChip('traps', t.id) : '') +
       fav({ id: 'cheat:trap:' + slug(t.right), type: 'other', title: t.right, subtitle: 'Русская ловушка', translation: t.wrong, speakText: t.right, note: 'Русские ловушки' }) +
       say(t.right) + '</div></div>';
     html += '<div class="ch-trap-wrong"><span class="ch-trap-mark">✖</span>' + esc(t.wrong) + '</div>';
@@ -2042,7 +2110,7 @@
       '<div class="ch-headtxt"><h3 class="ch-word">' + esc(g.prep) + '</h3>' +
       '<div class="ch-sub"><span class="ch-ru ru">' + esc(g.ru) + '</span> ' +
       '<span class="ch-tag">' + g.items.length + ' ' + plural(g.items.length, 'слово', 'слова', 'слов') + '</span></div></div>' +
-      '<div class="ch-headbtns">' + ((g.items[0] && g.items[0].mine) ? mineChip('adjprep', g.items[0].id) : '') + '</div>' +
+      '<div class="ch-headbtns">' + ((g.items[0] && g.items[0].mine) ? myDelChip('adjprep', g.items[0].id) : '') + '</div>' +
       '</div>';
     html += '<div class="ch-adj-list">';
     g.items.forEach(function (it) {
@@ -2391,6 +2459,11 @@
   function secLook(id) { return SEC_LOOK[id] || SEC_LOOK.mine; }
   document.addEventListener('en-memory-restored', function () { OWN_CACHE = {}; });
   document.addEventListener('en-progress-refresh', function () { OWN_CACHE = {}; });
+  /* архив только что что-то принёс (восстановление после чистки / «Забрать») —
+     перерисовать раздел, иначе свои карточки появятся лишь после перезагрузки */
+  document.addEventListener('en-progress-refresh', function (e) {
+    if (e && e.detail && e.detail.fromPull) { try { render(); } catch (err) {} }
+  });
 
   /* одна своя карточка: тот же вид, что у встроенных */
   var OWN_CACHE = {};
@@ -2842,8 +2915,8 @@
   function renderSectionRaw(id) {
     if (id === 'mine') return '<div id="chMine" class="ch-mine-wrap"></div>';
     if (id === 'dict') return '<div id="chDict" class="ch-dict-wrap"></div>';
-    if (id === 'affixes') return '<div id="chAffixes" class="ch-aff-wrap"></div>';
-    if (id === 'phrases') return '<div id="chPhrases" class="ch-mine-wrap"></div>';
+    if (id === 'affixes') return myCardBar('affixes') + '<div id="chAffixes" class="ch-aff-wrap"></div>';
+    if (id === 'phrases') return myCardBar('phrases') + '<div id="chPhrases" class="ch-mine-wrap"></div>';
     if (id === 'quiz') {
       return sectionHead('🎯', 'Проверка знаний', countsAll())
         + '<div class="t-note">🎯 <b>Тесты переехали в общий раздел «🎯 Проверка»</b> — там проверка ' +
@@ -2893,7 +2966,7 @@
       topicsAll.forEach(function (t) {
         h += '<div class="ch-topic' + (t.mine ? ' my-card' : '') + '">' +
           '<div class="ch-topic-head"><span class="ch-topic-title">' + t.emoji + ' ' + esc(t.title) + '</span>' +
-          (t.mine ? mineChip('topics', t.id) : '') +
+          (t.mine ? myDelChip('topics', t.id) : '') +
           '<span class="ch-core-count">' + t.items.length + ' слов</span></div>' +
           '<div class="ch-words">' + t.items.map(wordChip).join('') + '</div>' +
           '</div>';
@@ -2909,8 +2982,12 @@
         '<div class="ch-grid">' + present.map(auxCard).join('') + past.map(auxCard).join('') + '</div>';
     }
     if (id === 'hubs') {
-      var hubs = hubList().concat(myAll('hubs'));
-      if (!hubs.length) return '';
+      var myHubs = myAll('hubs');
+      var myHubKeys = {};
+      myHubs.forEach(function (m) { myHubKeys[normWord(m.title_en || m.title)] = 1; });
+      /* свои — ПЕРВЫМИ и без дублей со встроенными: иначе новая карточка
+         тонет в конце длинного списка, и кажется, что её «не добавилось» */
+      var hubs = myHubs.concat(hubList().filter(function (h) { return !myHubKeys[normWord(h.title_en || h.id)]; }));
       return myCardBar('hubs') + sectionHead('🎁', 'Сочетания слов', hubs.length) +
         '<div class="t-note">🔗 <b>Глагол + слово</b> — так английский запоминается быстрее: одно ядро и 6 готовых фраз. Нажми 🔊, чтобы услышать.</div>' +
         '<div class="ch-grid">' + hubs.map(hubCard).join('') + '</div>';
@@ -3558,6 +3635,16 @@
      приставки, суффиксы и латинские корни со словами, переводом и ➕. */
   var affState = { tab: 'prefix', q: '' };
 
+  /* вид своей карточки аффикса: по полю kind, иначе по дефисам в написании */
+  function affKindOf(x) {
+    var k = String((x && (x.kind || x.type)) || '');
+    if (k === 'suffix' || k === 'root' || k === 'prefix') return k;
+    var a = String((x && (x.affix || x.root)) || '').trim();
+    if (a.charAt(0) === '-') return 'suffix';
+    if (a.charAt(a.length - 1) === '-') return 'prefix';
+    return 'root';
+  }
+
   function affItems() {
     var out = { prefix: [], suffix: [], root: [] };
     try {
@@ -3570,6 +3657,38 @@
     } catch (e) {}
     try {
       if (typeof wordRoots !== 'undefined' && wordRoots) out.root = wordRoots.slice();
+    } catch (e) {}
+    /* ➕ свои карточки (руками и с ИИ) — в те же списки, первыми в своём виде;
+       если аффикс уже есть встроенный, свою копию не показываем (дубль) */
+    try {
+      var taken = { prefix: {}, suffix: {}, root: {} };
+      out.prefix.forEach(function (p) { taken.prefix[String(p.affix || '').toLowerCase()] = 1; });
+      out.suffix.forEach(function (p) { taken.suffix[String(p.affix || '').toLowerCase()] = 1; });
+      out.root.forEach(function (r) { taken.root[String(r.root || '').toLowerCase()] = 1; });
+      var mineAff = myAll('affixes');
+      var normWords = function (ws) {
+        return (Array.isArray(ws) ? ws : []).map(function (w) {
+          return { word: String((w && (w.word || w.en)) || ''), trans: String((w && (w.trans || w.ru)) || ''), ex: (w && w.ex) || '' };
+        }).filter(function (w) { return w.word; });
+      };
+      var prepended = { prefix: [], suffix: [], root: [] };
+      mineAff.forEach(function (x) {
+        if (!x) return;
+        var kind = affKindOf(x);
+        var affixStr = String(x.affix || '');
+        var rootName = String(x.root || affixStr).replace(/^-+|-+$/g, '');
+        if (!affixStr && kind === 'root') affixStr = '-' + rootName + '-';
+        var key = String(kind === 'root' ? rootName : affixStr).toLowerCase();
+        if (!key || taken[kind][key]) return;
+        taken[kind][key] = 1;
+        prepended[kind].push({
+          kind: kind, type: kind === 'root' ? '' : kind, mine: true, id: x.id,
+          affix: affixStr, root: rootName, emoji: x.emoji || (kind === 'root' ? '🌿' : '🔤'),
+          meaning: x.meaning || x.ru || '', assoc: x.note || '', explanation: x.explanation || '',
+          note: x.note || '', words: normWords(x.words)
+        });
+      });
+      ['prefix', 'suffix', 'root'].forEach(function (k) { out[k] = prepended[k].concat(out[k]); });
     } catch (e) {}
     return out;
   }
@@ -3613,13 +3732,13 @@
       });
       if (q && !ws.length && !affMatch(head, q) && !affMatch(mean, q) && !affMatch(note, q)) return;
       shown++;
-      body += '<div class="aff-card">' +
+      body += '<div class="aff-card' + (item.mine ? ' my-card' : '') + '">' +
         '<div class="aff-head"><span class="aff-emoji">' + esc(item.emoji || (tab === 'root' ? '🌿' : '🔤')) + '</span>' +
         '<div><b class="aff-title">' + esc(head) + '</b>' +
         (mean ? ' <span class="aff-mean">' + esc(mean) + '</span>' : '') +
         (note ? '<div class="aff-note">' + esc(note) + '</div>' : '') +
         (item.explanation ? '<div class="aff-note">' + esc(item.explanation) + '</div>' : '') +
-        '</div></div>' +
+        '</div>' + (item.mine ? myDelChip('affixes', item.id) : '') + '</div>' +
         '<div class="aff-words">' + ws.map(function (w) {
           return '<span class="aff-word">' +
             '<button type="button" class="aff-say" data-aff-say="' + esc(w.word) + '" title="Прослушать">🔊</button>' +
@@ -3651,6 +3770,9 @@
     box.querySelectorAll('[data-aff-say]').forEach(function (b) {
       b.addEventListener('click', function (e) { e.stopPropagation(); try { speakText(b.getAttribute('data-aff-say')); } catch (err) {} });
     });
+    /* блок перерисовывается при поиске/вкладках уже ПОСЛЕ общего myCardWire() —
+       привязываем крестики своих карточек заново (повторно не привяжутся) */
+    try { myCardWire(); } catch (e) {}
   }
 
   /* ── 💬 ФРАЗЫ: предложения и словосочетания живут отдельно от словаря ── */

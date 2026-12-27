@@ -226,6 +226,7 @@
       var pd = new Date(p.at);
       var pwhen = isNaN(pd) ? p.at : pd.toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
       return '<span class="sv-stat">☁️ в архиве репозитория: <b>' + p.artifacts + '</b> наработок · <b>' +
+        (p.myCards || 0) + '</b> ' + plural(p.myCards || 0, 'карточка шпаргалок', 'карточки шпаргалок', 'карточек шпаргалок') + ' · <b>' +
         p.lessons + '</b> ' + plural(p.lessons, 'свой урок', 'своих урока', 'своих уроков') + ' · <b>' + p.words + '</b> ' + plural(p.words, 'слово', 'слова', 'слов') + ' · обновлён ' + pwhen +
         ' · вернуть можно без токена («⬇️ Вернуть из архива»)</span>';
     }

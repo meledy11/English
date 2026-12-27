@@ -207,7 +207,8 @@
     'enStudySettings:v1', 'enErrors:v1', 'levelProgress:v1', 'enDictation:v1',
     'enAnalyze:v1', 'enTalk:v1', 'enProd:v1', 'tablesErrors:v1', 'particleVerb:v1',
     'enSrsSort:v1', 'enAddWordCats:v1', 'cheatsStats:v1', 'enAudioAccent', 'enAudioRate',
-    'enAudioSource', 'enTenseTrainerStats:v1'];
+    'enAudioSource', 'enTenseTrainerStats:v1',
+    'learnedRoots', 'learnedTimeWords', 'enUI:v1'];
   // сюда не должен попасть ни один секрет
   var STATE_NEVER = ['ghProgressToken:v1', 'enKeysCheck:v1', 'enAI:v1', 'enAI:cache:v1',
     'enAudioMp3Cache:v1', 'enGitSync:v1', 'enGitSync:pullAt', 'enGitSync:publicOk',
@@ -220,6 +221,16 @@
       try { v = localStorage.getItem(k); } catch (e) { v = null; }
       if (v != null && v !== '') out[k] = scrub(v).slice(0, 200000);
     });
+    /* вкладка «Приставки»: шаги маршрута лежат под динамическими ключами pathStep_* */
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k2 = localStorage.key(i);
+        if (k2 && k2.indexOf('pathStep_') === 0 && STATE_NEVER.indexOf(k2) === -1) {
+          var v2 = localStorage.getItem(k2);
+          if (v2 != null && v2 !== '') out[k2] = scrub(v2).slice(0, 200000);
+        }
+      }
+    } catch (e) {}
     return out;
   }
   function lessonsList() {
@@ -496,12 +507,28 @@
     // 2. свои карточки шпаргалок
     try {
       var mine = JSON.parse(localStorage.getItem('enMyCards:v1') || '{}') || {};
+      /* карточка, созданная на двух устройствах офлайн, придёт с разными id —
+         сверяем ещё и по «подписи» заголовка, чтобы не плодить дубли */
+      var cardSig = function (x) {
+        if (!x || typeof x !== 'object') return '';
+        /* главный заголовок карточки — первое непустое поле, дефисы по краям срезаем:
+           un- из одного архива и un- с root из другого должны совпасть */
+        var fields = [x.title_en, x.base, x.verb, x.badge, x.affix, x.root, x.title, x.en, x.w, x.adj, x.aux];
+        for (var ci = 0; ci < fields.length; ci++) {
+          var v = String(fields[ci] || '').trim().toLowerCase().replace(/^-+|-+$/g, '');
+          if (/[a-zа-яё]/.test(v)) return v;
+        }
+        return '';
+      };
       Object.keys(remote.myCards || {}).forEach(function (sec) {
         var list = Array.isArray(mine[sec]) ? mine[sec] : [];
-        var ids = {};
-        list.forEach(function (x) { ids[x.id] = 1; });
+        var ids = {}, sigs = {};
+        list.forEach(function (x) { ids[x.id] = 1; var s = cardSig(x); if (s) sigs[s] = 1; });
         (remote.myCards[sec] || []).forEach(function (x) {
-          if (x && x.id && !ids[x.id]) { list.push(x); added++; stat.cards++; }
+          if (!x || !x.id || ids[x.id]) return;
+          var s2 = cardSig(x);
+          if (s2 && sigs[s2]) return;    // та же карточка, только с другим id — не добавляем
+          list.push(x); ids[x.id] = 1; if (s2) sigs[s2] = 1; added++; stat.cards++;
         });
         mine[sec] = list;
       });
@@ -722,7 +749,34 @@
       .then(function (r) { return r.ok ? r.text() : null; })
       .catch(function () { return null; });
   }
-  function pullPublic() {
+  /* сколько всего своих записей локально и в архиве — для сравнения «кто полнее».
+     Раньше автовосстановление срабатывало только на полностью пустом браузере:
+     если приложение успело что-то записать (хоть пустую память), архив молча
+     не подтягивался — и после чистки кэша всё выглядело пропавшим. */
+  function countMyCards(o) {
+    var n = 0;
+    try { Object.keys(o || {}).forEach(function (k) { if (Array.isArray(o[k])) n += o[k].length; }); } catch (e) {}
+    return n;
+  }
+  function countLocal() {
+    var n = 0;
+    try { n += (JSON.parse(localStorage.getItem('enAI:saved:v1') || '[]') || []).length; } catch (e) {}
+    try { n += countMyCards(JSON.parse(localStorage.getItem('enMyCards:v1') || '{}')); } catch (e) {}
+    try { n += Object.keys((JSON.parse(localStorage.getItem('enMemory:v1') || '{}') || {}).srs || {}).length; } catch (e) {}
+    try { n += lessonsList().length; } catch (e) {}
+    return n;
+  }
+  function countRemote(r) {
+    if (!r || typeof r !== 'object') return 0;
+    var n = 0;
+    try { n += (r.artifacts || []).length; } catch (e) {}
+    try { n += countMyCards(r.myCards); } catch (e) {}
+    try { n += Object.keys((r.memory || {}).srs || {}).length; } catch (e) {}
+    try { n += (r.lessons || []).length; } catch (e) {}
+    return n;
+  }
+  function pullPublic(opts) {
+    opts = opts || {};
     if (busy) return Promise.resolve({ ok: false, error: 'уже идёт обмен' });
     busy = true;
     return fetchRaw(PATH, BRANCH)
@@ -731,9 +785,14 @@
         if (!t) throw new Error('в репозитории ещё нет архива');
         var remote;
         try { remote = JSON.parse(t); } catch (e) { throw new Error('архив в репозитории повреждён'); }
+        /* авто-режим при загрузке: тянем, только если в архиве записей БОЛЬШЕ,
+           чем локально (чистый браузер, новое устройство, чистка кэша) */
+        if (opts.onlyIfRemoteBigger && countRemote(remote) <= countLocal()) {
+          return { ok: true, skipped: true, added: 0, at: remote.savedAt || '' };
+        }
         var n = merge(remote, { quiet: true });
         return { ok: true, added: n, lessons: mergeLast.lessons, state: mergeLast.state,
-          artifacts: mergeLast.artifacts, words: mergeLast.words, at: remote.savedAt || '' };
+          cards: mergeLast.cards, artifacts: mergeLast.artifacts, words: mergeLast.words, at: remote.savedAt || '' };
       })
       .then(function (res) {
         busy = false;
@@ -758,15 +817,22 @@
     var parts = [];
     if (res.lessons) parts.push('уроков: ' + res.lessons);
     if (res.artifacts) parts.push('наработок: ' + res.artifacts);
+    if (res.cards) parts.push('карточек шпаргалок: ' + res.cards);
     if (res.words) parts.push('слов: ' + res.words);
     return parts.join(' · ');
   }
-  /* восстановление «с нуля»: браузер пустой — тянем публичный архив сами */
+  /* восстановление при загрузке: если в публичном архиве записей больше,
+     чем в браузере (чистка кэша, новое устройство, браузер обновился и сбросил
+     данные сайта), тихо подтягиваем недостающее — без токена, merge ничего не трёт.
+     Один раз за сессию браузера, чтобы не качать архив при каждой перезагрузке. */
   function bootRestore() {
-    if (!storageLooksEmpty()) return;
-    pullPublic().then(function (r) {
-      if (!r.ok || !r.added) return;
-      var msg = '☁️ Пусто в браузере — вернул из архива: ' + (chip(r) || (r.added + ' записей'));
+    try {
+      if (sessionStorage.getItem('enGitSync:bootChecked')) return;
+      sessionStorage.setItem('enGitSync:bootChecked', '1');
+    } catch (e) {}
+    pullPublic({ onlyIfRemoteBigger: true }).then(function (r) {
+      if (!r.ok || r.skipped || !r.added) return;
+      var msg = '☁️ Вернул из архива недостающее: ' + (chip(r) || (r.added + ' записей'));
       if (window.Guard && Guard.toast) {
         Guard.toast(msg, { action: 'Открыть сохранения', onAction: function () { try { switchTab('tab35'); } catch (e) {} }, ms: 14000 });
       }
