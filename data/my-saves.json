@@ -1,7 +1,7 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T14:40:16.259Z",
+  "savedAt": "2026-12-27T14:43:04.588Z",
   "summary": {
     "srs": 263,
     "artifacts": 351,
@@ -16487,7 +16487,10 @@
           "families",
           "hubs",
           "synonyms",
-          "affixes"
+          "affixes",
+          "linkers",
+          "phrasal",
+          "aux"
         ],
         "kind": "word",
         "own": 1,
