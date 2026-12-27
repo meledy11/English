@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:11:02.689Z",
+  "savedAt": "2026-12-27T09:12:40.746Z",
   "summary": {
     "srs": 204,
-    "artifacts": 244,
-    "myCards": 163,
+    "artifacts": 246,
+    "myCards": 165,
     "words": 136,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5mqz757xyv",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: few",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** few\n**ipa:** fjuː\n**Перевод:** немногие; мало\n**emoji:** 🔢\n\n**items:**\n- **pv:** a few · **Перевод:** несколько, немного (исчисляемое) · **ex:** I have a few questions. · **exru:** У меня есть несколько вопросов.\n- **pv:** quite a few · **Перевод:** довольно много · **ex:** Quite a few people came. · **exru:** Пришло довольно много людей.\n- **pv:** only a few · **Перевод:** всего несколько · **ex:** Only a few students passed. · **exru:** Экзамен сдали всего несколько студентов.\n- **pv:** the few · **Перевод:** те немногие · **ex:** The few who stayed helped. · **exru:** Те немногие, кто остался, помогли.\n- **pv:** few and far between · **Перевод:** редкость, редко встречается · **ex:** Good jobs are few and far between. · **exru:** Хорошие вакансии — редкость.\n- **pv:** no few · **Перевод:** немало (книжн., редко) · **ex:** No few doubts remain. · **exru:** Остаётся немало сомнений.\n**tone:** c-lav",
+      "at": 1798362750641
+    },
+    {
+      "id": "ai:my5mpm1xe85o",
+      "type": "ai",
+      "title": "Моя карточка · families: few",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** few\n**emoji:** 🔢\n**Перевод:** немного, мало\n\n**Формы:**\n- **Слово:** few · **affix:** корень · **Перевод:** немного, мало (с исчисляемыми) · **emoji:** 🔢\n- **Слово:** a few · **affix:** артикль a · **Перевод:** несколько, немного (но достаточно) · **emoji:** 👌\n- **Слово:** fewer · **affix:** -er · **Перевод:** меньше (по количеству) · **emoji:** ⬇️\n- **Слово:** fewest · **affix:** -est · **Перевод:** меньше всего · **emoji:** 🏆\n- **Слово:** fewness · **affix:** -ness · **Перевод:** малочисленность (редко) · **emoji:** 📉\n\n**examples:**\n- **Английский:** Few people came to the meeting. · **Перевод:** На встречу пришло мало людей.\n- **Английский:** I have a few friends in London. · **Перевод:** У меня есть несколько друзей в Лондоне.\n**tone:** c-lav",
+      "at": 1798362686949
+    },
     {
       "id": "ai:my5mmxui8lvl",
       "type": "ai",
@@ -2197,6 +2215,56 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "few",
+        "emoji": "🔢",
+        "ru": "немного, мало",
+        "forms": [
+          {
+            "word": "few",
+            "affix": "корень",
+            "ru": "немного, мало (с исчисляемыми)",
+            "emoji": "🔢"
+          },
+          {
+            "word": "a few",
+            "affix": "артикль a",
+            "ru": "несколько, немного (но достаточно)",
+            "emoji": "👌"
+          },
+          {
+            "word": "fewer",
+            "affix": "-er",
+            "ru": "меньше (по количеству)",
+            "emoji": "⬇️"
+          },
+          {
+            "word": "fewest",
+            "affix": "-est",
+            "ru": "меньше всего",
+            "emoji": "🏆"
+          },
+          {
+            "word": "fewness",
+            "affix": "-ness",
+            "ru": "малочисленность (редко)",
+            "emoji": "📉"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Few people came to the meeting.",
+            "ru": "На встречу пришло мало людей."
+          },
+          {
+            "en": "I have a few friends in London.",
+            "ru": "У меня есть несколько друзей в Лондоне."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my5mpm1u7c1"
+      },
       {
         "base": "flu",
         "emoji": "🤒",
@@ -6018,6 +6086,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "few",
+        "ipa": "fjuː",
+        "ru": "немногие; мало",
+        "emoji": "🔢",
+        "items": [
+          {
+            "pv": "a few",
+            "ru": "несколько, немного (исчисляемое)",
+            "ex": "I have a few questions.",
+            "exru": "У меня есть несколько вопросов."
+          },
+          {
+            "pv": "quite a few",
+            "ru": "довольно много",
+            "ex": "Quite a few people came.",
+            "exru": "Пришло довольно много людей."
+          },
+          {
+            "pv": "only a few",
+            "ru": "всего несколько",
+            "ex": "Only a few students passed.",
+            "exru": "Экзамен сдали всего несколько студентов."
+          },
+          {
+            "pv": "the few",
+            "ru": "те немногие",
+            "ex": "The few who stayed helped.",
+            "exru": "Те немногие, кто остался, помогли."
+          },
+          {
+            "pv": "few and far between",
+            "ru": "редкость, редко встречается",
+            "ex": "Good jobs are few and far between.",
+            "exru": "Хорошие вакансии — редкость."
+          },
+          {
+            "pv": "no few",
+            "ru": "немало (книжн., редко)",
+            "ex": "No few doubts remain.",
+            "exru": "Остаётся немало сомнений."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my5mqz724s9"
+      },
       {
         "verb": "lead",
         "ipa": "/liːd/",
