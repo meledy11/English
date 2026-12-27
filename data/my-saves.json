@@ -1,11 +1,11 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T15:01:52.720Z",
+  "savedAt": "2026-12-27T15:02:20.434Z",
   "summary": {
     "srs": 263,
     "artifacts": 360,
-    "myCards": 280,
+    "myCards": 281,
     "words": 190,
     "lessons": 4
   },
@@ -3241,6 +3241,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "seek",
+        "emoji": "🔍",
+        "ru": "искать, стремиться",
+        "forms": [
+          {
+            "word": "seek",
+            "affix": "корень",
+            "ru": "искать, стремиться",
+            "emoji": "🔍"
+          },
+          {
+            "word": "seeker",
+            "affix": "-er",
+            "ru": "искатель",
+            "emoji": "🧭"
+          },
+          {
+            "word": "seeking",
+            "affix": "-ing",
+            "ru": "ищущий; поиск",
+            "emoji": "🔎"
+          },
+          {
+            "word": "sought",
+            "affix": "корень (неправ. форма)",
+            "ru": "искал; разыскиваемый",
+            "emoji": "📜"
+          },
+          {
+            "word": "sought-after",
+            "affix": "sought + after",
+            "ru": "востребованный",
+            "emoji": "⭐"
+          },
+          {
+            "word": "self-seeking",
+            "affix": "self- + seeking",
+            "ru": "корыстный",
+            "emoji": "💼"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She is seeking a new job.",
+            "ru": "Она ищет новую работу."
+          },
+          {
+            "en": "He sought advice from his teacher.",
+            "ru": "Он обратился за советом к учителю."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my5z8dtgmhg"
+      },
       {
         "base": "fight",
         "emoji": "🥊",
