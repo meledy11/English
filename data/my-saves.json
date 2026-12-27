@@ -1,12 +1,13 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-26T23:08:37.228Z",
+  "savedAt": "2026-12-27T00:11:12.264Z",
   "summary": {
     "srs": 170,
     "artifacts": 219,
     "myCards": 137,
-    "words": 103
+    "words": 103,
+    "lessons": 0
   },
   "artifacts": [
     {
@@ -6234,6 +6235,10 @@
       "due": "2026-12-27"
     }
   ],
+  "lessons": [],
+  "state": {
+    "enCheatsShelves:v1": "{\"words\":true,\"practice\":true,\"tools\":true}"
+  },
   "memory": {
     "srs": {
       "en:press": {
