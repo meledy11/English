@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:19:41.901Z",
+  "savedAt": "2026-12-27T09:21:11.749Z",
   "summary": {
     "srs": 204,
-    "artifacts": 248,
-    "myCards": 167,
+    "artifacts": 249,
+    "myCards": 168,
     "words": 136,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5n1weeanrg",
+      "type": "ai",
+      "title": "Моя карточка · false: few",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**w:** few\n**Перевод:** мало, почти нет\n**Заметка:** Русские часто читают few как «несколько», но без a оно значит «мало, недостаточно»; «несколько» — это a few.\n**emoji:** 🔻\n**ex:** Few people came to the meeting.\n**exru:** На встречу пришло мало людей.\n**tone:** c-lav",
+      "at": 1798363260230
+    },
     {
       "id": "ai:my5my2n4g5b6",
       "type": "ai",
@@ -4793,6 +4802,17 @@
       }
     ],
     "false": [
+      {
+        "w": "few",
+        "ru": "мало, почти нет",
+        "note": "Русские часто читают few как «несколько», но без a оно значит «мало, недостаточно»; «несколько» — это a few.",
+        "emoji": "🔻",
+        "ex": "Few people came to the meeting.",
+        "exru": "На встречу пришло мало людей.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:false:my5n1weboem"
+      },
       {
         "w": "definitely",
         "ru": "определённо, точно, наверняка",
