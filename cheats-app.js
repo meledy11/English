@@ -1326,6 +1326,7 @@
       '</div>';
 
     h += addWordHtml();   // главный блок: слово → выжимка → одна кнопка
+    h += bulkHtml();      // 📋 список слов → красивая карточка по каждому
 
     /* по желанию: собрать слово из приставки/суффикса + проверка ИИ */
     h += '<details class="lab-card lab-optional"><summary>⚙️ По желанию: собрать слово из приставки и суффикса' +
@@ -1364,6 +1365,180 @@
       '</div></details>';
     return h;
   }
+
+  /* ── 📋 список слов: красивая карточка по каждому ────────────────
+     Вставила 10–20 слов (из тетради, из текста) → видно перевод, что это,
+     семью, куда ляжет и что уже в повторении. Отмечаешь нужное — одна кнопка. */
+  var bulk = { items: [], sel: {}, msg: '', err: '' };
+
+  function bulkHtml() {
+    var h = '<div class="lab-card lab-bulk">' +
+      '<div class="lab-card-title">📋 Проверить список слов</div>' +
+      '<div class="t-note">Вставь слова через запятую или с новой строки — покажу <b>карточку по каждому</b>: ' +
+        'перевод, что это, семью, куда ляжет и что уже в повторении. Работает без ключа ИИ.</div>' +
+      '<textarea id="bulkList" class="lab-input lab-bulk-ta" rows="3" spellcheck="false" ' +
+        'placeholder="care, careful, happiness\nserendipity\napply for"></textarea>' +
+      '<div class="lab-btns">' +
+        '<button type="button" class="lab-btn primary" id="bulkGo">🔎 Показать карточки</button>' +
+        '<button type="button" class="lab-btn" id="bulkAdd">➕ Добавить отмеченные</button>' +
+        '<button type="button" class="lab-btn ghost" id="bulkX">✕</button>' +
+      '</div>' +
+      '<div id="bulkOut" class="bulk-out">' + bulkOutHtml() + '</div>' +
+      '</div>';
+    return h;
+  }
+
+  function bulkParse(raw) {
+    var seen = {}, out = [];
+    String(raw || '').split(/[,\n;]+/).forEach(function (x) {
+      var w = x.replace(/\s+/g, ' ').trim();
+      if (!w || w.length < 2 || w.length > 40) return;
+      var k = w.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = 1; out.push(w);
+    });
+    return out.slice(0, 60);
+  }
+
+  function bulkWordInfo(en) {
+    var d = null, set = [], places = [], inSrs = false;
+    try { d = (window.WordDigest && WordDigest.get) ? WordDigest.get(en) : null; } catch (e) { d = null; }
+    try { set = (window.WordDigest && WordDigest.set) ? WordDigest.set(en) : []; } catch (e) { set = []; }
+    try { places = (wordPlaces(en).cats || []).filter(function (c) { return c && c !== 'dict'; }); } catch (e) { places = []; }
+    try { inSrs = !!(window.Memory && Memory.knows && Memory.knows(en)); } catch (e) { inSrs = false; }
+    return { en: en, ru: (d && d.ru) || '', pos: (d && d.pos) || '', ipa: (d && (d.ipa || d.tr)) || '',
+      set: set.filter(function (x) { return x && x.kind !== 'base'; }).slice(0, 6), all: set.length,
+      places: places, known: !!d, inSrs: inSrs };
+  }
+
+  function bulkOutHtml() {
+    var h = '';
+    if (bulk.err) h += '<div class="lab-err">⚠ ' + esc(bulk.err) + '</div>';
+    if (bulk.msg) h += '<div class="lab-saved-msg">' + esc(bulk.msg) + '</div>';
+    if (!bulk.items.length) return h;
+    var newN = bulk.items.filter(function (x) { return !x.inSrs; }).length;
+    var onN = bulk.items.filter(function (x) { return bulk.sel[x.en]; }).length;
+    h += '<div class="bulk-cap">Слов: <b>' + bulk.items.length + '</b> · новых: <b>' + newN +
+      '</b> · уже в повторении: <b>' + (bulk.items.length - newN) + '</b> · отмечено: <b>' + onN + '</b>' +
+      '<button type="button" class="wd-allbtn" data-bulk-all="1">все</button>' +
+      '<button type="button" class="wd-allbtn" data-bulk-all="0">никуда</button></div>';
+    h += '<div class="bulk-cards">' + bulk.items.map(function (x) {
+      var on = !!bulk.sel[x.en];
+      return '<article class="bulk-card' + (on ? ' on' : '') + (x.known ? '' : ' unknown') + '">' +
+        '<label class="bulk-head">' +
+          '<input type="checkbox" data-bulk-sel="' + esc(x.en) + '"' + (on ? ' checked' : '') + '>' +
+          '<span class="bulk-w">' + esc(x.en) + '</span>' +
+          (x.ipa ? '<span class="bulk-ipa">' + esc(x.ipa) + '</span>' : '') +
+          (x.pos ? '<span class="bulk-pos">' + esc(x.pos) + '</span>' : '') +
+          '<span class="bulk-badge' + (x.inSrs ? ' in' : '') + '">' + (x.inSrs ? '✅ в повторении' : '🆕 новое') + '</span>' +
+        '</label>' +
+        '<div class="bulk-ru ru">' + (x.ru ? esc(x.ru) : (x.known ? '— перевода нет' : 'нет в базе — станет своей карточкой')) + '</div>' +
+        (x.set.length ? '<div class="bulk-fam">🌱 ' + x.set.map(function (f) {
+          return '<b>' + esc(f.en) + '</b>' + (f.ru ? ' — ' + esc(f.ru) : '');
+        }).join(' · ') + (x.all > x.set.length + 1 ? ' · +' + (x.all - x.set.length - 1) : '') + '</div>' : '') +
+        '<div class="bulk-where">' + (x.places.length
+          ? x.places.map(function (c) { return '<span class="bulk-tag">' + esc(CAT_LABEL[c] || c) + '</span>'; }).join('')
+          : '<span class="bulk-tag">➕ Мои слова</span>') + '</div>' +
+        '<div class="bulk-btns">' + sayText(x.en) +
+          '<button type="button" class="lab-btn tiny" data-bulk-one="' + esc(x.en) + '">➕ добавить это</button>' +
+        '</div></article>';
+    }).join('') + '</div>';
+    return h;
+  }
+
+  function bulkRerender() {
+    var box = document.getElementById('bulkOut');
+    if (box) box.innerHTML = bulkOutHtml();
+  }
+
+  function bulkBuild() {
+    var ta = document.getElementById('bulkList');
+    var words = bulkParse(ta && ta.value);
+    bulk.err = ''; bulk.msg = '';
+    if (!words.length) { bulk.err = 'Вставь слова — по одному в строке или через запятую.'; bulk.items = []; bulkRerender(); return; }
+    bulk.items = words.map(bulkWordInfo);
+    bulk.sel = {};
+    bulk.items.forEach(function (x) { if (!x.inSrs) bulk.sel[x.en] = 1; });  // новые отмечены заранее
+    bulkRerender();
+  }
+
+  function bulkAddOne(en) {
+    if (!window.Memory) return 0;
+    var info = null;
+    for (var i = 0; i < bulk.items.length; i++) if (bulk.items[i].en === en) info = bulk.items[i];
+    if (!info) info = bulkWordInfo(en);
+    try {
+      Memory.record({ en: info.en, ru: info.ru || '', type: 'word', own: 1, keepType: true,
+        cats: info.places.length ? info.places : null }, 'new');
+    } catch (e) { return 0; }
+    return 1;
+  }
+
+  function bulkAddSelected() {
+    var sel = bulk.items.filter(function (x) { return bulk.sel[x.en]; });
+    bulk.err = ''; bulk.msg = '';
+    if (!sel.length) { bulk.err = 'Ничего не отмечено — поставь галочки.'; bulkRerender(); return; }
+    var added = 0, places = [];
+    sel.forEach(function (x) {
+      if (window.Memory && Memory.knows && Memory.knows(x.en)) { x.inSrs = true; return; }
+      added += bulkAddOne(x.en);
+      x.inSrs = true;
+      x.places.forEach(function (c) { if (places.indexOf(c) === -1) places.push(c); });
+    });
+    bulk.msg = '✅ Добавлено слов: ' + added +
+      (places.length ? ' · лежит в: ' + places.map(function (c) { return cap1(CAT_LABEL[c] || c); }).join(' · ') : '') +
+      (added < sel.length ? ' · остальные уже были' : '');
+    bulk.items.forEach(function (x) { if (x.inSrs) bulk.sel[x.en] = 0; });
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+    try { if (window.Guard && Guard.toast) Guard.toast(bulk.msg); } catch (e) {}
+    bulkRerender();
+    var cnt = document.getElementById('addWordList');
+    if (cnt) cnt.textContent = '📚 Мои слова: ' + myWords().length;
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#bulkGo')) { e.preventDefault(); bulkBuild(); return; }
+    if (t.closest('#bulkX')) {
+      e.preventDefault();
+      bulk.items = []; bulk.sel = {}; bulk.msg = ''; bulk.err = '';
+      var ta = document.getElementById('bulkList'); if (ta) ta.value = '';
+      bulkRerender(); return;
+    }
+    if (t.closest('#bulkAdd')) { e.preventDefault(); bulkAddSelected(); return; }
+    var one = t.closest('[data-bulk-one]');
+    if (one) {
+      e.preventDefault();
+      var en = one.getAttribute('data-bulk-one');
+      if (window.Memory && Memory.knows && Memory.knows(en)) {
+        bulk.err = '«' + en + '» уже в повторении.'; bulkRerender(); return;
+      }
+      bulkAddOne(en);
+      bulk.msg = '✅ «' + en + '» — в повторении';
+      bulk.err = '';
+      try { if (window.Guard && Guard.toast) Guard.toast(bulk.msg); } catch (er) {}
+      bulkRerender(); return;
+    }
+    var all = t.closest('[data-bulk-all]');
+    if (all) {
+      e.preventDefault();
+      var on = all.getAttribute('data-bulk-all') === '1';
+      bulk.items.forEach(function (x) { bulk.sel[x.en] = on ? 1 : 0; });
+      bulkRerender(); return;
+    }
+  }, true);
+  document.addEventListener('change', function (e) {
+    var i = e.target;
+    if (!i || !i.getAttribute || !i.getAttribute('data-bulk-sel')) return;
+    var en = i.getAttribute('data-bulk-sel');
+    if (i.checked) bulk.sel[en] = 1; else delete bulk.sel[en];
+    var card = i.closest('.bulk-card');
+    if (card) card.classList.toggle('on', !!i.checked);
+    var cap = document.querySelector('.bulk-cap b:last-of-type');
+    var onN = bulk.items.filter(function (x) { return bulk.sel[x.en]; }).length;
+    if (cap) cap.textContent = onN;
+  }, true);
 
   function labRenderResult() {
     var box = document.getElementById('labResult');
@@ -2506,13 +2681,20 @@
     }).join('');
   }
 
+  /* мои слова в разделе: свёрнуты в одну строку, чтобы форма «добавить своё
+     слово» была на виду без прокрутки (просьба: сначала создание, потом список) */
+  var ownStripOpen = {};
   function ownCatStrip(id) {
     if (OWN_SKIP[id] || !window.WordCat) return '';
     if (id === 'families' || id === 'linkers') return '';   // эти разделы рисуют свои слова родными карточками
     var arr = ownForCat(id);
     if (!arr.length) return '';
     var shown = arr.slice(0, ownExpanded[id] ? arr.length : OWN_SHOW);
-    return '<div class="own-strip" data-no-wsr="1">' +
+    return '<details class="own-strip-box"' + (ownStripOpen[id] ? ' open' : '') + ' data-own-strip="' + esc(id) + '">' +
+      '<summary class="own-strip-sum"><span class="own-strip-t">➕ Мои слова в этом разделе</span>' +
+      '<span class="own-strip-n">' + arr.length + '</span>' +
+      '<span class="own-strip-i">открыть</span></summary>' +
+      '<div class="own-strip" data-no-wsr="1">' +
       sectionHead('➕', 'Мои слова в этом разделе', arr.length) +
       '<div class="own-table-wrap"><table class="own-table">' +
         '<thead><tr><th>слово</th><th>перевод</th><th>что это</th><th>пример</th><th>родня</th><th></th></tr></thead>' +
@@ -2521,7 +2703,7 @@
         ? '<button type="button" class="my-more" data-own-more="' + esc(id) + '">＋ ещё ' +
           Math.min(OWN_SHOW, arr.length - OWN_SHOW) + ' своих · показано ' + OWN_SHOW + ' из ' + arr.length + '</button>'
         : '') +
-      '</div>';
+      '</div></details>';
   }
 
   function renderSection(id) {
@@ -3122,6 +3304,18 @@
     } catch (e) { return 0; }
   }
 
+  /* подсветка в баре: когда открыта лаборатория, активна именно её кнопка */
+  function syncLabTab() {
+    try {
+      var main = document.querySelector('.tabs .tab-btn[data-tab="tab19"]:not([data-lab-jump])');
+      var labBtn = document.querySelector('.tabs .tab-btn[data-lab-jump]');
+      if (!main || !labBtn) return;
+      var isLab = state.section === 'lab';
+      main.classList.toggle('active', !isLab);
+      labBtn.classList.toggle('active', isLab);
+    } catch (e) {}
+  }
+
   function render() {
     root = document.getElementById('cheatsRoot');
     if (!root) return;
@@ -3153,7 +3347,15 @@
     try { wrapNotes(root); } catch (e) {}
     try { applyPaging(); } catch (e) {}
     try { bindSecFilter(); } catch (e) {}
+    syncLabTab();
 
+    root.querySelectorAll('[data-own-strip]').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        ownStripOpen[d.getAttribute('data-own-strip')] = d.open;
+        var lbl = d.querySelector('.own-strip-i');
+        if (lbl) lbl.textContent = d.open ? 'свернуть' : 'открыть';
+      });
+    });
     root.querySelectorAll('.ch-shelf').forEach(function (d) {
       d.addEventListener('toggle', function () { setShelf(d.getAttribute('data-shelf'), d.open); });
     });

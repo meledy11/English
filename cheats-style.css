@@ -1277,3 +1277,56 @@ body.night .own-table td { border-color: #2f3d4a; }
   .addw-find { background: #22201c; border-color: #3a352c; color: #efe6d6; }
   .addw-found { color: #b9ad99; }
 }
+
+/* ── ➕ мои слова в разделе: одна строка, разворачивается по желанию ── */
+.own-strip-box { margin: 6px 0 12px; border-radius: 14px; background: #fdf8ee; scroll-margin-top: 120px;
+  border: 1.5px dashed #e2d3b4; overflow: hidden; }
+.own-strip-sum { display: flex; align-items: center; gap: 8px; cursor: pointer;
+  padding: 11px 14px; font-size: .88rem; font-weight: 800; color: #6b552f; list-style: none; }
+.own-strip-sum::-webkit-details-marker { display: none; }
+.own-strip-t { flex: 1 1 auto; }
+.own-strip-n { background: #efe0c4; color: #7a5f30; border-radius: 999px; padding: 1px 9px; font-size: .78rem; }
+.own-strip-i { font-size: .76rem; font-weight: 700; color: #9a8a6d; }
+.own-strip-box[open] .own-strip-i { color: #8a7a5d; }
+.own-strip-box .own-strip { padding: 0 12px 12px; }
+@media (prefers-color-scheme: dark) {
+  .own-strip-box { background: #221f1a; border-color: #4a4133; }
+  .own-strip-sum { color: #dcc9a5; }
+  .own-strip-n { background: #3a3225; color: #e2cfa8; }
+}
+
+/* ── 📋 список слов: красивые карточки-выжимки ────────────────────── */
+.lab-bulk-ta { width: 100%; min-height: 78px; resize: vertical; line-height: 1.4; }
+.bulk-out { margin-top: 10px; }
+.bulk-cap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: .82rem; color: #6b6154; margin-bottom: 8px; }
+.bulk-cards { display: grid; gap: 10px; }
+.bulk-card { border-radius: 14px; padding: 11px 13px; background: #fffdf8;
+  border: 1.5px solid #eadfc8; box-shadow: 0 1px 0 rgba(0,0,0,.02); }
+.bulk-card.on { border-color: #a9d6c8; background: #f6fdf9; }
+.bulk-card.unknown { border-style: dashed; }
+.bulk-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; cursor: pointer; }
+.bulk-head input { width: 18px; height: 18px; accent-color: #0f8d83; }
+.bulk-w { font-weight: 800; font-size: 1.02rem; color: #2f2a22; }
+.bulk-ipa { font-size: .8rem; color: #8a7f6c; }
+.bulk-pos { font-size: .74rem; color: #7a6f5e; background: #f1ead9; border-radius: 999px; padding: 1px 8px; }
+.bulk-badge { margin-left: auto; font-size: .72rem; font-weight: 800; color: #2f6b45; background: #e4f4e9;
+  border-radius: 999px; padding: 2px 9px; }
+.bulk-badge.in { color: #6b5a2f; background: #f5ecd6; }
+.bulk-ru { margin-top: 5px; font-size: .92rem; color: #3a332a; }
+.bulk-fam { margin-top: 6px; font-size: .8rem; color: #2f6b45; }
+.bulk-where { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 5px; }
+.bulk-tag { font-size: .72rem; font-weight: 700; color: #5c5245; background: #f3ecdc;
+  border-radius: 999px; padding: 2px 9px; }
+.bulk-btns { margin-top: 8px; display: flex; align-items: center; gap: 8px; }
+@media (prefers-color-scheme: dark) {
+  .bulk-card { background: #211f1b; border-color: #3d3629; }
+  .bulk-card.on { background: #17251f; border-color: #2c5c4c; }
+  .bulk-w { color: #efe6d6; }
+  .bulk-ru { color: #e3d9c8; }
+  .bulk-tag { background: #332d24; color: #d9ccb6; }
+  .bulk-pos { background: #332d24; color: #cfc2ab; }
+  .bulk-badge { background: #1d3a2a; color: #9fe0b6; }
+  .bulk-badge.in { background: #3a3221; color: #e6d3a3; }
+  .bulk-cap { color: #b9ad99; }
+}

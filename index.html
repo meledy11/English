@@ -51,6 +51,15 @@ body.fullscreen-table .card-body.open { max-height:none; overflow:visible; }
    таблицы, глаголы — стоят сразу после «Главной» и чуть выделены */
 .tabs .tab-btn.tab-pin { border-color:#c8a97c; box-shadow: inset 0 0 0 1px rgba(196,163,90,.35); }
 /* полоска «архив» сверху Главной: сохранение и возврат в один тап */
+.home-quick { display:flex; gap:10px; margin: 4px 0 10px; }
+.home-quick-btn { flex:1 1 0; display:flex; align-items:center; gap:10px; cursor:pointer;
+  padding: 12px 14px; border-radius:14px; font-family:inherit; font-size:1.4rem;
+  background: linear-gradient(135deg,#fdf3e0,#f6e6cd); border:1.5px solid #d9c39a; color:#5c4327; }
+.home-quick-btn small { font-size:.82rem; font-weight:800; line-height:1.15; text-align:left; }
+.home-quick-btn:active { transform: scale(.99); }
+@media (prefers-color-scheme: dark) {
+  .home-quick-btn { background:linear-gradient(135deg,#2a2620,#231f1a); border-color:#463d30; color:#e9dcc4; }
+}
 .pg-strip { display:flex; align-items:center; gap:10px; flex-wrap:wrap;
   margin: 6px 0 12px; padding: 10px 14px; border-radius: 14px;
   background: #e4f3f1; border: 1.5px solid #a9d6d1; color:#0a5c55;
@@ -724,6 +733,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <div class="tabs">
   <button class="tab-btn active" data-tab="tab0">🏠 Главная</button>
   <button class="tab-btn tab-pin" data-tab="tab33" title="ИИ-Учитель: уроки по методике «Лесенка» — объяснение, таблицы, микрофон, диктант, практика и личный разбор">🎓 ИИ-Учитель</button>
+  <button class="tab-btn tab-pin tab-lab-jump" data-tab="tab19" data-lab-jump="1" title="Лаборатория слова: впиши слово — увидишь семью, приставки, суффиксы и куда всё ляжет. Работает без ключа ИИ">🧪 Лаборатория</button>
   <button class="tab-btn tab-pin" data-tab="tab19">📌 Шпаргалки</button>
   <button class="tab-btn tab-pin" data-tab="tab36" title="Переводчик с ИИ: перевод, транскрипция, подробный разбор, формы, сочетания, синонимы, примеры с озвучкой и микрофон — повторить вслух и сравнить">🔤 Переводчик</button>
   <button class="tab-btn tab-pin" data-tab="tab29" title="ИИ-разбор: напиши любой текст — времена, конструкции, частицы, ошибки и исправленный вариант">🤖 ИИ-разбор</button>
@@ -765,6 +775,10 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 
 <!-- ГЛАВНАЯ: карта приложения -->
 <div id="tab0" class="tab-content active">
+  <div class="home-quick">
+    <button type="button" class="home-quick-btn" data-home-go="tab33">🎓<small>ИИ-Учитель</small></button>
+    <button type="button" class="home-quick-btn" data-home-go="lab">🧪<small>Лаборатория слова</small></button>
+  </div>
   <!-- ☁️ полоска сохранности: архив всегда на виду, без прокрутки -->
   <div id="homeArchiveStrip" class="pg-strip">☁️ Архив: проверяю…</div>
   <div class="card">
@@ -1822,7 +1836,10 @@ function switchTab(tabId, opts) {
     if (window.__tabStack.length > 30) window.__tabStack.shift();
   }
   if (window.Nav && !opts.fromNav) Nav.record(tabId);
-  tabs.forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
+  tabs.forEach(b => {
+    if (b.hasAttribute('data-lab-jump')) { b.classList.toggle('active', tabId === 'tab19' && window.Cheats && Cheats.state && Cheats.state().section === 'lab'); return; }
+    b.classList.toggle('active', b.getAttribute('data-tab') === tabId);
+  });
   contents.forEach(c => c.classList.toggle('active', c.id === tabId));
   if (window.runTabInit) window.runTabInit(tabId);
   if (tabId === 'tab2') { var _vin = document.getElementById('verbSearchInput'); if (_vin && _vin.value) searchVerbs(); else if (typeof allVerbs !== 'undefined') renderVerbCards(allVerbs); }
@@ -1869,7 +1886,24 @@ function switchTab(tabId, opts) {
   if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
 }
 window.switchTab = switchTab;
-tabs.forEach(btn => { btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'))); });
+document.addEventListener('click', function (e) {
+  var b = e.target && e.target.closest ? e.target.closest('[data-home-go]') : null;
+  if (!b) return;
+  e.preventDefault();
+  var to = b.getAttribute('data-home-go');
+  if (to === 'lab') {
+    switchTab('tab19');
+    setTimeout(function () { if (window.Cheats && Cheats.openSection) Cheats.openSection('lab'); }, 30);
+  } else {
+    switchTab(to);
+  }
+});
+tabs.forEach(btn => { btn.addEventListener('click', () => {
+  switchTab(btn.getAttribute('data-tab'));
+  if (btn.hasAttribute('data-lab-jump') && window.Cheats && Cheats.openSection) {
+    setTimeout(function () { Cheats.openSection('lab'); }, 30);
+  }
+}); });
 document.addEventListener('click', (e) => {
   const go = e.target.closest ? e.target.closest('[data-goto]') : null;
   if (go) { e.preventDefault(); switchTab(go.getAttribute('data-goto')); }
