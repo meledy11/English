@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T10:38:52.006Z",
+  "savedAt": "2026-12-27T10:39:23.775Z",
   "summary": {
-    "srs": 221,
-    "artifacts": 265,
+    "srs": 222,
+    "artifacts": 266,
     "myCards": 193,
     "words": 151,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5pu5dmn9st",
+      "type": "ai",
+      "title": "Моя фраза: Nice to meet you",
+      "kind": "other",
+      "tab": "tab19",
+      "body": "**Английский:** Nice to meet you\n**Перевод:** Приятно познакомиться\n**Заметка:** Говорят при первом знакомстве, сразу после представления.\n**ex:** Hi, I'm Anna. — Nice to meet you, Anna.\n**exru:** Привет, я Анна. — Приятно познакомиться, Анна.\n**emoji:** 🤝",
+      "at": 1798367937466
+    },
     {
       "id": "ai:my5ptsey1bjs",
       "type": "ai",
@@ -12451,6 +12460,28 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:nice-to-meet-you": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "Nice to meet you",
+        "ru": "Приятно познакомиться",
+        "note": "Говорят при первом знакомстве, сразу после представления.",
+        "ex": "Hi, I'm Anna. — Nice to meet you, Anna.",
+        "exRu": "Привет, я Анна. — Приятно познакомиться, Анна.",
+        "pos": "фраза",
+        "emoji": "🤝",
+        "type": "phrase",
+        "cats": [
+          "sentences"
+        ],
+        "kind": "phrase",
+        "cat": "phrases",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -12513,7 +12544,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 110
+      "2026-12-27": 111
     },
     "goal": 20,
     "reminder": {
