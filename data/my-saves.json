@@ -1,15 +1,69 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T12:09:03.553Z",
+  "savedAt": "2026-12-27T12:12:13.162Z",
   "summary": {
-    "srs": 243,
-    "artifacts": 322,
-    "myCards": 239,
-    "words": 171,
+    "srs": 249,
+    "artifacts": 328,
+    "myCards": 245,
+    "words": 177,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5t5v5dxov8",
+      "type": "ai",
+      "title": "Моя карточка · aux: hardly",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** did\n**emoji:** ⏪\n**who:** I / he / they — все одинаково\n**whoRu:** не согласуется с лицом: did для всех\n**sense:** нужен для вопросов и отрицаний в Past Simple\n\n**rules:**\n- did + not + глагол в первой форме: I did not go\n- в вопросе did ставится перед подлежащим: Did you go?\n- после did глагол всегда в первой форме, без -ed\n\n**examples:**\n- **h:** I hardly did any work yesterday. · **hl:** did · **Перевод:** Вчера я почти ничего не сделал.\n- **h:** Did she hardly sleep last night? · **hl:** Did · **Перевод:** Она вчера почти не спала?\n**tone:** c-lav\n**forWord:** hardly",
+      "at": 1798373522929
+    },
+    {
+      "id": "ai:my5t5u4dkvbc",
+      "type": "ai",
+      "title": "Моя карточка · affixes: hardly",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тип:** suffix\n**affix:** -ly\n**emoji:** 🔨\n**Значение:** суффикс наречия: «как?» — от прилагательного\n**Заметка:** hardly — не «твёрдо», а «едва, почти не»: hard → hardly меняет смысл, а не просто делает наречие.\n\n**Слова:**\n- **Слово:** hardly · **trans:** едва, почти не · **ex:** I hardly know him.\n- **Слово:** quickly · **trans:** быстро · **ex:** She answered quickly.\n- **Слово:** carefully · **trans:** осторожно, внимательно · **ex:** Drive carefully.\n- **Слово:** usually · **trans:** обычно · **ex:** We usually eat at seven.\n- **Слово:** friendly · **trans:** дружелюбный (прилагательное, не наречие) · **ex:** He gave a friendly smile.\n- **Слово:** lately · **trans:** в последнее время · **ex:** I haven't seen her lately.\n**root:** ly\n**tone:** c-lav\n**forWord:** hardly",
+      "at": 1798373521597
+    },
+    {
+      "id": "ai:my5t5smvku18",
+      "type": "ai",
+      "title": "Моя карточка · families: hardly",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** hard\n**emoji:** 🔥\n**Перевод:** твёрдый; трудный\n\n**Формы:**\n- **Слово:** hard · **affix:** корень · **Перевод:** твёрдый; трудный; усердно · **emoji:** 🔥\n- **Слово:** hardly · **affix:** -ly · **Перевод:** едва, почти не · **emoji:** 🤏\n- **Слово:** hardness · **affix:** -ness · **Перевод:** твёрдость · **emoji:** 🧱\n- **Слово:** harden · **affix:** -en · **Перевод:** затвердевать, закалять · **emoji:** ❄️\n- **Слово:** hardy · **affix:** -y · **Перевод:** выносливый, стойкий · **emoji:** 🌿\n- **Слово:** hardworking · **affix:** сложение · **Перевод:** трудолюбивый · **emoji:** 💼\n- **Слово:** hardware · **affix:** сложение · **Перевод:** аппаратное обеспечение; скобяные товары · **emoji:** 🔧\n\n**examples:**\n- **Английский:** I can hardly hear you. · **Перевод:** Я тебя едва слышу.\n- **Английский:** She works hard every day. · **Перевод:** Она усердно работает каждый день.\n**tone:** c-lav\n**forWord:** hardly",
+      "at": 1798373519671
+    },
+    {
+      "id": "ai:my5t5rfq4kej",
+      "type": "ai",
+      "title": "Моя карточка · suffix: hardly",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**badge:** -ly\n**emoji:** ⚠️\n**Тема:** наречие, но не «как»\n**Перевод:** суффикс -ly обычно даёт наречие «как?», но hardly — исключение: значит «едва, почти не», а не «жёстко»\n\n**pairs:**\n- **Из:** hard · **В:** hardly · **Перевод:** усердный → едва, почти не\n- **Из:** late · **В:** lately · **Перевод:** поздний → в последнее время\n- **Из:** near · **В:** nearly · **Перевод:** близкий → почти\n- **Из:** short · **В:** shortly · **Перевод:** короткий → вскоре\n- **Из:** high · **В:** highly · **Перевод:** высокий → весьма, высоко (оценка)\n- **Из:** wide · **В:** widely · **Перевод:** широкий → широко, повсеместно\n**tone:** c-lav\n**forWord:** hardly",
+      "at": 1798373518118
+    },
+    {
+      "id": "ai:my5t5qhip169",
+      "type": "ai",
+      "title": "Моя карточка · topics: hardly",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Hardly — едва, почти не\n**emoji:** 🤏\n\n**items:**\n- **Английский:** hardly · **Перевод:** едва, почти не\n- **Английский:** hardly ever · **Перевод:** почти никогда\n- **Английский:** hardly any · **Перевод:** почти нет, почти никакой\n- **Английский:** hardly anyone · **Перевод:** почти никто\n- **Английский:** hardly anything · **Перевод:** почти ничего\n- **Английский:** hardly anywhere · **Перевод:** почти нигде\n- **Английский:** hardly possible · **Перевод:** едва ли возможно\n- **Английский:** hardly surprising · **Перевод:** неудивительно\n- **Английский:** hardly noticeable · **Перевод:** едва заметный\n- **Английский:** hardly visible · **Перевод:** едва видимый\n- **Английский:** hardly speak · **Перевод:** еле говорить\n- **Английский:** hardly wait · **Перевод:** еле дождаться\n**tone:** c-lav\n**forWord:** hardly",
+      "at": 1798373516886
+    },
+    {
+      "id": "ai:my5t5pjcng2q",
+      "type": "ai",
+      "title": "Моя карточка · core: hardly",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** hardly\n**Перевод:** едва, почти не\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** hardly",
+      "at": 1798373515656
+    },
     {
       "id": "ai:my5t1so2f96a",
       "type": "ai",
@@ -2900,6 +2954,69 @@
   "myCards": {
     "families": [
       {
+        "base": "hard",
+        "emoji": "🔥",
+        "ru": "твёрдый; трудный",
+        "forms": [
+          {
+            "word": "hard",
+            "affix": "корень",
+            "ru": "твёрдый; трудный; усердно",
+            "emoji": "🔥"
+          },
+          {
+            "word": "hardly",
+            "affix": "-ly",
+            "ru": "едва, почти не",
+            "emoji": "🤏"
+          },
+          {
+            "word": "hardness",
+            "affix": "-ness",
+            "ru": "твёрдость",
+            "emoji": "🧱"
+          },
+          {
+            "word": "harden",
+            "affix": "-en",
+            "ru": "затвердевать, закалять",
+            "emoji": "❄️"
+          },
+          {
+            "word": "hardy",
+            "affix": "-y",
+            "ru": "выносливый, стойкий",
+            "emoji": "🌿"
+          },
+          {
+            "word": "hardworking",
+            "affix": "сложение",
+            "ru": "трудолюбивый",
+            "emoji": "💼"
+          },
+          {
+            "word": "hardware",
+            "affix": "сложение",
+            "ru": "аппаратное обеспечение; скобяные товары",
+            "emoji": "🔧"
+          }
+        ],
+        "examples": [
+          {
+            "en": "I can hardly hear you.",
+            "ru": "Я тебя едва слышу."
+          },
+          {
+            "en": "She works hard every day.",
+            "ru": "Она усердно работает каждый день."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "hardly",
+        "mine": true,
+        "id": "my:families:my5t5smrox2"
+      },
+      {
         "base": "relief",
         "emoji": "🫂",
         "ru": "облегчение",
@@ -5182,6 +5299,48 @@
     ],
     "suffix": [
       {
+        "badge": "-ly",
+        "emoji": "⚠️",
+        "title": "наречие, но не «как»",
+        "ru": "суффикс -ly обычно даёт наречие «как?», но hardly — исключение: значит «едва, почти не», а не «жёстко»",
+        "pairs": [
+          {
+            "from": "hard",
+            "to": "hardly",
+            "ru": "усердный → едва, почти не"
+          },
+          {
+            "from": "late",
+            "to": "lately",
+            "ru": "поздний → в последнее время"
+          },
+          {
+            "from": "near",
+            "to": "nearly",
+            "ru": "близкий → почти"
+          },
+          {
+            "from": "short",
+            "to": "shortly",
+            "ru": "короткий → вскоре"
+          },
+          {
+            "from": "high",
+            "to": "highly",
+            "ru": "высокий → весьма, высоко (оценка)"
+          },
+          {
+            "from": "wide",
+            "to": "widely",
+            "ru": "широкий → широко, повсеместно"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "hardly",
+        "mine": true,
+        "id": "my:suffix:my5t5rfm7ce"
+      },
+      {
         "badge": "-ing",
         "emoji": "🌀",
         "title": "глагол → существительное",
@@ -6211,6 +6370,15 @@
     ],
     "core": [
       {
+        "en": "hardly",
+        "ru": "едва, почти не",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "hardly",
+        "mine": true,
+        "id": "my:core:my5t5pj9nz6"
+      },
+      {
         "en": "relief",
         "ru": "облегчение; помощь",
         "emoji": "✨",
@@ -6845,6 +7013,64 @@
     ],
     "topics": [
       {
+        "title": "Hardly — едва, почти не",
+        "emoji": "🤏",
+        "items": [
+          {
+            "en": "hardly",
+            "ru": "едва, почти не"
+          },
+          {
+            "en": "hardly ever",
+            "ru": "почти никогда"
+          },
+          {
+            "en": "hardly any",
+            "ru": "почти нет, почти никакой"
+          },
+          {
+            "en": "hardly anyone",
+            "ru": "почти никто"
+          },
+          {
+            "en": "hardly anything",
+            "ru": "почти ничего"
+          },
+          {
+            "en": "hardly anywhere",
+            "ru": "почти нигде"
+          },
+          {
+            "en": "hardly possible",
+            "ru": "едва ли возможно"
+          },
+          {
+            "en": "hardly surprising",
+            "ru": "неудивительно"
+          },
+          {
+            "en": "hardly noticeable",
+            "ru": "едва заметный"
+          },
+          {
+            "en": "hardly visible",
+            "ru": "едва видимый"
+          },
+          {
+            "en": "hardly speak",
+            "ru": "еле говорить"
+          },
+          {
+            "en": "hardly wait",
+            "ru": "еле дождаться"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "hardly",
+        "mine": true,
+        "id": "my:topics:my5t5qhe75a"
+      },
+      {
         "title": "Облегчение",
         "emoji": "😌",
         "items": [
@@ -7439,6 +7665,34 @@
       }
     ],
     "aux": [
+      {
+        "aux": "did",
+        "emoji": "⏪",
+        "who": "I / he / they — все одинаково",
+        "whoRu": "не согласуется с лицом: did для всех",
+        "sense": "нужен для вопросов и отрицаний в Past Simple",
+        "rules": [
+          "did + not + глагол в первой форме: I did not go",
+          "в вопросе did ставится перед подлежащим: Did you go?",
+          "после did глагол всегда в первой форме, без -ed"
+        ],
+        "examples": [
+          {
+            "h": "I hardly did any work yesterday.",
+            "hl": "did",
+            "ru": "Вчера я почти ничего не сделал."
+          },
+          {
+            "h": "Did she hardly sleep last night?",
+            "hl": "Did",
+            "ru": "Она вчера почти не спала?"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "hardly",
+        "mine": true,
+        "id": "my:aux:my5t5v5au0d"
+      },
       {
         "aux": "relief",
         "emoji": "😌",
@@ -8596,6 +8850,50 @@
       }
     ],
     "affixes": [
+      {
+        "kind": "suffix",
+        "affix": "-ly",
+        "emoji": "🔨",
+        "meaning": "суффикс наречия: «как?» — от прилагательного",
+        "note": "hardly — не «твёрдо», а «едва, почти не»: hard → hardly меняет смысл, а не просто делает наречие.",
+        "words": [
+          {
+            "word": "hardly",
+            "trans": "едва, почти не",
+            "ex": "I hardly know him."
+          },
+          {
+            "word": "quickly",
+            "trans": "быстро",
+            "ex": "She answered quickly."
+          },
+          {
+            "word": "carefully",
+            "trans": "осторожно, внимательно",
+            "ex": "Drive carefully."
+          },
+          {
+            "word": "usually",
+            "trans": "обычно",
+            "ex": "We usually eat at seven."
+          },
+          {
+            "word": "friendly",
+            "trans": "дружелюбный (прилагательное, не наречие)",
+            "ex": "He gave a friendly smile."
+          },
+          {
+            "word": "lately",
+            "trans": "в последнее время",
+            "ex": "I haven't seen her lately."
+          }
+        ],
+        "root": "ly",
+        "tone": "c-lav",
+        "forWord": "hardly",
+        "mine": true,
+        "id": "my:affixes:my5t5u4aa1p"
+      },
       {
         "kind": "root",
         "affix": "-wring-",
@@ -10003,6 +10301,48 @@
     {
       "en": "relief",
       "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "harder",
+      "ru": "",
+      "note": "в наборе «hardly» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "harden",
+      "ru": "",
+      "note": "в наборе «hardly» · -en",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "harding",
+      "ru": "",
+      "note": "в наборе «hardly» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "hardness",
+      "ru": "",
+      "note": "в наборе «hardly» · -ness",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "hardship",
+      "ru": "",
+      "note": "в наборе «hardly» · -ship",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "hardly",
+      "ru": "едва",
       "note": "",
       "box": 0,
       "due": "2026-12-27"
@@ -14774,6 +15114,129 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:harder": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "harder",
+        "ru": "",
+        "note": "в наборе «hardly» · -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:harden": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "harden",
+        "ru": "",
+        "note": "в наборе «hardly» · -en",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:harding": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "harding",
+        "ru": "",
+        "note": "в наборе «hardly» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:hardness": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "hardness",
+        "ru": "",
+        "note": "в наборе «hardly» · -ness",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:hardship": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "hardship",
+        "ru": "",
+        "note": "в наборе «hardly» · -ship",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:hardly": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "hardly",
+        "ru": "едва",
+        "note": "",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "topics",
+          "suffix",
+          "families",
+          "affixes",
+          "aux"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -14836,7 +15299,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 132
+      "2026-12-27": 138
     },
     "goal": 20,
     "reminder": {
