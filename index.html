@@ -575,6 +575,7 @@ details.diag-details summary { cursor: pointer; font-weight: 700; padding: 6px 0
   align-items: center; justify-content: center; box-shadow: 0 5px 14px rgba(61,43,26,.22);
   backdrop-filter: blur(4px); transition: transform .15s, background .15s; }
 .scroll-fab:hover { background: #fff6e8; transform: translateY(-1px); }
+.sec-add-fab { background: linear-gradient(135deg,#f6e3c4,#efd3a6); border-color:#c8a97c; font-size:16px; }
 .scroll-fab:active { transform: scale(.94); }
 @media (max-width: 380px) { .scroll-fab { width: 34px; height: 34px; font-size: 14px; } }
 .quick-nav { position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); z-index:950; display:flex; flex-direction:column; gap:10px; }
@@ -1542,6 +1543,7 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 <div class="scroll-fabs" aria-label="Быстрая прокрутка">
   <button type="button" id="scrollTopBtn" class="scroll-fab" title="Наверх" aria-label="Наверх" hidden>▲</button>
   <button type="button" id="scrollBottomBtn" class="scroll-fab" title="В конец страницы" aria-label="В конец страницы" hidden>▼</button>
+  <button type="button" id="secAddFab" class="scroll-fab sec-add-fab" title="Добавить своё слово в этот раздел" aria-label="Добавить своё слово в этот раздел" hidden>➕</button>
 </div>
 
 <!-- МОДАЛКА -->
@@ -1842,6 +1844,7 @@ function switchTab(tabId, opts) {
   });
   contents.forEach(c => c.classList.toggle('active', c.id === tabId));
   if (window.runTabInit) window.runTabInit(tabId);
+  if (window.Cheats && Cheats.syncFab) { try { Cheats.syncFab(); } catch (e) {} }
   if (tabId === 'tab2') { var _vin = document.getElementById('verbSearchInput'); if (_vin && _vin.value) searchVerbs(); else if (typeof allVerbs !== 'undefined') renderVerbCards(allVerbs); }
   if (tabId === 'tab4') { renderStories300Filters(); renderStories300(); }
   if (tabId === 'tab6') renderVerbsTable();

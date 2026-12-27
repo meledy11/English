@@ -63,7 +63,7 @@
 
   function fresh() {
     return {
-      view: 'home', lessonId: null, step: 0,
+      view: 'home', lessonId: null, step: 0, mineOpen: false,
       micIdx: 0,
       mic: { listening: false, heard: '', score: null, err: '', scores: {} },
       dict: { idx: 0, val: '', checked: false, correct: false, revealed: false, results: [], items: null, aiUsed: false, busy: false, msg: '' },
@@ -80,6 +80,16 @@
   /* После восстановления из архива (или «⬇️ Вернуть») модуль держал старый
      список уроков в памяти — уроки появлялись только после перезагрузки.
      Теперь перечитываем хранилище по событию архива. */
+  /* свои уроки: открыто/свёрнуто запоминаем */
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (d && d.getAttribute && d.hasAttribute('data-tc-mine')) {
+      S.mineOpen = !!d.open;
+      var lbl = d.querySelector('.tc-mine-i');
+      if (lbl) lbl.textContent = d.open ? 'свернуть' : 'открыть';
+    }
+  }, true);
+
   function reloadFromStore() {
     var before = custom.length;
     custom = loadCustom();
@@ -314,10 +324,9 @@
 
     h += saveNoteHtml();
 
-    h += '<div class="tc-grid">' + allLessons().map(function (l, i) {
+    function lessonCard(l, i, mine) {
       var rec = db.done[l.id];
       var stars = rec ? rec.stars : 0;
-      var mine = custom.some(function (c) { return c.id === l.id; });
       var card = '<button type="button" class="tc-lesson' + (rec ? ' is-done' : '') + (mine ? ' is-custom' : '') + '" data-tc="open" data-id="' + l.id + '">' +
         '<div class="tc-lesson-top"><span class="tc-lesson-emoji">' + l.emoji + '</span>' +
         '<span class="tc-level tc-level-' + String(l.level || 'A1').toLowerCase() + '">' + esc(l.level || 'A1') + '</span></div>' +
@@ -330,7 +339,16 @@
         '</div></button>';
       return mine ? '<div class="tc-lesson-wrap">' + card +
         '<button type="button" class="tc-lesson-del" data-tc="gen-del" data-id="' + esc(l.id) + '" title="Удалить свой урок">🗑</button></div>' : card;
-    }).join('') + '</div>';
+    }
+    /* свои уроки — отдельной свёрнутой полосой сверху, чтобы не искать их
+       в конце длинного списка (и чтобы не оттеснять готовые уроки) */
+    if (custom.length) {
+      h += '<details class="tc-mine-box"' + (S.mineOpen ? ' open' : '') + ' data-tc-mine="1">' +
+        '<summary class="tc-mine-sum"><span>🤖 Мои уроки</span><span class="tc-mine-n">' + custom.length + '</span>' +
+        '<span class="tc-mine-i">открыть</span></summary>' +
+        '<div class="tc-grid">' + custom.map(function (l) { return lessonCard(l, 0, true); }).join('') + '</div></details>';
+    }
+    h += '<div class="tc-grid">' + TEACHER_LESSONS.map(function (l, i) { return lessonCard(l, i, false); }).join('') + '</div>';
 
     h += '<div class="tc-note">🔑 Без ключа уроки работают полностью: теория, озвучка, микрофон, диктанты и упражнения. Ключ DeepSeek добавляет кнопки «🤖 Объясни проще», «🤖 Свежие задания» и личный разбор в конце урока. Ключ вводится в «💾 Мой прогресс».</div>';
     return h;

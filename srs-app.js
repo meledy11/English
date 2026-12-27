@@ -20,7 +20,7 @@
   var SORT_KEY = 'enSrsSort:v1';
   function loadSort() { try { return localStorage.getItem(SORT_KEY) || 'due'; } catch (e) { return 'due'; } }
   function saveSort(v) { try { localStorage.setItem(SORT_KEY, v); } catch (e) {} }
-  var state = { view: 'all', q: '', editId: null, msg: '', err: '', sort: loadSort() };
+  var state = { view: 'all', q: '', editId: null, msg: '', err: '', sort: loadSort(), shown: 0 };
   var root = null;
 
   function esc(s) {
@@ -189,6 +189,8 @@
   }
 
   /* ── сборка ──────────────────────────────────────────────────────── */
+  var SRS_CAP = 40;
+
   function render() {
     root = document.getElementById('srsRoot');
     if (!root) return;
@@ -211,9 +213,13 @@
         h += '<div class="srs-empty">' + (state.q ? 'Ничего не нашлось — попробуй другое слово.' :
           'Пока пусто. Жми ➕ у любого слова в шпаргалках, ИИ-уроке или ответе учителя — оно попадёт сюда и будет возвращаться по интервалам.') + '</div>';
       } else {
+        /* список рисуем порциями: со 100+ словами страница иначе листается бесконечно */
+        var shown = state.q ? list.length : Math.min(list.length, (state.shown || SRS_CAP));
         h += '<div class="srs-list-cap">' + (dueN ? '🔔 К повторению сейчас: ' + dueN + ' · ' : '') + 'Всего: ' + list.length +
           '<button type="button" class="srs-clear" data-srs-act="clear">🧹 очистить слова</button></div>' +
-          '<div class="srs-list">' + list.map(rowHtml).join('') + '</div>';
+          '<div class="srs-list">' + list.slice(0, shown).map(rowHtml).join('') + '</div>' +
+          (shown < list.length ? '<button type="button" class="my-more" data-srs-more="1">＋ показать ещё ' +
+            Math.min(SRS_CAP, list.length - shown) + ' · показано ' + shown + ' из ' + list.length + '</button>' : '');
       }
     }
     h += '<div class="srs-foot">Боксы: b0 — новое, b1 — через день, b2 — 3 дня, b3 — неделя, b4 — 16 дней, b5 — 35 дней. ' +
@@ -281,6 +287,10 @@
 
     if ((el = t.closest('[data-srs-say]'))) { say(el.getAttribute('data-srs-say')); return; }
 
+    if ((el = t.closest('[data-srs-more]'))) {
+      state.shown = (state.shown || SRS_CAP) + SRS_CAP;
+      render(); return;
+    }
     if ((el = t.closest('[data-srs-view]'))) {
       state.view = el.getAttribute('data-srs-view'); state.editId = null; state.msg = ''; state.err = ''; render(); return;
     }

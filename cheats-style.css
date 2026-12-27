@@ -1330,3 +1330,19 @@ body.night .own-table td { border-color: #2f3d4a; }
   .bulk-badge.in { background: #3a3221; color: #e6d3a3; }
   .bulk-cap { color: #b9ad99; }
 }
+
+/* ── 🧾 результат списка: по разделам ─────────────────────────────── */
+.bulk-done { margin: 10px 0 6px; }
+.bulk-done-groups { margin-top: 8px; display: grid; gap: 6px; }
+.bulk-done-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 7px 10px; border-radius: 10px; background: #f4fbf6; border: 1px solid #cfe8d8; }
+.bulk-done-sec { font-weight: 800; font-size: .82rem; color: #2f6b45; min-width: 110px; }
+.bulk-done-words { flex: 1 1 120px; font-size: .82rem; color: #3a4a3f; }
+@media (prefers-color-scheme: dark) {
+  .bulk-done-row { background: #16261f; border-color: #26473a; }
+  .bulk-done-sec { color: #9fe0b6; }
+  .bulk-done-words { color: #cfe4d6; }
+}
+
+/* подсветка формы, к которой привела плавающая кнопка */
+.my-add.my-add-flash { box-shadow: 0 0 0 3px rgba(196,163,124,.55); border-radius: 14px; transition: box-shadow .2s; }

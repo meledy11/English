@@ -718,6 +718,20 @@
     addRenderOnly();
   }, true);
   /* поиск по своим словам — фильтр прямо в списке, без перерисовки */
+  /* переход в раздел из любых блоков лаборатории (в т.ч. из результата списка) */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-lab-go]') : null;
+    if (!b || (b.closest && b.closest('.lab-addresult'))) return;   // этот случай уже обработан
+    e.preventDefault();
+    e.stopPropagation();
+    var to = b.getAttribute('data-lab-go');
+    addw.done = null; bulk.res = null;
+    state.section = to === 'mine' ? 'mine' : to;
+    state.view = 'list'; state.q = ''; state.secQ = '';
+    render();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (er) {}
+  }, true);
+
   var findTimer = null;
   document.addEventListener('input', function (e) {
     var inp = e.target;
@@ -1369,7 +1383,7 @@
   /* ── 📋 список слов: красивая карточка по каждому ────────────────
      Вставила 10–20 слов (из тетради, из текста) → видно перевод, что это,
      семью, куда ляжет и что уже в повторении. Отмечаешь нужное — одна кнопка. */
-  var bulk = { items: [], sel: {}, msg: '', err: '' };
+  var bulk = { items: [], sel: {}, msg: '', err: '', res: null };
 
   function bulkHtml() {
     var h = '<div class="lab-card lab-bulk">' +
@@ -1414,6 +1428,22 @@
   function bulkOutHtml() {
     var h = '';
     if (bulk.err) h += '<div class="lab-err">⚠ ' + esc(bulk.err) + '</div>';
+    /* 🧾 результат: что именно легло и в какие разделы — карточкой */
+    if (bulk.res) {
+      h += '<div class="lab-done bulk-done">' +
+        '<div class="lab-done-top">✅ Добавлено слов: <b>' + bulk.res.added + '</b> — ' +
+        bulk.res.names.slice(0, 10).map(function (x) { return esc(x); }).join(' · ') +
+        (bulk.res.names.length > 10 ? ' …' : '') + '</div>' +
+        '<div class="bulk-done-groups">' + bulk.res.groups.map(function (g) {
+          return '<div class="bulk-done-row"><span class="bulk-done-sec">' + esc(cap1(CAT_LABEL[g.sec] || g.sec)) + '</span>' +
+            '<span class="bulk-done-words">' + g.words.map(function (w) { return esc(w); }).join(' · ') + '</span>' +
+            '<button type="button" class="lab-btn tiny" data-lab-go="' + esc(g.sec) + '">открыть</button></div>';
+        }).join('') + '</div>' +
+        '<div class="lab-done-btns">' +
+          '<button type="button" class="lab-btn primary" data-lab-go="mine">📚 Мои слова</button>' +
+          '<button type="button" class="lab-btn ghost" data-bulk-resx="1">✕</button>' +
+        '</div></div>';
+    }
     if (bulk.msg) h += '<div class="lab-saved-msg">' + esc(bulk.msg) + '</div>';
     if (!bulk.items.length) return h;
     var newN = bulk.items.filter(function (x) { return !x.inSrs; }).length;
@@ -1454,7 +1484,7 @@
   function bulkBuild() {
     var ta = document.getElementById('bulkList');
     var words = bulkParse(ta && ta.value);
-    bulk.err = ''; bulk.msg = '';
+    bulk.err = ''; bulk.msg = ''; bulk.res = null;
     if (!words.length) { bulk.err = 'Вставь слова — по одному в строке или через запятую.'; bulk.items = []; bulkRerender(); return; }
     bulk.items = words.map(bulkWordInfo);
     bulk.sel = {};
@@ -1478,13 +1508,20 @@
     var sel = bulk.items.filter(function (x) { return bulk.sel[x.en]; });
     bulk.err = ''; bulk.msg = '';
     if (!sel.length) { bulk.err = 'Ничего не отмечено — поставь галочки.'; bulkRerender(); return; }
-    var added = 0, places = [];
+    var added = 0, places = [], groups = {}, order = [], names = [];
     sel.forEach(function (x) {
       if (window.Memory && Memory.knows && Memory.knows(x.en)) { x.inSrs = true; return; }
       added += bulkAddOne(x.en);
       x.inSrs = true;
-      x.places.forEach(function (c) { if (places.indexOf(c) === -1) places.push(c); });
+      names.push(x.en);
+      var cats = x.places.length ? x.places : ['mine'];
+      cats.forEach(function (c) {
+        if (!groups[c]) { groups[c] = []; order.push(c); }
+        if (groups[c].indexOf(x.en) === -1) groups[c].push(x.en);
+        if (places.indexOf(c) === -1) places.push(c);
+      });
     });
+    bulk.res = added ? { added: added, names: names, groups: order.map(function (c) { return { sec: c, words: groups[c] }; }) } : null;
     bulk.msg = '✅ Добавлено слов: ' + added +
       (places.length ? ' · лежит в: ' + places.map(function (c) { return cap1(CAT_LABEL[c] || c); }).join(' · ') : '') +
       (added < sel.length ? ' · остальные уже были' : '');
@@ -1499,6 +1536,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    if (t.closest('[data-bulk-resx]')) { e.preventDefault(); bulk.res = null; bulkRerender(); return; }
     if (t.closest('#bulkGo')) { e.preventDefault(); bulkBuild(); return; }
     if (t.closest('#bulkX')) {
       e.preventDefault();
@@ -3304,6 +3342,34 @@
     } catch (e) { return 0; }
   }
 
+  /* ➕ плавающая кнопка «добавить своё слово в этот раздел»:
+     всегда под рукой, пока листаешь длинный раздел */
+  function syncFab() {
+    var btn = document.getElementById('secAddFab');
+    if (!btn) return;
+    var tab = document.querySelector('.tab-content.active');
+    var onCheats = !!(tab && tab.id === 'tab19');
+    var ok = onCheats && state.view === 'list' && state.section !== 'all'
+      && state.section !== 'lab' && !!document.querySelector('.my-add');
+    btn.hidden = !ok;
+    btn.setAttribute('data-sec', state.section || '');
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#secAddFab') : null;
+    if (!b) return;
+    e.preventDefault();
+    var box = document.querySelector('.my-add');
+    if (!box) return;
+    box.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    box.classList.add('my-add-flash');
+    setTimeout(function () { box.classList.remove('my-add-flash'); }, 1400);
+    var sec = box.getAttribute('data-my-sec') || state.section;
+    setTimeout(function () {
+      var inp = document.getElementById('myAddInput_' + sec);
+      if (inp) { try { inp.focus({ preventScroll: true }); } catch (er) { inp.focus(); } }
+    }, 320);
+  }, true);
+
   /* подсветка в баре: когда открыта лаборатория, активна именно её кнопка */
   function syncLabTab() {
     try {
@@ -3348,6 +3414,7 @@
     try { applyPaging(); } catch (e) {}
     try { bindSecFilter(); } catch (e) {}
     syncLabTab();
+    try { syncFab(); } catch (e) {}
 
     root.querySelectorAll('[data-own-strip]').forEach(function (d) {
       d.addEventListener('toggle', function () {
@@ -4348,7 +4415,8 @@
   if (window.Nav) {
     Nav.register('cheatsRoot', {
       get: function () { return state.view === 'train' ? 'train' : null; },
-      back: function () { state.view = 'list'; try { stopAll(); } catch (e) {} render(); },
+      syncFab: syncFab,
+    back: function () { state.view = 'list'; try { stopAll(); } catch (e) {} render(); },
       forward: function () { state.view = 'train'; render(); }
     });
   }
