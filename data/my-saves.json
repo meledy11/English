@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:30:17.120Z",
+  "savedAt": "2026-12-27T01:34:46.521Z",
   "summary": {
-    "srs": 178,
+    "srs": 186,
     "artifacts": 231,
     "myCards": 149,
-    "words": 110,
+    "words": 118,
     "lessons": 2
   },
   "artifacts": [
@@ -6599,6 +6599,62 @@
       "note": "в наборе «leader» · -ed",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "caring",
+      "ru": "заботливый",
+      "note": "в наборе «care»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "careful",
+      "ru": "осторожный",
+      "note": "в наборе «care»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "careless",
+      "ru": "безалаберный",
+      "note": "в наборе «care»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "carefully",
+      "ru": "осторожно",
+      "note": "в наборе «care»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "carer",
+      "ru": "",
+      "note": "в наборе «care» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "cared",
+      "ru": "",
+      "note": "в наборе «care» · -ed",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "career",
+      "ru": "",
+      "note": "в наборе «care» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "uncaring",
+      "ru": "",
+      "note": "в наборе «care» · un- +",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "lessons": [
@@ -9927,6 +9983,160 @@
         "cat": "affixes",
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:caring": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "caring",
+        "ru": "заботливый",
+        "note": "в наборе «care»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:careful": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "careful",
+        "ru": "осторожный",
+        "note": "в наборе «care»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "topics",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:careless": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "careless",
+        "ru": "безалаберный",
+        "note": "в наборе «care»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:carefully": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "carefully",
+        "ru": "осторожно",
+        "note": "в наборе «care»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "core",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:carer": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "carer",
+        "ru": "",
+        "note": "в наборе «care» · -er",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:cared": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "cared",
+        "ru": "",
+        "note": "в наборе «care» · -ed",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:career": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "career",
+        "ru": "",
+        "note": "в наборе «care» · -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:uncaring": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "uncaring",
+        "ru": "",
+        "note": "в наборе «care» · un- +",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -9989,7 +10199,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 67
+      "2026-12-27": 75
     },
     "goal": 20,
     "reminder": {
