@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:24:18.806Z",
+  "savedAt": "2026-12-27T09:25:48.844Z",
   "summary": {
-    "srs": 205,
+    "srs": 213,
     "artifacts": 252,
     "myCards": 170,
-    "words": 137,
+    "words": 145,
     "lessons": 3
   },
   "artifacts": [
@@ -7464,6 +7464,62 @@
       "note": "",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "cast",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "foresee",
+      "ru": "предвидеть",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "forecast",
+      "ru": "прогноз",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "caster",
+      "ru": "",
+      "note": "в наборе «cast» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "castor",
+      "ru": "",
+      "note": "в наборе «cast» · -or",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "recast",
+      "ru": "",
+      "note": "в наборе «cast» · re-",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "casting",
+      "ru": "",
+      "note": "в наборе «cast» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "overcast",
+      "ru": "",
+      "note": "в наборе «cast» · over-",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "lessons": [
@@ -11476,6 +11532,154 @@
         "cat": "aux",
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:cast": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "cast",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "cat": "families",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:foresee": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "foresee",
+        "ru": "предвидеть",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "cat": "families",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:forecast": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "forecast",
+        "ru": "прогноз",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "cat": "families",
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:caster": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "caster",
+        "ru": "",
+        "note": "в наборе «cast» · -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:castor": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "castor",
+        "ru": "",
+        "note": "в наборе «cast» · -or",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:recast": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "recast",
+        "ru": "",
+        "note": "в наборе «cast» · re-",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:casting": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "casting",
+        "ru": "",
+        "note": "в наборе «cast» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:overcast": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "overcast",
+        "ru": "",
+        "note": "в наборе «cast» · over-",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -11538,7 +11742,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 94
+      "2026-12-27": 102
     },
     "goal": 20,
     "reminder": {
