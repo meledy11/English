@@ -288,6 +288,13 @@
     it.en = en; it.ru = ru;
     if (patch.note != null) it.note = clean(patch.note);
     if (patch.cat != null) { it.cat = String(patch.cat).slice(0, 20); it.cats = [it.cat]; }
+    /* patch.cats раньше молча терялся — метки разделов надо уметь обновлять */
+    if (Array.isArray(patch.cats) && patch.cats.length) {
+      it.cats = patch.cats.map(function (c) {
+        var s = String(c || '').slice(0, 20);
+        return s === 'prefixes' ? 'affixes' : s;
+      }).filter(Boolean);
+    }
     if (patch.type === 'word' || patch.type === 'phrase') it.type = patch.type;
     db.srs[newId] = it;
     save(); emit();

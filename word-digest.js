@@ -229,16 +229,23 @@
           if (res.myCards.indexOf(sec) !== -1) return;
           (MyCards.all(sec) || []).forEach(function (x) {
             if (res.myCards.indexOf(sec) !== -1 || !x) return;
-            var heads = [x.base, x.en, x.aux, x.verb, x.w, x.adj, x.badge, x.title_en, x.title, x.affix, x.root];
+            var heads = [x.forWord, x.base, x.en, x.aux, x.verb, x.w, x.adj, x.badge, x.title_en, x.title, x.affix, x.root];
             for (var i = 0; i < heads.length; i++) {
               if (heads[i] && stripH(heads[i]) === w) { pushSec(sec); return; }
             }
             var hit = false;
             ['items', 'pairs', 'words'].forEach(function (k) {
               (x[k] || []).forEach(function (it) {
-                if (it && norm(it.w || it.word || it.to || it.pv || '') === w) hit = true;
+                if (it && norm(it.w || it.word || it.en || it.to || it.pv || '') === w) hit = true;
               });
             });
+            if (!hit) {
+              /* карточки без штампа forWord: слово целиком в примере/тексте (лайфхаки) */
+              try {
+                var rx = new RegExp('\\b' + String(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+                if (rx.test([x.ex, x.text, x.title, x.note, x.meaning].join(' '))) hit = true;
+              } catch (e) {}
+            }
             if (hit) pushSec(sec);
           });
         });
@@ -611,15 +618,25 @@
   function wdStrip(v) { return norm(String(v || '').replace(/^-+|-+$/g, '')); }
   function cardHitsWord(x, w) {
     if (!x) return false;
-    var heads = [x.base, x.en, x.aux, x.verb, x.w, x.adj, x.badge, x.title_en, x.title, x.affix, x.root];
+    /* forWord — слово, для которого карточку собрали в лаборатории: у лайфхака
+       и синонимов своего поля со словом может не быть (title по-русски, base — ядро
+       группы), без штампа выжимка такую карточку не узнавала */
+    var heads = [x.forWord, x.base, x.en, x.aux, x.verb, x.w, x.adj, x.badge, x.title_en, x.title, x.affix, x.root];
     for (var i = 0; i < heads.length; i++) { if (heads[i] && wdStrip(heads[i]) === w) return true; }
     var hit = false;
     ['items', 'pairs', 'words'].forEach(function (k) {
       (x[k] || []).forEach(function (it) {
-        if (it && norm(it.w || it.word || it.to || it.pv || '') === w) hit = true;
+        if (it && norm(it.w || it.word || it.en || it.to || it.pv || '') === w) hit = true;
       });
     });
-    return hit;
+    if (hit) return true;
+    /* фолбэк для карточек, созданных до штампа: слово целиком внутри примера/текста */
+    try {
+      var rx = new RegExp('\\b' + String(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+      var t = [x.ex, x.text, x.title, x.note, x.meaning].join(' ');
+      if (t && rx.test(t)) return true;
+    } catch (e) {}
+    return false;
   }
   function ownCardLines(x) {
     var head = x.base || x.en || x.aux || x.verb || x.w || x.adj || x.badge || x.title_en || x.title || x.affix || x.root || '';

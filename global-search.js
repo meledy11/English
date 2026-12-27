@@ -80,12 +80,14 @@
         MyCards.sections.forEach(function (sec) {
           (MyCards.all(sec) || []).forEach(function (x) {
             if (!x) return;
-            var en = x.base || x.en || x.w || x.adj || x.aux || x.verb || x.badge || x.title_en || x.title || x.affix || x.root || '';
+            /* forWord — слово, для которого собрана карточка (у лайфхака поля
+               со словом нет): по нему карточка находится поиском сразу */
+            var en = x.forWord || x.base || x.en || x.w || x.adj || x.aux || x.verb || x.badge || x.title_en || x.title || x.affix || x.root || '';
             add(en, x.ru || x.meaning || x.right || '', sec, 'моя карточка');
             ['items', 'pairs', 'words'].forEach(function (k) {
               (x[k] || []).forEach(function (it) {
                 if (!it) return;
-                add(it.w || it.word || it.to || it.pv || '', it.ru || it.trans || '', sec, 'моя карточка');
+                add(it.w || it.word || it.en || it.to || it.pv || '', it.ru || it.trans || '', sec, 'моя карточка');
               });
             });
           });

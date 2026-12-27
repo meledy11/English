@@ -245,7 +245,10 @@
     }
     if (!list.length) return;
     /* цели ИИ-комплекта фиксируем ДО render(): после перерисовки формы
-       включённые в выжимке разделы ещё не применены к новым чипсам */
+       включённые в выжимке разделы ещё не применены к новым чипсам.
+       touchedNow снимаем ДО labAiTargets: он сбрасывает выборы, а нам надо
+       запомнить кликнутые в выжимке разделы в сохранённый набор (ниже) */
+    var touchedNow = (addw.touchedCats || []).slice();
     var famTargets = labAiTargets(famCatSel);
     var added = 0, skipped = 0, places = [], addedNames = [];
     list.forEach(function (x) {
@@ -266,19 +269,11 @@
     });
     addw.done = { word: base, added: added, skipped: skipped, names: addedNames, places: places, total: list.length };
     addw.err = ''; addw.msg = '';
-    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
-    try { if (window.WordDigest.invalidateSet) WordDigest.invalidateSet(); } catch (e) {}
-    render();
-    var msg = '✅ Набор «' + base + '»: добавлено ' + added + ' из ' + list.length +
-      (skipped ? ' · уже было: ' + skipped : '') +
-      (places.length ? ' · ' + places.map(function (c) { return CAT_LABEL[c] || c; }).join(' · ') : '');
-    try { if (window.Guard && Guard.toast) Guard.toast(msg); } catch (e) {}
-    /* v152: если раздел выбран сама (категория или включён в выжимке) — карточка
-       раздела для базового слова соберётся с ИИ сразу; уже есть — не вызываем */
-    if (famTargets.length && addw.done) {
-      /* даже если все слова набора уже были (added === 0): выбранные сейчас
-         категории достраиваем — sectionHasCard отсекает существующие без ИИ.
-         И слово в памяти помечаем этими разделами, чтобы раздел его «видел» */
+    /* метки разделов и сохранённый набор — ДО render(): перерисовка выжимки
+       внутри render() должна уже видеть новые категории слова.
+       Раньше эта пометка стояла после render() и к тому же терялась в
+       Memory.update (поле cats там не применялось) — категории не появлялись */
+    if (famTargets.length) {
       try {
         if (window.Memory && Memory.allCards && Memory.update) {
           var bc = Memory.allCards().filter(function (c) { return c && normEn(c.en) === normEn(base); })[0];
@@ -289,14 +284,53 @@
           }
         }
       } catch (e) {}
+      /* кликнутые в выжимке разделы запоминаем надолго: путь набора раньше
+         saveCats не вызывал вовсе — после перезахода выбор терялся и
+         повторное нажатие ничего не создавало */
+      if (touchedNow.length) {
+        try {
+          var prevLock = savedCats();
+          var mergedCats = (prevLock && prevLock.cats ? prevLock.cats.slice() : []);
+          touchedNow.forEach(function (tc) { if (mergedCats.indexOf(tc) === -1) mergedCats.push(tc); });
+          saveCats(mergedCats);
+        } catch (e) {}
+      }
+    }
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+    try { if (window.WordDigest.invalidateSet) WordDigest.invalidateSet(); } catch (e) {}
+    render();
+    /* render() пересобирает форму с пустым полем ввода — возвращаем слово и
+       перерисовываем выжимку, иначе после нажатия оставалась пустая форма */
+    try {
+      var awEl = document.getElementById('addWordEn');
+      if (awEl && !awEl.value) awEl.value = base;
+      updateAddWordInfo();
+    } catch (e) {}
+    var msg = '✅ Набор «' + base + '»: добавлено ' + added + ' из ' + list.length +
+      (skipped ? ' · уже было: ' + skipped : '') +
+      (places.length ? ' · ' + places.map(function (c) { return CAT_LABEL[c] || c; }).join(' · ') : '');
+    try { if (window.Guard && Guard.toast) Guard.toast(msg); } catch (e) {}
+    /* v152: если раздел выбран сама (категория или включён в выжимке) — карточка
+       раздела для базового слова соберётся с ИИ сразу; уже есть — не вызываем */
+    if (famTargets.length && addw.done) {
+      /* даже если все слова набора уже были (added === 0): выбранные сейчас
+         категории достраиваем — sectionHasCard отсекает существующие без ИИ */
       addw.done.aiNote = '🤖 Собираю карточку в выбранный раздел…';
       addRenderOnly();
+      /* после создания карточек выжимку на экране перерисовываем заново:
+         раньше обновлялся только блок результата, и новые категории в
+         видимой выжимке не появлялись, пока слово не вводили ещё раз */
+      var refreshDigest = function () {
+        try { digestInto('addWordDigest', base, true); applySavedCats(); } catch (e) {}
+      };
       labSectionCards(base, famTargets).then(function (notes) {
         if (addw.done) addw.done.aiNote = notes.join(' · ');
         addRenderOnly();
+        refreshDigest();
       }, function () {
         if (addw.done) addw.done.aiNote = '';
         addRenderOnly();
+        refreshDigest();
       });
     }
   }
@@ -941,12 +975,14 @@
     push(explicitCat);
     (addw.touchedCats || []).forEach(push);
     /* сохранённый набор («настроила один раз — дальше все слова туда») —
-       тоже заданные категории: берём включённые в выжимке, кроме вручную снятых */
+       тоже заданные категории, кроме вручную снятых. Раньше требовали ещё и
+       включённый чип в DOM, но applySavedCats работает по таймеру ~200мс:
+       быстрое нажатие кнопки теряло сохранённый выбор целиком */
     var savedCatsNow = savedCats();
     if (savedCatsNow && savedCatsNow.cats) {
       savedCatsNow.cats.forEach(function (id) {
         if (addw.catVeto && addw.catVeto[id]) return;
-        if (document.querySelector('#addWordDigest .wd-cat[data-wd-cat="' + id + '"].on')) push(id);
+        push(id);
       });
     }
     resetCatChoices();                    // выбор потреблён — для следующего слова заново
@@ -963,10 +999,16 @@
         var lst = MyCards.all(sec) || [];
         for (var i = 0; i < lst.length; i++) {
           var x = lst[i];
-          var heads = [x.base, x.en, x.w, x.adj, x.aux, x.verb, x.badge, x.title_en, x.title, x.affix, x.root];
+          var heads = [x.forWord, x.base, x.en, x.w, x.adj, x.aux, x.verb, x.badge, x.title_en, x.title, x.affix, x.root];
           for (var j = 0; j < heads.length; j++) {
             if (heads[j] && strip(heads[j]) && strip(heads[j]) === nwt) return true;
           }
+          /* карточки без штампа (до исправления): у лайфхака поля со словом нет —
+             ищем слово целиком в примере/тексте, иначе создастся дубль */
+          try {
+            var rxSec = new RegExp('\\b' + String(nwt).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
+            if (rxSec.test([x.ex, x.text, x.title, x.note, x.meaning].join(' '))) return true;
+          } catch (e) {}
         }
       }
     } catch (e) {}
@@ -1004,6 +1046,10 @@
       if (!data || data.raw || !hasField || !cardFits(sec, data)) return 'fail';
       data.emoji = data.emoji || '✨';
       data.tone = data.tone || 'c-lav';
+      /* штамп: для какого слова собрана карточка. У лайфхаков/синонимов поля со
+         словом может не быть — без штампа выжимка и поиск карточку не находили,
+         а повторное нажатие создавало дубль */
+      if (!data.forWord) data.forWord = en;
       var added = MyCards.add(sec, data);
       if (!added) return 'fail';
       if (window.AI && AI.saveArt) {
