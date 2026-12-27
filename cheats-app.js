@@ -237,7 +237,7 @@
     var base = String(word || '').trim();
     var list = (WordDigest.set ? WordDigest.set(base) : []).slice();
     if (!list.length) return;
-    var added = 0, skipped = 0, places = [];
+    var added = 0, skipped = 0, places = [], addedNames = [];
     list.forEach(function (x) {
       var en = x.en;
       if (Memory.knows && Memory.knows(en)) {
@@ -251,8 +251,11 @@
         note: x.en === base ? '' : ('в наборе «' + base + '»' + (x.affix ? ' · ' + x.affix : ''))
       }, 'new');
       added++;
+      addedNames.push(en);
       cats.forEach(function (c) { if (places.indexOf(c) === -1) places.push(c); });
     });
+    addw.done = { word: base, added: added, skipped: skipped, names: addedNames, places: places, total: list.length };
+    addw.err = ''; addw.msg = '';
     try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
     try { if (window.WordDigest.invalidateSet) WordDigest.invalidateSet(); } catch (e) {}
     render();
@@ -481,12 +484,11 @@
     });
     return out;
   }
-  /* один раз за сессию: точные копии (то же слово И тот же перевод) убираем сами */
+  /* Карточки не удаляются автоматически никогда: раньше при первом открытии
+     лаборатория молча стирала «точные копии». Теперь только вручную —
+     кнопкой «♻️ убрать дубли» в «📚 Мои слова». */
   function autoDedupeMyWords() {
-    try {
-      if (localStorage.getItem('enDedup:v142')) return 0;
-      localStorage.setItem('enDedup:v142', '1');
-    } catch (e) { return 0; }
+    return 0;
     var seen = {}, exact = [];
     myWordsRaw().forEach(function (c) {
       var k = normEn(c.en) + '\u0001' + normEn(c.ru);
@@ -573,9 +575,37 @@
     return h;
   }
 
+  /* 🧾 что именно легло и куда — с переходом в раздел одним нажатием */
+  /* «🌱 семьи» → «🌱 Семьи»: поднимаем первую букву, даже если перед ней эмодзи */
+  function cap1(x) { return String(x || '').replace(/([а-яёa-z])/, function (m) { return m.toUpperCase(); }); }
+  function labDoneHtml() {
+    var d = addw.done;
+    if (!d) return '';
+    var places = (d.places || []).filter(function (c) { return CAT_LABEL[c]; });
+    var names = (d.names || []).filter(Boolean);
+    var h = '<div class="lab-done">' +
+      '<div class="lab-done-top">✅ <b>' + esc(d.word) + '</b> — ' +
+      (d.added ? 'добавлено слов: <b>' + d.added + '</b>' + (d.total > d.added ? ' из ' + d.total : '')
+        : 'новых слов нет — всё уже было') +
+      (d.skipped ? ' · уже было: ' + d.skipped : '') + '</div>' +
+      (names.length ? '<div class="lab-done-names">' + names.slice(0, 12).map(function (x) { return esc(x); }).join(' · ') +
+        (names.length > 12 ? ' …' : '') + '</div>' : '') +
+      '<div class="lab-done-where">' + (places.length
+        ? 'Лежит в: ' + places.map(function (c) { return '<b>' + esc(cap1(CAT_LABEL[c])) + '</b>'; }).join(' · ')
+        : 'Слово в повторении и в «📚 Мои слова»') + '</div>' +
+      '<div class="lab-done-btns">' +
+      '<button type="button" class="lab-btn primary" data-lab-go="mine">📚 Мои слова</button>' +
+      places.slice(0, 3).map(function (c) {
+        return '<button type="button" class="lab-btn" data-lab-go="' + esc(c) + '">' + esc(cap1(CAT_LABEL[c])) + '</button>';
+      }).join('') +
+      '<button type="button" class="lab-btn ghost" data-lab-done-x="1">✕</button>' +
+      '</div></div>';
+    return h;
+  }
+
   function addResultHtml() {
     var autoRemoved = autoDedupeMyWords();
-    var h = '';
+    var h = labDoneHtml();
     if (autoRemoved) h += '<div class="lab-saved-msg">♻️ Убрала ' + autoRemoved + ' точных повтор' + (autoRemoved === 1 ? '' : 'а') + ' — по одному слову на карточку.</div>';
     if (addw.msg) h += '<div class="lab-saved-msg">✅ ' + esc(addw.msg) + '</div>';
     if (addw.err) h += '<div class="lab-err">⚠ ' + esc(addw.err) + '</div>';
@@ -922,6 +952,8 @@
       if (!got.length || (got.length === 1 && got[0] === 'mine')) onlyMine++;
       got.forEach(function (cat) { if (cat !== 'dict' && places.indexOf(cat) === -1) places.push(cat); });
     });
+    addw.done = { word: words[0], added: addw.items.length, skipped: 0, places: places,
+      names: addw.items.map(function (c) { return c.en; }), total: addw.items.length };
     addw.msg = (addw.items.length === 1 ? 'Добавлено в повторение' : 'Добавлено слов: ' + addw.items.length) +
       (places.length ? ' · ' + places.map(function (x) { return CAT_LABEL[x] || x; }).join(' · ') : '') + '.';
     if (onlyMine) {
@@ -1389,6 +1421,18 @@
     if (awBox && awBox.getAttribute('data-bound') !== '1') {
       awBox.setAttribute('data-bound', '1');
       awBox.addEventListener('click', function (e) {
+        var goBtn = e.target.closest ? e.target.closest('[data-lab-go]') : null;
+        if (goBtn) {
+          var to = goBtn.getAttribute('data-lab-go');
+          addw.done = null;
+          state.section = to === 'mine' ? 'mine' : to;
+          state.view = 'list'; state.q = ''; state.secQ = '';
+          render();
+          try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (er) {}
+          return;
+        }
+        var doneX = e.target.closest ? e.target.closest('[data-lab-done-x]') : null;
+        if (doneX) { addw.done = null; addRenderOnly(); return; }
         var dd = e.target.closest ? e.target.closest('[data-addw-dedup]') : null;
         if (dd && window.Memory) {
           var ids = myWordDupIds();
@@ -2666,6 +2710,13 @@
       '<div class="ch-hero-emoji">📌</div>' +
       '<div class="ch-hero-txt"><h2>Шпаргалки</h2>' +
       '<p>Короткие таблицы с переводом на русский: кто с кем дружит, что за чем идёт и что это значит. Всё в карточках, с озвучкой и ☆.</p></div></div>';
+    if (state.view !== 'train' && state.section !== 'lab') {
+      /* 🧪 лаборатория — главный инструмент раздела, вход в один клик */
+      html += '<button type="button" class="ch-lab-entry" data-ch-goto="lab">' +
+        '<span style="font-size:1.35rem;">🧪</span>' +
+        '<span>Лаборатория слова' +
+        '<small>впиши слово → увидишь семью, приставки, суффиксы и куда всё ляжет → «Добавить»</small></span></button>';
+    }
     if (state.view !== 'train') {
       html += '<div class="ch-searchbar ch-searchbar-top">' +
         '<span class="ch-search-ico" aria-hidden="true">🔍</span>' +

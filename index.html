@@ -50,6 +50,20 @@ body.fullscreen-table .card-body.open { max-height:none; overflow:visible; }
 /* вкладки первой необходимости: ИИ-учитель, шпаргалки, переводчик, ИИ-разбор,
    таблицы, глаголы — стоят сразу после «Главной» и чуть выделены */
 .tabs .tab-btn.tab-pin { border-color:#c8a97c; box-shadow: inset 0 0 0 1px rgba(196,163,90,.35); }
+/* полоска «архив» сверху Главной: сохранение и возврат в один тап */
+.pg-strip { display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  margin: 6px 0 12px; padding: 10px 14px; border-radius: 14px;
+  background: #e4f3f1; border: 1.5px solid #a9d6d1; color:#0a5c55;
+  font-size:.86rem; font-weight:700; }
+.pg-strip .pg-strip-txt { flex:1 1 180px; min-width:0; }
+.pg-strip button { font-family:inherit; font-size:.8rem; font-weight:800; cursor:pointer;
+  border-radius:10px; padding:7px 12px; border:1.5px solid #7cc3bc; background:#fffdf8; color:#0a5c55; }
+.pg-strip button.primary { background:linear-gradient(135deg,#0f8d83,#0a5c55); border-color:#0a5c55; color:#fff; }
+@media (prefers-color-scheme: dark) {
+  .pg-strip { background:#12332f; border-color:#1f524d; color:#8fe0d6; }
+  .pg-strip button { background:#0f2a27; color:#8fe0d6; border-color:#1f524d; }
+  .pg-strip button.primary { background:linear-gradient(135deg,#0f8d83,#0a5c55); color:#fff; }
+}
 .tab-content.active { display:block; }
 .card {
   background:linear-gradient(145deg, #fff5e6 0%, #faeecb 100%);
@@ -751,6 +765,8 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 
 <!-- ГЛАВНАЯ: карта приложения -->
 <div id="tab0" class="tab-content active">
+  <!-- ☁️ полоска сохранности: архив всегда на виду, без прокрутки -->
+  <div id="homeArchiveStrip" class="pg-strip">☁️ Архив: проверяю…</div>
   <div class="card">
     <div class="card-header" onclick="toggleCard(this)">
       <div class="title-group"><span class="assoc-emoji">🏠🗺️</span><span class="rule-name">Карта приложения — начни здесь</span></div>

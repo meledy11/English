@@ -408,8 +408,43 @@
       .then(function () { return payload; });
   }
 
+  /* ── полоска «архив» в самом верху Главной ─────────────────────── */
+  function renderStrip() {
+    var host = document.getElementById('homeArchiveStrip');
+    if (!host) return;
+    var s = summary(collect());
+    var st = {};
+    try { st = (window.GitSync && GitSync.state) ? GitSync.state() : {}; } catch (e) { st = {}; }
+    var when = '';
+    if (st.lastPush) {
+      var d = new Date(st.lastPush);
+      if (!isNaN(d)) when = ' · сохранено ' + d.toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+    }
+    host.innerHTML = '<span class="pg-strip-txt">☁️ Архив: <b>' + s.artifacts + '</b> наработок · <b>' +
+      s.lessons + '</b> уроков · <b>' + s.keys + '</b> записей в браузере' + when + '</span>' +
+      '<button type="button" class="primary" id="pgStripArchive">☁️ Открыть архив</button>' +
+      '<button type="button" id="pgStripRestore">⬇️ Вернуть</button>';
+    var go = document.getElementById('pgStripArchive');
+    if (go) go.addEventListener('click', function () { try { switchTab('tab35'); } catch (e) {} });
+    var back = document.getElementById('pgStripRestore');
+    if (back) back.addEventListener('click', function () {
+      host.querySelector('.pg-strip-txt').innerHTML = '⏳ Читаю архив из репозитория…';
+      var job = (window.GitSync && GitSync.pullPublic) ? GitSync.pullPublic() : Promise.resolve({ ok: false, error: 'архив недоступен' });
+      job.then(function (r) {
+        if (r && r.ok) {
+          toast('☁️ Из архива вернул: ' + (r.added || 0) + ' записей' + (r.lessons ? ' · уроков: ' + r.lessons : ''));
+          setTimeout(function () { location.reload(); }, 900);
+        } else {
+          toast('⚠ ' + ((r && r.error) || 'в архиве пусто'));
+          renderStrip();
+        }
+      });
+    });
+  }
+
   /* ── рендер блока на Главной ─────────────────────────────────────── */
   function render() {
+    renderStrip();
     var host = document.getElementById('homeProgress');
     if (!host) return;
     var s = summary(collect());

@@ -1217,3 +1217,31 @@ body.night .own-table td { border-color: #2f3d4a; }
 .ch-secfilter-info { flex: 0 0 auto; font-size: .74rem; font-weight: 700; color: #8b6946; }
 .ch-secfilter-info.none { display: none; }
 .ch-sec-hide { display: none !important; }
+
+/* ── 🧾 результат работы лаборатории: что легло и куда ─────────────── */
+.lab-done {
+  margin: 10px 0 4px; padding: 12px 14px; border-radius: 14px;
+  background: #eef9f1; border: 1.5px solid #b7e0c5; color: #23402c;
+}
+.lab-done-top { font-size: .95rem; }
+.lab-done-names { margin-top: 6px; font-size: .82rem; color: #2f6b45; word-break: break-word; }
+.lab-done-where { margin-top: 6px; font-size: .82rem; color: #4a5f52; }
+.lab-done-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.lab-done-btns .lab-btn { padding: 8px 13px; font-size: .82rem; }
+
+/* вход в лабораторию всегда на виду, не в свёрнутом блоке */
+.ch-lab-entry {
+  display: flex; align-items: center; gap: 10px; margin: 10px 0 4px;
+  padding: 12px 14px; border-radius: 14px; cursor: pointer; text-align: left; width: 100%;
+  background: linear-gradient(135deg, #e4f3f1, #d7ecea); border: 1.5px solid #a9d6d1; color: #0a5c55;
+  font-family: inherit; font-size: .92rem; font-weight: 800;
+}
+.ch-lab-entry:hover { filter: brightness(1.03); }
+.ch-lab-entry small { display: block; font-weight: 600; font-size: .76rem; color: #4a6f6b; margin-top: 2px; }
+@media (prefers-color-scheme: dark) {
+  .lab-done { background: #14312a; border-color: #1f5245; color: #d8efe2; }
+  .lab-done-names { color: #9fd6b4; }
+  .lab-done-where { color: #b6c8bc; }
+  .ch-lab-entry { background: linear-gradient(135deg, #12332f, #0f2a27); border-color: #1f524d; color: #8fe0d6; }
+  .ch-lab-entry small { color: #9dbfba; }
+}
