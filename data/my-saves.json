@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T11:12:40.993Z",
+  "savedAt": "2026-12-27T11:14:11.036Z",
   "summary": {
     "srs": 231,
-    "artifacts": 286,
-    "myCards": 203,
+    "artifacts": 287,
+    "myCards": 204,
     "words": 159,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5r34cjphff",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: become",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** become\n**emoji:** 🔄\n**Перевод:** становиться\n\n**items:**\n- **w:** get · **Перевод:** становиться (разг., о состоянии) · **ex:** It's getting dark. — Темнеет.\n- **w:** turn · **Перевод:** становиться (о возрасте, погоде, цвете) · **ex:** He turned forty last week. — На прошлой неделе ему исполнилось сорок.\n- **w:** go · **Перевод:** становиться (обычно к худшему) · **ex:** The milk went bad. — Молоко испортилось.\n- **w:** grow · **Перевод:** становиться постепенно · **ex:** She grew tired of waiting. — Она постепенно устала ждать.\n- **w:** come · **Перевод:** становиться (в устойчивых сочетаниях) · **ex:** Everything came true. — Всё сбылось.\n**tone:** c-lav",
+      "at": 1798370035651
+    },
     {
       "id": "ai:my5r1asbcmri",
       "type": "ai",
@@ -4940,6 +4949,41 @@
       }
     ],
     "synonyms": [
+      {
+        "base": "become",
+        "emoji": "🔄",
+        "ru": "становиться",
+        "items": [
+          {
+            "w": "get",
+            "ru": "становиться (разг., о состоянии)",
+            "ex": "It's getting dark. — Темнеет."
+          },
+          {
+            "w": "turn",
+            "ru": "становиться (о возрасте, погоде, цвете)",
+            "ex": "He turned forty last week. — На прошлой неделе ему исполнилось сорок."
+          },
+          {
+            "w": "go",
+            "ru": "становиться (обычно к худшему)",
+            "ex": "The milk went bad. — Молоко испортилось."
+          },
+          {
+            "w": "grow",
+            "ru": "становиться постепенно",
+            "ex": "She grew tired of waiting. — Она постепенно устала ждать."
+          },
+          {
+            "w": "come",
+            "ru": "становиться (в устойчивых сочетаниях)",
+            "ex": "Everything came true. — Всё сбылось."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:synonyms:my5r34cgzvc"
+      },
       {
         "base": "throw",
         "emoji": "🤾",
