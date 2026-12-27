@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T00:32:57.509Z",
+  "savedAt": "2026-12-27T00:36:10.626Z",
   "summary": {
-    "srs": 171,
-    "artifacts": 222,
-    "myCards": 139,
-    "words": 104,
+    "srs": 172,
+    "artifacts": 224,
+    "myCards": 140,
+    "words": 105,
     "lessons": 1
   },
   "artifacts": [
+    {
+      "id": "ai:my54aqh7k55w",
+      "type": "ai",
+      "title": "Новые слова: meet",
+      "kind": "words",
+      "tab": "tab19",
+      "body": "**meet** [miːt] — встречать(ся), знакомиться · глагол\n- Let's meet at the station at six. — Давай встретимся на вокзале в шесть.\n- 💡 meet somebody — без предлога; meet with — офиц. переговоры\n- Родня: meeting (встреча, собрание), met (встретил (Past/Part. II)), meet up (встретиться (разг.))",
+      "at": 1798331759756
+    },
+    {
+      "id": "ai:my5478djd1lz",
+      "type": "ai",
+      "title": "Моя карточка · linkers: outside",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** outside\n**Перевод:** вне, за пределами; кроме\n**Заметка:** как связка: outside (of) + сущ. — «за пределами чего-то», часто с оттенком исключения; в значении «кроме» книжное/формальное\n**ex:** Outside of work, he has few interests.\n**exru:** За пределами работы у него мало интересов.\n**emoji:** 🚪\n**fn:** добавить мысль\n**tone:** c-lav",
+      "at": 1798331596327
+    },
     {
       "id": "ai:my546eya4ai7",
       "type": "ai",
@@ -4449,6 +4467,18 @@
     ],
     "linkers": [
       {
+        "en": "outside",
+        "ru": "вне, за пределами; кроме",
+        "note": "как связка: outside (of) + сущ. — «за пределами чего-то», часто с оттенком исключения; в значении «кроме» книжное/формальное",
+        "ex": "Outside of work, he has few interests.",
+        "exru": "За пределами работы у него мало интересов.",
+        "emoji": "🚪",
+        "fn": "добавить мысль",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my5478dg16m"
+      },
+      {
         "en": "let",
         "ru": "пусть; давай(те)",
         "note": "Берут, чтобы предложить действие или выразить пожелание: let + объект + инфинитив без to. В связках встречается в let alone — «не говоря уже о».",
@@ -6367,6 +6397,13 @@
       "en": "outside",
       "ru": "",
       "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "meet",
+      "ru": "встречать(ся), знакомиться",
+      "note": "meet somebody — без предлога; meet with — офиц. переговоры",
       "box": 0,
       "due": "2026-12-27"
     }
@@ -9383,6 +9420,44 @@
         "cat": "families",
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:meet": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "meet",
+        "ru": "встречать(ся), знакомиться",
+        "note": "meet somebody — без предлога; meet with — офиц. переговоры",
+        "pos": "глагол",
+        "ipa": "[miːt]",
+        "family": [
+          {
+            "word": "meeting",
+            "ru": "встреча, собрание",
+            "affix": ""
+          },
+          {
+            "word": "met",
+            "ru": "встретил (Past/Part. II)",
+            "affix": ""
+          },
+          {
+            "word": "meet up",
+            "ru": "встретиться (разг.)",
+            "affix": ""
+          }
+        ],
+        "type": "word",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "core",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -9445,7 +9520,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 59
+      "2026-12-27": 60
     },
     "goal": 20,
     "reminder": {
