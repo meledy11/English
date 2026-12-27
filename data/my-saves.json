@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:44:00.842Z",
+  "savedAt": "2026-12-27T01:46:39.715Z",
   "summary": {
-    "srs": 186,
+    "srs": 201,
     "artifacts": 235,
     "myCards": 151,
-    "words": 118,
+    "words": 133,
     "lessons": 2
   },
   "artifacts": [
@@ -6715,6 +6715,111 @@
       "note": "в наборе «care» · un- +",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "taker",
+      "ru": "",
+      "note": "в наборе «take» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "taken",
+      "ru": "",
+      "note": "в наборе «take» · -en",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "taking",
+      "ru": "",
+      "note": "в наборе «take» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "retake",
+      "ru": "",
+      "note": "в наборе «take» · re-",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "intake",
+      "ru": "",
+      "note": "в наборе «take» · in-",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "mistake",
+      "ru": "",
+      "note": "в наборе «take» · mis-",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "overtake",
+      "ru": "",
+      "note": "в наборе «take» · over-",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "mistaken",
+      "ru": "",
+      "note": "в наборе «take» · mis- + -en",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "mistaking",
+      "ru": "",
+      "note": "в наборе «take» · mis- + -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "overtaken",
+      "ru": "",
+      "note": "в наборе «take» · over- + -en",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "overtaking",
+      "ru": "",
+      "note": "в наборе «take» · over- + -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "undertaker",
+      "ru": "",
+      "note": "в наборе «take» · under- + -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "undertaken",
+      "ru": "",
+      "note": "в наборе «take» · under- + -en",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "undertaking",
+      "ru": "",
+      "note": "в наборе «take» · under- + -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "take",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "lessons": [
@@ -10197,6 +10302,297 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:taker": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "taker",
+        "ru": "",
+        "note": "в наборе «take» · -er",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:taken": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "taken",
+        "ru": "",
+        "note": "в наборе «take» · -en",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:taking": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "taking",
+        "ru": "",
+        "note": "в наборе «take» · -ing",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:retake": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "retake",
+        "ru": "",
+        "note": "в наборе «take» · re-",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:intake": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "intake",
+        "ru": "",
+        "note": "в наборе «take» · in-",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:mistake": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "mistake",
+        "ru": "",
+        "note": "в наборе «take» · mis-",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:overtake": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "overtake",
+        "ru": "",
+        "note": "в наборе «take» · over-",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:mistaken": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "mistaken",
+        "ru": "",
+        "note": "в наборе «take» · mis- + -en",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:mistaking": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "mistaking",
+        "ru": "",
+        "note": "в наборе «take» · mis- + -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:overtaken": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "overtaken",
+        "ru": "",
+        "note": "в наборе «take» · over- + -en",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:overtaking": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "overtaking",
+        "ru": "",
+        "note": "в наборе «take» · over- + -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:undertaker": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "undertaker",
+        "ru": "",
+        "note": "в наборе «take» · under- + -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:undertaken": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "undertaken",
+        "ru": "",
+        "note": "в наборе «take» · under- + -en",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:undertaking": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "undertaking",
+        "ru": "",
+        "note": "в наборе «take» · under- + -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:take": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "take",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "phrasal",
+        "cats": [
+          "phrasal",
+          "core",
+          "topics",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -10259,7 +10655,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 75
+      "2026-12-27": 90
     },
     "goal": 20,
     "reminder": {
