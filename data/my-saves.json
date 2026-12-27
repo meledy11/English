@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:57:53.691Z",
+  "savedAt": "2026-12-27T01:59:30.632Z",
   "summary": {
     "srs": 201,
-    "artifacts": 238,
+    "artifacts": 239,
     "myCards": 154,
     "words": 133,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my579wxn3luw",
+      "type": "ai",
+      "title": "Лаборатория слова: both",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** both\n**Часть речи:** местоимение / определитель (determiner), также наречие\n**Значение:** оба, обе; и тот и другой\n**Пример:** Both answers are correct. — Оба ответа верны.\n**Почему:** Приставки и суффикса нет: both — цельное корневое слово.\n\n**close:**\n- **Слово:** bother · **Перевод:** беспокоить\n- **Слово:** booth · **Перевод:** кабинка, киоск\n**Заметка:** both ставится перед существительным во мн. числе: both books.",
+      "at": 1798336760315
+    },
     {
       "id": "ai:my56wta0t1np",
       "type": "ai",
