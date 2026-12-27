@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T15:10:35.462Z",
+  "savedAt": "2026-12-27T15:15:18.616Z",
   "summary": {
     "srs": 266,
-    "artifacts": 365,
+    "artifacts": 366,
     "myCards": 287,
     "words": 193,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my5zpb22irp0",
+      "type": "ai",
+      "title": "Лаборатория слова: seek",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** seek\n**Часть речи:** глагол\n**Значение:** искать, стремиться (к чему-либо)\n**Пример:** He is seeking a new job. — Он ищет новую работу.\n**Почему:** Слово без приставки и суффикса, поэтому разбирать нечего: seek — целая основа.\n\n**close:**\n- **Слово:** seem · **Перевод:** казаться\n- **Слово:** seed · **Перевод:** семя\n- **Слово:** sick · **Перевод:** больной\n**Заметка:** seek — неправильный глагол: seek — sought — sought.",
+      "at": 1798384507706
+    },
     {
       "id": "ai:my5zj8mb0xao",
       "type": "ai",
