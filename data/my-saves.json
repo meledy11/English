@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T14:25:27.456Z",
+  "savedAt": "2026-12-27T14:26:57.426Z",
   "summary": {
     "srs": 260,
-    "artifacts": 348,
+    "artifacts": 350,
     "myCards": 266,
     "words": 187,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my5xxnjj3khg",
+      "type": "ai",
+      "title": "Проще: I consider it too late — три варианта одной мысли",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Представь, что `consider` — это строгий профессор: он не терпит лишних слов и сразу ставит `it` на место. А `reckon` — простой сосед: ему можно всё, он любит вставлять `is`.\n\nПравило на пальцах. После `consider` говорим: consider + it + прилагательное. Никакого `is`! `I consider it too late` — «я считаю это слишком поздно». Слово `it` обязательно, оно как клей между `consider` и оценкой. А после `reckon` — обычное предложение с `is`: `I reckon it's too late`. Тут `it's` = it is, и это нормально.\n\nТри примера:\nI consider it too late. — Я считаю, что это слишком поздно.\nI reckon it's too late. — По-моему, уже слишком поздно.\nShe considers it important. — Она считает это важным.\n\nЛайфхак: если сказал `consider` — мысленно запрети себе `is` и вставь `it`. Если сказал `reckon` — смело говори `it's`. Проверка: `consider it late` — да; `consider it is late` — нет.\n\nОговорка: `consider` в значении «считать» — книжнее, `reckon` — разговорнее, но на A2 это не критично.",
+      "at": 1798381537904
+    },
+    {
+      "id": "ai:my5xxjils92a",
+      "type": "ai",
+      "title": "Примеры: I consider it too late — три варианта одной мысли",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "I consider it too late — Я считаю, что уже слишком поздно.\nI consider it a good idea — Я считаю это хорошей идеей.\nI reckon it's too late — По-моему, уже слишком поздно.\nI consider it too expensive — Я считаю, что это слишком дорого.\nI reckon it's a good café — По-моему, это хорошее кафе.\nI consider it too difficult for us — Я считаю, что это слишком трудно для нас.",
+      "at": 1798381532685
+    },
     {
       "id": "ai:my5xsyrrj6mf",
       "type": "ai",
