@@ -1,15 +1,60 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T11:20:33.596Z",
+  "savedAt": "2026-12-27T11:28:32.749Z",
   "summary": {
     "srs": 239,
-    "artifacts": 298,
-    "myCards": 215,
+    "artifacts": 303,
+    "myCards": 220,
     "words": 167,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5rlo2x8u35",
+      "type": "ai",
+      "title": "Моя карточка · linkers: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** in short\n**Перевод:** короче говоря\n**Заметка:** итог или сжатая формулировка сказанного; ставят в начале предложения\n**ex:** In short, the plan is too expensive.\n**exru:** Короче говоря, план слишком дорогой.\n**emoji:** 📌\n**fn:** итог\n**tone:** c-lav",
+      "at": 1798370901033
+    },
+    {
+      "id": "ai:my5rlndcr2v3",
+      "type": "ai",
+      "title": "Моя карточка · adjprep: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**adj:** wring from\n**prep:** from\n**Перевод:** вырывать, вымогать у кого-л.\n**ex:** He wrung a confession from her.\n**exru:** Он вырвал у неё признание.\n**emoji:** 💧\n**tone:** c-lav",
+      "at": 1798370900112
+    },
+    {
+      "id": "ai:my5rlml4t70o",
+      "type": "ai",
+      "title": "Моя карточка · life: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** wring: неправильный глагол\n**Метка:** Грамматика\n**emoji:** 🧺\n**text:** Wring — неправильный глагол: wring — wrung — wrung. Часто путают с ring (rang/rung) и с wrong. Wring значит «выжимать, выкручивать» (бельё, руки).\n**ex:** She wrung out the wet towel and hung it up. — Она выжала мокрое полотенце и повесила его.\n**tone:** c-lav",
+      "at": 1798370899096
+    },
+    {
+      "id": "ai:my5rllpnsj9w",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** wring\n**emoji:** 💧\n**Перевод:** выжимать, выкручивать\n\n**items:**\n- **w:** squeeze · **Перевод:** сжимать, выдавливать (нейтральное) · **ex:** Squeeze the lemon into the glass.\n- **w:** twist · **Перевод:** выкручивать, скручивать · **ex:** She twisted the wet towel.\n- **w:** press · **Перевод:** давить, отжимать под прессом · **ex:** Press the juice out of the grapes.\n- **w:** screw · **Перевод:** выкручивать с усилием (разг.) · **ex:** He screwed the water out of the cloth.\n- **w:** extract · **Перевод:** извлекать, вытягивать (формально) · **ex:** They extract oil from the seeds.\n**tone:** c-lav",
+      "at": 1798370897963
+    },
+    {
+      "id": "ai:my5rlkokzn0j",
+      "type": "ai",
+      "title": "Моя карточка · affixes: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тип:** root\n**affix:** -wring-\n**emoji:** 🤏\n**Значение:** крутить, сжимать, выжимать\n**Заметка:** Это не аффикс, а корень глагола wring; приставок почти не берёт, зато даёт wringer и wringing.\n\n**Слова:**\n- **Слово:** wring · **trans:** выжимать, скручивать · **ex:** Wring the towel dry before hanging it up.\n- **Слово:** wringer · **trans:** отжимное устройство, выжималка · **ex:** The old washing machine had a hand-cranked wringer.\n- **Слово:** wringing · **trans:** отжимание; выжимающий · **ex:** She was wringing her hands with worry.\n- **Слово:** wring out · **trans:** выжать (воду) · **ex:** Wring out the cloth and wipe the table.\n- **Слово:** wring from · **trans:** вытянуть, вырвать (признание, деньги) · **ex:** They managed to wring a confession from him.\n- **Слово:** hand-wringing · **trans:** причитания, паника · **ex:** There was a lot of hand-wringing over the delay.\n**root:** wring\n**tone:** c-lav",
+      "at": 1798370896628
+    },
     {
       "id": "ai:my5rbfen54p5",
       "type": "ai",
@@ -5161,6 +5206,41 @@
     ],
     "synonyms": [
       {
+        "base": "wring",
+        "emoji": "💧",
+        "ru": "выжимать, выкручивать",
+        "items": [
+          {
+            "w": "squeeze",
+            "ru": "сжимать, выдавливать (нейтральное)",
+            "ex": "Squeeze the lemon into the glass."
+          },
+          {
+            "w": "twist",
+            "ru": "выкручивать, скручивать",
+            "ex": "She twisted the wet towel."
+          },
+          {
+            "w": "press",
+            "ru": "давить, отжимать под прессом",
+            "ex": "Press the juice out of the grapes."
+          },
+          {
+            "w": "screw",
+            "ru": "выкручивать с усилием (разг.)",
+            "ex": "He screwed the water out of the cloth."
+          },
+          {
+            "w": "extract",
+            "ru": "извлекать, вытягивать (формально)",
+            "ex": "They extract oil from the seeds."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:synonyms:my5rllpky8m"
+      },
+      {
         "base": "become",
         "emoji": "🔄",
         "ru": "становиться",
@@ -5535,6 +5615,18 @@
     ],
     "linkers": [
       {
+        "en": "in short",
+        "ru": "короче говоря",
+        "note": "итог или сжатая формулировка сказанного; ставят в начале предложения",
+        "ex": "In short, the plan is too expensive.",
+        "exru": "Короче говоря, план слишком дорогой.",
+        "emoji": "📌",
+        "fn": "итог",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my5rlo2rr60"
+      },
+      {
         "en": "become",
         "ru": "становиться",
         "note": "глагол-связка: берут, когда говорят о переходе в новое состояние или роль; после него — существительное или прилагательное, без to be",
@@ -5656,6 +5748,17 @@
       }
     ],
     "adjprep": [
+      {
+        "adj": "wring from",
+        "prep": "from",
+        "ru": "вырывать, вымогать у кого-л.",
+        "ex": "He wrung a confession from her.",
+        "exru": "Он вырвал у неё признание.",
+        "emoji": "💧",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:adjprep:my5rlnd8p56"
+      },
       {
         "adj": "become of",
         "prep": "of",
@@ -7654,6 +7757,16 @@
     ],
     "life": [
       {
+        "title": "wring: неправильный глагол",
+        "tag": "Грамматика",
+        "emoji": "🧺",
+        "text": "Wring — неправильный глагол: wring — wrung — wrung. Часто путают с ring (rang/rung) и с wrong. Wring значит «выжимать, выкручивать» (бельё, руки).",
+        "ex": "She wrung out the wet towel and hung it up. — Она выжала мокрое полотенце и повесила его.",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:life:my5rlml1ouo"
+      },
+      {
         "title": "become — не «становиться» в процессе",
         "tag": "Грамматика",
         "emoji": "🔄",
@@ -7715,6 +7828,49 @@
       }
     ],
     "affixes": [
+      {
+        "kind": "root",
+        "affix": "-wring-",
+        "emoji": "🤏",
+        "meaning": "крутить, сжимать, выжимать",
+        "note": "Это не аффикс, а корень глагола wring; приставок почти не берёт, зато даёт wringer и wringing.",
+        "words": [
+          {
+            "word": "wring",
+            "trans": "выжимать, скручивать",
+            "ex": "Wring the towel dry before hanging it up."
+          },
+          {
+            "word": "wringer",
+            "trans": "отжимное устройство, выжималка",
+            "ex": "The old washing machine had a hand-cranked wringer."
+          },
+          {
+            "word": "wringing",
+            "trans": "отжимание; выжимающий",
+            "ex": "She was wringing her hands with worry."
+          },
+          {
+            "word": "wring out",
+            "trans": "выжать (воду)",
+            "ex": "Wring out the cloth and wipe the table."
+          },
+          {
+            "word": "wring from",
+            "trans": "вытянуть, вырвать (признание, деньги)",
+            "ex": "They managed to wring a confession from him."
+          },
+          {
+            "word": "hand-wringing",
+            "trans": "причитания, паника",
+            "ex": "There was a lot of hand-wringing over the delay."
+          }
+        ],
+        "root": "wring",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:affixes:my5rlkohhm5"
+      },
       {
         "kind": "root",
         "affix": "-bet-",
