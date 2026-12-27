@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T15:42:53.067Z",
+  "savedAt": "2026-12-27T15:52:10.855Z",
   "summary": {
     "srs": 272,
-    "artifacts": 382,
-    "myCards": 312,
+    "artifacts": 383,
+    "myCards": 313,
     "words": 199,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my610q0ulir0",
+      "type": "ai",
+      "title": "Моя карточка · affixes: beseech",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тип:** root\n**affix:** -seech-\n**emoji:** 🙏\n**Значение:** просить, умолять (историч. родственно «искать»)\n**Заметка:** Корень встречается почти только в beseech и seek; «beseech» — книжное, в быту говорят beg или ask.\n\n**Слова:**\n- **Слово:** beseech · **trans:** умолять, упрашивать · **ex:** I beseech you to reconsider.\n- **Слово:** beseeching · **trans:** умоляющий · **ex:** She gave him a beseeching look.\n- **Слово:** beseechingly · **trans:** умоляюще · **ex:** He looked at her beseechingly.\n- **Слово:** seek · **trans:** искать, стремиться · **ex:** They seek a peaceful solution.\n- **Слово:** seeker · **trans:** искатель · **ex:** He is a seeker of truth.\n- **Слово:** sought · **trans:** искал (прош. вр. от seek) · **ex:** The job was much sought after.\n**root:** seech\n**tone:** c-lav",
+      "at": 1798386719934
+    },
     {
       "id": "ai:my60os10835x",
       "type": "ai",
@@ -10898,6 +10907,49 @@
       }
     ],
     "affixes": [
+      {
+        "kind": "root",
+        "affix": "-seech-",
+        "emoji": "🙏",
+        "meaning": "просить, умолять (историч. родственно «искать»)",
+        "note": "Корень встречается почти только в beseech и seek; «beseech» — книжное, в быту говорят beg или ask.",
+        "words": [
+          {
+            "word": "beseech",
+            "trans": "умолять, упрашивать",
+            "ex": "I beseech you to reconsider."
+          },
+          {
+            "word": "beseeching",
+            "trans": "умоляющий",
+            "ex": "She gave him a beseeching look."
+          },
+          {
+            "word": "beseechingly",
+            "trans": "умоляюще",
+            "ex": "He looked at her beseechingly."
+          },
+          {
+            "word": "seek",
+            "trans": "искать, стремиться",
+            "ex": "They seek a peaceful solution."
+          },
+          {
+            "word": "seeker",
+            "trans": "искатель",
+            "ex": "He is a seeker of truth."
+          },
+          {
+            "word": "sought",
+            "trans": "искал (прош. вр. от seek)",
+            "ex": "The job was much sought after."
+          }
+        ],
+        "root": "seech",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:affixes:my610q0pz8y"
+      },
       {
         "kind": "root",
         "affix": "-fight-",
