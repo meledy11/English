@@ -1,15 +1,69 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T15:52:10.855Z",
+  "savedAt": "2026-12-27T16:05:15.438Z",
   "summary": {
-    "srs": 272,
-    "artifacts": 383,
-    "myCards": 313,
-    "words": 199,
+    "srs": 274,
+    "artifacts": 389,
+    "myCards": 319,
+    "words": 201,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my61hjtfniji",
+      "type": "ai",
+      "title": "Моя карточка · hubs: cling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** cling\n**emoji:** 🧲\n\n**items:**\n- **w:** cling to · **Перевод:** цепляться за; держаться за · **ex:** The child clung to his mother's hand.\n- **w:** cling on · **Перевод:** удерживаться, не отпускаться · **ex:** She clung on to the rope until help arrived.\n- **w:** cling together · **Перевод:** держаться вместе, прижиматься друг к другу · **ex:** The two survivors clung together for warmth.\n- **w:** cling to a hope · **Перевод:** не терять надежды, цепляться за надежду · **ex:** He still clings to the hope that she will return.\n- **w:** cling to the past · **Перевод:** цепляться за прошлое · **ex:** You can't cling to the past forever.\n- **w:** clingy · **Перевод:** навязчивый, липнущий (о человеке) · **ex:** He's been really clingy since the breakup.\n**tone:** c-lav\n**forWord:** cling",
+      "at": 1798387505043
+    },
+    {
+      "id": "ai:my61hibbz3i6",
+      "type": "ai",
+      "title": "Моя карточка · aux: cling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** cling\n**emoji:** 🧲\n**who:** I / he / they\n**whoRu:** не вспомогательный, а смысловой глагол: согласуется с подлежащим (he clings, they cling)\n**sense:** нужен, когда говорят о крепком сцеплении, прилипании или цеплянии за что-то.\n\n**rules:**\n- cling — неправильный: cling / clung / clung\n- 3-е лицо ед. ч.: he/she/it clings\n- cling to + объект: держаться за, цепляться за\n\n**examples:**\n- **h:** The child clings to his mother's hand. · **hl:** clings · **Перевод:** Ребёнок цепляется за руку матери.\n- **h:** Wet clothes clung to his skin. · **hl:** clung · **Перевод:** Мокрая одежда прилипла к его коже.\n**tone:** c-lav\n**forWord:** cling",
+      "at": 1798387503095
+    },
+    {
+      "id": "ai:my61hh7gpxq3",
+      "type": "ai",
+      "title": "Моя карточка · core: cling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** cling\n**Перевод:** цепляться, прилипать\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** cling",
+      "at": 1798387501660
+    },
+    {
+      "id": "ai:my61hgnmz214",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: cling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** cling\n**emoji:** 🧲\n**Перевод:** цепляться, держаться крепко\n\n**items:**\n- **w:** stick · **Перевод:** прилипать, не отлипать (нейтрально, бытовое) · **ex:** The label won't stick to the wet bottle.\n- **w:** adhere · **Перевод:** прилипать, сцепляться (формально, о поверхностях и правилах) · **ex:** The tape adheres firmly to the surface.\n- **w:** clutch · **Перевод:** сжимать, вцепляться (руками, от страха или нужды) · **ex:** She clutched her bag tightly on the crowded bus.\n- **w:** grip · **Перевод:** крепко держать, сжимать (сильно и уверенно) · **ex:** He gripped the railing as the boat rocked.\n- **w:** hug · **Перевод:** прижиматься, обнимать (близко к телу) · **ex:** The child hugged her mother's leg.\n**tone:** c-lav\n**forWord:** cling",
+      "at": 1798387500946
+    },
+    {
+      "id": "ai:my61hfe4rqjl",
+      "type": "ai",
+      "title": "Моя карточка · topics: cling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Cling — цепляться, льнуть\n**emoji:** 🫳\n\n**items:**\n- **Английский:** cling · **Перевод:** цепляться, льнуть\n- **Английский:** cling to · **Перевод:** держаться за, цепляться за\n- **Английский:** clingy · **Перевод:** липнущий, навязчивый\n- **Английский:** clung · **Перевод:** цеплялся (прош. вр.)\n- **Английский:** clinging · **Перевод:** цепляющийся\n- **Английский:** cling together · **Перевод:** держаться вместе\n- **Английский:** cling on · **Перевод:** удерживаться, не сдаваться\n- **Английский:** cling film · **Перевод:** пищевая плёнка\n- **Английский:** cling to hope · **Перевод:** не терять надежды\n- **Английский:** cling to the past · **Перевод:** цепляться за прошлое\n**tone:** c-lav\n**forWord:** cling",
+      "at": 1798387499308
+    },
+    {
+      "id": "ai:my61hed9tvas",
+      "type": "ai",
+      "title": "Моя карточка · families: cling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** cling\n**emoji:** 🧲\n**Перевод:** цепляться, прилипать\n\n**Формы:**\n- **Слово:** cling · **affix:** корень · **Перевод:** цепляться, прилипать · **emoji:** 🧲\n- **Слово:** clung · **affix:** корень (форма прошедшего времени) · **Перевод:** цеплялся, прилип · **emoji:** 🕰️\n- **Слово:** clinging · **affix:** -ing · **Перевод:** цепляющийся, липнущий · **emoji:** 🪢\n- **Слово:** clingy · **affix:** -y · **Перевод:** липнущий, навязчивый (о человеке) · **emoji:** 🫂\n- **Слово:** clinginess · **affix:** -iness · **Перевод:** навязчивость, прилипчивость · **emoji:** 📎\n- **Слово:** clingfilm · **affix:** сложение: cling + film · **Перевод:** пищевая плёнка · **emoji:** 🎞️\n**tone:** c-lav\n**forWord:** cling",
+      "at": 1798387497981
+    },
     {
       "id": "ai:my610q0ulir0",
       "type": "ai",
@@ -3449,6 +3503,53 @@
   "myCards": {
     "families": [
       {
+        "base": "cling",
+        "emoji": "🧲",
+        "ru": "цепляться, прилипать",
+        "forms": [
+          {
+            "word": "cling",
+            "affix": "корень",
+            "ru": "цепляться, прилипать",
+            "emoji": "🧲"
+          },
+          {
+            "word": "clung",
+            "affix": "корень (форма прошедшего времени)",
+            "ru": "цеплялся, прилип",
+            "emoji": "🕰️"
+          },
+          {
+            "word": "clinging",
+            "affix": "-ing",
+            "ru": "цепляющийся, липнущий",
+            "emoji": "🪢"
+          },
+          {
+            "word": "clingy",
+            "affix": "-y",
+            "ru": "липнущий, навязчивый (о человеке)",
+            "emoji": "🫂"
+          },
+          {
+            "word": "clinginess",
+            "affix": "-iness",
+            "ru": "навязчивость, прилипчивость",
+            "emoji": "📎"
+          },
+          {
+            "word": "clingfilm",
+            "affix": "сложение: cling + film",
+            "ru": "пищевая плёнка",
+            "emoji": "🎞️"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "cling",
+        "mine": true,
+        "id": "my:families:my61hed4h4c"
+      },
+      {
         "base": "beseech",
         "emoji": "🙏",
         "ru": "умолять, упрашивать",
@@ -6511,6 +6612,42 @@
     ],
     "synonyms": [
       {
+        "base": "cling",
+        "emoji": "🧲",
+        "ru": "цепляться, держаться крепко",
+        "items": [
+          {
+            "w": "stick",
+            "ru": "прилипать, не отлипать (нейтрально, бытовое)",
+            "ex": "The label won't stick to the wet bottle."
+          },
+          {
+            "w": "adhere",
+            "ru": "прилипать, сцепляться (формально, о поверхностях и правилах)",
+            "ex": "The tape adheres firmly to the surface."
+          },
+          {
+            "w": "clutch",
+            "ru": "сжимать, вцепляться (руками, от страха или нужды)",
+            "ex": "She clutched her bag tightly on the crowded bus."
+          },
+          {
+            "w": "grip",
+            "ru": "крепко держать, сжимать (сильно и уверенно)",
+            "ex": "He gripped the railing as the boat rocked."
+          },
+          {
+            "w": "hug",
+            "ru": "прижиматься, обнимать (близко к телу)",
+            "ex": "The child hugged her mother's leg."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "cling",
+        "mine": true,
+        "id": "my:synonyms:my61hgni24b"
+      },
+      {
         "base": "beseech",
         "emoji": "🙏",
         "ru": "умолять, горячо просить",
@@ -7485,6 +7622,15 @@
     ],
     "core": [
       {
+        "en": "cling",
+        "ru": "цепляться, прилипать",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "cling",
+        "mine": true,
+        "id": "my:core:my61hh7d8vc"
+      },
+      {
         "en": "beseech",
         "ru": "умолять, упрашивать",
         "emoji": "✨",
@@ -8328,6 +8474,56 @@
       }
     ],
     "topics": [
+      {
+        "title": "Cling — цепляться, льнуть",
+        "emoji": "🫳",
+        "items": [
+          {
+            "en": "cling",
+            "ru": "цепляться, льнуть"
+          },
+          {
+            "en": "cling to",
+            "ru": "держаться за, цепляться за"
+          },
+          {
+            "en": "clingy",
+            "ru": "липнущий, навязчивый"
+          },
+          {
+            "en": "clung",
+            "ru": "цеплялся (прош. вр.)"
+          },
+          {
+            "en": "clinging",
+            "ru": "цепляющийся"
+          },
+          {
+            "en": "cling together",
+            "ru": "держаться вместе"
+          },
+          {
+            "en": "cling on",
+            "ru": "удерживаться, не сдаваться"
+          },
+          {
+            "en": "cling film",
+            "ru": "пищевая плёнка"
+          },
+          {
+            "en": "cling to hope",
+            "ru": "не терять надежды"
+          },
+          {
+            "en": "cling to the past",
+            "ru": "цепляться за прошлое"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "cling",
+        "mine": true,
+        "id": "my:topics:my61hfe1b6l"
+      },
       {
         "title": "Просьбы и мольбы",
         "emoji": "🙏",
@@ -9256,6 +9452,34 @@
     ],
     "aux": [
       {
+        "aux": "cling",
+        "emoji": "🧲",
+        "who": "I / he / they",
+        "whoRu": "не вспомогательный, а смысловой глагол: согласуется с подлежащим (he clings, they cling)",
+        "sense": "нужен, когда говорят о крепком сцеплении, прилипании или цеплянии за что-то.",
+        "rules": [
+          "cling — неправильный: cling / clung / clung",
+          "3-е лицо ед. ч.: he/she/it clings",
+          "cling to + объект: держаться за, цепляться за"
+        ],
+        "examples": [
+          {
+            "h": "The child clings to his mother's hand.",
+            "hl": "clings",
+            "ru": "Ребёнок цепляется за руку матери."
+          },
+          {
+            "h": "Wet clothes clung to his skin.",
+            "hl": "clung",
+            "ru": "Мокрая одежда прилипла к его коже."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "cling",
+        "mine": true,
+        "id": "my:aux:my61hib7ppb"
+      },
+      {
         "aux": "beseech",
         "emoji": "🙏",
         "who": "I / he / they",
@@ -9644,6 +9868,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "cling",
+        "emoji": "🧲",
+        "items": [
+          {
+            "w": "cling to",
+            "ru": "цепляться за; держаться за",
+            "ex": "The child clung to his mother's hand."
+          },
+          {
+            "w": "cling on",
+            "ru": "удерживаться, не отпускаться",
+            "ex": "She clung on to the rope until help arrived."
+          },
+          {
+            "w": "cling together",
+            "ru": "держаться вместе, прижиматься друг к другу",
+            "ex": "The two survivors clung together for warmth."
+          },
+          {
+            "w": "cling to a hope",
+            "ru": "не терять надежды, цепляться за надежду",
+            "ex": "He still clings to the hope that she will return."
+          },
+          {
+            "w": "cling to the past",
+            "ru": "цепляться за прошлое",
+            "ex": "You can't cling to the past forever."
+          },
+          {
+            "w": "clingy",
+            "ru": "навязчивый, липнущий (о человеке)",
+            "ex": "He's been really clingy since the breakup."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "cling",
+        "mine": true,
+        "id": "my:hubs:my61hjtbc5m"
+      },
       {
         "title_en": "beseech",
         "emoji": "🙏",
@@ -12641,6 +12905,20 @@
       "en": "beseech",
       "ru": "умолять, упрашивать",
       "note": "beseech sb to do sth; форма прош. besought [bɪˈsɔːt]",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "clinging",
+      "ru": "",
+      "note": "в наборе «cling» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "cling",
+      "ru": "",
+      "note": "",
       "box": 0,
       "due": "2026-12-27"
     }
@@ -18188,6 +18466,49 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:clinging": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "clinging",
+        "ru": "",
+        "note": "в наборе «cling» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:cling": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "cling",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -18259,7 +18580,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 161
+      "2026-12-27": 163
     },
     "goal": 20,
     "reminder": {
