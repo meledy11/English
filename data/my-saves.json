@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:28:47.154Z",
+  "savedAt": "2026-12-27T01:30:17.120Z",
   "summary": {
     "srs": 178,
-    "artifacts": 230,
-    "myCards": 148,
+    "artifacts": 231,
+    "myCards": 149,
     "words": 110,
     "lessons": 2
   },
   "artifacts": [
+    {
+      "id": "ai:my567h2585mc",
+      "type": "ai",
+      "title": "Моя карточка · linkers: leader",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** first of all\n**Перевод:** прежде всего\n**Заметка:** первый пункт в перечислении аргументов; ставят в начале предложения\n**ex:** First of all, we need to check the data.\n**exru:** Прежде всего, нам нужно проверить данные.\n**emoji:** 1️⃣\n**fn:** добавить мысль\n**tone:** c-lav",
+      "at": 1798334966813
+    },
     {
       "id": "ai:my5665thenes",
       "type": "ai",
@@ -4565,6 +4574,18 @@
         "fn": "добавить мысль",
         "tone": "c-lav",
         "mine": true,
+        "id": "my:linkers:my567h23eii"
+      },
+      {
+        "en": "first of all",
+        "ru": "прежде всего",
+        "note": "первый пункт в перечислении аргументов; ставят в начале предложения",
+        "ex": "First of all, we need to check the data.",
+        "exru": "Прежде всего, нам нужно проверить данные.",
+        "emoji": "1️⃣",
+        "fn": "добавить мысль",
+        "tone": "c-lav",
+        "mine": true,
         "id": "my:linkers:my5665tekpg"
       },
       {
@@ -6192,7 +6213,7 @@
       "ru": "лидер, руководитель",
       "note": "lead — глагол «вести», leader — тот, кто ведёт",
       "box": 0,
-      "due": "2026-12-26"
+      "due": "2026-12-27"
     },
     {
       "en": "crept",
@@ -8288,41 +8309,49 @@
       },
       "en:leader": {
         "b": 0,
-        "d": "2026-12-26",
-        "seen": 3,
+        "d": "2026-12-27",
+        "seen": 4,
         "ok": 0,
         "en": "leader",
         "ru": "лидер, руководитель",
         "note": "lead — глагол «вести», leader — тот, кто ведёт",
         "type": "word",
         "cats": [
+          "linkers",
           "families",
-          "topics"
+          "topics",
+          "suffix"
         ],
         "kind": "word",
-        "cat": "families",
-        "at": "2026-12-26",
+        "cat": "linkers",
+        "at": "2026-12-27",
         "fresh": true,
         "pos": "noun",
         "ipa": "[ˈliːdə(r)]",
         "family": [
           {
-            "word": "lead",
-            "ru": "вести; лидировать",
-            "affix": ""
-          },
-          {
             "word": "leadership",
-            "ru": "руководство, лидерство",
+            "ru": "лидерство",
             "affix": ""
           },
           {
             "word": "leading",
-            "ru": "ведущий, передовой",
+            "ru": "ведущий",
+            "affix": ""
+          },
+          {
+            "word": "mislead",
+            "ru": "вводить в заблуждение",
+            "affix": ""
+          },
+          {
+            "word": "misleading",
+            "ru": "вводящий в заблуждение",
             "affix": ""
           }
         ],
-        "own": 1
+        "own": 1,
+        "affix": "-er"
       },
       "en:crept": {
         "b": 0,
@@ -9960,7 +9989,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 66
+      "2026-12-27": 67
     },
     "goal": 20,
     "reminder": {
