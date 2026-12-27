@@ -1,11 +1,11 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:39:12.642Z",
+  "savedAt": "2026-12-27T09:40:42.886Z",
   "summary": {
     "srs": 219,
     "artifacts": 260,
-    "myCards": 180,
+    "myCards": 187,
     "words": 150,
     "lessons": 3
   },
@@ -5303,6 +5303,48 @@
       }
     ],
     "core": [
+      {
+        "en": "drinkware",
+        "ru": "посуда для напитков",
+        "mine": true,
+        "id": "my:core:my5nqi8swyd"
+      },
+      {
+        "en": "drinkable",
+        "ru": "пригодный для питья",
+        "mine": true,
+        "id": "my:core:my5nqgyzes6"
+      },
+      {
+        "en": "drinker",
+        "ru": "пьющий человек",
+        "mine": true,
+        "id": "my:core:my5nqcunoec"
+      },
+      {
+        "en": "drink",
+        "ru": "напиток; глоток",
+        "mine": true,
+        "id": "my:core:my5nqaybs7x"
+      },
+      {
+        "en": "drunken",
+        "ru": "пьяный, хмельной",
+        "mine": true,
+        "id": "my:core:my5nq1ij96e"
+      },
+      {
+        "en": "drunk",
+        "ru": "пьяный",
+        "mine": true,
+        "id": "my:core:my5npvxyb58"
+      },
+      {
+        "en": "drinking",
+        "ru": "питьё, употребление алкоголя",
+        "mine": true,
+        "id": "my:core:my5npnz22w2"
+      },
       {
         "en": "upsetness",
         "ru": "расстроенность (редко)",
