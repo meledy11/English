@@ -1,15 +1,51 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T13:41:26.216Z",
+  "savedAt": "2026-12-27T13:44:25.648Z",
   "summary": {
     "srs": 250,
-    "artifacts": 335,
-    "myCards": 257,
+    "artifacts": 339,
+    "myCards": 261,
     "words": 178,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5wewusot0h",
+      "type": "ai",
+      "title": "Моя карточка · linkers: rebuld",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** rebuild\n**Перевод:** перестроить, восстановить\n**Заметка:** глагол, не связка; берут, когда говорят о восстановлении чего-то разрушенного или утраченного\n**ex:** They had to rebuild the bridge after the flood.\n**exru:** После наводнения мост пришлось перестроить.\n**emoji:** 🔨\n**fn:** не связка — глагол\n**tone:** c-lav\n**forWord:** rebuld",
+      "at": 1798378983892
+    },
+    {
+      "id": "ai:my5wew55apfx",
+      "type": "ai",
+      "title": "Моя карточка · life: rebuld",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Опечатка «rebuld»\n**Метка:** Письмо\n**emoji:** ✏️\n**text:** «rebuld» — не английское слово, это опечатка. Правильно rebuild (перестроить) или rebuilt (перестроил, причастие). Проверяй: re + build, без пропущенной i.\n**ex:** They will rebuild the bridge next year. — Они перестроят мост в следующем году.\n**tone:** c-lav\n**forWord:** rebuld",
+      "at": 1798378982969
+    },
+    {
+      "id": "ai:my5wevcpsck6",
+      "type": "ai",
+      "title": "Моя карточка · adjprep: rebuld",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**adj:** rebuilt\n**prep:** from\n**Перевод:** перестроенный из\n**ex:** The barn was rebuilt from old timber.\n**exru:** Амбар перестроили из старого дерева.\n**emoji:** 🏗️\n**tone:** c-lav\n**forWord:** rebuld",
+      "at": 1798378981945
+    },
+    {
+      "id": "ai:my5weuq09ssz",
+      "type": "ai",
+      "title": "Моя карточка · suffix: rebuld",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**badge:** -tion\n**emoji:** 🏗️\n**Тема:** глагол → существительное\n**Перевод:** суффикс -tion превращает глагол в существительное со значением действия или результата\n\n**pairs:**\n- **Из:** build · **В:** building · **Перевод:** строить → здание, строительство\n- **Из:** rebuild · **В:** rebuilding · **Перевод:** перестраивать → перестройка, реконструкция\n- **Из:** construct · **В:** construction · **Перевод:** строить → строительство\n- **Из:** reconstruct · **В:** reconstruction · **Перевод:** восстанавливать → восстановление, реконструкция\n- **Из:** create · **В:** creation · **Перевод:** создавать → создание\n- **Из:** educate · **В:** education · **Перевод:** обучать → образование\n- **Из:** inform · **В:** information · **Перевод:** сообщать → информация\n**tone:** c-lav\n**forWord:** rebuld",
+      "at": 1798378981128
+    },
     {
       "id": "ai:my5wcl2nsqtw",
       "type": "ai",
@@ -5419,6 +5455,53 @@
     ],
     "suffix": [
       {
+        "badge": "-tion",
+        "emoji": "🏗️",
+        "title": "глагол → существительное",
+        "ru": "суффикс -tion превращает глагол в существительное со значением действия или результата",
+        "pairs": [
+          {
+            "from": "build",
+            "to": "building",
+            "ru": "строить → здание, строительство"
+          },
+          {
+            "from": "rebuild",
+            "to": "rebuilding",
+            "ru": "перестраивать → перестройка, реконструкция"
+          },
+          {
+            "from": "construct",
+            "to": "construction",
+            "ru": "строить → строительство"
+          },
+          {
+            "from": "reconstruct",
+            "to": "reconstruction",
+            "ru": "восстанавливать → восстановление, реконструкция"
+          },
+          {
+            "from": "create",
+            "to": "creation",
+            "ru": "создавать → создание"
+          },
+          {
+            "from": "educate",
+            "to": "education",
+            "ru": "обучать → образование"
+          },
+          {
+            "from": "inform",
+            "to": "information",
+            "ru": "сообщать → информация"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "rebuld",
+        "mine": true,
+        "id": "my:suffix:my5weupwds0"
+      },
+      {
         "badge": "-ly",
         "emoji": "⚠️",
         "title": "наречие, но не «как»",
@@ -6287,6 +6370,19 @@
     ],
     "linkers": [
       {
+        "en": "rebuild",
+        "ru": "перестроить, восстановить",
+        "note": "глагол, не связка; берут, когда говорят о восстановлении чего-то разрушенного или утраченного",
+        "ex": "They had to rebuild the bridge after the flood.",
+        "exru": "После наводнения мост пришлось перестроить.",
+        "emoji": "🔨",
+        "fn": "не связка — глагол",
+        "tone": "c-lav",
+        "forWord": "rebuld",
+        "mine": true,
+        "id": "my:linkers:my5wewupyiy"
+      },
+      {
         "en": "for relief",
         "ru": "для облегчения / чтобы снять напряжение",
         "note": "когда нужно сказать, что действие сделано, чтобы снять боль, стресс или неловкость; чаще в письменной речи, в разговорной — to relieve",
@@ -6433,6 +6529,18 @@
       }
     ],
     "adjprep": [
+      {
+        "adj": "rebuilt",
+        "prep": "from",
+        "ru": "перестроенный из",
+        "ex": "The barn was rebuilt from old timber.",
+        "exru": "Амбар перестроили из старого дерева.",
+        "emoji": "🏗️",
+        "tone": "c-lav",
+        "forWord": "rebuld",
+        "mine": true,
+        "id": "my:adjprep:my5wevcmmzc"
+      },
       {
         "adj": "relieved",
         "prep": "about",
@@ -9075,6 +9183,17 @@
       }
     ],
     "life": [
+      {
+        "title": "Опечатка «rebuld»",
+        "tag": "Письмо",
+        "emoji": "✏️",
+        "text": "«rebuld» — не английское слово, это опечатка. Правильно rebuild (перестроить) или rebuilt (перестроил, причастие). Проверяй: re + build, без пропущенной i.",
+        "ex": "They will rebuild the bridge next year. — Они перестроят мост в следующем году.",
+        "tone": "c-lav",
+        "forWord": "rebuld",
+        "mine": true,
+        "id": "my:life:my5wew5269n"
+      },
       {
         "title": "relief: два разных слова",
         "tag": "Грамматика",
@@ -15581,7 +15700,11 @@
           "synonyms",
           "core",
           "aux",
-          "hubs"
+          "hubs",
+          "suffix",
+          "adjprep",
+          "life",
+          "linkers"
         ],
         "kind": "word",
         "own": 1,
