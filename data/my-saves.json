@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T14:53:41.688Z",
+  "savedAt": "2026-12-27T14:55:11.416Z",
   "summary": {
     "srs": 263,
-    "artifacts": 358,
-    "myCards": 279,
+    "artifacts": 359,
+    "myCards": 280,
     "words": 190,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my5yy638vb37",
+      "type": "ai",
+      "title": "Моя карточка · suffix: fight",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**badge:** -tion\n**emoji:** ⚔️\n**Тема:** глагол → существительное\n**Перевод:** суффикс -tion превращает глагол в существительное со значением действия или результата\n\n**pairs:**\n- **Из:** fight · **В:** fighting · **Перевод:** драка, борьба (от fight — драться)\n- **Из:** act · **В:** action · **Перевод:** действие\n- **Из:** educate · **В:** education · **Перевод:** образование\n- **Из:** inform · **В:** information · **Перевод:** информация\n- **Из:** protect · **В:** protection · **Перевод:** защита\n- **Из:** connect · **В:** connection · **Перевод:** связь, соединение\n- **Из:** decide · **В:** decision · **Перевод:** решение\n**tone:** c-lav",
+      "at": 1798383241556
+    },
     {
       "id": "ai:my5yxi5dvupq",
       "type": "ai",
@@ -5672,6 +5681,52 @@
       }
     ],
     "suffix": [
+      {
+        "badge": "-tion",
+        "emoji": "⚔️",
+        "title": "глагол → существительное",
+        "ru": "суффикс -tion превращает глагол в существительное со значением действия или результата",
+        "pairs": [
+          {
+            "from": "fight",
+            "to": "fighting",
+            "ru": "драка, борьба (от fight — драться)"
+          },
+          {
+            "from": "act",
+            "to": "action",
+            "ru": "действие"
+          },
+          {
+            "from": "educate",
+            "to": "education",
+            "ru": "образование"
+          },
+          {
+            "from": "inform",
+            "to": "information",
+            "ru": "информация"
+          },
+          {
+            "from": "protect",
+            "to": "protection",
+            "ru": "защита"
+          },
+          {
+            "from": "connect",
+            "to": "connection",
+            "ru": "связь, соединение"
+          },
+          {
+            "from": "decide",
+            "to": "decision",
+            "ru": "решение"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:suffix:my5yy635gax"
+      },
       {
         "badge": "-tion",
         "emoji": "🏗️",
