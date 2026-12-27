@@ -77,6 +77,22 @@
   }
   var S = fresh();
 
+  /* После восстановления из архива (или «⬇️ Вернуть») модуль держал старый
+     список уроков в памяти — уроки появлялись только после перезагрузки.
+     Теперь перечитываем хранилище по событию архива. */
+  function reloadFromStore() {
+    var before = custom.length;
+    custom = loadCustom();
+    db = loadDb();
+    if (custom.length !== before && window.Guard && Guard.toast) {
+      try { Guard.toast('☁️ Из архива подтянулись свои уроки: ' + custom.length); } catch (e) {}
+    }
+    try { if (root && S.view === 'home') render(); } catch (e) {}
+  }
+  ['en-progress-refresh', 'en-public-restored', 'en-memory-restored'].forEach(function (ev) {
+    document.addEventListener(ev, function () { setTimeout(reloadFromStore, 60); });
+  });
+
   function lesson() {
     var all = allLessons();
     for (var i = 0; i < all.length; i++) {

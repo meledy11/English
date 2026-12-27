@@ -420,8 +420,14 @@
       var d = new Date(st.lastPush);
       if (!isNaN(d)) when = ' · сохранено ' + d.toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
     }
-    host.innerHTML = '<span class="pg-strip-txt">☁️ Архив: <b>' + s.artifacts + '</b> наработок · <b>' +
-      s.lessons + '</b> уроков · <b>' + s.keys + '</b> записей в браузере' + when + '</span>' +
+    var own = 0;
+    try { own = (window.GitSync && GitSync.lessonsCount) ? GitSync.lessonsCount() : 0; } catch (e) { own = 0; }
+    var ownWord = (own % 10 === 1 && own % 100 !== 11) ? 'свой урок'
+      : ((own % 10 >= 2 && own % 10 <= 4 && (own % 100 < 10 || own % 100 >= 20)) ? 'своих урока' : 'своих уроков');
+    var aWord = (s.artifacts % 10 === 1 && s.artifacts % 100 !== 11) ? 'наработка'
+      : ((s.artifacts % 10 >= 2 && s.artifacts % 10 <= 4 && (s.artifacts % 100 < 10 || s.artifacts % 100 >= 20)) ? 'наработки' : 'наработок');
+    host.innerHTML = '<span class="pg-strip-txt">☁️ Архив: <b>' + s.artifacts + '</b> ' + aWord + ' · <b>' +
+      own + '</b> ' + ownWord + ' · <b>' + s.keys + '</b> записей в браузере' + when + '</span>' +
       '<button type="button" class="primary" id="pgStripArchive">☁️ Открыть архив</button>' +
       '<button type="button" id="pgStripRestore">⬇️ Вернуть</button>';
     var go = document.getElementById('pgStripArchive');
