@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:48:08.898Z",
+  "savedAt": "2026-12-27T01:49:38.870Z",
   "summary": {
     "srs": 201,
-    "artifacts": 237,
-    "myCards": 153,
+    "artifacts": 238,
+    "myCards": 154,
     "words": 133,
     "lessons": 2
   },
   "artifacts": [
+    {
+      "id": "ai:my56wta0t1np",
+      "type": "ai",
+      "title": "Моя карточка · hubs: meet",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** meet\n**emoji:** 🤝\n\n**items:**\n- **w:** meet a friend · **Перевод:** встретиться с другом · **ex:** I'm meeting a friend for coffee.\n- **w:** meet a deadline · **Перевод:** уложиться в срок · **ex:** We must meet the deadline.\n- **w:** meet the requirements · **Перевод:** соответствовать требованиям · **ex:** Does the product meet the requirements?\n- **w:** meet expectations · **Перевод:** оправдать ожидания · **ex:** The film didn't meet our expectations.\n- **w:** meet with · **Перевод:** встречаться с (кем-то) · **ex:** She met with the client yesterday.\n- **w:** nice to meet you · **Перевод:** приятно познакомиться · **ex:** Nice to meet you, Anna.\n**tone:** c-lav",
+      "at": 1798336149048
+    },
     {
       "id": "ai:my56vi4n1tfn",
       "type": "ai",
@@ -5687,6 +5696,45 @@
     ],
     "aux": [],
     "hubs": [
+      {
+        "title_en": "meet",
+        "emoji": "🤝",
+        "items": [
+          {
+            "w": "meet a friend",
+            "ru": "встретиться с другом",
+            "ex": "I'm meeting a friend for coffee."
+          },
+          {
+            "w": "meet a deadline",
+            "ru": "уложиться в срок",
+            "ex": "We must meet the deadline."
+          },
+          {
+            "w": "meet the requirements",
+            "ru": "соответствовать требованиям",
+            "ex": "Does the product meet the requirements?"
+          },
+          {
+            "w": "meet expectations",
+            "ru": "оправдать ожидания",
+            "ex": "The film didn't meet our expectations."
+          },
+          {
+            "w": "meet with",
+            "ru": "встречаться с (кем-то)",
+            "ex": "She met with the client yesterday."
+          },
+          {
+            "w": "nice to meet you",
+            "ru": "приятно познакомиться",
+            "ex": "Nice to meet you, Anna."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my56wt9xtwh"
+      },
       {
         "title_en": "fire",
         "emoji": "🔥",
