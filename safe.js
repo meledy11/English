@@ -157,6 +157,10 @@
       }, function () {});
     });
   }
+  // clients.claim() в service worker даёт controllerchange уже на ПЕРВОМ визите.
+  // Раньше из-за этого новичку сразу показывали «вышла новая версия» — ложная тревога.
+  var hadControllerAtStart = false;
+  try { hadControllerAtStart = !!(navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) {}
   var updateBannerShown = false;
   function showUpdateBanner() {
     if (updateBannerShown) return;
@@ -176,6 +180,9 @@
     setInterval(function () { if (document.visibilityState === 'visible') checkForUpdate(); }, 15 * 60 * 1000);
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.addEventListener('controllerchange', function () {
+        // плашку показываем только если приложение уже работало под старым
+        // service worker — то есть обновление действительно есть
+        if (!hadControllerAtStart) return;
         showUpdateBanner();
       });
     }

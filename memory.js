@@ -489,6 +489,12 @@
   }
   function showNotification(title, body) {
     var opts = { body: body, tag: 'en-reminder', badge: 'icons/icon-192.png' };
+    // без разрешения браузер отклоняет showNotification — раньше это сыпало
+    // в консоль «unhandled rejection»
+    if (!supported() || permission() !== 'granted') {
+      try { if (window.Guard && Guard.toast) Guard.toast('🔔 Напоминание не покажется: браузер не дал разрешение на уведомления'); } catch (e) {}
+      return false;
+    }
     try {
       if (navigator.serviceWorker && navigator.serviceWorker.ready) {
         navigator.serviceWorker.ready.then(function (reg) {

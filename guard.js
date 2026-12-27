@@ -258,22 +258,47 @@
     var st = lastStamp();
     var days = st.last ? (Date.now() - new Date(st.last).getTime()) / 86400000 : 999;
     if (days < 7) return;
-    try { localStorage.setItem(REMIND_KEY, new Date().toISOString().slice(0, 10)); } catch (e) {}
-    toast('☁️ ' + count + ' наработок ещё не в архиве git' + (st.last ? ' · последний раз ' + Math.floor(days) + ' дн. назад' : ''), {
-      action: 'Отправить',
-      onAction: function () {
-        if (!window.GitSync) return;
-        if (!GitSync.state().token) {
-          try { switchTab && switchTab('tab35'); } catch (e) {}
-          toast('Вставь токен в карточке «☁️ Архив в git»');
-          return;
-        }
-        GitSync.push().then(function (r) {
-          toast(r.ok ? '✅ В git: ' + r.count + ' наработок' : '⚠ ' + r.error, { kind: r.ok ? '' : 'warn' });
-        });
-      },
-      ms: 14000
-    });
+    probeThen();
+  }
+
+  /* ⚠️ Ложная тревога после чистки кэша: отметка «когда отправляли» стирается
+     вместе с кэшем, и приложение пугало «N наработок ещё не в архиве», хотя
+     всё давно лежит в репозитории. Сначала спрашиваем сам архив (без токена). */
+  function probeThen() {
+    var count = 0;
+    try { count = (window.AI && AI.artifacts) ? AI.artifacts().length : 0; } catch (e) {}
+    var done = function () { try { localStorage.setItem(REMIND_KEY, new Date().toISOString().slice(0, 10)); } catch (e) {} };
+    var show = function (st) {
+      done();
+      toast('☁️ ' + count + ' наработок ещё не в архиве git' + (st.last ? ' · последний раз ' + Math.floor(days) + ' дн. назад' : ''), {
+        action: 'Отправить',
+        onAction: function () {
+          if (!window.GitSync) return;
+          if (!GitSync.state().token) {
+            try { switchTab && switchTab('tab35'); } catch (e) {}
+            toast('Вставь токен в карточке «🔑 Токен GitHub» раздела «💾 Мои сохранения»');
+            return;
+          }
+          GitSync.push().then(function (r) {
+            toast(r.ok ? '✅ В git: ' + r.count + ' наработок' : '⚠ ' + r.error, { kind: r.ok ? '' : 'warn' });
+          });
+        },
+        ms: 14000
+      });
+    };
+    var st = lastStamp();
+    var days = st.last ? (Date.now() - new Date(st.last).getTime()) / 86400000 : 999;
+    if (window.GitSync && GitSync.remoteSummary) {
+      GitSync.remoteSummary().then(function (p) {
+        var rc = p ? p.artifacts || 0 : 0;
+        var at = p ? (Date.parse(p.at || '') || 0) : 0;
+        var fresh = at && (Date.now() - at) < 7 * 86400000;
+        if (fresh && rc >= count) { done(); return; }         // всё уже в архиве — не пугаем
+        show(st);
+      }, function () { show(st); });
+      return;
+    }
+    show(st);
   }
 
   /* ── «приложение обновилось» ───────────────────────────────────── */

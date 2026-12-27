@@ -176,6 +176,8 @@ body.fullscreen-table{ background:#fffaf0; }
   box-shadow:0 3px 8px rgba(122,82,40,.25);
 }
 .t-pill.ghost{ background:#fff; border-style:solid; }
+/* длинная подпись кнопки распирала страницу по горизонтали (таб «Сегодня») */
+.t-pill{ max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:center; line-height:1.25; }
 .t-pill.mono{ font-family:var(--t-font); }
 
 /* ── Двухколоночный вид (как Give / Keep на картинках) ───────────── */

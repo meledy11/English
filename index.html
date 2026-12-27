@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <!-- CSP: скриптам разрешено обращаться только к нужным адресам (архив, ИИ, словарь).
      Если в приложение попадёт чужой код, он не сможет отправить токен на сторонний сервер. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://api.deepseek.com https://api.dictionaryapi.dev https://dictionaryapi.dev; worker-src 'self' blob:; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://api.deepseek.com https://api.dictionaryapi.dev https://dictionaryapi.dev; worker-src 'self' blob:; base-uri 'self'">
 
 <!-- PWA -->
 <meta name="theme-color" content="#c4a35a">
@@ -47,6 +47,9 @@ body.fullscreen-table .card-body.open { max-height:none; overflow:visible; }
 }
 .tab-btn.active { background:#c49a6c; color:white; box-shadow:0 4px 12px rgba(0,0,0,.2); }
 .tab-content { display:none; }
+/* вкладки первой необходимости: ИИ-учитель, шпаргалки, переводчик, ИИ-разбор,
+   таблицы, глаголы — стоят сразу после «Главной» и чуть выделены */
+.tabs .tab-btn.tab-pin { border-color:#c8a97c; box-shadow: inset 0 0 0 1px rgba(196,163,90,.35); }
 .tab-content.active { display:block; }
 .card {
   background:linear-gradient(145deg, #fff5e6 0%, #faeecb 100%);
@@ -459,6 +462,9 @@ details.diag-details summary { cursor: pointer; font-weight: 700; padding: 6px 0
 :focus-visible { outline: 3px solid #8b5e34; outline-offset: 2px; }
 
 .tab-content { scroll-margin-top: 110px; }
+/* плавающие ⬅ ➡ ▲ 🏠 стоят поверх страницы — оставляем под ними место,
+   чтобы последняя кнопка/карточка не оказывалась под ними */
+@media (max-width: 640px) { .tab-content.active { padding-bottom: 96px; } }
 @media (max-width: 640px) {
   .audio-note { display: none; }
   .audio-bar { padding: 10px 12px; gap: 8px; }
@@ -703,20 +709,23 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
 </div>
 <div class="tabs">
   <button class="tab-btn active" data-tab="tab0">🏠 Главная</button>
+  <button class="tab-btn tab-pin" data-tab="tab33" title="ИИ-Учитель: уроки по методике «Лесенка» — объяснение, таблицы, микрофон, диктант, практика и личный разбор">🎓 ИИ-Учитель</button>
+  <button class="tab-btn tab-pin" data-tab="tab19">📌 Шпаргалки</button>
+  <button class="tab-btn tab-pin" data-tab="tab36" title="Переводчик с ИИ: перевод, транскрипция, подробный разбор, формы, сочетания, синонимы, примеры с озвучкой и микрофон — повторить вслух и сравнить">🔤 Переводчик</button>
+  <button class="tab-btn tab-pin" data-tab="tab29" title="ИИ-разбор: напиши любой текст — времена, конструкции, частицы, ошибки и исправленный вариант">🤖 ИИ-разбор</button>
+  <button class="tab-btn tab-pin" data-tab="tab6">📋 Таблица</button>
+  <button class="tab-btn tab-pin" data-tab="tab18">🗂 Мои таблицы</button>
+  <button class="tab-btn tab-pin" data-tab="tab2">⚡ Глаголы</button>
   <button class="tab-btn" data-tab="tab23" title="Серия, дневная цель, повторение по SRS и мои слабые места">🔥 Сегодня</button>
   <button class="tab-btn" data-tab="tab38" title="Интервальное повторение: все слова и фразы по боксам, избранное, правка и удаление">🔁 Повторение</button>
   <button class="tab-btn" data-tab="tab39" title="Проверка по всему приложению: словарь, шпаргалки, связки, приставки, грамматика, свои слова — с фильтрами и сортировкой">🎯 Проверка</button>
-  <button class="tab-btn" data-tab="tab18">🗂 Мои таблицы</button>
-  <button class="tab-btn" data-tab="tab19">📌 Шпаргалки</button>
   <button class="tab-btn" data-tab="tab20">🔢 Числа</button>
   <button class="tab-btn" data-tab="tab1">🧭 Предлоги</button>
-  <button class="tab-btn" data-tab="tab2">⚡ Глаголы</button>
   <button class="tab-btn" data-tab="tab3">⏳ Времена</button>
   <button class="tab-btn" data-tab="tab4">📖 Рассказы</button>
   <button class="tab-btn" data-tab="tab8">💬 Фразы</button>
   <button class="tab-btn" data-tab="tab27" title="Диалоги: 14 бытовых сцен с озвучкой и режимом «ты за B»">🎭 Диалоги</button>
   <button class="tab-btn" data-tab="tab13">📖 Словарь</button>
-  <button class="tab-btn" data-tab="tab6">📋 Таблица</button>
   <button class="tab-btn" data-tab="tab9">🔤 Приставки</button>
   <button class="tab-btn" data-tab="tab10">🎩 Магия слов</button>
   <button class="tab-btn" data-tab="tab5">📚 Пояснения</button>
@@ -733,14 +742,11 @@ body.hide-ru :is(.ru,.story-ru,.tense-example-ru,.modal-translation,.verb-emoji-
   <button class="tab-btn" data-tab="tab25" title="Произношение: слова, фразы по темам, фразовые, реплики диалогов, тексты для чтения, минимальные пары, интонация">🗣 Произношение</button>
   <button class="tab-btn" data-tab="tab26" title="Перевод: русская фраза → напиши по-английски, мягкая проверка">✍️ Перевод</button>
   <button class="tab-btn" data-tab="tab28" title="Письмо: письма, эссе, деловая переписка — с проверкой структуры и ловушек">📝 Письмо</button>
-  <button class="tab-btn" data-tab="tab29" title="ИИ-разбор: напиши любой текст — времена, конструкции, частицы, ошибки и исправленный вариант">🤖 ИИ-разбор</button>
   <button class="tab-btn" data-tab="tab30" title="ИИ-собеседник: ИИ играет роль (кофейня, врач, HR, отель), ты говоришь или пишешь — он правит и ведёт разговор">🗣 ИИ-собеседник</button>
   <button class="tab-btn" data-tab="tab31" title="Аудирование: приложение говорит без текста — ты выбираешь, что понял на слух">👂 Аудирование</button>
   <button class="tab-btn" data-tab="tab32" title="Микс на 5 минут: 10 разных заданий подряд — слово, фраза, перевод, диктант, реплика">🎯 Микс</button>
-  <button class="tab-btn" data-tab="tab33" title="ИИ-Учитель: уроки по методике «Лесенка» — объяснение, таблицы, микрофон, диктант, практика и личный разбор">🎓 ИИ-Учитель</button>
   <button class="tab-btn" data-tab="tab34" title="Устойчивые выражения: «I don’t feel so hot» → «я неважно себя чувствую». Живой перевод, дословный смысл, когда так говорят, примеры, мини-тест и 🤖 разбор от ИИ">🧩 Устойчивые выражения</button>
   <button class="tab-btn" data-tab="tab35" title="Мои сохранения: все наработки ИИ в одном месте — открыть, отредактировать, удалить, выгрузить в JSON">💾 Мои сохранения</button>
-  <button class="tab-btn" data-tab="tab36" title="Переводчик с ИИ: перевод, транскрипция, подробный разбор, формы, сочетания, синонимы, примеры с озвучкой и микрофон — повторить вслух и сравнить">🔤 Переводчик</button>
 </div>
 
 <!-- ГЛАВНАЯ: карта приложения -->
@@ -1736,6 +1742,16 @@ function openModalWithSpeech(word, textHtml, translation, explanation) {
   const stopBtn = document.getElementById('modalStopBtn'); if (stopBtn) stopBtn.onclick = () => { if (window.ENAudio) ENAudio.stop(); };
 }
 function closeModal() { document.getElementById('modal').style.display = 'none'; }
+// Esc закрывает всплывающую карточку — привычное поведение окна
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  var m = document.getElementById('modal');
+  if (!m) return;
+  var r = m.getBoundingClientRect();
+  if (getComputedStyle(m).display !== 'none' && r.width > 0 && r.height > 0) {
+    closeModal(); e.stopPropagation();
+  }
+});
 
 // ═══════════════════════════════════════════════════════════
 // УТИЛИТЫ

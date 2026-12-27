@@ -145,15 +145,46 @@
   /* ── последний снимок из репозитория ─────────────────────────────── */
   var lastInfo = null;
   function loadIndex() {
-    return fetch(INDEX_URL + '?cb=' + Date.now(), { cache: 'no-store' })
+    if (!document.getElementById('pgLast')) return Promise.resolve(null);   // блок снимков убран с Главной
+    var idxUrl = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/' + INDEX_URL;
+    return fetch(idxUrl + '?cb=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .catch(function () { return null; });
   }
+  /* Снимок лежит в ветке saves репозитория. Относительный путь на сайте
+     не работает (это не адрес репозитория), поэтому читаем напрямую с
+     raw.githubusercontent.com — без токена, репозиторий публичный. */
+  function rawUrls() {
+    var list = [];
+    [BRANCH, BRANCH_FALLBACK].forEach(function (b) {
+      list.push('https://raw.githubusercontent.com/' + REPO + '/' + b + '/' + SNAPSHOT_URL);
+      list.push('https://raw.githubusercontent.com/' + REPO + '/' + b + '/data/my-saves.json');
+    });
+    return list;
+  }
   function restoreFromRepo() {
-    fetch(SNAPSHOT_URL + '?cb=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('нет снимка'); return r.json(); })
-      .then(function (payload) { apply(payload); })
-      .catch(function () { toast('😔 Снимка в репозитории пока нет — сначала сохрани файл'); });
+    var urls = rawUrls();
+    var i = 0;
+    function next() {
+      if (i >= urls.length) { toast('😔 Снимка в репозитории пока нет — сначала нажми «⬆️ Отправить в git»'); return; }
+      var u = urls[i++];
+      fetch(u + '?cb=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('нет'); return r.json(); })
+        .then(function (payload) {
+          if (payload && payload.data) { apply(payload); return; }         // progress/latest.json
+          if (payload && (payload.artifacts || payload.lessons)) {          // data/my-saves.json
+            if (window.GitSync && GitSync.merge) {
+              var n = GitSync.merge(payload);
+              toast('☁️ Из архива вернул ' + n + ' записей — перезагружаю');
+              setTimeout(function () { location.reload(); }, 900);
+              return;
+            }
+          }
+          throw new Error('формат');
+        })
+        .catch(function () { next(); });
+    }
+    next();
   }
 
   /* ── безопасное восстановление снимка из ветки с архивом ─────────── */
@@ -402,19 +433,12 @@
       '<label class="t-pill pg-file">📥 Загрузить из файла<input type="file" id="pgLoad" accept="application/json,.json" hidden></label>' +
       '<button type="button" class="t-pill" id="pgRestore">☁️ Из последнего снимка</button>' +
       '</div>' +
-      '<div class="pg-git">' +
-      '<div class="pg-git-head">☁️ <b>Отправить снимок прямо в гит</b> <span class="pg-git-inc">в снимок входят наработки ИИ, уроки, диалоги и выражения</span>' +
-      '<span>Нужен токен GitHub с правом <b>Contents: write</b> только на этот репозиторий. ' +
-      'Токен хранится лишь в этом браузере и никогда не попадает в файл прогресса.</span></div>' +
-      '<div class="pg-git-row">' +
-      '<input type="password" id="pgToken" class="num-conv-input pg-token" placeholder="github_pat_…" autocomplete="off" spellcheck="false">' +
-      '<button type="button" class="t-pill on" id="pgPush">☁️ Загрузить в гит</button>' +
+      '<div class="pg-git pg-archive-link">' +
+      '<div class="pg-git-head">☁️ <b>Архив — в одном месте</b>' +
+      '<span>Сохранить и вернуть всё (наработки, <b>свои уроки</b>, слова, прогресс) — раздел «💾 Мои сохранения». ' +
+      'Там же токен и автосохранение. Копия из архива читается <b>без токена</b>, поэтому после чистки кэша всё вернётся само.</span></div>' +
+      '<div class="pg-git-row"><button type="button" class="t-pill on" id="pgGoArchive">☁️ Открыть архив</button></div>' +
       '</div>' +
-      '<label class="pg-remember"><input type="checkbox" id="pgRemember"' + (getToken() ? ' checked' : '') + '> запомнить токен на этом устройстве' +
-      (getToken() ? ' · <button type="button" class="pg-forget" id="pgForget">забыть</button>' : '') + '</label>' +
-      '<div class="pg-git-status" id="pgGitStatus"></div>' +
-      '</div>' +
-      '<div class="pg-last" id="pgLast">проверяю снимки в репозитории…</div>' +
       '<div class="pg-toast" id="homeProgressToast" hidden></div>' +
       '</div>' +
       '<div id="aiSettingsHost"></div>';   // 🔑 ключ и настройки ИИ — рядом с JSON
@@ -439,11 +463,17 @@
       if (f) loadFromFile(f);
     });
 
+    var goArch = document.getElementById('pgGoArchive');
+    if (goArch) goArch.addEventListener('click', function () {
+      try { switchTab('tab35'); } catch (e) {}
+    });
+
     var tokenInput = document.getElementById('pgToken');
     if (tokenInput && getToken()) tokenInput.value = getToken();
     var statusEl = document.getElementById('pgGitStatus');
 
-    document.getElementById('pgPush').addEventListener('click', function () {
+    var pgPushBtn = document.getElementById('pgPush');
+    if (pgPushBtn) pgPushBtn.addEventListener('click', function () {
       var token = (tokenInput.value || '').trim();
       if (!token) { statusEl.textContent = '⚠️ Сначала вставь токен GitHub'; return; }
       if (document.getElementById('pgRemember').checked) setToken(token);

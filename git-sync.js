@@ -197,6 +197,37 @@
   }
 
   /* ── что именно уезжает в git ───────────────────────────────────── */
+  /* Свои уроки (🎓 ИИ-Учитель → «✏️ Свой урок») и прогресс по разделам.
+     Раньше архив знал только наработки ИИ, карточки и слова — уроки жили
+     исключительно в localStorage и исчезали вместе с чисткой кэша. */
+  var LESSON_KEY = 'enTeacherCustom:v1';
+  var STATE_KEYS = ['enTeacherCustom:v1', 'enTeacher:v1', 'enFavorites:v1', 'enCheatsNotes:v1',
+    'enCheatsShelves:v1', 'enCourse:v1', 'enWriting:v1', 'enSpeech:v1', 'enListen:v1',
+    'enDialogs:v1', 'enMix:v1', 'enTrans:v1', 'enIdioms:v1', 'enStudyStats:v1',
+    'enStudySettings:v1', 'enErrors:v1', 'levelProgress:v1', 'enDictation:v1',
+    'enAnalyze:v1', 'enTalk:v1', 'enProd:v1', 'tablesErrors:v1', 'particleVerb:v1',
+    'enSrsSort:v1', 'enAddWordCats:v1', 'cheatsStats:v1', 'enAudioAccent', 'enAudioRate',
+    'enAudioSource', 'enTenseTrainerStats:v1'];
+  // сюда не должен попасть ни один секрет
+  var STATE_NEVER = ['ghProgressToken:v1', 'enKeysCheck:v1', 'enAI:v1', 'enAI:cache:v1',
+    'enAudioMp3Cache:v1', 'enGitSync:v1', 'enGitSync:pullAt', 'enGitSync:publicOk',
+    'enPersist:v1', 'enDedup:v142', 'enDiagOnBoot', 'enMemory:beforeMerge'];
+  function stateBundle() {
+    var out = {};
+    STATE_KEYS.forEach(function (k) {
+      if (STATE_NEVER.indexOf(k) !== -1) return;
+      var v = null;
+      try { v = localStorage.getItem(k); } catch (e) { v = null; }
+      if (v != null && v !== '') out[k] = scrub(v).slice(0, 200000);
+    });
+    return out;
+  }
+  function lessonsList() {
+    var a = [];
+    try { a = JSON.parse(localStorage.getItem(LESSON_KEY) || '[]'); } catch (e) { a = []; }
+    return Array.isArray(a) ? a.filter(function (l) { return l && l.id; }) : [];
+  }
+
   function payload() {
     var artifacts = [];
     try { artifacts = (window.AI && AI.artifacts) ? AI.artifacts() : []; } catch (e) {}
@@ -212,6 +243,8 @@
     var memory = null;
     try { memory = JSON.parse(localStorage.getItem('enMemory:v1') || 'null'); } catch (e) { memory = null; }
     if (!memory || typeof memory !== 'object') memory = {};
+    var lessons = lessonsList();
+    var state = stateBundle();
     return {
       app: 'english-cards',
       format: 'my-saves/v1',
@@ -220,11 +253,14 @@
         srs: Object.keys(memory.srs || {}).length,
         artifacts: artifacts.length,
         myCards: cards ? Object.keys(cards).reduce(function (n, k) { return n + (Array.isArray(cards[k]) ? cards[k].length : 0); }, 0) : 0,
-        words: words.length
+        words: words.length,
+        lessons: lessons.length
       },
       artifacts: artifacts,
       myCards: cards || {},
       words: words,
+      lessons: lessons,         // 🎓 свои уроки целиком — их больше не теряет чистка кэша
+      state: state,             // прогресс по разделам (избранное, выражения, курс…)
       memory: memory            // весь enMemory: SRS-карточки, ошибки, активность
     };
   }
@@ -382,8 +418,53 @@
       });
   }
 
+  /* Слияние двух JSON-значений одного ключа: массивы объединяем по id
+     (или по содержимому), объекты — рекурсивно, числа берём максимумом,
+     строки/флаги — непустые. Нужно, чтобы «Забрать» не затирало прогресс. */
+  function mergeJsonText(localText, remoteText) {
+    var a, b;
+    try { a = JSON.parse(localText); } catch (e) { return localText; }
+    try { b = JSON.parse(remoteText); } catch (e) { return localText; }
+    function keyOf(x) {
+      if (x && typeof x === 'object') {
+        if (x.id != null) return 'id:' + x.id;
+        if (x.en) return 'en:' + String(x.en).toLowerCase();
+        if (x.k != null) return 'k:' + x.k;
+      }
+      return 'j:' + JSON.stringify(x);
+    }
+    function mix(x, y) {
+      if (Array.isArray(x) && Array.isArray(y)) {
+        var seen = {}, out = [];
+        x.concat(y).forEach(function (it) {
+          var k = keyOf(it);
+          if (seen[k]) return;
+          seen[k] = 1; out.push(it);
+        });
+        return out;
+      }
+      if (x && y && typeof x === 'object' && typeof y === 'object' && !Array.isArray(x) && !Array.isArray(y)) {
+        var o = {};
+        Object.keys(x).forEach(function (k) { o[k] = x[k]; });
+        Object.keys(y).forEach(function (k) {
+          if (!(k in o)) { o[k] = y[k]; return; }
+          o[k] = mix(o[k], y[k]);
+        });
+        return o;
+      }
+      if (typeof x === 'number' && typeof y === 'number') return Math.max(x, y);
+      if (typeof x === 'boolean' && typeof y === 'boolean') return x || y;
+      if (x == null || x === '' || (typeof x === 'object' && !Object.keys(x || {}).length)) return y;
+      if (y == null || y === '' || (typeof y === 'object' && !Object.keys(y || {}).length)) return x;
+      if (typeof x === 'object' && typeof y !== 'object') return x;
+      if (typeof y === 'object' && typeof x !== 'object') return y;
+      return x;                       // два разных значения — остаётся местное
+    }
+    try { return JSON.stringify(mix(a, b)); } catch (e) { return localText; }
+  }
+
   // объединяем: одинаковые id — берём более свежую версию, остальное добавляем
-  var mergeLast = { artifacts: 0, cards: 0, words: 0 };
+  var mergeLast = { artifacts: 0, cards: 0, words: 0, lessons: 0, state: 0 };
   function merge(remote, opts) {
     opts = opts || {};
     var added = 0;
@@ -392,7 +473,7 @@
         localStorage.setItem('enMemory:beforeMerge', localStorage.getItem('enMemory:v1') || '{}');
       }
     } catch (e) {}
-    var stat = { artifacts: 0, cards: 0, words: 0 };
+    var stat = { artifacts: 0, cards: 0, words: 0, lessons: 0, state: 0 };
 
     // 1. наработки
     var key = 'enAI:saved:v1';
@@ -475,6 +556,53 @@
       if (rem.reminder && !loc.reminder) loc.reminder = rem.reminder;
       localStorage.setItem(MKEY, JSON.stringify(loc));
       try { if (window.Memory && Memory.reload) Memory.reload(); } catch (e) {}
+    } catch (e) {}
+
+    // 4. 🎓 свои уроки: объединяем по id, одинаковые темы не дублируем
+    try {
+      var locL = [];
+      try { locL = JSON.parse(localStorage.getItem(LESSON_KEY) || '[]'); } catch (e4) { locL = []; }
+      if (!Array.isArray(locL)) locL = [];
+      var remL = Array.isArray(remote.lessons) ? remote.lessons : [];
+      // на старых архивах уроки лежали внутри state
+      if (!remL.length && remote.state && remote.state[LESSON_KEY]) {
+        try { remL = JSON.parse(remote.state[LESSON_KEY]) || []; } catch (e5) { remL = []; }
+        if (!Array.isArray(remL)) remL = [];
+      }
+      if (remL.length) {
+        /* Уроки не удаляем никогда: объединяем строго по id, без «дублей по теме»
+           и без ограничения количества. Порядок — новые сверху. */
+        var byL = {};
+        locL.forEach(function (l) { if (l && l.id) byL[l.id] = l; });
+        remL.forEach(function (l) {
+          if (!l || !l.id) return;
+          var cur = byL[l.id];
+          if (!cur) { locL.push(l); byL[l.id] = l; added++; stat.lessons++; return; }
+          var newer = Date.parse(l.made || '') > Date.parse(cur.made || '');
+          if (newer) { byL[l.id] = l; added++; stat.lessons++; }
+        });
+        locL.sort(function (a, b) { return (Date.parse(b.made || '') || 0) - (Date.parse(a.made || '') || 0); });
+        localStorage.setItem(LESSON_KEY, JSON.stringify(locL));
+      }
+    } catch (e) {}
+
+    // 5. прогресс по разделам (избранное, выражения, курс, письмо, произношение…)
+    try {
+      var remS = (remote.state && typeof remote.state === 'object') ? remote.state : {};
+      Object.keys(remS).forEach(function (k) {
+        if (STATE_NEVER.indexOf(k) !== -1) return;
+        var rv = remS[k];
+        if (typeof rv !== 'string' || !rv) return;
+        var lv = null;
+        try { lv = localStorage.getItem(k); } catch (e) { lv = null; }
+        if (lv == null || lv === '' || lv === 'null' || lv === '{}' || lv === '[]') {
+          localStorage.setItem(k, rv); added++; stat.state++;
+          return;
+        }
+        if (lv === rv) return;
+        var mergedText = mergeJsonText(lv, rv);
+        if (mergedText && mergedText !== lv) { localStorage.setItem(k, mergedText); added++; stat.state++; }
+      });
     } catch (e) {}
 
     mergeLast = stat;
@@ -582,8 +710,96 @@
     return { ok: true, added: n, broke: mergeLast };
   }
 
+  /* ── чтение архива БЕЗ токена ──────────────────────────────────────
+     Репозиторий публичный, поэтому архив можно просто прочитать с
+     raw.githubusercontent.com. Это спасает после чистки кэша: токен
+     вместе с ним тоже стирается, а данные в репозитории остаются. */
+  function rawUrl(path, branch) {
+    return 'https://raw.githubusercontent.com/' + repoName() + '/' + (branch || BRANCH) + '/' + path;
+  }
+  function fetchRaw(path, branch) {
+    return fetch(rawUrl(path, branch) + '?cb=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .catch(function () { return null; });
+  }
+  function pullPublic() {
+    if (busy) return Promise.resolve({ ok: false, error: 'уже идёт обмен' });
+    busy = true;
+    return fetchRaw(PATH, BRANCH)
+      .then(function (t) { return t || fetchRaw(PATH, BRANCH_FALLBACK); })
+      .then(function (t) {
+        if (!t) throw new Error('в репозитории ещё нет архива');
+        var remote;
+        try { remote = JSON.parse(t); } catch (e) { throw new Error('архив в репозитории повреждён'); }
+        var n = merge(remote, { quiet: true });
+        return { ok: true, added: n, lessons: mergeLast.lessons, state: mergeLast.state,
+          artifacts: mergeLast.artifacts, words: mergeLast.words, at: remote.savedAt || '' };
+      })
+      .then(function (res) {
+        busy = false;
+        writeState({ lastPublicPull: new Date().toISOString() });
+        if (res.added) refreshSoon({ fromPull: true });
+        return res;
+      })
+      .catch(function (e) { busy = false; return { ok: false, error: (e && e.message) || 'не получилось' }; });
+  }
+
+  /* насколько «пусто» в браузере: после чистки кэша тут ноль по всем фронтам */
+  function storageLooksEmpty() {
+    var checks = ['enAI:saved:v1', LESSON_KEY, 'enMemory:v1', 'enMyCards:v1'];
+    for (var i = 0; i < checks.length; i++) {
+      var v = null;
+      try { v = localStorage.getItem(checks[i]); } catch (e) { v = null; }
+      if (v && v !== 'null' && v !== '{}' && v !== '[]') return false;
+    }
+    return true;
+  }
+  function chip(res) {
+    var parts = [];
+    if (res.lessons) parts.push('уроков: ' + res.lessons);
+    if (res.artifacts) parts.push('наработок: ' + res.artifacts);
+    if (res.words) parts.push('слов: ' + res.words);
+    return parts.join(' · ');
+  }
+  /* восстановление «с нуля»: браузер пустой — тянем публичный архив сами */
+  function bootRestore() {
+    if (!storageLooksEmpty()) return;
+    pullPublic().then(function (r) {
+      if (!r.ok || !r.added) return;
+      var msg = '☁️ Пусто в браузере — вернул из архива: ' + (chip(r) || (r.added + ' записей'));
+      if (window.Guard && Guard.toast) {
+        Guard.toast(msg, { action: 'Открыть сохранения', onAction: function () { try { switchTab('tab35'); } catch (e) {} }, ms: 14000 });
+      }
+      try { document.dispatchEvent(new CustomEvent('en-public-restored', { detail: r })); } catch (e) {}
+    });
+  }
+  window.addEventListener('load', function () { setTimeout(bootRestore, 1500); });
+
+  /* краткая сводка того, что лежит в публичном архиве (для подписи на экране) */
+  function remoteSummary() {
+    return fetchRaw(PATH, BRANCH)
+      .then(function (t) { return t || fetchRaw(PATH, BRANCH_FALLBACK); })
+      .then(function (t) {
+        if (!t) return null;
+        var d = JSON.parse(t);
+        var lessons = (d.lessons || []).length;
+        return {
+          at: d.savedAt || '',
+          artifacts: (d.artifacts || []).length,
+          words: (d.words || []).length,
+          lessons: lessons,
+          myCards: d.summary ? d.summary.myCards || 0 : 0
+        };
+      })
+      .catch(function () { return null; });
+  }
   window.GitSync = {
     state: state,
+    pullPublic: pullPublic,
+    remoteSummary: remoteSummary,
+    lessonsCount: function () { return lessonsList().length; },
+    markDirty: function () { markDirty(); schedule(); },
+    storageLooksEmpty: storageLooksEmpty,
     applyArchive: applyArchive,
     hasSecret: hasSecret,
     scrub: scrub,

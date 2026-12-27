@@ -219,7 +219,16 @@
   function archiveStatHtml(all) {
     var st = (window.GitSync && GitSync.state) ? GitSync.state() : {};
     var rem = st.remote;
-    if (!st.token) return '<span class="sv-stat">☁️ архив в git: токен не задан — есть только 📥 Экспорт</span>';
+    if (!st.token) {
+      var p = state.pub;
+      if (!p) { loadPublicSummary(); return '<span class="sv-stat">☁️ архив в репозитории: проверяю…</span>'; }
+      if (!p.at) return '<span class="sv-stat warn">☁️ архив в репозитории: пока пусто — нажми «💾 Сохранить сейчас» (нужен токен)</span>';
+      var pd = new Date(p.at);
+      var pwhen = isNaN(pd) ? p.at : pd.toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+      return '<span class="sv-stat">☁️ в архиве репозитория: <b>' + p.artifacts + '</b> наработок · <b>' +
+        p.lessons + '</b> ' + plural(p.lessons, 'свой урок', 'своих урока', 'своих уроков') + ' · <b>' + p.words + '</b> ' + plural(p.words, 'слово', 'слова', 'слов') + ' · обновлён ' + pwhen +
+        ' · вернуть можно без токена («⬇️ Вернуть из архива»)</span>';
+    }
     if (!rem || typeof rem.artifacts !== 'number') {
       return '<span class="sv-stat">☁️ архив в git: нажми «⬇️ Забрать» или «⬆️ Отправить», чтобы увидеть состояние</span>';
     }
@@ -249,6 +258,40 @@
       if (!isNaN(d)) at = ' · последний ' + d.toLocaleString('ru-RU', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
     }
     return '<span class="sv-stat">📦 снимок прогресса: авто каждые 6 часов' + (at || ' · ещё не делался') + '</span>';
+  }
+
+  function plural(n, one, few, many) {
+    var n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return one;
+    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
+    return many;
+  }
+  var pubAsked = false;
+  function loadPublicSummary() {
+    if (pubAsked || !(window.GitSync && GitSync.remoteSummary)) return;
+    pubAsked = true;
+    GitSync.remoteSummary().then(function (p) {
+      state.pub = p || { at: '' };
+      render();
+    }, function () { state.pub = { at: '' }; render(); });
+  }
+
+  /* ── 🔑 токен — только для записи; вернуть можно и без него ────── */
+  function tokenBoxHtml() {
+    var st = (window.GitSync && GitSync.state) ? GitSync.state() : {};
+    return '<details class="sv-more sv-token-box"' + (st.token ? '' : ' open') + '>' +
+      '<summary>🔑 Токен GitHub ' + (st.token ? '· подключён ✓' : '· нужен только для записи в архив') + '</summary>' +
+      '<div class="sv-bulk">' +
+      '<input type="password" id="svToken" class="sv-search" autocomplete="off" spellcheck="false" ' +
+      'placeholder="' + (st.token ? 'токен сохранён — вставь новый, чтобы заменить' : 'github_pat_…') + '">' +
+      '<button type="button" class="sv-btn primary" data-sv="token-save">Сохранить токен</button>' +
+      '<button type="button" class="sv-btn" data-sv="token-test">Проверить</button>' +
+      (st.token ? '<button type="button" class="sv-btn ghost" data-sv="token-forget">Забыть</button>' : '') +
+      '</div>' +
+      '<div class="sv-autosave">Где взять: <b>github.com/settings/tokens/new</b> → галочка <b>repo</b> ' +
+      '(или fine-grained: только этот репозиторий, право <b>Contents: Read and write</b>). ' +
+      'Токен остаётся только в этом браузере и никогда не попадает в архив.</div>' +
+      '</details>';
   }
 
   /* ── панель инструментов ───────────────────────────────────────── */
@@ -283,12 +326,13 @@
     var checkedCount = Object.keys(state.checked).filter(function (k) { return state.checked[k]; }).length;
     /* v137: две понятные кнопки сверху — сохранить и забрать. Остальное — в «⋯ Ещё». */
     h += '<div class="sv-bulk sv-bulk-main">' +
-      '<button type="button" class="sv-btn primary" data-sv="git-push" title="Сохранить всё в архив на GitHub одним нажатием">💾 Сохранить сейчас</button>' +
-      '<button type="button" class="sv-btn git" data-sv="git-pull" title="Забрать историю из GitHub — все наработки и свои карточки">⬇️ Забрать всё из Git</button>' +
+      '<button type="button" class="sv-btn primary" data-sv="git-push" title="Сохранить всё в архив на GitHub одним нажатием">💾 Сохранить в архив</button>' +
+      '<button type="button" class="sv-btn git" data-sv="git-pull" title="Забрать историю из GitHub — все наработки и свои карточки">⬇️ Вернуть из архива</button>' +
       (state.msg ? '<span class="sv-msg">' + esc(state.msg) + '</span>' : '') +
       '</div>' +
       '<div class="sv-autosave">🔄 Автосохранение работает само: как только появляется новая наработка или слово, архив обновляется. ' +
-        'Кнопка «💾 Сохранить сейчас» — если хочешь сохранить немедленно.</div>' +
+        'Кнопка «💾 Сохранить в архив» — если хочешь сохранить немедленно.</div>' +
+      tokenBoxHtml() +
       '<details class="sv-more"><summary>⋯ Ещё: новая запись, экспорт, импорт, вернуть слова, удаление</summary>' +
       '<div class="sv-bulk">' +
       '<button type="button" class="sv-btn primary" data-sv="new">➕ Новая запись</button>' +
@@ -471,9 +515,9 @@
   function gitPush() {
     if (!window.GitSync) { state.msg = 'модуль архива не загружен'; render(); return; }
     if (!GitSync.state().token) {
-      state.msg = 'нужен GitHub-токен — он в разделе 🛠';
+      state.msg = '⚠ для записи в архив нужен токен GitHub: открой ниже «🔑 Токен GitHub». Вернуть данные из архива можно и без токена — кнопка «⬇️ Вернуть из архива».';
       render();
-      if (window.Guard) Guard.toast('Нужен токен: раздел 🛠 в шапке → «Доступы и архив»');
+      if (window.Guard) Guard.toast('Для записи нужен токен — поле «🔑 Токен GitHub» ниже. Читать архив можно и без него', { action: 'Как это?', onAction: function () { try { switchTab('tab35'); } catch (e) {} } });
       return;
     }
     state.msg = '⏳ отправляю в git…';
@@ -489,15 +533,12 @@
 
   function gitPull() {
     if (!window.GitSync) { state.msg = 'модуль архива не загружен'; render(); return; }
-    if (!GitSync.state().token) {
-      state.msg = 'нужен GitHub-токен — он в разделе 🛠';
-      render();
-      if (window.Guard) Guard.toast('Нужен токен: раздел 🛠 в шапке → «Доступы и архив»');
-      return;
-    }
-    state.msg = '⏳ забираю из git…';
+    var noToken = !GitSync.state().token;
+    state.msg = '⏳ читаю архив из репозитория…';
     render();
-    GitSync.pull().then(function (r) {
+    // без токена читаем публичный архив: вернуть данные можно и после чистки кэша
+    var job = (noToken && GitSync.pullPublic) ? GitSync.pullPublic() : GitSync.pull();
+    job.then(function (r) {
       if (!r.ok) { state.msg = '⚠ ' + r.error; render(); return; }
       var br = r.broke || {};
       var parts = [];
@@ -505,6 +546,8 @@
         var back = Memory.restoreFromArtifacts();
         if (back) parts.push('слов из наработок +' + back);
       } } catch (e) {}
+      if (br.lessons) parts.push('своих уроков +' + br.lessons);
+      if (br.state) parts.push('записей прогресса +' + br.state);
       if (br.artifacts) parts.push('наработок +' + br.artifacts);
       if (br.cards) parts.push('своих карточек +' + br.cards);
       if (br.words) parts.push('слов в повторение +' + br.words);
@@ -601,6 +644,40 @@
       if (act === 'export') exportJson();
       if (act === 'import') importJson();
       if (act === 'new') newRecord();
+      if (act === 'token-save') {
+        var tv = document.getElementById('svToken');
+        var tok = tv ? String(tv.value || '').trim() : '';
+        if (!tok) { state.msg = '⚠ вставь токен в поле выше'; render(); return; }
+        GitSync.setToken(tok);
+        state.msg = '✅ токен сохранён — теперь «💾 Сохранить в архив» запишет данные в репозиторий';
+        state.pub = null; pubAsked = false;
+        render();
+        return;
+      }
+      if (act === 'token-test') {
+        var tv2 = document.getElementById('svToken');
+        var tok2 = tv2 ? String(tv2.value || '').trim() : '';
+        if (tok2) GitSync.setToken(tok2);
+        var cur = GitSync.getToken ? GitSync.getToken() : '';
+        if (!cur) { state.msg = '⚠ сначала вставь токен'; render(); return; }
+        state.msg = '⏳ проверяю токен…'; render();
+        fetch('https://api.github.com/user', { headers: { 'Authorization': 'Bearer ' + cur, 'Accept': 'application/vnd.github+json' } })
+          .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, s: r.status, j: j }; }); })
+          .then(function (res) {
+            state.msg = (res.ok && res.j && res.j.login)
+              ? '✅ токен работает — GitHub: ' + res.j.login
+              : (res.s === 401 ? '❌ токен не принят (401) — выпусти новый' : '❌ ошибка ' + res.s);
+            render();
+          })
+          .catch(function (e) { state.msg = '❌ нет связи с GitHub: ' + (e && e.message); render(); });
+        return;
+      }
+      if (act === 'token-forget') {
+        GitSync.setToken('');
+        state.msg = '🧹 токен удалён с этого устройства (архив в репозитории остался)';
+        render();
+        return;
+      }
       if (act === 'git-push') gitPush();
       if (act === 'git-pull') gitPull();
       if (act === 'restore-cards') restoreCards();

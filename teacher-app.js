@@ -33,7 +33,20 @@
       return Array.isArray(a) ? a : [];
     } catch (e) { return []; }
   }
-  function saveCustom(a) { try { localStorage.setItem(CUSTOM, JSON.stringify(a)); } catch (e) {} }
+  // возвращает true/false: переполнение хранилища больше не проглатывается молча
+  function saveCustom(a) {
+    try { localStorage.setItem(CUSTOM, JSON.stringify(a)); return true; }
+    catch (e) { return false; }
+  }
+  // сообщить архиву, что уроки изменились (уйдёт в git сам, через ~10 сек)
+  function archiveSoon() {
+    try { if (window.GitSync && GitSync.markDirty) GitSync.markDirty(); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+  }
+  function toast(msg, act, onAct) {
+    if (window.Guard && Guard.toast) { Guard.toast(msg, act ? { action: act, onAction: onAct } : {}); return; }
+    try { console.log(msg); } catch (e) {}
+  }
   var custom = loadCustom();
   function allLessons() { return TEACHER_LESSONS.concat(custom); }
 
@@ -81,6 +94,38 @@
   function md(s) {
     return esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
   }
+  /* ── 💾 где живут свои уроки (и почему чистка кэша их стирает) ──── */
+  function agoText(iso) {
+    var t = 0;
+    try { t = Date.parse(iso || '') || 0; } catch (e) { t = 0; }
+    if (!t) return 'ещё не отправлялся';
+    var m = Math.round((Date.now() - t) / 60000);
+    if (m < 1) return 'только что';
+    if (m < 60) return m + ' мин назад';
+    var h2 = Math.round(m / 60);
+    if (h2 < 24) return h2 + ' ч назад';
+    return Math.round(h2 / 24) + ' дн назад';
+  }
+  function saveNoteHtml() {
+    var gs = { token: false, lastPush: '' };
+    try { if (window.GitSync && GitSync.state) gs = GitSync.state(); } catch (e) {}
+    var n = custom.length;
+    var state = gs.token
+      ? '☁️ архив git: включён · последняя отправка ' + esc(agoText(gs.lastPush))
+      : '☁️ архив git не подключён — уроки пока живут только в этом браузере';
+    return '<div class="tc-save-note">' +
+      '<div class="tc-save-row"><b>💾 Свои уроки: ' + n + ' · хранятся все</b>' +
+      '<span class="tc-save-btns">' +
+      '<button type="button" class="tc-btn tc-btn-ghost tc-btn-sm" data-tc="push">☁️ В архив</button>' +
+      '<button type="button" class="tc-btn tc-btn-ghost tc-btn-sm" data-tc="pull-public">⬇️ Вернуть</button>' +
+      '</span></div>' +
+      '<div class="tc-save-state">' + state + '</div>' +
+      '<div class="tc-save-hint">Свои уроки хранятся в браузере, поэтому <b>чистка кэша их стирает</b>. ' +
+      'Кнопка «☁️ В архив» кладёт их в репозиторий — оттуда «⬇️ Вернуть» поднимет их на любом устройстве, ' +
+      'даже без токена. Автоархив включается в «💾 Мои сохранения».</div>' +
+      '</div>';
+  }
+
   function norm(s) {
     return String(s == null ? '' : s).toLowerCase()
       .replace(/[’‘`´]/g, "'").replace(/'/g, '')
@@ -250,6 +295,8 @@
       '<div class="tc-gen-row"><button type="button" class="tc-btn tc-btn-amber tc-btn-big" data-tc="talk">💬 Открыть чат' +
       (S.talk.msgs.length ? ' (' + S.talk.msgs.length + ')' : '') + '</button></div>' +
       '</div>';
+
+    h += saveNoteHtml();
 
     h += '<div class="tc-grid">' + allLessons().map(function (l, i) {
       var rec = db.done[l.id];
@@ -1203,12 +1250,17 @@
       render();
       return AI.genLadder(topic, true).then(function (raw2) { return normalizeGenerated(raw2, topic); });
     }).then(function (l) {
-      // если такой урок уже есть — заменяем, чтобы не плодить дубли
-      custom = custom.filter(function (c) { return String(c.topic || '').toLowerCase() !== topic.toLowerCase(); });
+      /* Ничего не перезаписываем и не выкидываем: каждый урок остаётся навсегда.
+         Если тема повторяется — это отдельный урок (другая версия объяснения),
+         а лишнее всегда можно удалить вручную кнопкой 🗑. */
       custom.unshift(l);
-      custom = custom.slice(0, 20);              // держим не больше 20 своих уроков
-      saveCustom(custom);
-      S.gen.busy = false; S.gen.msg = '✅ Готово: «' + l.title + '» — открываю урок';
+      var okSaved = saveCustom(custom);
+      if (okSaved) archiveSoon();
+      S.gen.busy = false;
+      S.gen.msg = okSaved ? '✅ Готово: «' + l.title + '» — сохранил и открываю урок'
+        : '⚠ Место в браузере закончилось — урок не сохранится после перезагрузки. Открой «💾 Мои сохранения» и отправь архив в git';
+      S.gen.err = !okSaved;
+      if (okSaved) toast('💾 Урок «' + l.title + '» сохранён · всего своих уроков: ' + custom.length);
       openLesson(l.id);
     }).catch(function (e) {
       S.gen.busy = false; S.gen.err = true;
@@ -1367,6 +1419,27 @@
       case 'final-save': saveLessonArt(); break;
       case 'ask': askTeacher(); break;
       case 'gen': genLesson(); break;
+      case 'push': {
+        if (!window.GitSync || !GitSync.push) { toast('Архив недоступен'); break; }
+        toast('☁️ Отправляю уроки в архив…');
+        GitSync.push({ force: true }).then(function (r) {
+          if (r && r.ok) toast('✅ В архиве: уроков ' + custom.length + ', наработок ' + (r.count || 0));
+          else toast('⚠ ' + ((r && r.error) || 'не получилось отправить'));
+          render();
+        });
+        break;
+      }
+      case 'pull-public': {
+        if (!window.GitSync || !GitSync.pullPublic) { toast('Архив недоступен'); break; }
+        toast('⬇️ Читаю архив из репозитория…');
+        GitSync.pullPublic().then(function (r) {
+          custom = loadCustom();
+          if (r && r.ok) toast('✅ Из архива добавлено: ' + (r.lessons ? ('уроков ' + r.lessons + ' · ') : '') + (r.added || 0) + ' записей');
+          else toast('⚠ ' + ((r && r.error) || 'в архиве пусто'));
+          render();
+        });
+        break;
+      }
       case 'word-srs': {
         addWordsToMemory([{ en: el.getAttribute('data-en'), ru: el.getAttribute('data-ru') }], 'урок: ' + lesson().title);
         render();
@@ -1403,6 +1476,7 @@
         if (window.confirm('Удалить свой урок «' + gl.title + '»? Прогресс по нему тоже уйдёт.')) {
           custom = custom.filter(function (c) { return c.id !== gid; });
           saveCustom(custom);
+          archiveSoon();
           try { delete db.done[gid]; saveDb(); } catch (e) {}
           if (S.lessonId === gid) { S.view = 'home'; S.lessonId = null; }
           render();

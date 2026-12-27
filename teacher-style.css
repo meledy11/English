@@ -440,3 +440,20 @@
 /* ➕ слова из ответа учителя (v96) */
 .tc-ask-words { margin-top: 10px; }
 .tc-ask-words .tc-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
+/* ── 💾 плашка «где живут свои уроки + архив» ─────────────────── */
+.tc-btn-sm { padding: 7px 12px; font-size: .8rem; border-radius: 10px; }
+.tc-save-note {
+  margin: 14px 0 4px; padding: 12px 14px; border-radius: 14px;
+  background: var(--tc-teal-soft); border: 1px solid #bfe0dc; color: var(--tc-ink);
+}
+.tc-save-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.tc-save-row b { font-size: .95rem; }
+.tc-save-btns { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.tc-save-state { margin-top: 6px; font-size: .82rem; color: var(--tc-teal-d); font-weight: 700; }
+.tc-save-hint { margin-top: 6px; font-size: .8rem; color: var(--tc-muted); line-height: 1.5; }
+@media (prefers-color-scheme: dark) {
+  .tc-save-note { background: #14312f; border-color: #1f524d; }
+  .tc-save-state { color: #7fd6cd; }
+  .tc-save-hint { color: #a9b6b4; }
+}

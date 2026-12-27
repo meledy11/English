@@ -764,6 +764,8 @@
 
   /* ── плашка «доступно обновление» ──────────────────────────────── */
   function showUpdateBar(reg) {
+    // вторая плашка об обновлении не нужна: safe.js уже показывает свою
+    if (window.Safe && Safe.checkForUpdate) return;
     if (document.getElementById('enUpdateBar')) return;
     var bar = document.createElement('div');
     bar.id = 'enUpdateBar';
