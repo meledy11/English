@@ -235,6 +235,7 @@
   function addFamily(word, only) {
     if (!window.WordDigest || !window.Memory) return;
     var base = String(word || '').trim();
+    var famCatSel = (document.getElementById('addWordCat') || {}).value || '';   // до render() — форма перерисуется и сбросит селект
     var list = (WordDigest.set ? WordDigest.set(base) : []).slice();
     /* галочки из выжимки: база остаётся всегда, остальное — только отмеченное */
     if (only && only.length) {
@@ -269,6 +270,20 @@
       (skipped ? ' · уже было: ' + skipped : '') +
       (places.length ? ' · ' + places.map(function (c) { return CAT_LABEL[c] || c; }).join(' · ') : '');
     try { if (window.Guard && Guard.toast) Guard.toast(msg); } catch (e) {}
+    /* v152: если раздел выбран сама (категория или включён в выжимке) — карточка
+       раздела для базового слова соберётся с ИИ сразу; уже есть — не вызываем */
+    var famTargets = labAiTargets(famCatSel);
+    if (famTargets.length && added > 0 && addw.done) {
+      addw.done.aiNote = '🤖 Собираю карточку в выбранный раздел…';
+      addRenderOnly();
+      labSectionCards(base, famTargets).then(function (notes) {
+        if (addw.done) addw.done.aiNote = notes.join(' · ');
+        addRenderOnly();
+      }, function () {
+        if (addw.done) addw.done.aiNote = '';
+        addRenderOnly();
+      });
+    }
   }
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest ? e.target.closest('[data-wd-fam]') : null;
@@ -395,6 +410,14 @@
     var wasOn = c.classList.contains('on');
     c.classList.toggle('on', !wasOn);
     c.classList.toggle('wd-cat-off', wasOn);
+    /* v152: раздел, который пользователь САМ включил в выжимке, запоминаем —
+       при добавлении ИИ соберёт туда карточку (авто-включённые разделы не в счёт) */
+    var wdId = c.getAttribute('data-wd-cat');
+    if (wdId && addw.touchedCats) {
+      var tIdx = addw.touchedCats.indexOf(wdId);
+      if (!wasOn && tIdx === -1) addw.touchedCats.push(wdId);
+      if (wasOn && tIdx !== -1) addw.touchedCats.splice(tIdx, 1);
+    }
   }, true);
   /* выбранные разделы запоминаются: настроила один раз — дальше все слова туда */
   var CATS_KEY = 'enAddWordCats:v1';
@@ -504,7 +527,7 @@
   }
 
   /* ── ➕ новое слово: с ИИ или вручную → в повторение ───────────── */
-  var addw = { busy: false, err: '', items: [], list: false, msg: '', editId: null };
+  var addw = { busy: false, err: '', items: [], list: false, msg: '', editId: null, touchedCats: [] };
   var MY_LIST_CAP = 60;          // сколько своих слов рисуем за раз
   var addwShown = 0;             // «＋ показать ещё»
 
@@ -574,6 +597,7 @@
         '<button type="button" class="lab-btn ghost" id="addWordList">📚 Мои слова: ' + n + '</button>' +
       '</div>' +
       '<div class="lab-addhint">Слово уйдёт в 🧠 повторение (сегодня → завтра → через 3 дня…) и в бэкап прогресса. ' +
+      'Выберешь категорию в «⚙️ Уточнить» — ИИ сразу сделает карточку и в том разделе (если её ещё нет). ' +
       'Найти и удалить — «📚 Мои слова».</div>' +
       '<details class="lab-more"><summary>⚙️ Уточнить: перевод, разделы, свой вариант</summary>' +
         '<div class="lab-addrow">' +
@@ -603,7 +627,9 @@
           '</select></label>' +
         '</div>' +
         '<div class="t-note" style="margin:6px 0 0;">🎯 Выбирать не обязательно: слово → 📖 Словарь, фраза → 💬 Фразы, ' +
-          'связка → 🔗 Связки, фразовый глагол → 📓 Фразовые. Своя категория главнее.</div>' +
+          'связка → 🔗 Связки, фразовый глагол → 📓 Фразовые. Своя категория главнее: если раздел выбран здесь ' +
+          '(или сама включила его в выжимке «куда попадёт») — ИИ сразу соберёт там карточку; карточка уже есть — ' +
+          'ИИ не вызываем. В авто-режиме карточки раздела сами не создаются — только повторение.</div>' +
         '<div class="lab-btns">' +
           '<button type="button" class="lab-btn" id="addWordGo"' + (addw.busy ? ' disabled' : '') + '>' +
             (addw.busy ? '⏳ Добавляю…'
@@ -633,6 +659,7 @@
       '<div class="lab-done-where">' + (places.length
         ? 'Лежит в: ' + places.map(function (c) { return '<b>' + esc(cap1(CAT_LABEL[c])) + '</b>'; }).join(' · ')
         : 'Слово в повторении и в «📚 Мои слова»') + '</div>' +
+      (d.aiNote ? '<div class="lab-done-ai">' + esc(d.aiNote) + '</div>' : '') +
       '<div class="lab-done-btns">' +
       '<button type="button" class="lab-btn primary" data-lab-go="mine">📚 Мои слова</button>' +
       places.slice(0, 3).map(function (c) {
@@ -845,6 +872,105 @@
     return w;
   }
 
+  /* ── v152: карточка раздела — прямо из Лаборатории, без похода в раздел ──
+     Раньше слово из лаборатории уходило только в повторение (SRS) с метками
+     разделов, и настоящую карточку ИИ приходилось собирать отдельно в самом
+     разделе. Теперь: если пользователь САМ выбрал раздел (категория в селекте
+     или включил его в выжимке), ИИ собирает карточку сразу при добавлении.
+     Если карточка уже есть — своя или встроенная — ИИ не вызываем вовсе:
+     дубли не нужны, токены не тратим. Авто-режим карточек не плодит. */
+  function labAiTargets(explicitCat) {
+    var out = [];
+    function push(c) {
+      c = normCat(c);
+      if (!c || c === 'mine' || c === 'dict' || c === 'sentences' || c === 'text' || c === 'phrases') return;
+      if (window.MyCards && MyCards.sections && MyCards.sections.indexOf(c) === -1) return;
+      if (out.indexOf(c) === -1) out.push(c);
+    }
+    push(explicitCat);
+    (addw.touchedCats || []).forEach(push);
+    addw.touchedCats = [];               // выбор потреблён — для следующего слова заново
+    return out.slice(0, 3);               // не больше трёх карточек ИИ за одно добавление
+  }
+
+  function sectionHasCard(en, sec) {
+    var nw = normWord(en);
+    if (!nw) return false;
+    var strip = function (v) { return normWord(String(v || '').replace(/^-+|-+$/g, '')); };
+    var nwt = strip(en);
+    try {
+      if (window.MyCards && MyCards.all) {
+        var lst = MyCards.all(sec) || [];
+        for (var i = 0; i < lst.length; i++) {
+          var x = lst[i];
+          var heads = [x.base, x.en, x.w, x.adj, x.aux, x.verb, x.badge, x.title_en, x.title, x.affix, x.root];
+          for (var j = 0; j < heads.length; j++) {
+            if (heads[j] && strip(heads[j]) && strip(heads[j]) === nwt) return true;
+          }
+        }
+      }
+    } catch (e) {}
+    /* встроенная карточка: слово — заголовок или пункт именно этого раздела */
+    try {
+      if (window.WordDigest && WordDigest.secCards) {
+        var hit = WordDigest.secCards(en).some(function (e) { return normCat(e.sec) === sec; });
+        if (hit) return true;
+      }
+    } catch (e) {}
+    /* аффиксы: карточка по самому аффиксу уже есть в базе приставок */
+    if (sec === 'affixes') {
+      try {
+        if (typeof prefixes !== 'undefined' && prefixes) {
+          var dup = prefixes.some(function (p) { return p && strip(p.affix || p.id) === nwt; });
+          if (dup) return true;
+        }
+      } catch (e) {}
+    }
+    return false;
+  }
+
+  /* одна карточка раздела с ИИ: 'created' | 'exists' | 'nokey' | 'skip' | 'fail' */
+  function labSectionCard(en, sec) {
+    sec = normCat(sec);
+    if (!en || !sec || sec === 'phrases' || !(window.MyCards && MyCards.add)) return Promise.resolve('skip');
+    if (sectionHasCard(en, sec)) return Promise.resolve('exists');   // дубль не нужен — токен не тратим
+    if (!(window.AI && AI.hasKey && AI.hasKey())) return Promise.resolve('nokey');
+    if (!AI.customCard) return Promise.resolve('skip');
+    return AI.customCard(sec, en).then(function (d) {
+      var data = d && d.data ? d.data : d;
+      if (sec === 'affixes' && data && typeof data === 'object') fixAffixData(data);
+      var hasField = data && ['base', 'badge', 'w', 'right', 'en', 'adj', 'aux', 'verb', 'title', 'title_en', 'tag', 'affix', 'root']
+        .some(function (k) { return data[k]; });
+      if (!data || data.raw || !hasField || !cardFits(sec, data)) return 'fail';
+      data.emoji = data.emoji || '✨';
+      data.tone = data.tone || 'c-lav';
+      var added = MyCards.add(sec, data);
+      if (!added) return 'fail';
+      if (window.AI && AI.saveArt) {
+        AI.saveArt('ai', 'Моя карточка · ' + sec + ': ' + en, AI.objToText ? AI.objToText(data) : JSON.stringify(data), 'tab19');
+      }
+      try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
+      return 'created';
+    }).catch(function () { return 'fail'; });
+  }
+
+  function labSectionCards(en, targets) {
+    var notes = [];
+    var chain = Promise.resolve();
+    (targets || []).forEach(function (sec) {
+      chain = chain.then(function () {
+        return labSectionCard(en, sec).then(function (st) {
+          var lbl = CAT_LABEL[sec] || (sec === 'affixes' ? '🧬 приставки и корни' : sec);
+          if (st === 'created') notes.push('🤖 карточка в «' + lbl + '» создана');
+          else if (st === 'exists') notes.push('🤖 карточка в «' + lbl + '» уже есть — ИИ не вызывал');
+          else if (st === 'nokey') notes.push('🤖 карточка в «' + lbl + '» — нужен ключ ИИ (вверху)');
+          else if (st === 'fail') notes.push('🤖 карточку в «' + lbl + '» собрать не вышло');
+        });
+      });
+    });
+    return chain.then(function () { return notes; });
+  }
+
   // слова всегда попадают и в наработки — их найдёт поиск, они уедут в JSON
   function saveWordsArtifact(made) {
     if (!made || !made.length || !(window.AI && AI.saveArt)) return;
@@ -876,6 +1002,19 @@
       addRenderOnly();
       return;
     }
+    /* v152: выбранный раздел виден и кнопке ИИ — карточка соберётся сразу,
+       а слово ляжет именно туда, куда выбрали (раньше ИИ-путь выбор игнорировал) */
+    var explicitCatNow = (document.getElementById('addWordCat') || {}).value || '';
+    var pickedNow = pickedCats();
+    var pickedAnyNow = document.querySelectorAll('#addWordDigest .wd-cat[data-wd-cat]').length > 0;
+    var allNowEl = document.getElementById('addWordAll');
+    var allNow = allNowEl ? !!allNowEl.checked : true;
+    var aiTargets = (words.length === 1) ? labAiTargets(explicitCatNow) : [];
+    function stampCard(card) {
+      card.cat = explicitCatNow || card.cat || '';
+      card.cats = pickedNow; card.catsLock = pickedAnyNow; card.all = allNow;
+      return card;
+    }
     addw.busy = true; addw.items = []; addRenderOnly();
     var btn = document.getElementById('addWordGo');
     if (btn) { btn.disabled = true; btn.textContent = '⏳ Разбираю…'; }
@@ -897,15 +1036,33 @@
       return card;
     }
     function finish() {
-      addw.busy = false;
-      var b2 = document.getElementById('addWordGo');
-      if (b2) { b2.disabled = false; b2.textContent = '🤖 Разобрать с ИИ и добавить'; }
       addw.items = made;
       addw.msg = made.length === 1 ? 'Слово добавлено в повторение.' :
         'Добавлено слов: ' + made.length + '. Каждое уже в «🧠 повторении».';
       saveWordsArtifact(made);
       if (enEl) enEl.value = '';
       if (ruEl) ruEl.value = '';
+      function unbusy() {
+        addw.busy = false;
+        var b2 = document.getElementById('addWordGo');
+        if (b2) { b2.disabled = false; b2.textContent = '🤖 Разобрать с ИИ и добавить'; }
+      }
+      if (made.length === 1 && aiTargets.length) {
+        var collectingA = ' 🤖 Собираю карточку в выбранный раздел…';
+        addw.msg += collectingA;
+        addRenderOnly();
+        labSectionCards(made[0].en, aiTargets).then(function (notes) {
+          unbusy();
+          addw.msg = addw.msg.split(collectingA).join('') + (notes.length ? ' ' + notes.join(' · ') + '.' : '');
+          addRenderOnly();
+        }, function () {
+          unbusy();
+          addw.msg = addw.msg.split(collectingA).join('');
+          addRenderOnly();
+        });
+        return;
+      }
+      unbusy();
       addRenderOnly();
     }
     function next() {
@@ -914,7 +1071,7 @@
       var w = words[i++];
       AI.wordCard(w, idx === 0 ? ru : '').then(function (d) {
         var data = d && d.data ? d.data : d;
-        var card = cardFrom(data, w, idx);
+        var card = stampCard(cardFrom(data, w, idx));
         addWordRecord(card);
         made.push(card);
         addw.items = made.slice();
@@ -931,7 +1088,7 @@
     // несколько слов — одним запросом (дешевле и быстрее), по одному — как раньше
     if (words.length > 1 && AI.wordCards) {
       AI.wordCards(words, ru).then(function (arr) {
-        made = arr.map(function (data, idx) { return cardFrom(data, words[idx] || '', idx); });
+        made = arr.map(function (data, idx) { return stampCard(cardFrom(data, words[idx] || '', idx)); });
         made.forEach(addWordRecord);
         finish();
       }).catch(function () {
@@ -1029,6 +1186,9 @@
     var picked = pickedCats();
     var pickedAny = document.querySelectorAll('#addWordDigest .wd-cat[data-wd-cat]').length > 0;
     if (pickedAny) saveCats(picked);   // запомнили набор для следующих слов
+    /* v152: выбрала раздел сама (категория или включила в выжимке) — ИИ соберёт
+       карточку сразу здесь; авто-наборы и несколько слов ИИ-карточек не получают */
+    var aiTargets = (words.length === 1) ? labAiTargets(cat) : [];
     addw.items = words.map(function (w) {
       var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [], kind: kind, cat: cat, all: all,
         cats: picked, catsLock: pickedAny };
@@ -1055,6 +1215,18 @@
     }
     // «Наработки» — только для ответов ИИ, ручное добавление туда не пишем
     if (kind !== 'phrase' && !cat) { /* ничего */ }
+    if (aiTargets.length) {
+      var collectingM = ' 🤖 Собираю карточку в выбранный раздел…';
+      addw.msg += collectingM;
+      addRenderOnly();
+      labSectionCards(words[0], aiTargets).then(function (notes) {
+        addw.msg = addw.msg.split(collectingM).join('') + (notes.length ? ' ' + notes.join(' · ') + '.' : '');
+        addRenderOnly();
+      }, function () {
+        addw.msg = addw.msg.split(collectingM).join('');
+        addRenderOnly();
+      });
+    }
     if (enEl) enEl.value = '';
     if (ruEl) ruEl.value = '';
     addRenderOnly();
@@ -1206,6 +1378,18 @@
     aux: ['aux'], hubs: ['title_en', 'items'], phrasal: ['verb', 'items'], life: ['title', 'text'],
     affixes: ['affix', 'words']
   };
+  /* 🧬 аффиксы от ИИ: приводим слова/корень к общему виду карточки */
+  function fixAffixData(data) {
+    if (!data || typeof data !== 'object') return data;
+    if (!data.affix && data.root) { data.affix = '-' + String(data.root).replace(/^-+|-+$/g, '') + '-'; data.kind = 'root'; }
+    if (!data.root && data.affix) data.root = String(data.affix).replace(/^-+|-+$/g, '');
+    if (Array.isArray(data.words)) {
+      data.words = data.words.map(function (w) {
+        return { word: (w && (w.word || w.en)) || '', trans: (w && (w.trans || w.ru)) || '', ex: (w && w.ex) || '' };
+      }).filter(function (w) { return w.word; });
+    }
+    return data;
+  }
   function cardFits(sec, d) {
     var req = MY_CARD_REQ[sec] || [];
     if (!d || typeof d !== 'object') return false;
@@ -1764,6 +1948,7 @@
     if (awEn) {
       var tmr = null;
       awEn.addEventListener('input', function () {
+        addw.touchedCats = [];   // новое слово — «сама включила раздел» сбрасываем
         if (tmr) clearTimeout(tmr);
         tmr = setTimeout(updateAddWordInfo, 160);
       });

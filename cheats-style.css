@@ -1226,6 +1226,7 @@ body.night .own-table td { border-color: #2f3d4a; }
 .lab-done-top { font-size: .95rem; }
 .lab-done-names { margin-top: 6px; font-size: .82rem; color: #2f6b45; word-break: break-word; }
 .lab-done-where { margin-top: 6px; font-size: .82rem; color: #4a5f52; }
+.lab-done-ai { margin-top: 6px; font-size: .82rem; color: #6b4fa1; }
 .lab-done-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .lab-done-btns .lab-btn { padding: 8px 13px; font-size: .82rem; }
 
@@ -1242,6 +1243,7 @@ body.night .own-table td { border-color: #2f3d4a; }
   .lab-done { background: #14312a; border-color: #1f5245; color: #d8efe2; }
   .lab-done-names { color: #9fd6b4; }
   .lab-done-where { color: #b6c8bc; }
+  .lab-done-ai { color: #cdb4f2; }
   .ch-lab-entry { background: linear-gradient(135deg, #12332f, #0f2a27); border-color: #1f524d; color: #8fe0d6; }
   .ch-lab-entry small { color: #9dbfba; }
 }
