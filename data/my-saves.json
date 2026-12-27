@@ -1,15 +1,60 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T11:14:11.036Z",
+  "savedAt": "2026-12-27T11:18:26.863Z",
   "summary": {
-    "srs": 231,
-    "artifacts": 287,
-    "myCards": 204,
-    "words": 159,
+    "srs": 236,
+    "artifacts": 292,
+    "myCards": 209,
+    "words": 164,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5r8pla4x1o",
+      "type": "ai",
+      "title": "Моя карточка · hubs: run",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** run\n**emoji:** 🏃\n\n**items:**\n- **w:** run out of · **Перевод:** закончиться, кончиться (о запасе) · **ex:** We ran out of milk.\n- **w:** run into · **Перевод:** случайно встретить; натолкнуться на · **ex:** I ran into an old friend at the airport.\n- **w:** run over · **Перевод:** сбить машиной; превысить (время) · **ex:** The meeting ran over by ten minutes.\n- **w:** run away · **Перевод:** убежать, сбежать · **ex:** The dog ran away during the storm.\n- **w:** run a business · **Перевод:** вести бизнес, управлять делом · **ex:** She runs a small bakery.\n- **w:** run late · **Перевод:** опаздывать, задерживаться · **ex:** Sorry, I'm running late.\n**tone:** c-lav",
+      "at": 1798370296462
+    },
+    {
+      "id": "ai:my5r8ohg2gq0",
+      "type": "ai",
+      "title": "Моя карточка · aux: run",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** run\n**emoji:** 🏃\n**who:** I / you / we / they\n**whoRu:** согласуется с I, you, we, they и множественным числом (he/she/it — runs)\n**sense:** Нужен, чтобы сказать, что действие происходит регулярно или как факт в настоящем времени.\n\n**rules:**\n- I/you/we/they + run; he/she/it + runs\n- Вопрос: Do/Does + подлежащее + run?\n- Отрицание: don't/doesn't + run\n\n**examples:**\n- **h:** I run every morning. · **hl:** run · **Перевод:** Я бегаю каждое утро.\n- **h:** They run a small shop. · **hl:** run · **Перевод:** Они держат небольшой магазин.\n**tone:** c-lav",
+      "at": 1798370295028
+    },
+    {
+      "id": "ai:my5r8ngd2hij",
+      "type": "ai",
+      "title": "Моя карточка · families: run",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** run\n**emoji:** 🏃\n**Перевод:** бежать; управлять\n\n**Формы:**\n- **Слово:** runner · **affix:** -er · **Перевод:** бегун · **emoji:** 🏃‍♂️\n- **Слово:** running · **affix:** -ing · **Перевод:** бег; бегущий · **emoji:** 🏃‍♀️\n- **Слово:** runny · **affix:** -y · **Перевод:** текучий; с насморком · **emoji:** 🤧\n- **Слово:** outrun · **affix:** out- · **Перевод:** обогнать · **emoji:** 💨\n- **Слово:** rerun · **affix:** re- · **Перевод:** повторный показ; перезапуск · **emoji:** 🔁\n- **Слово:** overrun · **affix:** over- · **Перевод:** заполонить; превысить · **emoji:** 📈\n\n**examples:**\n- **Английский:** She runs every morning before work. · **Перевод:** Она бегает каждое утро перед работой.\n- **Английский:** He outran all the other runners. · **Перевод:** Он обогнал всех остальных бегунов.\n**tone:** c-lav",
+      "at": 1798370293693
+    },
+    {
+      "id": "ai:my5r8m49mxzc",
+      "type": "ai",
+      "title": "Моя карточка · topics: run",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Глагол run: основные значения\n**emoji:** 🏃\n\n**items:**\n- **Английский:** run · **Перевод:** бежать\n- **Английский:** run a business · **Перевод:** вести бизнес\n- **Английский:** run a meeting · **Перевод:** проводить встречу\n- **Английский:** run late · **Перевод:** опаздывать\n- **Английский:** run out of · **Перевод:** закончиться, кончиться\n- **Английский:** run into · **Перевод:** случайно встретить\n- **Английский:** run over · **Перевод:** сбить машиной\n- **Английский:** run away · **Перевод:** убежать\n- **Английский:** run errands · **Перевод:** делать поручения\n- **Английский:** run a bath · **Перевод:** набрать ванну\n- **Английский:** run smoothly · **Перевод:** идти гладко\n- **Английский:** in the long run · **Перевод:** в конечном счёте\n**tone:** c-lav",
+      "at": 1798370291961
+    },
+    {
+      "id": "ai:my5r8l60wqsw",
+      "type": "ai",
+      "title": "Моя карточка · core: run",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** run\n**Перевод:** бежать; управлять\n**emoji:** ✨\n**tone:** c-lav",
+      "at": 1798370290728
+    },
     {
       "id": "ai:my5r34cjphff",
       "type": "ai",
@@ -2584,6 +2629,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "run",
+        "emoji": "🏃",
+        "ru": "бежать; управлять",
+        "forms": [
+          {
+            "word": "runner",
+            "affix": "-er",
+            "ru": "бегун",
+            "emoji": "🏃‍♂️"
+          },
+          {
+            "word": "running",
+            "affix": "-ing",
+            "ru": "бег; бегущий",
+            "emoji": "🏃‍♀️"
+          },
+          {
+            "word": "runny",
+            "affix": "-y",
+            "ru": "текучий; с насморком",
+            "emoji": "🤧"
+          },
+          {
+            "word": "outrun",
+            "affix": "out-",
+            "ru": "обогнать",
+            "emoji": "💨"
+          },
+          {
+            "word": "rerun",
+            "affix": "re-",
+            "ru": "повторный показ; перезапуск",
+            "emoji": "🔁"
+          },
+          {
+            "word": "overrun",
+            "affix": "over-",
+            "ru": "заполонить; превысить",
+            "emoji": "📈"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She runs every morning before work.",
+            "ru": "Она бегает каждое утро перед работой."
+          },
+          {
+            "en": "He outran all the other runners.",
+            "ru": "Он обогнал всех остальных бегунов."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my5r8ngbx35"
+      },
       {
         "base": "beget",
         "emoji": "👶",
@@ -5503,6 +5604,14 @@
     ],
     "core": [
       {
+        "en": "run",
+        "ru": "бежать; управлять",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:core:my5r8l5xizh"
+      },
+      {
         "en": "unbecomingness",
         "ru": "неуместность, непристойность",
         "mine": true,
@@ -6103,6 +6212,63 @@
     ],
     "topics": [
       {
+        "title": "Глагол run: основные значения",
+        "emoji": "🏃",
+        "items": [
+          {
+            "en": "run",
+            "ru": "бежать"
+          },
+          {
+            "en": "run a business",
+            "ru": "вести бизнес"
+          },
+          {
+            "en": "run a meeting",
+            "ru": "проводить встречу"
+          },
+          {
+            "en": "run late",
+            "ru": "опаздывать"
+          },
+          {
+            "en": "run out of",
+            "ru": "закончиться, кончиться"
+          },
+          {
+            "en": "run into",
+            "ru": "случайно встретить"
+          },
+          {
+            "en": "run over",
+            "ru": "сбить машиной"
+          },
+          {
+            "en": "run away",
+            "ru": "убежать"
+          },
+          {
+            "en": "run errands",
+            "ru": "делать поручения"
+          },
+          {
+            "en": "run a bath",
+            "ru": "набрать ванну"
+          },
+          {
+            "en": "run smoothly",
+            "ru": "идти гладко"
+          },
+          {
+            "en": "in the long run",
+            "ru": "в конечном счёте"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my5r8m451i1"
+      },
+      {
         "title": "Глагол creep: формы и значения",
         "emoji": "🐾",
         "items": [
@@ -6480,6 +6646,33 @@
     ],
     "aux": [
       {
+        "aux": "run",
+        "emoji": "🏃",
+        "who": "I / you / we / they",
+        "whoRu": "согласуется с I, you, we, they и множественным числом (he/she/it — runs)",
+        "sense": "Нужен, чтобы сказать, что действие происходит регулярно или как факт в настоящем времени.",
+        "rules": [
+          "I/you/we/they + run; he/she/it + runs",
+          "Вопрос: Do/Does + подлежащее + run?",
+          "Отрицание: don't/doesn't + run"
+        ],
+        "examples": [
+          {
+            "h": "I run every morning.",
+            "hl": "run",
+            "ru": "Я бегаю каждое утро."
+          },
+          {
+            "h": "They run a small shop.",
+            "hl": "run",
+            "ru": "Они держат небольшой магазин."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:aux:my5r8ohdwoo"
+      },
+      {
         "aux": "become",
         "emoji": "🔄",
         "who": "I / you / we / they (he / she / it — becomes)",
@@ -6562,6 +6755,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "run",
+        "emoji": "🏃",
+        "items": [
+          {
+            "w": "run out of",
+            "ru": "закончиться, кончиться (о запасе)",
+            "ex": "We ran out of milk."
+          },
+          {
+            "w": "run into",
+            "ru": "случайно встретить; натолкнуться на",
+            "ex": "I ran into an old friend at the airport."
+          },
+          {
+            "w": "run over",
+            "ru": "сбить машиной; превысить (время)",
+            "ex": "The meeting ran over by ten minutes."
+          },
+          {
+            "w": "run away",
+            "ru": "убежать, сбежать",
+            "ex": "The dog ran away during the storm."
+          },
+          {
+            "w": "run a business",
+            "ru": "вести бизнес, управлять делом",
+            "ex": "She runs a small bakery."
+          },
+          {
+            "w": "run late",
+            "ru": "опаздывать, задерживаться",
+            "ex": "Sorry, I'm running late."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my5r8pl6mju"
+      },
       {
         "title_en": "become",
         "emoji": "🔄",
@@ -8479,6 +8711,41 @@
     {
       "en": "become",
       "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "rerun",
+      "ru": "",
+      "note": "в наборе «run» · re-",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "runner",
+      "ru": "",
+      "note": "в наборе «run» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "running",
+      "ru": "бег",
+      "note": "в наборе «run» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "overrun",
+      "ru": "",
+      "note": "в наборе «run» · over-",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "run",
+      "ru": "бежать",
       "note": "",
       "box": 0,
       "due": "2026-12-27"
@@ -13000,6 +13267,102 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:rerun": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "rerun",
+        "ru": "",
+        "note": "в наборе «run» · re-",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:runner": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "runner",
+        "ru": "",
+        "note": "в наборе «run» · -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:running": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "running",
+        "ru": "бег",
+        "note": "в наборе «run» · -ing",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:overrun": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "overrun",
+        "ru": "",
+        "note": "в наборе «run» · over-",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:run": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "run",
+        "ru": "бежать",
+        "note": "",
+        "type": "word",
+        "cat": "phrasal",
+        "cats": [
+          "phrasal",
+          "core",
+          "topics",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -13062,7 +13425,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 120
+      "2026-12-27": 125
     },
     "goal": 20,
     "reminder": {
