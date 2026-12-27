@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:09:32.333Z",
+  "savedAt": "2026-12-27T09:11:02.689Z",
   "summary": {
-    "srs": 202,
+    "srs": 204,
     "artifacts": 244,
-    "myCards": 156,
-    "words": 134,
+    "myCards": 163,
+    "words": 136,
     "lessons": 3
   },
   "artifacts": [
@@ -4877,6 +4877,48 @@
     ],
     "core": [
       {
+        "en": "few",
+        "ru": "мало, немного; несколько",
+        "mine": true,
+        "id": "my:core:my5mnw0fd8z"
+      },
+      {
+        "en": "fewer than",
+        "ru": "меньше чем",
+        "mine": true,
+        "id": "my:core:my5mnpyynu5"
+      },
+      {
+        "en": "few and far between",
+        "ru": "редкий, единичный",
+        "mine": true,
+        "id": "my:core:my5mnpeu8kw"
+      },
+      {
+        "en": "a few",
+        "ru": "несколько, немного (но достаточно)",
+        "mine": true,
+        "id": "my:core:my5mnof266r"
+      },
+      {
+        "en": "fewest",
+        "ru": "наименьшее количество (превосх. степень)",
+        "mine": true,
+        "id": "my:core:my5mnn342y2"
+      },
+      {
+        "en": "fewer",
+        "ru": "меньше (сравн. степень)",
+        "mine": true,
+        "id": "my:core:my5mnlzbj3v"
+      },
+      {
+        "en": "fewness",
+        "ru": "малочисленность",
+        "mine": true,
+        "id": "my:core:my5mnl7xyuz"
+      },
+      {
         "en": "flu",
         "ru": "грипп",
         "mine": true,
@@ -7106,6 +7148,20 @@
     {
       "en": "apple",
       "ru": "яблоко",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "fewer",
+      "ru": "",
+      "note": "в наборе «few» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "few",
+      "ru": "",
       "note": "",
       "box": 0,
       "due": "2026-12-27"
@@ -11065,6 +11121,44 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:fewer": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "fewer",
+        "ru": "",
+        "note": "в наборе «few» · -er",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:few": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "few",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -11127,7 +11221,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 91
+      "2026-12-27": 93
     },
     "goal": 20,
     "reminder": {
