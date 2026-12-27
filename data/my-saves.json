@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T00:36:10.626Z",
+  "savedAt": "2026-12-27T00:37:39.910Z",
   "summary": {
-    "srs": 172,
+    "srs": 173,
     "artifacts": 224,
     "myCards": 140,
-    "words": 105,
+    "words": 106,
     "lessons": 1
   },
   "artifacts": [
@@ -6406,6 +6406,13 @@
       "note": "meet somebody — без предлога; meet with — офиц. переговоры",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "meeting",
+      "ru": "",
+      "note": "в наборе «meet» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "lessons": [
@@ -9458,6 +9465,26 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:meeting": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "meeting",
+        "ru": "",
+        "note": "в наборе «meet» · -ing",
+        "type": "word",
+        "cat": "topics",
+        "cats": [
+          "topics",
+          "suffix",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -9520,7 +9547,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 60
+      "2026-12-27": 61
     },
     "goal": 20,
     "reminder": {
