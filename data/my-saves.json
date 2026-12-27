@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T10:44:23.565Z",
+  "savedAt": "2026-12-27T10:45:53.917Z",
   "summary": {
-    "srs": 225,
+    "srs": 226,
     "artifacts": 272,
     "myCards": 197,
-    "words": 153,
+    "words": 154,
     "lessons": 3
   },
   "artifacts": [
@@ -8394,6 +8394,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "beget",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "lessons": [
@@ -12790,6 +12797,24 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:beget": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "beget",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -12852,7 +12877,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 114
+      "2026-12-27": 115
     },
     "goal": 20,
     "reminder": {
