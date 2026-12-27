@@ -1,15 +1,69 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T11:48:46.352Z",
+  "savedAt": "2026-12-27T12:07:24.159Z",
   "summary": {
-    "srs": 242,
-    "artifacts": 312,
-    "myCards": 229,
-    "words": 170,
+    "srs": 243,
+    "artifacts": 318,
+    "myCards": 235,
+    "words": 171,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5sznk00ib2",
+      "type": "ai",
+      "title": "Моя карточка · hubs: relief",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** relief\n**emoji:** 😌\n\n**items:**\n- **w:** in relief · **Перевод:** рельефно, выпукло · **ex:** The letters are carved in relief.\n- **w:** a sigh of relief · **Перевод:** вздох облегчения · **ex:** She gave a sigh of relief when the test was over.\n- **w:** to my relief · **Перевод:** к моему облегчению · **ex:** To my relief, nobody noticed the mistake.\n- **w:** much to his relief · **Перевод:** к его большому облегчению · **ex:** Much to his relief, the flight was on time.\n- **w:** relief from pain · **Перевод:** облегчение боли · **ex:** This medicine gives relief from pain.\n- **w:** breathe a sigh of relief · **Перевод:** вздохнуть с облегчением · **ex:** We all breathed a sigh of relief when he arrived.\n**tone:** c-lav\n**forWord:** relief",
+      "at": 1798373233152
+    },
+    {
+      "id": "ai:my5szmfmwicc",
+      "type": "ai",
+      "title": "Моя карточка · aux: relief",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** relief\n**emoji:** 😌\n**who:** I / he / they\n**whoRu:** не согласуется ни с кем: это существительное, а не глагол\n**sense:** Когда нужно сказать, что стало легче или что-то сняло напряжение.\n\n**rules:**\n- Неисчисляемое: a relief — только с артиклем в устойчивых фразах, обычно без него.\n- Частые сочетания: a sigh of relief, to my relief, in relief, pain relief.\n- Не путать с глаголом relieve: relief — существительное, relieve — глагол.\n\n**examples:**\n- **h:** It was a relief to hear that she was safe. · **hl:** relief · **Перевод:** Было облегчением услышать, что она в безопасности.\n- **h:** To my relief, the exam was easier than expected. · **hl:** relief · **Перевод:** К моему облегчению, экзамен оказался легче, чем ожидалось.\n**tone:** c-lav\n**forWord:** relief",
+      "at": 1798373231698
+    },
+    {
+      "id": "ai:my5szl62of8r",
+      "type": "ai",
+      "title": "Моя карточка · core: relief",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** relief\n**Перевод:** облегчение; помощь\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** relief",
+      "at": 1798373230058
+    },
+    {
+      "id": "ai:my5szkm5p2an",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: relief",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** relief\n**emoji:** 😮‍💨\n**Перевод:** облегчение\n\n**items:**\n- **w:** comfort · **Перевод:** утешение, покой · **ex:** It was a comfort to hear her voice.\n- **w:** ease · **Перевод:** ослабление, передышка · **ex:** He felt a sudden ease after the exam.\n- **w:** respite · **Перевод:** временная передышка · **ex:** The rain gave us a brief respite.\n- **w:** release · **Перевод:** освобождение от напряжения · **ex:** The news brought a sense of release.\n- **w:** alleviation · **Перевод:** смягчение, уменьшение (боли) · **ex:** The drug offers some alleviation of pain.\n**tone:** c-lav\n**forWord:** relief",
+      "at": 1798373229341
+    },
+    {
+      "id": "ai:my5szjr8clkh",
+      "type": "ai",
+      "title": "Моя карточка · topics: relief",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Облегчение\n**emoji:** 😌\n\n**items:**\n- **Английский:** relief · **Перевод:** облегчение\n- **Английский:** to feel relief · **Перевод:** почувствовать облегчение\n- **Английский:** a sigh of relief · **Перевод:** вздох облегчения\n- **Английский:** to breathe a sigh of relief · **Перевод:** вздохнуть с облегчением\n- **Английский:** relieved · **Перевод:** испытывающий облегчение\n- **Английский:** to be relieved · **Перевод:** быть рад, что всё обошлось\n- **Английский:** to relieve pain · **Перевод:** снять боль\n- **Английский:** pain relief · **Перевод:** обезболивание\n- **Английский:** to relieve stress · **Перевод:** снять стресс\n- **Английский:** to relieve pressure · **Перевод:** снять напряжение\n- **Английский:** relief work · **Перевод:** гуманитарная помощь\n- **Английский:** what a relief! · **Перевод:** какое облегчение!\n**tone:** c-lav\n**forWord:** relief",
+      "at": 1798373228228
+    },
+    {
+      "id": "ai:my5szis7xz1j",
+      "type": "ai",
+      "title": "Моя карточка · families: relief",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** relief\n**emoji:** 🫂\n**Перевод:** облегчение\n\n**Формы:**\n- **Слово:** relief · **affix:** корень · **Перевод:** облегчение, помощь · **emoji:** 🫂\n- **Слово:** relieve · **affix:** -e → глагол · **Перевод:** облегчать, освобождать · **emoji:** 😌\n- **Слово:** relieved · **affix:** -d · **Перевод:** испытывающий облегчение · **emoji:** 😮‍💨\n- **Слово:** relieving · **affix:** -ing · **Перевод:** приносящий облегчение · **emoji:** 🌬️\n- **Слово:** reliefs · **affix:** -s · **Перевод:** рельефы; виды помощи · **emoji:** 🗿\n- **Слово:** unrelieved · **affix:** un- · **Перевод:** непрекращающийся, необлегчённый · **emoji:** 😣\n\n**examples:**\n- **Английский:** It was a relief to hear the news. · **Перевод:** Услышать эту новость было облегчением.\n- **Английский:** The medicine relieved the pain quickly. · **Перевод:** Лекарство быстро сняло боль.\n**tone:** c-lav\n**forWord:** relief",
+      "at": 1798373226967
+    },
     {
       "id": "ai:my5sbekth8as",
       "type": "ai",
@@ -2810,6 +2864,63 @@
   "myCards": {
     "families": [
       {
+        "base": "relief",
+        "emoji": "🫂",
+        "ru": "облегчение",
+        "forms": [
+          {
+            "word": "relief",
+            "affix": "корень",
+            "ru": "облегчение, помощь",
+            "emoji": "🫂"
+          },
+          {
+            "word": "relieve",
+            "affix": "-e → глагол",
+            "ru": "облегчать, освобождать",
+            "emoji": "😌"
+          },
+          {
+            "word": "relieved",
+            "affix": "-d",
+            "ru": "испытывающий облегчение",
+            "emoji": "😮‍💨"
+          },
+          {
+            "word": "relieving",
+            "affix": "-ing",
+            "ru": "приносящий облегчение",
+            "emoji": "🌬️"
+          },
+          {
+            "word": "reliefs",
+            "affix": "-s",
+            "ru": "рельефы; виды помощи",
+            "emoji": "🗿"
+          },
+          {
+            "word": "unrelieved",
+            "affix": "un-",
+            "ru": "непрекращающийся, необлегчённый",
+            "emoji": "😣"
+          }
+        ],
+        "examples": [
+          {
+            "en": "It was a relief to hear the news.",
+            "ru": "Услышать эту новость было облегчением."
+          },
+          {
+            "en": "The medicine relieved the pain quickly.",
+            "ru": "Лекарство быстро сняло боль."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "relief",
+        "mine": true,
+        "id": "my:families:my5szis35gr"
+      },
+      {
         "base": "squeeze",
         "emoji": "🤏",
         "ru": "сжимать, выжимать",
@@ -5344,6 +5455,42 @@
     ],
     "synonyms": [
       {
+        "base": "relief",
+        "emoji": "😮‍💨",
+        "ru": "облегчение",
+        "items": [
+          {
+            "w": "comfort",
+            "ru": "утешение, покой",
+            "ex": "It was a comfort to hear her voice."
+          },
+          {
+            "w": "ease",
+            "ru": "ослабление, передышка",
+            "ex": "He felt a sudden ease after the exam."
+          },
+          {
+            "w": "respite",
+            "ru": "временная передышка",
+            "ex": "The rain gave us a brief respite."
+          },
+          {
+            "w": "release",
+            "ru": "освобождение от напряжения",
+            "ex": "The news brought a sense of release."
+          },
+          {
+            "w": "alleviation",
+            "ru": "смягчение, уменьшение (боли)",
+            "ex": "The drug offers some alleviation of pain."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "relief",
+        "mine": true,
+        "id": "my:synonyms:my5szkm2hlu"
+      },
+      {
         "base": "squeeze",
         "emoji": "🤏",
         "ru": "сжимать, выжимать",
@@ -6003,6 +6150,15 @@
     ],
     "core": [
       {
+        "en": "relief",
+        "ru": "облегчение; помощь",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "relief",
+        "mine": true,
+        "id": "my:core:my5szl5zxw9"
+      },
+      {
         "en": "squeeze",
         "ru": "сжимать, выжимать",
         "emoji": "✨",
@@ -6628,6 +6784,64 @@
     ],
     "topics": [
       {
+        "title": "Облегчение",
+        "emoji": "😌",
+        "items": [
+          {
+            "en": "relief",
+            "ru": "облегчение"
+          },
+          {
+            "en": "to feel relief",
+            "ru": "почувствовать облегчение"
+          },
+          {
+            "en": "a sigh of relief",
+            "ru": "вздох облегчения"
+          },
+          {
+            "en": "to breathe a sigh of relief",
+            "ru": "вздохнуть с облегчением"
+          },
+          {
+            "en": "relieved",
+            "ru": "испытывающий облегчение"
+          },
+          {
+            "en": "to be relieved",
+            "ru": "быть рад, что всё обошлось"
+          },
+          {
+            "en": "to relieve pain",
+            "ru": "снять боль"
+          },
+          {
+            "en": "pain relief",
+            "ru": "обезболивание"
+          },
+          {
+            "en": "to relieve stress",
+            "ru": "снять стресс"
+          },
+          {
+            "en": "to relieve pressure",
+            "ru": "снять напряжение"
+          },
+          {
+            "en": "relief work",
+            "ru": "гуманитарная помощь"
+          },
+          {
+            "en": "what a relief!",
+            "ru": "какое облегчение!"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "relief",
+        "mine": true,
+        "id": "my:topics:my5szjr555u"
+      },
+      {
         "title": "Squeeze — сжимать, выжимать",
         "emoji": "🤏",
         "items": [
@@ -7165,6 +7379,34 @@
     ],
     "aux": [
       {
+        "aux": "relief",
+        "emoji": "😌",
+        "who": "I / he / they",
+        "whoRu": "не согласуется ни с кем: это существительное, а не глагол",
+        "sense": "Когда нужно сказать, что стало легче или что-то сняло напряжение.",
+        "rules": [
+          "Неисчисляемое: a relief — только с артиклем в устойчивых фразах, обычно без него.",
+          "Частые сочетания: a sigh of relief, to my relief, in relief, pain relief.",
+          "Не путать с глаголом relieve: relief — существительное, relieve — глагол."
+        ],
+        "examples": [
+          {
+            "h": "It was a relief to hear that she was safe.",
+            "hl": "relief",
+            "ru": "Было облегчением услышать, что она в безопасности."
+          },
+          {
+            "h": "To my relief, the exam was easier than expected.",
+            "hl": "relief",
+            "ru": "К моему облегчению, экзамен оказался легче, чем ожидалось."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "relief",
+        "mine": true,
+        "id": "my:aux:my5szmfjqca"
+      },
+      {
         "aux": "squeeze",
         "emoji": "🤏",
         "who": "I / you / we / they",
@@ -7329,6 +7571,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "relief",
+        "emoji": "😌",
+        "items": [
+          {
+            "w": "in relief",
+            "ru": "рельефно, выпукло",
+            "ex": "The letters are carved in relief."
+          },
+          {
+            "w": "a sigh of relief",
+            "ru": "вздох облегчения",
+            "ex": "She gave a sigh of relief when the test was over."
+          },
+          {
+            "w": "to my relief",
+            "ru": "к моему облегчению",
+            "ex": "To my relief, nobody noticed the mistake."
+          },
+          {
+            "w": "much to his relief",
+            "ru": "к его большому облегчению",
+            "ex": "Much to his relief, the flight was on time."
+          },
+          {
+            "w": "relief from pain",
+            "ru": "облегчение боли",
+            "ex": "This medicine gives relief from pain."
+          },
+          {
+            "w": "breathe a sigh of relief",
+            "ru": "вздохнуть с облегчением",
+            "ex": "We all breathed a sigh of relief when he arrived."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "relief",
+        "mine": true,
+        "id": "my:hubs:my5sznjxfca"
+      },
       {
         "title_en": "squeeze",
         "emoji": "🤏",
@@ -9599,6 +9881,13 @@
     },
     {
       "en": "squeeze",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "relief",
       "ru": "",
       "note": "",
       "box": 0,
@@ -14342,6 +14631,31 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:relief": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "relief",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes",
+          "affixes",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -14404,7 +14718,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 131
+      "2026-12-27": 132
     },
     "goal": 20,
     "reminder": {
