@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:27:17.268Z",
+  "savedAt": "2026-12-27T01:28:47.154Z",
   "summary": {
     "srs": 178,
-    "artifacts": 229,
-    "myCards": 147,
+    "artifacts": 230,
+    "myCards": 148,
     "words": 110,
     "lessons": 2
   },
   "artifacts": [
+    {
+      "id": "ai:my5665thenes",
+      "type": "ai",
+      "title": "Моя карточка · linkers: Leader",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** first of all\n**Перевод:** прежде всего\n**Заметка:** первый пункт в перечислении аргументов; ставят в начале предложения\n**ex:** First of all, we need to check the data.\n**exru:** Прежде всего, нам нужно проверить данные.\n**emoji:** 1️⃣\n**fn:** добавить мысль\n**tone:** c-lav",
+      "at": 1798334905589
+    },
     {
       "id": "ai:my5630oziif5",
       "type": "ai",
@@ -4546,6 +4555,18 @@
       }
     ],
     "linkers": [
+      {
+        "en": "first of all",
+        "ru": "прежде всего",
+        "note": "первый пункт в перечислении аргументов; ставят в начале предложения",
+        "ex": "First of all, we need to check the data.",
+        "exru": "Прежде всего, нам нужно проверить данные.",
+        "emoji": "1️⃣",
+        "fn": "добавить мысль",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my5665tekpg"
+      },
       {
         "en": "outside",
         "ru": "вне, за пределами; кроме",
