@@ -846,6 +846,8 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 .wd { display: flex; flex-direction: column; gap: 8px; }
 .wd-empty { color: #6b7f95; font-size: 13px; padding: 6px 2px; }
 .wd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.wd-say { margin-right: 5px; vertical-align: -1px; }
+.wd-head .wd-say { font-size: 18px; margin-right: 7px; }
 .wd-word { font-size: 20px; color: #1b2a38; }
 .wd-tr { font-size: 13px; color: #7a8b9c; }
 .wd-ru { font-size: 15px; color: #2b3f52; }

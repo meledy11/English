@@ -577,7 +577,7 @@
           '<button type="button" class="wd-allbtn" data-wd-pickall="0">никуда</button></div>' +
         list.map(function (x) {
           return '<label class="wd-pick"><input type="checkbox" data-wd-pick="' + esc(x.en) + '" checked>' +
-            '<span class="wd-pick-w"><b>' + esc(x.en) + '</b>' +
+            '<span class="wd-pick-w">' + sayBtn(x.en) + '<b>' + esc(x.en) + '</b>' +
             (x.affix ? ' <i>' + esc(x.affix) + '</i>' : (x.kind === 'root' ? ' <i>основа</i>' : '')) + '</span>' +
             '<span class="wd-pick-ru ru">' + esc(x.ru || '') + '</span></label>';
         }).join('') + '</div>' +
@@ -594,17 +594,33 @@
     return 'слов';
   }
 
+  /* озвучка: кнопка 🔊 у слова — раньше sayBtn смотрел в window.sayText,
+     которого нет (аудио даёт window.speakText), поэтому кнопка не рендерилась
+     вовсе. Теперь кнопка — data-wd-say + один делегированный обработчик */
   function sayBtn(word) {
-    if (!window.sayText) return '';
-    try { return window.sayText(word); } catch (e) { return ''; }
+    var w = String(word || '').trim();
+    if (!w) return '';
+    return '<button type="button" class="wd-say lab-say" data-wd-say="' + esc(w) + '" title="Прослушать">🔊</button>';
   }
+  function sayable(en) {
+    var s = String(en || '').trim();
+    return !!s && s.length <= 80 && s.indexOf('→') === -1 && /[A-Za-z]/.test(s);
+  }
+  try {
+    document.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-wd-say]') : null;
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      try { if (window.speakText) window.speakText(b.getAttribute('data-wd-say')); } catch (err) {}
+    }, true);
+  } catch (e) {}
 
   /* ── полная информация по разделам: карточка КАЖДОГО раздела, где слово есть ──
      Раньше выжимка показывала свёрнутую таблицу (один пример, часть заметок),
      а разделы вне secIndex (темы, ядро, сочетания, приставки) не попадали вовсе. */
   function wdLine(en, ru, note, ex, exru, hot) {
     return '<div class="wd-sec-line' + (hot ? ' wd-sec-hot' : '') + '">' +
-      (en ? '<b>' + esc(en) + '</b>' : '') + (ru ? ' — ' + esc(ru) : '') +
+      (en ? '<b>' + esc(en) + '</b>' + (sayable(en) ? sayBtn(en) : '') : '') + (ru ? ' — ' + esc(ru) : '') +
       (note ? ' <span class="wd-sec-note">' + esc(note) + '</span>' : '') +
       (ex ? '<div class="wd-sec-ex">' + esc(ex) + (exru ? ' <span>' + esc(exru) + '</span>' : '') + '</div>' : '') + '</div>';
   }
@@ -921,7 +937,7 @@
     var usedSet = false;
     if (d.builder && d.builder.forms.length) {
       d.builder.forms.slice(0, 8).forEach(function (f) {
-        famChips.push('<span class="wd-chip wd-chip-set"><b>' + esc(f.word) + '</b>' + (f.affix ? ' <i>' + esc(f.affix) + '</i>' : '') +
+        famChips.push('<span class="wd-chip wd-chip-set">' + sayBtn(f.word) + '<b>' + esc(f.word) + '</b>' + (f.affix ? ' <i>' + esc(f.affix) + '</i>' : '') +
           (f.ru ? ' — ' + esc(f.ru) : '') + '</span>');
       });
     }
@@ -935,7 +951,7 @@
       wordSet(d.word).forEach(function (x) {
         if (x.kind === 'base' || have[norm(x.en)]) return;
         usedSet = true;
-        famChips.push('<span class="wd-chip wd-chip-set"><b>' + esc(x.en) + '</b>' +
+        famChips.push('<span class="wd-chip wd-chip-set">' + sayBtn(x.en) + '<b>' + esc(x.en) + '</b>' +
           (x.affix ? ' <i>' + esc(x.affix) + '</i>' : (x.kind === 'root' ? ' <i>основа</i>' : '')) +
           (x.ru ? ' — ' + esc(x.ru) : '') + '</span>');
       });
@@ -944,7 +960,7 @@
     if (d.chains.length) {
       chainHtml = d.chains.map(function (c) {
         return '<div class="wd-chain">' + c.emoji + ' ' + c.chain.map(function (x, i) {
-          return '<span class="' + (norm(x) === d.word ? 'wd-on' : '') + '">' + esc(x) + '</span>' + (i < c.chain.length - 1 ? ' → ' : '');
+          return '<span class="' + (norm(x) === d.word ? 'wd-on' : '') + '">' + sayBtn(x) + esc(x) + '</span>' + (i < c.chain.length - 1 ? ' → ' : '');
         }).join('') + (c.ru ? '<div class="wd-sub">' + esc(c.ru) + '</div>' : '') + '</div>';
       }).join('');
     }
@@ -991,9 +1007,9 @@
     if (exs.length) {
       h += '<details class="wd-block" open><summary class="wd-cap">💬 Примеры</summary>' +
         exs.map(function (ex) {
-          return '<div class="wd-ex">' + esc(ex.en) + (ex.ru ? '<span>' + esc(ex.ru) + '</span>' : '') + '</div>';
+          return '<div class="wd-ex">' + sayBtn(ex.en) + esc(ex.en) + (ex.ru ? '<span>' + esc(ex.ru) + '</span>' : '') + '</div>';
         }).join('') +
-        (d.question ? '<div class="wd-ex wd-q">❓ ' + esc(d.question.en) + (d.question.ru ? '<span>' + esc(d.question.ru) + '</span>' : '') + '</div>' : '') +
+        (d.question ? '<div class="wd-ex wd-q">❓ ' + sayBtn(d.question.en) + esc(d.question.en) + (d.question.ru ? '<span>' + esc(d.question.ru) + '</span>' : '') + '</div>' : '') +
         '</details>';
     }
 

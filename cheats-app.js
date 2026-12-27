@@ -2905,7 +2905,7 @@
     }
     if (fam && fam.length) {
       h += '<div class="ch-own-fam">🌱 ' + fam.map(function (f) {
-        return '<b>' + esc(f.word || f) + '</b>' + (f.ru ? ' — ' + esc(f.ru) : '');
+        return say(f.word || f) + '<b>' + esc(f.word || f) + '</b>' + (f.ru ? ' — ' + esc(f.ru) : '');
       }).join(' · ') + '</div>';
     }
     if (w.note) h += '<div class="ch-own-note">💡 ' + esc(w.note) + '</div>';
