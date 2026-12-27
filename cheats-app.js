@@ -476,8 +476,9 @@
           '<div class="lab-actions">' +
           (r.correct ? '<button type="button" class="lab-btn" data-lab-srs="' + esc(r.correct) + '" data-lab-srs-ru="' + esc(r.meaning || '') + '">📌 В повторение</button>' : '') +
           (r.correct ? '<button type="button" class="lab-btn" data-lab-my="' + esc(r.correct) + '" data-lab-my-ru="' + esc(r.meaning || '') + '">➕ В мои слова</button>' : '') +
+          (r.correct && (lab.prefix || lab.suffix) ? '<button type="button" class="lab-btn" data-lab-affix="' + esc(r.correct) + '" data-lab-affix-ru="' + esc(r.meaning || '') + '">🧬 В «Приставки и корни»</button>' : '') +
           '</div>' +
-          (r.correct ? '<div class="lab-hint">📌 — слово пойдёт в повторение («Сегодня»), ➕ — появится в шпаргалках, раздел «⭐ Ядро» → «Мои слова», и его найдёт поиск.</div>' : '') +
+          (r.correct ? '<div class="lab-hint">📌 — слово пойдёт в повторение («Сегодня»), ➕ — появится в шпаргалках, раздел «⭐ Ядро» → «Мои слова», и его найдёт поиск. 🧬 — карточка приставки/суффикса с этим словом в «🧬 Приставки и корни».</div>' : '') +
           (r.close && r.close.length ? '<div class="lab-close"><div class="lab-sub">Похожие настоящие слова</div>' +
             r.close.filter(function (c) { return c && c.word; }).map(function (c) {
               return '<button type="button" class="lab-close-item" data-lab-srs="' + esc(c.word) + '" data-lab-srs-ru="' + esc(c.ru || '') + '">' +
@@ -969,6 +970,49 @@
       });
     });
     return chain.then(function () { return notes; });
+  }
+
+  /* 🧬 карточка приставки/суффикса из конструктора лаборатории:
+     слово, которое собрали (dis + drink), гарантированно попадает в карточку
+     своего аффикса; если карточка аффикса уже есть — слово добавляется в неё,
+     а не плодит вторую. Без ИИ и без токенов. */
+  function labAffixCardUpsert(builtWord, builtRu) {
+    var word = String(builtWord || '').trim();
+    if (!word || !(window.MyCards && MyCards.add)) return null;
+    var kind = lab.prefix ? 'prefix' : (lab.suffix ? 'suffix' : '');
+    if (!kind) return null;
+    var rawAff = String(kind === 'prefix' ? lab.prefix : lab.suffix || '').trim();
+    var affixStr = kind === 'prefix'
+      ? (rawAff.replace(/^-+/, '').replace(/-+$/, '') + '-')
+      : ('-' + rawAff.replace(/^-+/, ''));
+    var strip = function (v) { return normWord(String(v || '').replace(/^-+|-+$/g, '')); };
+    var list = { a: LAB_PREFIXES, b: LAB_SUFFIXES }[kind === 'prefix' ? 'a' : 'b'] || [];
+    var known = null;
+    list.forEach(function (x) { if (x && strip(x.a) === strip(affixStr)) known = x; });
+    var mine = MyCards.all('affixes') || [];
+    var found = null;
+    mine.forEach(function (x) { if (x && affKindOf(x) === kind && strip(x.affix || x.root) === strip(affixStr)) found = x; });
+    var wordItem = { word: word, trans: String(builtRu || ''), ex: '' };
+    if (found) {
+      var words = (found.words || []).map(function (w) {
+        return { word: String((w && (w.word || w.en)) || ''), trans: String((w && (w.trans || w.ru)) || ''), ex: (w && w.ex) || '' };
+      }).filter(function (w) { return w.word; });
+      var has = words.some(function (w) { return strip(w.word) === strip(word); });
+      if (has) return { status: 'exists', kind: kind, affix: affixStr };
+      words.unshift(wordItem);
+      var merged = Object.assign({}, found, { words: words });
+      delete merged.id;
+      var reAdded = MyCards.add('affixes', merged);
+      if (reAdded) MyCards.remove('affixes', found.id);
+      return reAdded ? { status: 'updated', kind: kind, affix: affixStr } : null;
+    }
+    var created = MyCards.add('affixes', {
+      kind: kind, affix: affixStr, emoji: '🧬',
+      meaning: known ? known.hi : '',
+      note: known ? ('пример сборки: ' + known.ex) : '',
+      words: [wordItem]
+    });
+    return created ? { status: 'created', kind: kind, affix: affixStr } : null;
   }
 
   // слова всегда попадают и в наработки — их найдёт поиск, они уедут в JSON
@@ -1506,12 +1550,19 @@
             ex: data.ex || '', exRu: data.exru || '', note: data.note || '', emoji: data.emoji || '💬',
             pos: 'фраза', own: 1, keepType: true }, 'new');
         }
+        var phSaved = true;
+        try { phSaved = !!(window.Memory && Memory.knows && Memory.knows(phEn)); } catch (e) { phSaved = true; }
         if (window.AI && AI.saveArt) {
           AI.saveArt('ai', 'Моя фраза: ' + phEn, AI.objToText ? AI.objToText(data) : JSON.stringify(data), 'tab19');
         }
         render();
         var phAgain = document.querySelector('[data-my-msg="phrases"]');
-        if (phAgain) { phAgain.className = 'my-addmsg ok'; phAgain.textContent = '✅ Фраза добавлена — она в списке «Фразы» ниже и в повторении.'; }
+        if (phAgain) {
+          phAgain.className = 'my-addmsg' + (phSaved ? ' ok' : ' err');
+          phAgain.textContent = phSaved
+            ? '✅ Фраза добавлена — она в списке «Фразы» ниже и в повторении.'
+            : '⚠️ Фраза НЕ сохранилась в браузере (нет места?). Экспортируй архив в «☁️ Сохранения» и попробуй ещё раз.';
+        }
         try { document.dispatchEvent(new CustomEvent('en-progress-refresh')); } catch (e) {}
         return;
       }
@@ -2086,6 +2137,27 @@
           srsBtn.textContent = '✅ В повторении';
           srsBtn.disabled = true;
           if (window.Guard) Guard.toast('📌 ' + en + ' — в повторении, появится в «🔥 Сегодня»');
+          return;
+        }
+        var affBtn = e.target.closest ? e.target.closest('[data-lab-affix]') : null;
+        if (affBtn) {
+          var bw = affBtn.getAttribute('data-lab-affix');
+          var bru = affBtn.getAttribute('data-lab-affix-ru') || '';
+          if (!bw) return;
+          var up = labAffixCardUpsert(bw, bru);
+          if (!up) { affBtn.textContent = '⚠ Сначала выбери приставку/суффикс'; return; }
+          if (window.Memory && Memory.record) {
+            Memory.record({ en: bw, ru: bru, type: 'word', cat: 'affixes', cats: ['affixes', 'families'], own: 1, keepType: true }, 'new');
+          }
+          affBtn.textContent = up.status === 'exists' ? '✅ уже в карточке' : '✅ В «Приставки и корни»';
+          affBtn.disabled = true;
+          try { affState.tab = up.kind; } catch (e) {}
+          if (window.Guard) Guard.toast('🧬 ' + bw + ' — в карточке «' + up.affix + '» («Приставки и корни»)', {
+            action: 'Открыть', onAction: function () {
+              try { switchTab('tab19'); } catch (er) {}
+              try { if (window.Cheats && Cheats.openSection) Cheats.openSection('affixes'); } catch (er) {}
+            }
+          });
           return;
         }
       });
@@ -4553,7 +4625,8 @@
   var CAT_LABEL = {
     families: '🌱 семьи', synonyms: '🔁 синонимы', linkers: '🔗 связки', core: '⭐ ядро',
     topics: '🗂 темы', phrasal: '📓 фразовые', hubs: '🎁 сочетания', suffix: '🏷️ словообразование',
-    prefixes: '🧬 приставки', traps: '🇷🇺 ловушки', ai: '🎓 от ИИ', mine: '➕ моё',
+    prefixes: '🧬 приставки', affixes: '🧬 приставки и корни', phrases: '💬 фразы',
+    traps: '🇷🇺 ловушки', ai: '🎓 от ИИ', mine: '➕ моё',
     sentences: '💬 предложение', text: '📄 текст', adjprep: '🧲 предлог + прил.', false: '⚠️ ложный друг',
     dict: '📖 словарь', hubs: '🎁 сочетания'
   };

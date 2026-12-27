@@ -649,6 +649,7 @@
   var AUTO_MIN_MS = 90 * 1000;
   var lastAutoMs = 0;
   var dirty = false;            // есть ли неотправленные изменения
+  var pushWarned = false;       // один раз за сессию предупреждаем о неудавшейся авто-отправке
   function markDirty() { dirty = true; }
   function schedule() {
     var s = readState();
@@ -664,7 +665,20 @@
       timer = null;
       if (busy || !dirty) return;       // нечего отправлять — не дёргаем сеть
       lastAutoMs = Date.now();
-      push().then(function (r) { if (r && r.ok) dirty = false; });
+      push().then(function (r) {
+        if (r && r.ok) { dirty = false; return; }
+        /* v155: молчаливые фейлы авто-отправки выглядели как «не сохраняется» —
+           один раз за сессию честно показываем причину (обычно токен) */
+        if (r && !r.skipped && !pushWarned) {
+          pushWarned = true;
+          try {
+            if (window.Guard && Guard.toast) {
+              Guard.toast('⚠️ Архив git не обновился: ' + (r.error || 'неизвестная ошибка') +
+                ' — проверь токен в «☁️ Сохранения». Новые карточки пока только в этом браузере.', { ms: 12000 });
+            }
+          } catch (e) {}
+        }
+      });
     }, wait);
   }
 
