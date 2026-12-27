@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:37:45.981Z",
+  "savedAt": "2026-12-27T01:39:15.706Z",
   "summary": {
     "srs": 186,
-    "artifacts": 232,
-    "myCards": 150,
+    "artifacts": 233,
+    "myCards": 151,
     "words": 118,
     "lessons": 2
   },
   "artifacts": [
+    {
+      "id": "ai:my56j2tko1je",
+      "type": "ai",
+      "title": "Моя карточка · linkers: hower",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** however\n**Перевод:** однако\n**Заметка:** контраст: вводит противопоставление предыдущей мысли; ставится в начале предложения и отделяется запятой\n**ex:** The plan was cheap. However, it was risky.\n**exru:** План был дешёвым. Однако он был рискованным.\n**emoji:** ⚖️\n**fn:** контраст\n**tone:** c-lav",
+      "at": 1798335508232
+    },
     {
       "id": "ai:my56hw3wyoyj",
       "type": "ai",
@@ -4573,6 +4582,18 @@
       }
     ],
     "linkers": [
+      {
+        "en": "however",
+        "ru": "однако",
+        "note": "контраст: вводит противопоставление предыдущей мысли; ставится в начале предложения и отделяется запятой",
+        "ex": "The plan was cheap. However, it was risky.",
+        "exru": "План был дешёвым. Однако он был рискованным.",
+        "emoji": "⚖️",
+        "fn": "контраст",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my56j2tikrf"
+      },
       {
         "en": "in case",
         "ru": "на случай если / чтобы",
