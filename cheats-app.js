@@ -275,7 +275,20 @@
     try { if (window.Guard && Guard.toast) Guard.toast(msg); } catch (e) {}
     /* v152: если раздел выбран сама (категория или включён в выжимке) — карточка
        раздела для базового слова соберётся с ИИ сразу; уже есть — не вызываем */
-    if (famTargets.length && added > 0 && addw.done) {
+    if (famTargets.length && addw.done) {
+      /* даже если все слова набора уже были (added === 0): выбранные сейчас
+         категории достраиваем — sectionHasCard отсекает существующие без ИИ.
+         И слово в памяти помечаем этими разделами, чтобы раздел его «видел» */
+      try {
+        if (window.Memory && Memory.allCards && Memory.update) {
+          var bc = Memory.allCards().filter(function (c) { return c && normEn(c.en) === normEn(base); })[0];
+          if (bc && bc.id) {
+            var mc = (bc.cats || []).slice(), grew = false;
+            famTargets.forEach(function (tc) { if (mc.indexOf(tc) === -1) { mc.push(tc); grew = true; } });
+            if (grew) Memory.update(bc.id, { cats: mc });
+          }
+        }
+      } catch (e) {}
       addw.done.aiNote = '🤖 Собираю карточку в выбранный раздел…';
       addRenderOnly();
       labSectionCards(base, famTargets).then(function (notes) {
@@ -4676,6 +4689,7 @@
     prefixes: '🧬 приставки', affixes: '🧬 приставки и корни', phrases: '💬 фразы',
     traps: '🇷🇺 ловушки', ai: '🎓 от ИИ', mine: '➕ моё',
     sentences: '💬 предложение', text: '📄 текст', adjprep: '🧲 предлог + прил.', false: '⚠️ ложный друг',
+    life: '🧠 лайфхаки', aux: '🧩 вспомогательные',
     dict: '📖 словарь', hubs: '🎁 сочетания'
   };
   function isOwn(c) { return !!(c && (c.own || c.cat === 'ai' || !c.cat)); }
