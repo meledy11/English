@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T10:26:30.680Z",
+  "savedAt": "2026-12-27T10:33:10.305Z",
   "summary": {
-    "srs": 220,
-    "artifacts": 262,
-    "myCards": 181,
+    "srs": 221,
+    "artifacts": 264,
+    "myCards": 190,
     "words": 151,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5pmgwljqxl",
+      "type": "ai",
+      "title": "Моя карточка · linkers: drink",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** in addition\n**Перевод:** к тому же, кроме того\n**Заметка:** добавляет ещё один аргумент к уже сказанному; ставится в начале предложения или после подлежащего\n**ex:** The flat is cheap. In addition, it is close to the metro.\n**exru:** Квартира дешёвая. К тому же она близко к метро.\n**emoji:** ➕\n**fn:** добавить мысль\n**tone:** c-lav",
+      "at": 1798367579158
+    },
+    {
+      "id": "ai:my5pl0n63nff",
+      "type": "ai",
+      "title": "Моя фраза: Let's grab a drink",
+      "kind": "other",
+      "tab": "tab19",
+      "body": "**Английский:** Let's grab a drink\n**Перевод:** Давай выпьем (сходим куда-нибудь)\n**Заметка:** Неформальное приглашение выпить вместе, обычно в баре или кафе.\n**ex:** Let's grab a drink after work.\n**exru:** Давай выпьем после работы.\n**emoji:** 🍻",
+      "at": 1798367511426
+    },
     {
       "id": "ai:my5pcvgqlmlf",
       "type": "ai",
@@ -4138,6 +4156,68 @@
         "id": "my:families:my21gs4x62a"
       },
       {
+        "base": "voice",
+        "emoji": "🗣️",
+        "ru": "голос",
+        "forms": [
+          {
+            "word": "voice",
+            "affix": "корень",
+            "ru": "голос",
+            "emoji": "🗣️"
+          },
+          {
+            "word": "voiced",
+            "affix": "-d",
+            "ru": "озвученный; звонкий (о звуке)",
+            "emoji": "🔊"
+          },
+          {
+            "word": "voiceless",
+            "affix": "-less",
+            "ru": "безголосый; глухой (о звуке)",
+            "emoji": "🔇"
+          },
+          {
+            "word": "voicing",
+            "affix": "-ing",
+            "ru": "озвучивание; озвучка",
+            "emoji": "🎙️"
+          },
+          {
+            "word": "voiceover",
+            "affix": "over",
+            "ru": "закадровый голос",
+            "emoji": "🎬"
+          },
+          {
+            "word": "voicemail",
+            "affix": "mail",
+            "ru": "голосовая почта",
+            "emoji": "📩"
+          },
+          {
+            "word": "voice actor",
+            "affix": "actor",
+            "ru": "актёр озвучивания",
+            "emoji": "🎭"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She has a soft voice.",
+            "ru": "У неё мягкий голос."
+          },
+          {
+            "en": "The film was voiced in Russian.",
+            "ru": "Фильм озвучили на русском."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my1ynmd3cft"
+      },
+      {
         "base": "wake up",
         "emoji": "⏰",
         "ru": "просыпаться; будить",
@@ -4188,6 +4268,68 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:families:my1ydtrl0aa"
+      },
+      {
+        "base": "food",
+        "emoji": "🍲",
+        "ru": "еда",
+        "forms": [
+          {
+            "word": "food",
+            "affix": "корень",
+            "ru": "еда",
+            "emoji": "🍲"
+          },
+          {
+            "word": "foods",
+            "affix": "-s",
+            "ru": "виды еды, продукты",
+            "emoji": "🥗"
+          },
+          {
+            "word": "foodie",
+            "affix": "-ie",
+            "ru": "гурман, любитель поесть",
+            "emoji": "😋"
+          },
+          {
+            "word": "seafood",
+            "affix": "sea-",
+            "ru": "морепродукты",
+            "emoji": "🦐"
+          },
+          {
+            "word": "fast food",
+            "affix": "fast-",
+            "ru": "фастфуд",
+            "emoji": "🍔"
+          },
+          {
+            "word": "junk food",
+            "affix": "junk-",
+            "ru": "вредная еда",
+            "emoji": "🍟"
+          },
+          {
+            "word": "food court",
+            "affix": "court",
+            "ru": "фуд-корт",
+            "emoji": "🏬"
+          }
+        ],
+        "examples": [
+          {
+            "en": "I love good food.",
+            "ru": "Я люблю вкусную еду."
+          },
+          {
+            "en": "I would like to go to China and enjoy delicious food.",
+            "ru": "Я хотела бы поехать в Китай и наслаждаться вкусными блюдами."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my1vw0grfhq"
       },
       {
         "base": "take",
@@ -4250,6 +4392,124 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:families:my1rp1xkql1"
+      },
+      {
+        "base": "take",
+        "emoji": "🤲",
+        "ru": "брать; взять",
+        "forms": [
+          {
+            "word": "take",
+            "affix": "корень",
+            "ru": "брать; взять",
+            "emoji": "🤲"
+          },
+          {
+            "word": "taker",
+            "affix": "-r",
+            "ru": "тот, кто берёт",
+            "emoji": "🧑"
+          },
+          {
+            "word": "taking",
+            "affix": "-ing",
+            "ru": "берущий; взятие",
+            "emoji": "📥"
+          },
+          {
+            "word": "taken",
+            "affix": "-en",
+            "ru": "взятый",
+            "emoji": "✅"
+          },
+          {
+            "word": "took",
+            "affix": "корень (прош. вр.)",
+            "ru": "взял",
+            "emoji": "⏪"
+          },
+          {
+            "word": "retake",
+            "affix": "re-",
+            "ru": "пересдавать; отбирать",
+            "emoji": "🔁"
+          },
+          {
+            "word": "mistake",
+            "affix": "mis-",
+            "ru": "ошибка",
+            "emoji": "❌"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Take this book, please.",
+            "ru": "Возьми эту книгу, пожалуйста."
+          },
+          {
+            "en": "She took the bus to work.",
+            "ru": "Она поехала на работу на автобусе."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my1rol41c5s"
+      },
+      {
+        "base": "commute",
+        "emoji": "🚆",
+        "ru": "ездить на работу (и обратно)",
+        "forms": [
+          {
+            "word": "commute",
+            "affix": "корень",
+            "ru": "поездка на работу; ездить на работу",
+            "emoji": "🚆"
+          },
+          {
+            "word": "commuter",
+            "affix": "-er",
+            "ru": "тот, кто ездит на работу; пригородный пассажир",
+            "emoji": "🧑‍💼"
+          },
+          {
+            "word": "commuting",
+            "affix": "-ing",
+            "ru": "ежедневные поездки на работу",
+            "emoji": "🔁"
+          },
+          {
+            "word": "commuted",
+            "affix": "-ed",
+            "ru": "ездил на работу (прош. время)",
+            "emoji": "⏪"
+          },
+          {
+            "word": "commutes",
+            "affix": "-s",
+            "ru": "ездит на работу (3-е лицо)",
+            "emoji": "➡️"
+          },
+          {
+            "word": "commutable",
+            "affix": "-able",
+            "ru": "до которого можно добраться на работу (о расстоянии)",
+            "emoji": "📏"
+          }
+        ],
+        "examples": [
+          {
+            "en": "I commute to work by train.",
+            "ru": "Я езжу на работу на поезде."
+          },
+          {
+            "en": "Her commute takes about an hour.",
+            "ru": "Её дорога на работу занимает около часа."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my1prhcm4vw"
       },
       {
         "base": "spread",
@@ -4569,6 +4829,52 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:suffix:my2m2wtip34"
+      },
+      {
+        "badge": "-tion",
+        "emoji": "🏢",
+        "title": "глагол → существительное",
+        "ru": "суффикс -tion превращает глагол в существительное со значением действия или результата",
+        "pairs": [
+          {
+            "from": "inform",
+            "to": "information",
+            "ru": "информировать → информация"
+          },
+          {
+            "from": "produce",
+            "to": "production",
+            "ru": "производить → производство"
+          },
+          {
+            "from": "organize",
+            "to": "organization",
+            "ru": "организовать → организация"
+          },
+          {
+            "from": "communicate",
+            "to": "communication",
+            "ru": "общаться → общение"
+          },
+          {
+            "from": "compete",
+            "to": "competition",
+            "ru": "конкурировать → конкуренция"
+          },
+          {
+            "from": "apply",
+            "to": "application",
+            "ru": "подавать заявку → заявка"
+          },
+          {
+            "from": "negotiate",
+            "to": "negotiation",
+            "ru": "вести переговоры → переговоры"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:suffix:my2bk34tnmf"
       }
     ],
     "synonyms": [
@@ -4877,6 +5183,18 @@
     ],
     "linkers": [
       {
+        "en": "in addition",
+        "ru": "к тому же, кроме того",
+        "note": "добавляет ещё один аргумент к уже сказанному; ставится в начале предложения или после подлежащего",
+        "ex": "The flat is cheap. In addition, it is close to the metro.",
+        "exru": "Квартира дешёвая. К тому же она близко к метро.",
+        "emoji": "➕",
+        "fn": "добавить мысль",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my5pmgwi3ix"
+      },
+      {
         "en": "in case",
         "ru": "на случай если",
         "note": "берут, когда действие делают заранее как страховку от возможной ситуации; после in case — обычное предложение без will",
@@ -4913,6 +5231,18 @@
         "id": "my:linkers:my56j2tikrf"
       },
       {
+        "en": "in case",
+        "ru": "на случай если / чтобы",
+        "note": "берут, когда действие делают заранее как страховку от возможной ситуации; после in case — обычное предложение без will",
+        "ex": "Take an umbrella in case it rains.",
+        "exru": "Возьми зонт на случай, если пойдёт дождь.",
+        "emoji": "☔",
+        "fn": "причина",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my56hw3tm6p"
+      },
+      {
         "en": "first of all",
         "ru": "прежде всего",
         "note": "первый пункт в перечислении аргументов; ставят в начале предложения",
@@ -4923,6 +5253,18 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:linkers:my567h23eii"
+      },
+      {
+        "en": "first of all",
+        "ru": "прежде всего",
+        "note": "первый пункт в перечислении аргументов; ставят в начале предложения",
+        "ex": "First of all, we need to check the data.",
+        "exru": "Прежде всего, нам нужно проверить данные.",
+        "emoji": "1️⃣",
+        "fn": "добавить мысль",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:linkers:my5665tekpg"
       },
       {
         "en": "outside",
@@ -5680,6 +6022,63 @@
         "id": "my:topics:my3b0b3uc7p"
       },
       {
+        "title": "Забыть и вспомнить",
+        "emoji": "🧠",
+        "items": [
+          {
+            "en": "forget",
+            "ru": "забывать"
+          },
+          {
+            "en": "forget about",
+            "ru": "забыть о чём-то"
+          },
+          {
+            "en": "forget to do",
+            "ru": "забыть сделать"
+          },
+          {
+            "en": "forget doing",
+            "ru": "забыть, как делал"
+          },
+          {
+            "en": "remember",
+            "ru": "помнить"
+          },
+          {
+            "en": "remind",
+            "ru": "напоминать"
+          },
+          {
+            "en": "remind of",
+            "ru": "напоминать о"
+          },
+          {
+            "en": "memory",
+            "ru": "память"
+          },
+          {
+            "en": "memorize",
+            "ru": "заучивать"
+          },
+          {
+            "en": "recall",
+            "ru": "вспоминать"
+          },
+          {
+            "en": "slip one's mind",
+            "ru": "вылететь из головы"
+          },
+          {
+            "en": "on the tip of my tongue",
+            "ru": "вертится на языке"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my3ayqkydej"
+      },
+      {
         "title": "Знакомство",
         "emoji": "🤝",
         "items": [
@@ -5849,6 +6248,63 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:topics:my2l6mva69t"
+      },
+      {
+        "title": "Словарь: базовые слова",
+        "emoji": "📖",
+        "items": [
+          {
+            "en": "dictionary",
+            "ru": "словарь"
+          },
+          {
+            "en": "word",
+            "ru": "слово"
+          },
+          {
+            "en": "meaning",
+            "ru": "значение"
+          },
+          {
+            "en": "translation",
+            "ru": "перевод"
+          },
+          {
+            "en": "example",
+            "ru": "пример"
+          },
+          {
+            "en": "sentence",
+            "ru": "предложение"
+          },
+          {
+            "en": "spelling",
+            "ru": "написание"
+          },
+          {
+            "en": "pronunciation",
+            "ru": "произношение"
+          },
+          {
+            "en": "definition",
+            "ru": "определение"
+          },
+          {
+            "en": "synonym",
+            "ru": "синоним"
+          },
+          {
+            "en": "antonym",
+            "ru": "антоним"
+          },
+          {
+            "en": "phrase",
+            "ru": "фраза"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my2kyzex59i"
       },
       {
         "title": "Ожидание и очереди",
@@ -6476,88 +6932,12 @@
       {
         "kind": "root",
         "affix": "-drink-",
-        "emoji": "🥤",
-        "meaning": "пить, напиток",
-        "note": "Корень drink даёт глагол и существительное; формы неправильные: drink – drank – drunk, а не *drinked.",
-        "words": [
-          {
-            "word": "drink",
-            "trans": "пить; напиток",
-            "ex": "I drink coffee every morning."
-          },
-          {
-            "word": "drinker",
-            "trans": "тот, кто пьёт (обычно алкоголь)",
-            "ex": "He's not much of a drinker."
-          },
-          {
-            "word": "drinking",
-            "trans": "питьё; распитие",
-            "ex": "Drinking and driving is dangerous."
-          },
-          {
-            "word": "drinkable",
-            "trans": "пригодный для питья",
-            "ex": "The water here is drinkable."
-          },
-          {
-            "word": "soft drink",
-            "trans": "безалкогольный напиток",
-            "ex": "Would you like a soft drink?"
-          },
-          {
-            "word": "drink up",
-            "trans": "допить, выпить до конца",
-            "ex": "Drink up, we're leaving."
-          }
-        ],
         "root": "drink",
-        "tone": "c-lav",
+        "meaning": "",
+        "words": [],
+        "emoji": "🌿",
         "mine": true,
-        "id": "my:affixes:my5pdfnh0co"
-      },
-      {
-        "kind": "root",
-        "affix": "-drink-",
-        "emoji": "🥤",
-        "meaning": "пить, напиток",
-        "note": "Корень drink даёт глагол и существительное; формы неправильные: drink – drank – drunk, а не *drinked.",
-        "words": [
-          {
-            "word": "drink",
-            "trans": "пить; напиток",
-            "ex": "I drink coffee every morning."
-          },
-          {
-            "word": "drinker",
-            "trans": "тот, кто пьёт (обычно алкоголь)",
-            "ex": "He's not much of a drinker."
-          },
-          {
-            "word": "drinking",
-            "trans": "питьё; распитие",
-            "ex": "Drinking and driving is dangerous."
-          },
-          {
-            "word": "drinkable",
-            "trans": "пригодный для питья",
-            "ex": "The water here is drinkable."
-          },
-          {
-            "word": "soft drink",
-            "trans": "безалкогольный напиток",
-            "ex": "Would you like a soft drink?"
-          },
-          {
-            "word": "drink up",
-            "trans": "допить, выпить до конца",
-            "ex": "Drink up, we're leaving."
-          }
-        ],
-        "root": "drink",
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:affixes:my5pcvgnpsx"
+        "id": "my:affixes:my5p3a1cyrd"
       }
     ],
     "phrases": []
@@ -11911,6 +12291,28 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:let's-grab-a-drink": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "Let's grab a drink",
+        "ru": "Давай выпьем (сходим куда-нибудь)",
+        "note": "Неформальное приглашение выпить вместе, обычно в баре или кафе.",
+        "ex": "Let's grab a drink after work.",
+        "exRu": "Давай выпьем после работы.",
+        "pos": "фраза",
+        "emoji": "🍻",
+        "type": "phrase",
+        "cats": [
+          "sentences"
+        ],
+        "kind": "phrase",
+        "cat": "phrases",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -11973,7 +12375,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 109
+      "2026-12-27": 110
     },
     "goal": 20,
     "reminder": {
