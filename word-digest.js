@@ -205,17 +205,41 @@
   }
   function where(w) {
     var res = { srs: null, myCards: [], fav: false };
+    function pushSec(sec) {
+      sec = String(sec || '');
+      if (sec && sec !== 'mine' && res.myCards.indexOf(sec) === -1) res.myCards.push(sec);
+    }
     try {
       var cards = (window.Memory && Memory.allCards) ? Memory.allCards() : [];
       for (var i = 0; i < cards.length; i++) {
-        if (norm(cards[i].en) === w) { res.srs = cards[i]; break; }
+        if (norm(cards[i].en) === w) {
+          res.srs = cards[i];
+          pushSec(cards[i].cat);
+          (cards[i].cats || []).forEach(pushSec);
+          break;
+        }
       }
     } catch (e) {}
+    /* свои карточки разделов: совпадение по заголовку карточки ИЛИ слово внутри
+       её пунктов (items/pairs/words) — и то и другое «где уже есть» */
     try {
-      if (window.Cheats && window.Cheats.myWords) {
-        Object.keys(window.Cheats.myWords() || {}).forEach(function (sec) {
-          (window.Cheats.myWords()[sec] || []).forEach(function (x) {
-            if (norm(x && (x.en || x.word)) === w) res.myCards.push(sec);
+      if (window.MyCards && MyCards.all && MyCards.sections) {
+        var stripH = function (v) { return norm(String(v || '').replace(/^-+|-+$/g, '')); };
+        MyCards.sections.forEach(function (sec) {
+          if (res.myCards.indexOf(sec) !== -1) return;
+          (MyCards.all(sec) || []).forEach(function (x) {
+            if (res.myCards.indexOf(sec) !== -1 || !x) return;
+            var heads = [x.base, x.en, x.aux, x.verb, x.w, x.adj, x.badge, x.title_en, x.title, x.affix, x.root];
+            for (var i = 0; i < heads.length; i++) {
+              if (heads[i] && stripH(heads[i]) === w) { pushSec(sec); return; }
+            }
+            var hit = false;
+            ['items', 'pairs', 'words'].forEach(function (k) {
+              (x[k] || []).forEach(function (it) {
+                if (it && norm(it.w || it.word || it.to || it.pv || '') === w) hit = true;
+              });
+            });
+            if (hit) pushSec(sec);
           });
         });
       }
@@ -360,6 +384,14 @@
       where: where(w),
       inBase: false
     };
+    /* свои размещения (память + свои карточки разделов) — тоже «куда попадёт»:
+       раздел, куда слово положила сама пользователь, в выжимке виден наравне
+       со встроенными (раньше aux и прочие свои места терялись) */
+    try {
+      (out.where.myCards || []).forEach(function (c) {
+        if (out.cats.indexOf(c) === -1) out.cats.push(c);
+      });
+    } catch (e) {}
     if (!out.ru && out.secs.length) {                 // v137: перевод из разделов
       var withRu = out.secs.filter(function (x) { return x.ru; })[0];
       if (withRu) out.ru = withRu.ru;
@@ -671,6 +703,9 @@
     d.pairs.forEach(function (pp) {
       rules.push('<span class="wd-chip">⚠️ не путать с <b>' + esc(pp.other || pp.title) + '</b>' +
         (pp.otherRu ? ' — ' + esc(pp.otherRu) : '') + (pp.rule ? ' <i>' + esc(pp.rule) + '</i>' : '') + '</span>');
+    });
+    (d.secs || []).filter(function (e) { return e && e.sec === 'aux'; }).forEach(function (a) {
+      rules.push('<span class="wd-chip">🧩 всп.: <b>' + esc(a.en) + '</b>' + (a.note ? ' — ' + esc(a.note) : '') + (a.ru ? ' · ' + esc(a.ru) : '') + (a.ex ? '<br>' + esc(a.ex) + (a.exru ? ' <span>' + esc(a.exru) + '</span>' : '') : '') + '</span>');
     });
     if (rules.length) {
       h += '<div class="wd-block"><div class="wd-cap">🧬 Разбор и правила</div><div class="wd-chips">' + rules.join('') + '</div></div>';

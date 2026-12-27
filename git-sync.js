@@ -219,7 +219,7 @@
       if (STATE_NEVER.indexOf(k) !== -1) return;
       var v = null;
       try { v = localStorage.getItem(k); } catch (e) { v = null; }
-      if (v != null && v !== '') out[k] = scrub(v).slice(0, 200000);
+      if (v != null && v !== '') out[k] = scrub(v).slice(0, 600000);
     });
     /* вкладка «Приставки»: шаги маршрута лежат под динамическими ключами pathStep_* */
     try {
@@ -227,7 +227,7 @@
         var k2 = localStorage.key(i);
         if (k2 && k2.indexOf('pathStep_') === 0 && STATE_NEVER.indexOf(k2) === -1) {
           var v2 = localStorage.getItem(k2);
-          if (v2 != null && v2 !== '') out[k2] = scrub(v2).slice(0, 200000);
+          if (v2 != null && v2 !== '') out[k2] = scrub(v2).slice(0, 600000);
         }
       }
     } catch (e) {}
@@ -802,7 +802,16 @@
         /* авто-режим при загрузке: тянем, только если в архиве записей БОЛЬШЕ,
            чем локально (чистый браузер, новое устройство, чистка кэша) */
         if (opts.onlyIfRemoteBigger && countRemote(remote) <= countLocal()) {
-          return { ok: true, skipped: true, added: 0, at: remote.savedAt || '' };
+          /* записей не больше — но вдруг на этом устройстве нет целых кусков
+             архива (диалоги, уроки, избранное): их тоже надо вернуть */
+          var needState = false;
+          try {
+            var rs = (remote.state && typeof remote.state === 'object') ? remote.state : {};
+            Object.keys(rs).forEach(function (k) {
+              if (!needState && STATE_NEVER.indexOf(k) === -1 && rs[k] && !localStorage.getItem(k)) needState = true;
+            });
+          } catch (e) {}
+          if (!needState) return { ok: true, skipped: true, added: 0, at: remote.savedAt || '' };
         }
         var n = merge(remote, { quiet: true });
         return { ok: true, added: n, lessons: mergeLast.lessons, state: mergeLast.state,
