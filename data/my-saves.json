@@ -1,15 +1,51 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T10:47:08.738Z",
+  "savedAt": "2026-12-27T10:58:25.811Z",
   "summary": {
-    "srs": 226,
-    "artifacts": 273,
-    "myCards": 198,
-    "words": 154,
+    "srs": 228,
+    "artifacts": 277,
+    "myCards": 191,
+    "words": 156,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5qiy7sz4f6",
+      "type": "ai",
+      "title": "Моя карточка · adjprep: bet",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**adj:** bet on\n**prep:** on\n**Перевод:** уверенный в чём-л.; делающий ставку на\n**ex:** I'm bet on him winning the race.\n**exru:** Я уверен, что он выиграет гонку.\n**emoji:** 🎯\n**tone:** c-lav",
+      "at": 1798369094584
+    },
+    {
+      "id": "ai:my5qixfi4kgw",
+      "type": "ai",
+      "title": "Моя карточка · aux: bet",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** bet\n**emoji:** 🤝\n**who:** I / you / we / they (и he/she/it в разговорной речи)\n**whoRu:** согласуется с подлежащим: форма bet одинакова для всех лиц\n**sense:** Разговорное сокращение от «you bet» — «ещё бы», «конечно», «не сомневайся»; также глагол «держать пари, быть уверенным».\n\n**rules:**\n- Форма bet не меняется по лицам и числам: I bet, he bet, they bet.\n- Прошедшее время тоже bet (bet — bet — bet), без -ed.\n- В значении «конечно» стоит отдельно или в начале реплики: Bet! / You bet.\n\n**examples:**\n- **h:** You bet I'll be there. · **hl:** bet · **Перевод:** Ещё бы я приду — конечно, приду.\n- **h:** I bet he forgot about the meeting. · **hl:** bet · **Перевод:** Держу пари, он забыл о встрече.\n**tone:** c-lav",
+      "at": 1798369093566
+    },
+    {
+      "id": "ai:my5qiw5vrlf5",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: bet",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** bet\n**ipa:** bet\n**Перевод:** держать пари, ставить (на)\n**emoji:** 🎲\n\n**items:**\n- **pv:** bet on · **Перевод:** ставить на, рассчитывать на · **ex:** I wouldn't bet on him showing up on time. · **exru:** Я бы не ставил на то, что он придёт вовремя.\n- **pv:** bet against · **Перевод:** ставить против, сомневаться в успехе · **ex:** Everyone bet against the new team, and they won. · **exru:** Все ставили против новой команды, а она победила.\n- **pv:** bet it all on · **Перевод:** поставить всё на · **ex:** She bet it all on one risky deal. · **exru:** Она поставила всё на одну рискованную сделку.\n- **pv:** you bet · **Перевод:** ещё бы, конечно · **ex:** \"Coming to the party?\" \"You bet!\" · **exru:** «Придёшь на вечеринку?» — «Ещё бы!»\n- **pv:** bet your life on · **Перевод:** быть совершенно уверенным в · **ex:** You can bet your life on him keeping a secret. · **exru:** Можешь быть совершенно уверен, что он сохранит тайну.\n- **pv:** bet the farm · **Перевод:** рискнуть всем, поставить на кон всё · **ex:** Don't bet the farm on a single client. · **exru:** Не ставь всё на одного клиента.\n**tone:** c-lav",
+      "at": 1798369091923
+    },
+    {
+      "id": "ai:my5qiuqtqm0j",
+      "type": "ai",
+      "title": "Моя карточка · affixes: bet",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тип:** root\n**affix:** -bet-\n**emoji:** 🎲\n**Значение:** корень со значением «ставить, биться об заклад» (от лат. betare — бороться)\n**Заметка:** В современном английском это самостоятельное слово bet, а не продуктивный корень: новые слова с ним почти не образуются, только bettor, betting.\n\n**Слова:**\n- **Слово:** bet · **trans:** ставка; держать пари · **ex:** I bet you ten dollars he won't come.\n- **Слово:** betting · **trans:** ставки, игра на пари · **ex:** Betting is illegal in some states.\n- **Слово:** bettor · **trans:** тот, кто делает ставки · **ex:** The bettor lost everything in one night.\n- **Слово:** betting shop · **trans:** пункт приёма ставок · **ex:** He spends every Saturday at the betting shop.\n- **Слово:** abet · **trans:** подстрекать, пособничать · **ex:** He was accused of aiding and abetting the thief.\n**root:** bet\n**tone:** c-lav",
+      "at": 1798369090086
+    },
     {
       "id": "ai:my5q4f2pnrxf",
       "type": "ai",
@@ -4511,248 +4547,6 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:families:my3q0qt7g97"
-      },
-      {
-        "base": "voice",
-        "emoji": "🗣️",
-        "ru": "голос",
-        "forms": [
-          {
-            "word": "voice",
-            "affix": "корень",
-            "ru": "голос",
-            "emoji": "🗣️"
-          },
-          {
-            "word": "voiced",
-            "affix": "-d",
-            "ru": "озвученный; звонкий (о звуке)",
-            "emoji": "🔊"
-          },
-          {
-            "word": "voiceless",
-            "affix": "-less",
-            "ru": "безголосый; глухой (о звуке)",
-            "emoji": "🔇"
-          },
-          {
-            "word": "voicing",
-            "affix": "-ing",
-            "ru": "озвучивание; озвучка",
-            "emoji": "🎙️"
-          },
-          {
-            "word": "voiceover",
-            "affix": "over",
-            "ru": "закадровый голос",
-            "emoji": "🎬"
-          },
-          {
-            "word": "voicemail",
-            "affix": "mail",
-            "ru": "голосовая почта",
-            "emoji": "📩"
-          },
-          {
-            "word": "voice actor",
-            "affix": "actor",
-            "ru": "актёр озвучивания",
-            "emoji": "🎭"
-          }
-        ],
-        "examples": [
-          {
-            "en": "She has a soft voice.",
-            "ru": "У неё мягкий голос."
-          },
-          {
-            "en": "The film was voiced in Russian.",
-            "ru": "Фильм озвучили на русском."
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:families:my1ynmd3cft"
-      },
-      {
-        "base": "food",
-        "emoji": "🍲",
-        "ru": "еда",
-        "forms": [
-          {
-            "word": "food",
-            "affix": "корень",
-            "ru": "еда",
-            "emoji": "🍲"
-          },
-          {
-            "word": "foods",
-            "affix": "-s",
-            "ru": "виды еды, продукты",
-            "emoji": "🥗"
-          },
-          {
-            "word": "foodie",
-            "affix": "-ie",
-            "ru": "гурман, любитель поесть",
-            "emoji": "😋"
-          },
-          {
-            "word": "seafood",
-            "affix": "sea-",
-            "ru": "морепродукты",
-            "emoji": "🦐"
-          },
-          {
-            "word": "fast food",
-            "affix": "fast-",
-            "ru": "фастфуд",
-            "emoji": "🍔"
-          },
-          {
-            "word": "junk food",
-            "affix": "junk-",
-            "ru": "вредная еда",
-            "emoji": "🍟"
-          },
-          {
-            "word": "food court",
-            "affix": "court",
-            "ru": "фуд-корт",
-            "emoji": "🏬"
-          }
-        ],
-        "examples": [
-          {
-            "en": "I love good food.",
-            "ru": "Я люблю вкусную еду."
-          },
-          {
-            "en": "I would like to go to China and enjoy delicious food.",
-            "ru": "Я хотела бы поехать в Китай и наслаждаться вкусными блюдами."
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:families:my1vw0grfhq"
-      },
-      {
-        "base": "take",
-        "emoji": "🤲",
-        "ru": "брать; взять",
-        "forms": [
-          {
-            "word": "take",
-            "affix": "корень",
-            "ru": "брать; взять",
-            "emoji": "🤲"
-          },
-          {
-            "word": "taker",
-            "affix": "-r",
-            "ru": "тот, кто берёт",
-            "emoji": "🧑"
-          },
-          {
-            "word": "taking",
-            "affix": "-ing",
-            "ru": "берущий; взятие",
-            "emoji": "📥"
-          },
-          {
-            "word": "taken",
-            "affix": "-en",
-            "ru": "взятый",
-            "emoji": "✅"
-          },
-          {
-            "word": "took",
-            "affix": "корень (прош. вр.)",
-            "ru": "взял",
-            "emoji": "⏪"
-          },
-          {
-            "word": "retake",
-            "affix": "re-",
-            "ru": "пересдавать; отбирать",
-            "emoji": "🔁"
-          },
-          {
-            "word": "mistake",
-            "affix": "mis-",
-            "ru": "ошибка",
-            "emoji": "❌"
-          }
-        ],
-        "examples": [
-          {
-            "en": "Take this book, please.",
-            "ru": "Возьми эту книгу, пожалуйста."
-          },
-          {
-            "en": "She took the bus to work.",
-            "ru": "Она поехала на работу на автобусе."
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:families:my1rol41c5s"
-      },
-      {
-        "base": "commute",
-        "emoji": "🚆",
-        "ru": "ездить на работу (и обратно)",
-        "forms": [
-          {
-            "word": "commute",
-            "affix": "корень",
-            "ru": "поездка на работу; ездить на работу",
-            "emoji": "🚆"
-          },
-          {
-            "word": "commuter",
-            "affix": "-er",
-            "ru": "тот, кто ездит на работу; пригородный пассажир",
-            "emoji": "🧑‍💼"
-          },
-          {
-            "word": "commuting",
-            "affix": "-ing",
-            "ru": "ежедневные поездки на работу",
-            "emoji": "🔁"
-          },
-          {
-            "word": "commuted",
-            "affix": "-ed",
-            "ru": "ездил на работу (прош. время)",
-            "emoji": "⏪"
-          },
-          {
-            "word": "commutes",
-            "affix": "-s",
-            "ru": "ездит на работу (3-е лицо)",
-            "emoji": "➡️"
-          },
-          {
-            "word": "commutable",
-            "affix": "-able",
-            "ru": "до которого можно добраться на работу (о расстоянии)",
-            "emoji": "📏"
-          }
-        ],
-        "examples": [
-          {
-            "en": "I commute to work by train.",
-            "ru": "Я езжу на работу на поезде."
-          },
-          {
-            "en": "Her commute takes about an hour.",
-            "ru": "Её дорога на работу занимает около часа."
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:families:my1prhcm4vw"
       }
     ],
     "suffix": [
@@ -5062,52 +4856,6 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:suffix:my2m2wtip34"
-      },
-      {
-        "badge": "-tion",
-        "emoji": "🏢",
-        "title": "глагол → существительное",
-        "ru": "суффикс -tion превращает глагол в существительное со значением действия или результата",
-        "pairs": [
-          {
-            "from": "inform",
-            "to": "information",
-            "ru": "информировать → информация"
-          },
-          {
-            "from": "produce",
-            "to": "production",
-            "ru": "производить → производство"
-          },
-          {
-            "from": "organize",
-            "to": "organization",
-            "ru": "организовать → организация"
-          },
-          {
-            "from": "communicate",
-            "to": "communication",
-            "ru": "общаться → общение"
-          },
-          {
-            "from": "compete",
-            "to": "competition",
-            "ru": "конкурировать → конкуренция"
-          },
-          {
-            "from": "apply",
-            "to": "application",
-            "ru": "подавать заявку → заявка"
-          },
-          {
-            "from": "negotiate",
-            "to": "negotiation",
-            "ru": "вести переговоры → переговоры"
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:suffix:my2bk34tnmf"
       }
     ],
     "synonyms": [
@@ -5557,33 +5305,20 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:linkers:my5pmgwi3ix"
-      },
-      {
-        "en": "in case",
-        "ru": "на случай если / чтобы",
-        "note": "берут, когда действие делают заранее как страховку от возможной ситуации; после in case — обычное предложение без will",
-        "ex": "Take an umbrella in case it rains.",
-        "exru": "Возьми зонт на случай, если пойдёт дождь.",
-        "emoji": "☔",
-        "fn": "причина",
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:linkers:my56hw3tm6p"
-      },
-      {
-        "en": "first of all",
-        "ru": "прежде всего",
-        "note": "первый пункт в перечислении аргументов; ставят в начале предложения",
-        "ex": "First of all, we need to check the data.",
-        "exru": "Прежде всего, нам нужно проверить данные.",
-        "emoji": "1️⃣",
-        "fn": "добавить мысль",
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:linkers:my5665tekpg"
       }
     ],
     "adjprep": [
+      {
+        "adj": "bet on",
+        "prep": "on",
+        "ru": "уверенный в чём-л.; делающий ставку на",
+        "ex": "I'm bet on him winning the race.",
+        "exru": "Я уверен, что он выиграет гонку.",
+        "emoji": "🎯",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:adjprep:my5qiy7pqq1"
+      },
       {
         "adj": "reliable",
         "prep": "for",
@@ -6557,123 +6292,36 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:topics:my2gxow3vaw"
-      },
-      {
-        "title": "Забыть и вспомнить",
-        "emoji": "🧠",
-        "items": [
-          {
-            "en": "forget",
-            "ru": "забывать"
-          },
-          {
-            "en": "forget about",
-            "ru": "забыть о чём-то"
-          },
-          {
-            "en": "forget to do",
-            "ru": "забыть сделать"
-          },
-          {
-            "en": "forget doing",
-            "ru": "забыть, как делал"
-          },
-          {
-            "en": "remember",
-            "ru": "помнить"
-          },
-          {
-            "en": "remind",
-            "ru": "напоминать"
-          },
-          {
-            "en": "remind of",
-            "ru": "напоминать о"
-          },
-          {
-            "en": "memory",
-            "ru": "память"
-          },
-          {
-            "en": "memorize",
-            "ru": "заучивать"
-          },
-          {
-            "en": "recall",
-            "ru": "вспоминать"
-          },
-          {
-            "en": "slip one's mind",
-            "ru": "вылететь из головы"
-          },
-          {
-            "en": "on the tip of my tongue",
-            "ru": "вертится на языке"
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:topics:my3ayqkydej"
-      },
-      {
-        "title": "Словарь: базовые слова",
-        "emoji": "📖",
-        "items": [
-          {
-            "en": "dictionary",
-            "ru": "словарь"
-          },
-          {
-            "en": "word",
-            "ru": "слово"
-          },
-          {
-            "en": "meaning",
-            "ru": "значение"
-          },
-          {
-            "en": "translation",
-            "ru": "перевод"
-          },
-          {
-            "en": "example",
-            "ru": "пример"
-          },
-          {
-            "en": "sentence",
-            "ru": "предложение"
-          },
-          {
-            "en": "spelling",
-            "ru": "написание"
-          },
-          {
-            "en": "pronunciation",
-            "ru": "произношение"
-          },
-          {
-            "en": "definition",
-            "ru": "определение"
-          },
-          {
-            "en": "synonym",
-            "ru": "синоним"
-          },
-          {
-            "en": "antonym",
-            "ru": "антоним"
-          },
-          {
-            "en": "phrase",
-            "ru": "фраза"
-          }
-        ],
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:topics:my2kyzex59i"
       }
     ],
     "aux": [
+      {
+        "aux": "bet",
+        "emoji": "🤝",
+        "who": "I / you / we / they (и he/she/it в разговорной речи)",
+        "whoRu": "согласуется с подлежащим: форма bet одинакова для всех лиц",
+        "sense": "Разговорное сокращение от «you bet» — «ещё бы», «конечно», «не сомневайся»; также глагол «держать пари, быть уверенным».",
+        "rules": [
+          "Форма bet не меняется по лицам и числам: I bet, he bet, they bet.",
+          "Прошедшее время тоже bet (bet — bet — bet), без -ed.",
+          "В значении «конечно» стоит отдельно или в начале реплики: Bet! / You bet."
+        ],
+        "examples": [
+          {
+            "h": "You bet I'll be there.",
+            "hl": "bet",
+            "ru": "Ещё бы я приду — конечно, приду."
+          },
+          {
+            "h": "I bet he forgot about the meeting.",
+            "hl": "bet",
+            "ru": "Держу пари, он забыл о встрече."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:aux:my5qixfeuy7"
+      },
       {
         "aux": "few",
         "emoji": "🔢",
@@ -6861,6 +6509,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "bet",
+        "ipa": "bet",
+        "ru": "держать пари, ставить (на)",
+        "emoji": "🎲",
+        "items": [
+          {
+            "pv": "bet on",
+            "ru": "ставить на, рассчитывать на",
+            "ex": "I wouldn't bet on him showing up on time.",
+            "exru": "Я бы не ставил на то, что он придёт вовремя."
+          },
+          {
+            "pv": "bet against",
+            "ru": "ставить против, сомневаться в успехе",
+            "ex": "Everyone bet against the new team, and they won.",
+            "exru": "Все ставили против новой команды, а она победила."
+          },
+          {
+            "pv": "bet it all on",
+            "ru": "поставить всё на",
+            "ex": "She bet it all on one risky deal.",
+            "exru": "Она поставила всё на одну рискованную сделку."
+          },
+          {
+            "pv": "you bet",
+            "ru": "ещё бы, конечно",
+            "ex": "\"Coming to the party?\" \"You bet!\"",
+            "exru": "«Придёшь на вечеринку?» — «Ещё бы!»"
+          },
+          {
+            "pv": "bet your life on",
+            "ru": "быть совершенно уверенным в",
+            "ex": "You can bet your life on him keeping a secret.",
+            "exru": "Можешь быть совершенно уверен, что он сохранит тайну."
+          },
+          {
+            "pv": "bet the farm",
+            "ru": "рискнуть всем, поставить на кон всё",
+            "ex": "Don't bet the farm on a single client.",
+            "exru": "Не ставь всё на одного клиента."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my5qiw5s2fy"
+      },
       {
         "verb": "drink",
         "ipa": "drɪŋk",
@@ -7199,6 +6894,44 @@
     "affixes": [
       {
         "kind": "root",
+        "affix": "-bet-",
+        "emoji": "🎲",
+        "meaning": "корень со значением «ставить, биться об заклад» (от лат. betare — бороться)",
+        "note": "В современном английском это самостоятельное слово bet, а не продуктивный корень: новые слова с ним почти не образуются, только bettor, betting.",
+        "words": [
+          {
+            "word": "bet",
+            "trans": "ставка; держать пари",
+            "ex": "I bet you ten dollars he won't come."
+          },
+          {
+            "word": "betting",
+            "trans": "ставки, игра на пари",
+            "ex": "Betting is illegal in some states."
+          },
+          {
+            "word": "bettor",
+            "trans": "тот, кто делает ставки",
+            "ex": "The bettor lost everything in one night."
+          },
+          {
+            "word": "betting shop",
+            "trans": "пункт приёма ставок",
+            "ex": "He spends every Saturday at the betting shop."
+          },
+          {
+            "word": "abet",
+            "trans": "подстрекать, пособничать",
+            "ex": "He was accused of aiding and abetting the thief."
+          }
+        ],
+        "root": "bet",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:affixes:my5qiuqrs0w"
+      },
+      {
+        "kind": "root",
         "affix": "-fling-",
         "emoji": "🎯",
         "meaning": "корень со значением «бросать, швырять»",
@@ -7325,59 +7058,6 @@
         "tone": "c-lav",
         "mine": true,
         "id": "my:affixes:my5pdfnh0co"
-      },
-      {
-        "kind": "root",
-        "affix": "-drink-",
-        "emoji": "🥤",
-        "meaning": "пить, напиток",
-        "note": "Корень drink даёт глагол и существительное; формы неправильные: drink – drank – drunk, а не *drinked.",
-        "words": [
-          {
-            "word": "drink",
-            "trans": "пить; напиток",
-            "ex": "I drink coffee every morning."
-          },
-          {
-            "word": "drinker",
-            "trans": "тот, кто пьёт (обычно алкоголь)",
-            "ex": "He's not much of a drinker."
-          },
-          {
-            "word": "drinking",
-            "trans": "питьё; распитие",
-            "ex": "Drinking and driving is dangerous."
-          },
-          {
-            "word": "drinkable",
-            "trans": "пригодный для питья",
-            "ex": "The water here is drinkable."
-          },
-          {
-            "word": "soft drink",
-            "trans": "безалкогольный напиток",
-            "ex": "Would you like a soft drink?"
-          },
-          {
-            "word": "drink up",
-            "trans": "допить, выпить до конца",
-            "ex": "Drink up, we're leaving."
-          }
-        ],
-        "root": "drink",
-        "tone": "c-lav",
-        "mine": true,
-        "id": "my:affixes:my5pcvgnpsx"
-      },
-      {
-        "kind": "root",
-        "affix": "-drink-",
-        "root": "drink",
-        "meaning": "",
-        "words": [],
-        "emoji": "🌿",
-        "mine": true,
-        "id": "my:affixes:my5p3a1cyrd"
       }
     ],
     "phrases": []
@@ -8458,6 +8138,20 @@
       "en": "beget",
       "ru": "",
       "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "better",
+      "ru": "",
+      "note": "в наборе «bet» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "betting",
+      "ru": "",
+      "note": "в наборе «bet» · -ing",
       "box": 0,
       "due": "2026-12-27"
     }
@@ -12874,6 +12568,49 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:better": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "better",
+        "ru": "",
+        "note": "в наборе «bet» · -er",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes",
+          "topics",
+          "traps",
+          "suffix",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:betting": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "betting",
+        "ru": "",
+        "note": "в наборе «bet» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -12936,7 +12673,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 115
+      "2026-12-27": 117
     },
     "goal": 20,
     "reminder": {
