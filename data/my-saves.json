@@ -1,12 +1,12 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:59:30.632Z",
+  "savedAt": "2026-12-27T02:02:30.722Z",
   "summary": {
-    "srs": 201,
+    "srs": 202,
     "artifacts": 239,
     "myCards": 154,
-    "words": 133,
+    "words": 134,
     "lessons": 3
   },
   "artifacts": [
@@ -6989,6 +6989,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "apple",
+      "ru": "яблоко",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
     }
   ],
   "lessons": [
@@ -10926,6 +10933,25 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:apple": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "apple",
+        "ru": "яблоко",
+        "note": "",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -10988,7 +11014,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 90
+      "2026-12-27": 91
     },
     "goal": 20,
     "reminder": {
