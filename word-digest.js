@@ -592,6 +592,285 @@
     try { return window.sayText(word); } catch (e) { return ''; }
   }
 
+  /* ── полная информация по разделам: карточка КАЖДОГО раздела, где слово есть ──
+     Раньше выжимка показывала свёрнутую таблицу (один пример, часть заметок),
+     а разделы вне secIndex (темы, ядро, сочетания, приставки) не попадали вовсе. */
+  function wdLine(en, ru, note, ex, exru, hot) {
+    return '<div class="wd-sec-line' + (hot ? ' wd-sec-hot' : '') + '">' +
+      (en ? '<b>' + esc(en) + '</b>' : '') + (ru ? ' — ' + esc(ru) : '') +
+      (note ? ' <span class="wd-sec-note">' + esc(note) + '</span>' : '') +
+      (ex ? '<div class="wd-sec-ex">' + esc(ex) + (exru ? ' <span>' + esc(exru) + '</span>' : '') + '</div>' : '') + '</div>';
+  }
+  function wdHead(txt) { return txt ? '<div class="wd-sec-head">' + esc(txt) + '</div>' : ''; }
+  function wdMore(n) { return n > 0 ? '<div class="wd-sec-note">…и ещё ' + n + '</div>' : ''; }
+  function wdLines(arr, make, cap) {
+    var a = arr || [], lim = Math.min(a.length, cap || 14), out = '';
+    for (var i = 0; i < lim; i++) out += make(a[i]);
+    return out + wdMore(a.length - lim);
+  }
+  function wdStrip(v) { return norm(String(v || '').replace(/^-+|-+$/g, '')); }
+  function cardHitsWord(x, w) {
+    if (!x) return false;
+    var heads = [x.base, x.en, x.aux, x.verb, x.w, x.adj, x.badge, x.title_en, x.title, x.affix, x.root];
+    for (var i = 0; i < heads.length; i++) { if (heads[i] && wdStrip(heads[i]) === w) return true; }
+    var hit = false;
+    ['items', 'pairs', 'words'].forEach(function (k) {
+      (x[k] || []).forEach(function (it) {
+        if (it && norm(it.w || it.word || it.to || it.pv || '') === w) hit = true;
+      });
+    });
+    return hit;
+  }
+  function ownCardLines(x) {
+    var head = x.base || x.en || x.aux || x.verb || x.w || x.adj || x.badge || x.title_en || x.title || x.affix || x.root || '';
+    var out = wdLine(head, x.ru || x.meaning || x.right || x.sense || '', x.note || '', x.ex || '', x.exru || '', false);
+    ['items', 'pairs', 'words'].forEach(function (k) {
+      out += wdLines(x[k] || [], function (it) {
+        return wdLine(it.w || it.word || it.pv || it.to || '', it.ru || it.trans || '', '', it.ex || '', it.exru || '', false);
+      }, 14);
+    });
+    return out;
+  }
+  function richSynonyms(w) {
+    var out = '';
+    (data('SYNONYM_SETS') || []).forEach(function (g) {
+      if (!g || !((g.base && norm(g.base) === w) || (g.items || []).some(function (it) { return norm(it.w) === w; }))) return;
+      out += wdHead((g.emoji ? g.emoji + ' ' : '') + 'база: ' + (g.base || '') + (g.ru ? ' — ' + g.ru : ''));
+      out += wdLines(g.items || [], function (it) {
+        return wdLine(it.w, it.ru || '', '', it.ex || '', '', norm(it.w) === w);
+      }, 14);
+    });
+    return out;
+  }
+  function richSuffix(w) {
+    var out = '';
+    (data('SUFFIX_SETS') || []).forEach(function (g) {
+      if (!g || !(g.pairs || []).some(function (pr) { return norm(pr.to) === w; })) return;
+      out += wdHead(((g.badge || '') + ' · ' + (g.title || '')).replace(/^ · | · $/g, ''));
+      out += wdLines(g.pairs || [], function (pr) {
+        return wdLine(pr.from + ' → ' + pr.to, pr.ru || '', '', '', '', norm(pr.to) === w);
+      }, 14);
+    });
+    return out;
+  }
+  function richPhrasal(w) {
+    var out = '';
+    (data('PHRASAL_NOTE') || []).forEach(function (g) {
+      if (!g) return;
+      var hitVerb = norm(g.verb) === w;
+      var hitItem = (g.items || []).some(function (it) { return norm(it.pv) === w; });
+      if (!hitVerb && !hitItem) return;
+      out += wdHead((g.emoji ? g.emoji + ' ' : '') + (g.verb || '') + (g.ru ? ' — ' + g.ru : '') + (g.ipa ? ' · ' + g.ipa : ''));
+      out += wdLines(g.items || [], function (it) {
+        return wdLine(it.pv, it.ru || '', '', it.ex || '', it.exru || '', norm(it.pv) === w);
+      }, 14);
+    });
+    (data('PHRASAL100') || []).forEach(function (x) {
+      if (!x || norm(x.w) !== w) return;
+      out += wdLine(x.w, x.ru || '', '', x.ex || '', x.exru || '', true);
+    });
+    return out;
+  }
+  function richFamilies(w) {
+    var out = '';
+    (data('WORD_FAMILIES') || []).forEach(function (g) {
+      if (!g || !((g.base && norm(g.base) === w) || (g.forms || []).some(function (f) { return norm(f.word) === w; }))) return;
+      out += wdHead((g.emoji ? g.emoji + ' ' : '') + 'семья «' + (g.base || '') + '»' + (g.ru ? ' — ' + g.ru : ''));
+      out += wdLines(g.forms || [], function (f) {
+        return wdLine(f.word, f.ru || '', f.affix || '', '', '', norm(f.word) === w);
+      }, 16);
+    });
+    return out;
+  }
+  function richLinkers(w) {
+    var out = '';
+    (data('LINKERS') || []).forEach(function (g) {
+      if (!g) return;
+      (g.items || []).forEach(function (it) {
+        if (!it || norm(it.en) !== w) return;
+        out += wdLine(it.en, it.ru || '', ((g.emoji || '🔗') + ' ' + (g.fn || '') + (it.note ? ' · ' + it.note : '')).trim(), it.ex || '', it.exru || '', true);
+      });
+    });
+    ['usefulLinkers', 'essayLinkers', 'discourseMarkers'].forEach(function (n) {
+      (data(n) || []).forEach(function (it) {
+        if (!it || norm(it.en) !== w) return;
+        out += wdLine(it.en, it.ru || '', it.usage || it.group || it.note || '', it.ex || it.example || '', it.exru || '', true);
+      });
+    });
+    return out;
+  }
+  function richAdjPrep(w) {
+    var out = '';
+    (data('ADJ_PREP') || []).forEach(function (g) {
+      if (!g) return;
+      (g.items || []).forEach(function (it) {
+        if (!it || norm(it.adj) !== w) return;
+        out += wdLine(it.adj + (it.part ? ' ' + it.part : ''), it.ru || '', 'предлог ' + (g.prep || ''), it.ex || '', it.exru || '', true);
+      });
+    });
+    return out;
+  }
+  function richFalse(w) {
+    var out = '';
+    (data('FALSE_FRIENDS') || []).forEach(function (f) {
+      if (!f || norm(f.w) !== w) return;
+      out += wdLine(f.w, f.ru || '', f.note || '', f.ex || '', f.exru || '', true);
+    });
+    return out;
+  }
+  function richTraps(w) {
+    var out = '';
+    (data('RU_TRAPS') || []).forEach(function (t) {
+      if (!t || norm(t.right) !== w) return;
+      out += wdLine(t.right, t.ru || '', t.why || '', t.wrong ? ('не «' + t.wrong + '»') : '', '', true);
+    });
+    return out;
+  }
+  function richLife(w) {
+    var out = '';
+    (data('LIFEHACKS') || []).forEach(function (h) {
+      if (!h) return;
+      var en0 = h.ex || h.title || '';
+      var parts = norm(en0).split(/[\s\/,]+/);
+      if (norm(en0) !== w && parts.indexOf(w) === -1) return;
+      out += wdHead((h.emoji ? h.emoji + ' ' : '') + (h.title || '') + (h.tag ? ' · ' + h.tag : ''));
+      out += wdLine(en0, h.text || '', '', '', '', true);
+    });
+    return out;
+  }
+  function richAux(w) {
+    var out = '';
+    (data('AUX_CHEATS') || []).forEach(function (a) {
+      if (!a || norm(a.aux) !== w) return;
+      out += wdHead((a.emoji ? a.emoji + ' ' : '') + 'вспомогательный «' + (a.aux || '') + '»' + (a.sense ? ' — ' + a.sense : ''));
+      if (a.whoRu) out += wdLine('', a.whoRu, '', '', '', false);
+      out += wdLines(a.examples || [], function (ex) {
+        return wdLine('', '', '', ex.h || ex.en || '', ex.ru || '', false);
+      }, 8);
+    });
+    return out;
+  }
+  function richTopics(w) {
+    var out = '';
+    (data('TOPIC_SETS') || []).forEach(function (t) {
+      if (!t || !(t.items || []).some(function (it) { return norm(it.en || it) === w; })) return;
+      out += wdHead((t.emoji ? t.emoji + ' ' : '') + (t.title || ''));
+      out += wdLines(t.items || [], function (it) {
+        var en = it.en || it || '', ru = it.ru || '';
+        return wdLine(en, ru, '', '', '', norm(en) === w);
+      }, 30);
+    });
+    return out;
+  }
+  function richCore(w) {
+    var out = '';
+    (data('CORE_WORDS') || []).forEach(function (x) {
+      if (!x || norm(x.en) !== w) return;
+      var band = ((data('CORE_BANDS') || []).filter(function (b) { return b && b.n === x.band; })[0]) || null;
+      out += wdLine(x.en, x.ru || '', band ? ((band.emoji || '') + ' ' + (band.title || '')).trim() : '', '', '', true);
+    });
+    return out;
+  }
+  function richHubs(w) {
+    var out = '';
+    var posters = data('VOCAB_POSTERS') || data('POSTER_CARDS') || [];
+    (posters || []).forEach(function (p) {
+      if (!p || !(p.items || []).some(function (it) { return norm(it.w || it.en || '') === w; })) return;
+      out += wdHead((p.emoji ? p.emoji + ' ' : '') + (p.title_en || p.title || '') + (p.title_ru ? ' — ' + p.title_ru : ''));
+      out += wdLines(p.items || [], function (it) {
+        var en = it.w || it.en || '';
+        return wdLine(en, it.ru || '', '', it.ex || '', it.exru || '', norm(en) === w);
+      }, 14);
+    });
+    return out;
+  }
+  function richAffixes(w, d) {
+    var out = '';
+    var pre = d && d.affix ? d.affix.prefix : null;
+    var suf = d && d.affix ? d.affix.suffix : null;
+    (data('prefixes') || []).forEach(function (p) {
+      if (!p) return;
+      var aff = wdStrip(p.affix || p.id || '');
+      var hitWord = (p.words || []).some(function (x) { return x && norm(x.word) === w; });
+      var hitAff = (pre && wdStrip(pre.affix) === aff) || (suf && p.type === 'suffix' && wdStrip(suf.affix) === aff);
+      if (!hitWord && !hitAff) return;
+      out += wdHead((p.emoji || '🧬') + ' ' + (p.affix || p.id || '') + (p.meaning ? ' — ' + p.meaning : ''));
+      out += wdLines(p.words || [], function (x) {
+        return wdLine(x.word, x.trans || x.ru || '', '', x.ex || '', '', norm(x.word) === w);
+      }, 8);
+    });
+    (data('wordRoots') || []).forEach(function (r) {
+      if (!r) return;
+      var hitWord = (r.words || []).some(function (x) { return x && norm(x.word) === w; });
+      if (!hitWord && norm(r.root) !== w) return;
+      out += wdHead((r.emoji || '🧬') + ' корень -' + (r.root || '') + '-' + (r.meaning ? ' — ' + r.meaning : ''));
+      out += wdLines(r.words || [], function (x) {
+        return wdLine(x.word, x.trans || x.ru || '', '', x.ex || '', '', norm(x.word) === w);
+      }, 8);
+    });
+    if (suf) {
+      (data('suffixCheatsheet') || []).forEach(function (g) {
+        if (!g || !(g.suffixes || []).some(function (x) { return wdStrip(x) === wdStrip(suf.affix); })) return;
+        out += wdLine(suf.affix, '', ((g.pos || '') + ' ' + (g.name || '')).trim(), '', '', true);
+      });
+    }
+    return out;
+  }
+  function secRichBlocks(d) {
+    var w = d.word;
+    var order = [], seen = {};
+    function mark(sec) { if (sec && !seen[sec]) { seen[sec] = 1; order.push(sec); } }
+    (d.secs || []).forEach(function (e) { mark(e.sec); });
+    var rich = {
+      synonyms: richSynonyms, suffix: richSuffix, phrasal: richPhrasal, families: richFamilies,
+      linkers: richLinkers, adjprep: richAdjPrep, false: richFalse, traps: richTraps,
+      life: richLife, aux: richAux, topics: richTopics, core: richCore, hubs: richHubs, affixes: richAffixes
+    };
+    var built = {};
+    Object.keys(rich).forEach(function (sec) {
+      var b = '';
+      try { b = rich[sec](w, d) || ''; } catch (e) { b = ''; }
+      if (b) { built[sec] = b; mark(sec); }
+    });
+    var ownBySec = {};
+    try {
+      (d.where.myCards || []).forEach(function (sec) {
+        if (!window.MyCards || !MyCards.all) return;
+        (MyCards.all(sec) || []).forEach(function (x) {
+          if (!cardHitsWord(x, w)) return;
+          (ownBySec[sec] = ownBySec[sec] || []).push(x);
+        });
+        if (ownBySec[sec]) mark(sec);
+      });
+    } catch (e) {}
+    if (!order.length) return '';
+    var out = '';
+    order.forEach(function (sec) {
+      var body = built[sec] || '';
+      if (!body) {
+        body = (d.secs || []).filter(function (e) { return e.sec === sec; }).map(function (e) {
+          return wdLine(e.en, e.ru, [e.note, e.extra].filter(Boolean).join(' · '), e.ex, e.exru, norm(e.en) === w);
+        }).join('');
+      }
+      if (ownBySec[sec]) {
+        body += ownBySec[sec].map(function (x) {
+          return '<div class="wd-sec-own">' + wdHead('➕ моя карточка') + ownCardLines(x) + '</div>';
+        }).join('');
+      }
+      if (!body) return;
+      var headWord = '';
+      var ent = (d.secs || []).filter(function (e) { return e.sec === sec; })[0];
+      if (ent && ent.en) headWord = ent.en;
+      else if (ownBySec[sec] && ownBySec[sec][0]) {
+        var x0 = ownBySec[sec][0];
+        headWord = x0.base || x0.en || x0.aux || x0.verb || x0.w || x0.adj || x0.badge || x0.title_en || x0.title || x0.affix || x0.root || '';
+      }
+      out += '<details class="wd-block wd-sec-src" open><summary class="wd-cap">' +
+        esc(CAT_LABEL[sec] || sec) + (headWord ? ' · «' + esc(headWord) + '»' : '') + '</summary>' + body + '</details>';
+    });
+    return out;
+  }
+
   /* ── v137: выжимка по слову ───────────────────────────────────────
      Задача: вся информация про ОДНО слово из всех разделов, но без каши.
      Порядок блоков фиксированный, у каждого блока источник в заголовке:
@@ -616,29 +895,8 @@
         (d.verb.row.trans ? ' (' + esc(d.verb.row.trans) + ')' : '') + '</div>';
     }
 
-    /* 3. ГДЕ СЛОВО ЕСТЬ — таблица: раздел · что там · пример (только про это слово) */
-    if (d.secs && d.secs.length) {
-      var bySec = {}, secOrder = [];
-      d.secs.forEach(function (e) { if (!bySec[e.sec]) { bySec[e.sec] = []; secOrder.push(e.sec); } bySec[e.sec].push(e); });
-      h += '<div class="wd-block wd-block-src"><div class="wd-cap">📚 Где это слово есть — по разделам</div>' +
-        '<table class="wd-table wd-src"><thead><tr><th>раздел</th><th>что там</th><th>пример</th></tr></thead><tbody>';
-      secOrder.forEach(function (sec) {
-        var list = bySec[sec];
-        var ru = [], note = [], ex = [];
-        list.forEach(function (e) {
-          if (e.ru && ru.indexOf(e.ru) === -1) ru.push(e.ru);
-          if (e.note && note.indexOf(e.note) === -1) note.push(e.note);
-          if (e.ex && ex.length < 1) ex.push(e);
-        });
-        h += '<tr>' +
-          '<td class="wd-td-sec"><span class="sr-badge">' + esc(CAT_LABEL[sec] || sec) + '</span></td>' +
-          '<td class="wd-td-ru">' + (ru.length ? esc(ru.join(' · ')) : '—') +
-            (note.length ? '<span class="wd-td-note">' + esc(note.slice(0, 2).join(' · ')) + '</span>' : '') + '</td>' +
-          '<td class="wd-td-ex">' + (ex.length ? esc(ex[0].ex) + (ex[0].exru ? '<span class="wd-exru">' + esc(ex[0].exru) + '</span>' : '') : '—') + '</td>' +
-          '</tr>';
-      });
-      h += '</tbody></table></div>';
-    }
+    /* 3. ПО ВСЕМ РАЗДЕЛАМ: полная карточка каждого раздела, где слово есть */
+    h += secRichBlocks(d);
 
     /* 4. СЕМЬЯ / НАБОР: что образуется от этого слова — с аффиксами и переводом.
        Если в базе готовой семьи нет — собираем набор сами (v139). */
@@ -674,22 +932,22 @@
       }).join('');
     }
     if (famChips.length || chainHtml) {
-      h += '<div class="wd-block"><div class="wd-cap">🌱 Семья слова' +
+      h += '<details class="wd-block" open><summary class="wd-cap">🌱 Семья слова' +
         (d.builder ? ' <span class="wd-hintline">от «' + esc(d.builder.base) + '»</span>'
-          : (usedSet ? ' <span class="wd-hintline">что образуется от «' + esc(d.word) + '» — без ИИ</span>' : '')) + '</div>' +
+          : (usedSet ? ' <span class="wd-hintline">что образуется от «' + esc(d.word) + '» — без ИИ</span>' : '')) + '</summary>' +
         (chainHtml ? chainHtml : '') +
         (famChips.length ? '<div class="wd-chips">' + famChips.join('') + '</div>' : '') +
-        famBtn(d.word, opts.selectable) + '</div>';
+        famBtn(d.word, opts.selectable) + '</details>';
     }
 
     /* 5. КАК МЕНЯЕТСЯ (глагол) */
     if (d.verb) {
       var v = d.verb.row;
-      h += '<div class="wd-block"><div class="wd-cap">🔄 Как меняется</div><div class="wd-forms">' +
+      h += '<details class="wd-block" open><summary class="wd-cap">🔄 Как меняется</summary><div class="wd-forms">' +
         '<div class="wd-form' + (d.verb.form.indexOf('V1') === 0 ? ' on' : '') + '"><span>V1</span><b>' + esc(v.v1) + '</b></div>' +
         '<div class="wd-form' + (d.verb.form.indexOf('V2') === 0 ? ' on' : '') + '"><span>V2</span><b>' + esc(v.v2) + '</b></div>' +
         '<div class="wd-form' + (d.verb.form.indexOf('V3') === 0 ? ' on' : '') + '"><span>V3</span><b>' + esc(v.v3) + '</b></div>' +
-        '</div></div>';
+        '</div></details>';
     }
 
     /* 6. ПРАВИЛА И РАЗБОР: приставка/суффикс/корень + как связка + не путать */
@@ -708,18 +966,18 @@
       rules.push('<span class="wd-chip">🧩 всп.: <b>' + esc(a.en) + '</b>' + (a.note ? ' — ' + esc(a.note) : '') + (a.ru ? ' · ' + esc(a.ru) : '') + (a.ex ? '<br>' + esc(a.ex) + (a.exru ? ' <span>' + esc(a.exru) + '</span>' : '') : '') + '</span>');
     });
     if (rules.length) {
-      h += '<div class="wd-block"><div class="wd-cap">🧬 Разбор и правила</div><div class="wd-chips">' + rules.join('') + '</div></div>';
+      h += '<details class="wd-block" open><summary class="wd-cap">🧬 Разбор и правила</summary><div class="wd-chips">' + rules.join('') + '</div></details>';
     }
 
     /* 7. ПРИМЕРЫ — не больше трёх, самый нужный первым */
     var exs = (d.examples || []).slice(0, 3);
     if (exs.length) {
-      h += '<div class="wd-block"><div class="wd-cap">💬 Примеры</div>' +
+      h += '<details class="wd-block" open><summary class="wd-cap">💬 Примеры</summary>' +
         exs.map(function (ex) {
           return '<div class="wd-ex">' + esc(ex.en) + (ex.ru ? '<span>' + esc(ex.ru) + '</span>' : '') + '</div>';
         }).join('') +
         (d.question ? '<div class="wd-ex wd-q">❓ ' + esc(d.question.en) + (d.question.ru ? '<span>' + esc(d.question.ru) + '</span>' : '') + '</div>' : '') +
-        '</div>';
+        '</details>';
     }
 
     /* 8. предупреждение, если слова нет в базе */
@@ -742,7 +1000,7 @@
     if (suited.length || opts.selectable) {
       /* v137: по умолчанию — только те разделы, куда слово реально подходит.
          Полный список разделов — по кнопке, чтобы выжимка не раздувалась. */
-      h += '<div class="wd-block"><div class="wd-cap">📍 Куда попадёт</div>' +
+      h += '<details class="wd-block" open><summary class="wd-cap">📍 Куда попадёт</summary>' +
         '<div class="wd-chips wd-cats">' +
         (suited.length ? suited.map(function (c) { return chip(c, true); }).join('') : '<span class="wd-chip">➕ только «Мои слова»</span>') +
         '<span class="wd-chip wd-dict">📖 Словарь</span>' +
@@ -755,7 +1013,7 @@
               '<button type="button" class="wd-allbtn" data-wd-all="0">никуда</button>' +
             '</div></div>'
           : '') +
-        '</div>';
+        '</details>';
     }
 
     /* 10. ГДЕ УЖЕ ЕСТЬ */
@@ -763,7 +1021,7 @@
     if (d.where.srs) has.push('📌 в повторении' + (typeof d.where.srs.b === 'number' ? ' · бокс ' + d.where.srs.b : ''));
     d.where.myCards.forEach(function (sec) { has.push('➕ ' + (CAT_LABEL[sec] || sec)); });
     if (d.where.fav) has.push('⭐ в избранном');
-    if (has.length) h += '<div class="wd-block wd-have"><div class="wd-cap">✅ Где уже есть</div><div class="wd-chips">' + chipList(has, 'wd-have-chip') + '</div></div>';
+    if (has.length) h += '<details class="wd-block wd-have" open><summary class="wd-cap">✅ Где уже есть</summary><div class="wd-chips">' + chipList(has, 'wd-have-chip') + '</div></details>';
 
     /* 11. прочие упоминания — свёрнуты, чтобы не мешали */
     if (d.mentions && d.mentions.length) {
