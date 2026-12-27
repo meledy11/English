@@ -1,15 +1,60 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T15:27:39.576Z",
+  "savedAt": "2026-12-27T15:29:05.927Z",
   "summary": {
-    "srs": 266,
-    "artifacts": 369,
-    "myCards": 301,
-    "words": 193,
+    "srs": 271,
+    "artifacts": 374,
+    "myCards": 306,
+    "words": 198,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my6065r9aeyh",
+      "type": "ai",
+      "title": "Моя карточка · aux: teach",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** do\n**emoji:** ❓\n**who:** I / you / we / they\n**whoRu:** с I, you, we, they и с существительными во множественном числе\n**sense:** Нужен для вопросов и отрицаний в Present Simple, когда в предложении нет be или модального глагола.\n\n**rules:**\n- Вопрос: Do + подлежащее + глагол в начальной форме.\n- Отрицание: подлежащее + do not (don't) + глагол в начальной форме.\n- Смысловой глагол после do всегда без -s и без -ed.\n\n**examples:**\n- **h:** Do you like coffee? · **hl:** Do · **Перевод:** Ты любишь кофе?\n- **h:** They don't live here. · **hl:** don't · **Перевод:** Они здесь не живут.\n**tone:** c-lav\n**forWord:** teach",
+      "at": 1798385293989
+    },
+    {
+      "id": "ai:my6064nhphfr",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: teach",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** teach\n**ipa:** /tiːtʃ/\n**Перевод:** учить, преподавать\n**emoji:** 👩‍🏫\n\n**items:**\n- **pv:** teach out · **Перевод:** (устар.) выучить, вдолбить · **ex:** He was taught out of his bad habits. · **exru:** Его отучили от дурных привычек.\n- **pv:** teach up · **Перевод:** (разг.) подтянуть в учёбе · **ex:** She taught him up in maths before the exam. · **exru:** Она подтянула его по математике перед экзаменом.\n- **pv:** teach around · **Перевод:** обходить (тему) в преподавании · **ex:** You can't teach around the basics. · **exru:** Основы в преподавании не обойти.\n- **pv:** teach to · **Перевод:** учить под (экзамен, тест) · **ex:** Many schools teach to the test. · **exru:** Многие школы учат под тест.\n- **pv:** teach by example · **Перевод:** учить личным примером · **ex:** Parents teach by example more than by words. · **exru:** Родители учат личным примером больше, чем словами.\n- **pv:** teach someone a lesson · **Перевод:** проучить кого-либо · **ex:** That defeat taught him a lesson. · **exru:** То поражение его проучило.\n**tone:** c-lav\n**forWord:** teach",
+      "at": 1798385292557
+    },
+    {
+      "id": "ai:my606389ewvh",
+      "type": "ai",
+      "title": "Моя карточка · linkers: teach",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** that is to say\n**Перевод:** то есть, иначе говоря\n**Заметка:** уточняет или переформулирует только что сказанное; книжнее, чем i.e.\n**ex:** He is a workaholic — that is to say, he never stops working.\n**exru:** Он трудоголик — то есть никогда не перестаёт работать.\n**emoji:** 💬\n**fn:** пример\n**tone:** c-lav\n**forWord:** teach",
+      "at": 1798385290713
+    },
+    {
+      "id": "ai:my60627wzkln",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: teach",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** teach\n**emoji:** 🧑‍🏫\n**Перевод:** учить, преподавать\n\n**items:**\n- **w:** instruct · **Перевод:** обучать, инструктировать — официальнее, часто по шагам · **ex:** She instructs new staff in safety rules.\n- **w:** train · **Перевод:** тренировать, готовить к работе — навык, практика · **ex:** They train nurses to use the equipment.\n- **w:** educate · **Перевод:** давать образование, просвещать — шире, про развитие · **ex:** Schools should educate children, not just test them.\n- **w:** coach · **Перевод:** наставлять, тренировать — личная работа, спорт, подготовка · **ex:** He coaches students for the exam.\n- **w:** tutor · **Перевод:** заниматься индивидуально, репетиторствовать · **ex:** She tutors him in maths twice a week.\n**tone:** c-lav\n**forWord:** teach",
+      "at": 1798385289404
+    },
+    {
+      "id": "ai:my60602hkrag",
+      "type": "ai",
+      "title": "Моя карточка · hubs: teach",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** teach\n**emoji:** 👩‍🏫\n\n**items:**\n- **w:** teach someone something · **Перевод:** учить кого-то чему-то · **ex:** She teaches children English.\n- **w:** teach someone to do something · **Перевод:** учить кого-то делать что-то · **ex:** He taught me to swim.\n- **w:** teach a class / a lesson · **Перевод:** вести урок, преподавать · **ex:** She teaches a class on Fridays.\n- **w:** teach at a school / university · **Перевод:** преподавать в школе / университете · **ex:** He teaches at a local school.\n- **w:** teach yourself · **Перевод:** научиться самостоятельно · **ex:** I taught myself to play the guitar.\n- **w:** teach someone a lesson · **Перевод:** проучить кого-то · **ex:** That mistake taught him a lesson.\n**tone:** c-lav\n**forWord:** teach",
+      "at": 1798385286617
+    },
     {
       "id": "ai:my604p537qew",
       "type": "ai",
@@ -6328,6 +6373,42 @@
     ],
     "synonyms": [
       {
+        "base": "teach",
+        "emoji": "🧑‍🏫",
+        "ru": "учить, преподавать",
+        "items": [
+          {
+            "w": "instruct",
+            "ru": "обучать, инструктировать — официальнее, часто по шагам",
+            "ex": "She instructs new staff in safety rules."
+          },
+          {
+            "w": "train",
+            "ru": "тренировать, готовить к работе — навык, практика",
+            "ex": "They train nurses to use the equipment."
+          },
+          {
+            "w": "educate",
+            "ru": "давать образование, просвещать — шире, про развитие",
+            "ex": "Schools should educate children, not just test them."
+          },
+          {
+            "w": "coach",
+            "ru": "наставлять, тренировать — личная работа, спорт, подготовка",
+            "ex": "He coaches students for the exam."
+          },
+          {
+            "w": "tutor",
+            "ru": "заниматься индивидуально, репетиторствовать",
+            "ex": "She tutors him in maths twice a week."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "teach",
+        "mine": true,
+        "id": "my:synonyms:my60627s9qy"
+      },
+      {
         "base": "seek",
         "emoji": "🔍",
         "ru": "искать, стремиться",
@@ -6952,6 +7033,19 @@
       }
     ],
     "linkers": [
+      {
+        "en": "that is to say",
+        "ru": "то есть, иначе говоря",
+        "note": "уточняет или переформулирует только что сказанное; книжнее, чем i.e.",
+        "ex": "He is a workaholic — that is to say, he never stops working.",
+        "exru": "Он трудоголик — то есть никогда не перестаёт работать.",
+        "emoji": "💬",
+        "fn": "пример",
+        "tone": "c-lav",
+        "forWord": "teach",
+        "mine": true,
+        "id": "my:linkers:my606386sms"
+      },
       {
         "en": "rebuild",
         "ru": "перестроить, восстановить",
@@ -8930,6 +9024,34 @@
     "aux": [
       {
         "aux": "do",
+        "emoji": "❓",
+        "who": "I / you / we / they",
+        "whoRu": "с I, you, we, they и с существительными во множественном числе",
+        "sense": "Нужен для вопросов и отрицаний в Present Simple, когда в предложении нет be или модального глагола.",
+        "rules": [
+          "Вопрос: Do + подлежащее + глагол в начальной форме.",
+          "Отрицание: подлежащее + do not (don't) + глагол в начальной форме.",
+          "Смысловой глагол после do всегда без -s и без -ed."
+        ],
+        "examples": [
+          {
+            "h": "Do you like coffee?",
+            "hl": "Do",
+            "ru": "Ты любишь кофе?"
+          },
+          {
+            "h": "They don't live here.",
+            "hl": "don't",
+            "ru": "Они здесь не живут."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "teach",
+        "mine": true,
+        "id": "my:aux:my6065r63c1"
+      },
+      {
+        "aux": "do",
         "emoji": "🔍",
         "who": "I / you / we / they",
         "whoRu": "согласуется с I, you, we, they и множественным числом",
@@ -9261,6 +9383,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "teach",
+        "emoji": "👩‍🏫",
+        "items": [
+          {
+            "w": "teach someone something",
+            "ru": "учить кого-то чему-то",
+            "ex": "She teaches children English."
+          },
+          {
+            "w": "teach someone to do something",
+            "ru": "учить кого-то делать что-то",
+            "ex": "He taught me to swim."
+          },
+          {
+            "w": "teach a class / a lesson",
+            "ru": "вести урок, преподавать",
+            "ex": "She teaches a class on Fridays."
+          },
+          {
+            "w": "teach at a school / university",
+            "ru": "преподавать в школе / университете",
+            "ex": "He teaches at a local school."
+          },
+          {
+            "w": "teach yourself",
+            "ru": "научиться самостоятельно",
+            "ex": "I taught myself to play the guitar."
+          },
+          {
+            "w": "teach someone a lesson",
+            "ru": "проучить кого-то",
+            "ex": "That mistake taught him a lesson."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "teach",
+        "mine": true,
+        "id": "my:hubs:my60602e0ws"
+      },
       {
         "title_en": "seek",
         "emoji": "🔍",
@@ -9776,6 +9938,54 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "teach",
+        "ipa": "/tiːtʃ/",
+        "ru": "учить, преподавать",
+        "emoji": "👩‍🏫",
+        "items": [
+          {
+            "pv": "teach out",
+            "ru": "(устар.) выучить, вдолбить",
+            "ex": "He was taught out of his bad habits.",
+            "exru": "Его отучили от дурных привычек."
+          },
+          {
+            "pv": "teach up",
+            "ru": "(разг.) подтянуть в учёбе",
+            "ex": "She taught him up in maths before the exam.",
+            "exru": "Она подтянула его по математике перед экзаменом."
+          },
+          {
+            "pv": "teach around",
+            "ru": "обходить (тему) в преподавании",
+            "ex": "You can't teach around the basics.",
+            "exru": "Основы в преподавании не обойти."
+          },
+          {
+            "pv": "teach to",
+            "ru": "учить под (экзамен, тест)",
+            "ex": "Many schools teach to the test.",
+            "exru": "Многие школы учат под тест."
+          },
+          {
+            "pv": "teach by example",
+            "ru": "учить личным примером",
+            "ex": "Parents teach by example more than by words.",
+            "exru": "Родители учат личным примером больше, чем словами."
+          },
+          {
+            "pv": "teach someone a lesson",
+            "ru": "проучить кого-либо",
+            "ex": "That defeat taught him a lesson.",
+            "exru": "То поражение его проучило."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "teach",
+        "mine": true,
+        "id": "my:phrasal:my6064nd8ha"
+      },
       {
         "verb": "relieve",
         "ipa": "rɪˈliːv",
@@ -12044,6 +12254,41 @@
     {
       "en": "seek",
       "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "reteach",
+      "ru": "преподавать заново",
+      "note": "в наборе «teach»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "teaching",
+      "ru": "преподавание",
+      "note": "в наборе «teach»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "teachable",
+      "ru": "обучаемый",
+      "note": "в наборе «teach»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "unteachable",
+      "ru": "не поддающийся обучению",
+      "note": "в наборе «teach»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "teach",
+      "ru": "учить",
       "note": "",
       "box": 0,
       "due": "2026-12-27"
@@ -17443,6 +17688,110 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:reteach": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "reteach",
+        "ru": "преподавать заново",
+        "note": "в наборе «teach»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:teaching": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "teaching",
+        "ru": "преподавание",
+        "note": "в наборе «teach»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:teachable": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "teachable",
+        "ru": "обучаемый",
+        "note": "в наборе «teach»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:unteachable": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "unteachable",
+        "ru": "не поддающийся обучению",
+        "note": "в наборе «teach»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:teach": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "teach",
+        "ru": "учить",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "core",
+          "topics",
+          "hubs",
+          "adjprep",
+          "synonyms",
+          "linkers",
+          "phrasal",
+          "aux"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -17514,7 +17863,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 155
+      "2026-12-27": 160
     },
     "goal": 20,
     "reminder": {
