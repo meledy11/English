@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T10:41:51.041Z",
+  "savedAt": "2026-12-27T10:44:23.565Z",
   "summary": {
-    "srs": 224,
-    "artifacts": 270,
+    "srs": 225,
+    "artifacts": 272,
     "myCards": 197,
     "words": 153,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5q0wee469n",
+      "type": "ai",
+      "title": "Моя фраза: fling something at someone",
+      "kind": "other",
+      "tab": "tab19",
+      "body": "**Английский:** fling something at someone\n**Перевод:** швырнуть что-то в кого-то\n**Заметка:** Когда бросают резко и с силой, часто в раздражении.\n**ex:** She flung the keys at him and walked out.\n**exru:** Она швырнула ему ключи и вышла.\n**emoji:** 🤾",
+      "at": 1798368252422
+    },
+    {
+      "id": "ai:my5pxzygmyxe",
+      "type": "ai",
+      "title": "Лаборатория слова: fling",
+      "kind": "lab",
+      "tab": "tab19",
+      "body": "**real:** да\n**Верно:** fling\n**Часть речи:** глагол; существительное\n**Значение:** швырять, бросать с силой; (сущ.) бурный роман, мимолётная связь\n**Пример:** He flung the keys onto the table. — Он швырнул ключи на стол.\n**Почему:** Слово целиком, без приставки и суффикса; формы: fling – flung – flung.\n\n**close:**\n- **Слово:** flint · **Перевод:** кремень\n- **Слово:** cling · **Перевод:** цепляться, льнуть\n- **Слово:** sling · **Перевод:** швырять; ремень, перевязь\n**Заметка:** fling — неправильный глагол: fling – flung – flung.",
+      "at": 1798368117064
+    },
     {
       "id": "ai:my5px884mi6p",
       "type": "ai",
@@ -12750,6 +12768,28 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:fling-something-at-someone": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "fling something at someone",
+        "ru": "швырнуть что-то в кого-то",
+        "note": "Когда бросают резко и с силой, часто в раздражении.",
+        "ex": "She flung the keys at him and walked out.",
+        "exRu": "Она швырнула ему ключи и вышла.",
+        "pos": "фраза",
+        "emoji": "🤾",
+        "type": "phrase",
+        "cats": [
+          "sentences"
+        ],
+        "kind": "phrase",
+        "cat": "phrases",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -12812,7 +12852,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 113
+      "2026-12-27": 114
     },
     "goal": 20,
     "reminder": {
