@@ -1,15 +1,60 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T13:44:25.648Z",
+  "savedAt": "2026-12-27T14:00:30.842Z",
   "summary": {
-    "srs": 250,
-    "artifacts": 339,
-    "myCards": 261,
-    "words": 178,
+    "srs": 259,
+    "artifacts": 344,
+    "myCards": 266,
+    "words": 187,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5x148phtb9",
+      "type": "ai",
+      "title": "Моя карточка · hubs: think",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** think\n**emoji:** 🤔\n\n**items:**\n- **w:** think about · **Перевод:** думать о чём-то, обдумывать · **ex:** I need to think about your offer.\n- **w:** think of · **Перевод:** придумать; вспомнить; думать о ком-то · **ex:** Can you think of a better name?\n- **w:** think over · **Перевод:** обдумать, взвесить · **ex:** Take your time and think it over.\n- **w:** think through · **Перевод:** продумать до конца · **ex:** We haven't thought through the consequences.\n- **w:** think up · **Перевод:** выдумать, придумать · **ex:** He thought up a clever excuse.\n- **w:** think twice · **Перевод:** хорошо подумать, не торопиться · **ex:** Think twice before you sign anything.\n**tone:** c-lav\n**forWord:** think",
+      "at": 1798380019897
+    },
+    {
+      "id": "ai:my5x1211k738",
+      "type": "ai",
+      "title": "Моя карточка · aux: think",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** think\n**emoji:** 🤔\n**who:** I / you / we / they\n**whoRu:** с любым подлежащим, но в вопросе и отрицании — с do/does\n**sense:** Это не вспомогательный глагол, а смысловой: «думать, считать». Вспомогательным он не бывает.\n\n**rules:**\n- В утверждении: I think, he thinks (без do).\n- В вопросе и отрицании нужен do/does: Do you think…? / He doesn't think…\n- После think часто идёт придаточное с that: I think (that) it's right.\n\n**examples:**\n- **h:** I think it's a good idea. · **hl:** think · **Перевод:** Я думаю, это хорошая идея.\n- **h:** Do you think he will come? · **hl:** Do · **Перевод:** Ты думаешь, он придёт?\n**tone:** c-lav\n**forWord:** think",
+      "at": 1798380017029
+    },
+    {
+      "id": "ai:my5x0zi9dwvc",
+      "type": "ai",
+      "title": "Моя карточка · core: think",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** think\n**Перевод:** думать\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** think",
+      "at": 1798380013761
+    },
+    {
+      "id": "ai:my5x0yh44uot",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: think",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** think\n**emoji:** 🤔\n**Перевод:** думать\n\n**items:**\n- **w:** believe · **Перевод:** считать, полагать (убеждение) · **ex:** I believe he is right.\n- **w:** suppose · **Перевод:** предполагать (неуверенно) · **ex:** I suppose she'll come later.\n- **w:** reckon · **Перевод:** считать, прикидывать (разг.) · **ex:** I reckon it's too late.\n- **w:** consider · **Перевод:** обдумывать, взвешивать · **ex:** We should consider all options.\n- **w:** assume · **Перевод:** исходить из предположения · **ex:** I assume you've read the report.\n**tone:** c-lav\n**forWord:** think",
+      "at": 1798380012424
+    },
+    {
+      "id": "ai:my5x0ww8osdi",
+      "type": "ai",
+      "title": "Моя карточка · topics: think",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Глагол think\n**emoji:** 🤔\n\n**items:**\n- **Английский:** think · **Перевод:** думать\n- **Английский:** think about · **Перевод:** думать о чём-то\n- **Английский:** think of · **Перевод:** вспоминать; придумывать\n- **Английский:** think over · **Перевод:** обдумывать\n- **Английский:** think through · **Перевод:** продумать до конца\n- **Английский:** think up · **Перевод:** придумать\n- **Английский:** think twice · **Перевод:** хорошо подумать\n- **Английский:** think aloud · **Перевод:** думать вслух\n- **Английский:** think highly of · **Перевод:** быть высокого мнения\n- **Английский:** think little of · **Перевод:** низко ценить\n- **Английский:** think back · **Перевод:** вспоминать прошлое\n- **Английский:** think ahead · **Перевод:** думать наперёд\n**tone:** c-lav\n**forWord:** think",
+      "at": 1798380010376
+    },
     {
       "id": "ai:my5wewusot0h",
       "type": "ai",
@@ -5853,6 +5898,42 @@
     ],
     "synonyms": [
       {
+        "base": "think",
+        "emoji": "🤔",
+        "ru": "думать",
+        "items": [
+          {
+            "w": "believe",
+            "ru": "считать, полагать (убеждение)",
+            "ex": "I believe he is right."
+          },
+          {
+            "w": "suppose",
+            "ru": "предполагать (неуверенно)",
+            "ex": "I suppose she'll come later."
+          },
+          {
+            "w": "reckon",
+            "ru": "считать, прикидывать (разг.)",
+            "ex": "I reckon it's too late."
+          },
+          {
+            "w": "consider",
+            "ru": "обдумывать, взвешивать",
+            "ex": "We should consider all options."
+          },
+          {
+            "w": "assume",
+            "ru": "исходить из предположения",
+            "ex": "I assume you've read the report."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "think",
+        "mine": true,
+        "id": "my:synonyms:my5x0yh1mxl"
+      },
+      {
         "base": "rebuild",
         "emoji": "🔨",
         "ru": "перестроить, восстановить",
@@ -6634,6 +6715,15 @@
     ],
     "core": [
       {
+        "en": "think",
+        "ru": "думать",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "think",
+        "mine": true,
+        "id": "my:core:my5x0zi5lzg"
+      },
+      {
         "en": "rebuild",
         "ru": "перестроить, восстановить",
         "emoji": "✨",
@@ -7321,6 +7411,64 @@
       }
     ],
     "topics": [
+      {
+        "title": "Глагол think",
+        "emoji": "🤔",
+        "items": [
+          {
+            "en": "think",
+            "ru": "думать"
+          },
+          {
+            "en": "think about",
+            "ru": "думать о чём-то"
+          },
+          {
+            "en": "think of",
+            "ru": "вспоминать; придумывать"
+          },
+          {
+            "en": "think over",
+            "ru": "обдумывать"
+          },
+          {
+            "en": "think through",
+            "ru": "продумать до конца"
+          },
+          {
+            "en": "think up",
+            "ru": "придумать"
+          },
+          {
+            "en": "think twice",
+            "ru": "хорошо подумать"
+          },
+          {
+            "en": "think aloud",
+            "ru": "думать вслух"
+          },
+          {
+            "en": "think highly of",
+            "ru": "быть высокого мнения"
+          },
+          {
+            "en": "think little of",
+            "ru": "низко ценить"
+          },
+          {
+            "en": "think back",
+            "ru": "вспоминать прошлое"
+          },
+          {
+            "en": "think ahead",
+            "ru": "думать наперёд"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "think",
+        "mine": true,
+        "id": "my:topics:my5x0ww5ie7"
+      },
       {
         "title": "Перестройка и ремонт",
         "emoji": "🔨",
@@ -8025,6 +8173,34 @@
     ],
     "aux": [
       {
+        "aux": "think",
+        "emoji": "🤔",
+        "who": "I / you / we / they",
+        "whoRu": "с любым подлежащим, но в вопросе и отрицании — с do/does",
+        "sense": "Это не вспомогательный глагол, а смысловой: «думать, считать». Вспомогательным он не бывает.",
+        "rules": [
+          "В утверждении: I think, he thinks (без do).",
+          "В вопросе и отрицании нужен do/does: Do you think…? / He doesn't think…",
+          "После think часто идёт придаточное с that: I think (that) it's right."
+        ],
+        "examples": [
+          {
+            "h": "I think it's a good idea.",
+            "hl": "think",
+            "ru": "Я думаю, это хорошая идея."
+          },
+          {
+            "h": "Do you think he will come?",
+            "hl": "Do",
+            "ru": "Ты думаешь, он придёт?"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "think",
+        "mine": true,
+        "id": "my:aux:my5x120y8br"
+      },
+      {
         "aux": "did",
         "emoji": "🛠️",
         "who": "I / he / they",
@@ -8273,6 +8449,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "think",
+        "emoji": "🤔",
+        "items": [
+          {
+            "w": "think about",
+            "ru": "думать о чём-то, обдумывать",
+            "ex": "I need to think about your offer."
+          },
+          {
+            "w": "think of",
+            "ru": "придумать; вспомнить; думать о ком-то",
+            "ex": "Can you think of a better name?"
+          },
+          {
+            "w": "think over",
+            "ru": "обдумать, взвесить",
+            "ex": "Take your time and think it over."
+          },
+          {
+            "w": "think through",
+            "ru": "продумать до конца",
+            "ex": "We haven't thought through the consequences."
+          },
+          {
+            "w": "think up",
+            "ru": "выдумать, придумать",
+            "ex": "He thought up a clever excuse."
+          },
+          {
+            "w": "think twice",
+            "ru": "хорошо подумать, не торопиться",
+            "ex": "Think twice before you sign anything."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "think",
+        "mine": true,
+        "id": "my:hubs:my5x148mj5f"
+      },
       {
         "title_en": "rebuild",
         "emoji": "🔧",
@@ -10787,6 +11003,69 @@
     },
     {
       "en": "rebuld",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "thinker",
+      "ru": "мыслитель",
+      "note": "в наборе «think»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "rethink",
+      "ru": "переосмыслить",
+      "note": "в наборе «think»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "thinking",
+      "ru": "мышление",
+      "note": "в наборе «think»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "thoughtful",
+      "ru": "задумчивый, внимательный",
+      "note": "в наборе «think»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "thoughtless",
+      "ru": "бездумный",
+      "note": "в наборе «think»",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "overthink",
+      "ru": "",
+      "note": "в наборе «think» · over-",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "rethinking",
+      "ru": "",
+      "note": "в наборе «think» · re- +",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "overthinking",
+      "ru": "",
+      "note": "в наборе «think» · over- +",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "think",
       "ru": "",
       "note": "",
       "box": 0,
@@ -15710,6 +15989,188 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:thinker": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "thinker",
+        "ru": "мыслитель",
+        "note": "в наборе «think»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:rethink": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "rethink",
+        "ru": "переосмыслить",
+        "note": "в наборе «think»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:thinking": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "thinking",
+        "ru": "мышление",
+        "note": "в наборе «think»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:thoughtful": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "thoughtful",
+        "ru": "задумчивый, внимательный",
+        "note": "в наборе «think»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:thoughtless": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "thoughtless",
+        "ru": "бездумный",
+        "note": "в наборе «think»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:overthink": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "overthink",
+        "ru": "",
+        "note": "в наборе «think» · over-",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:rethinking": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "rethinking",
+        "ru": "",
+        "note": "в наборе «think» · re- +",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:overthinking": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "overthinking",
+        "ru": "",
+        "note": "в наборе «think» · over- +",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:think": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "think",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "core",
+          "topics",
+          "synonyms",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -15772,7 +16233,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 139
+      "2026-12-27": 148
     },
     "goal": 20,
     "reminder": {
