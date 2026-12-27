@@ -1,15 +1,69 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T16:27:48.372Z",
+  "savedAt": "2026-12-27T16:40:55.641Z",
   "summary": {
-    "srs": 279,
-    "artifacts": 400,
-    "myCards": 330,
-    "words": 206,
+    "srs": 281,
+    "artifacts": 406,
+    "myCards": 336,
+    "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my62rf1ck9v9",
+      "type": "ai",
+      "title": "Моя карточка · hubs: sling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** sling\n**emoji:** 🎒\n\n**items:**\n- **w:** sling a bag over your shoulder · **Перевод:** перекинуть сумку через плечо · **ex:** He slung his bag over his shoulder and left.\n- **w:** sling mud at someone · **Перевод:** поливать кого-то грязью (ругать) · **ex:** The papers slung mud at the mayor for weeks.\n- **w:** sling insults · **Перевод:** бросаться оскорблениями · **ex:** They slung insults at each other across the table.\n- **w:** sling someone in jail · **Перевод:** бросить кого-то в тюрьму · **ex:** The judge slung him in jail for a month.\n- **w:** sling hash · **Перевод:** работать официантом (разг.) · **ex:** She slung hash in a diner for two years.\n- **w:** sling your hook · **Перевод:** убираться, сматываться (брит. разг.) · **ex:** Sling your hook, you're not welcome here.\n**tone:** c-lav\n**forWord:** sling",
+      "at": 1798389645024
+    },
+    {
+      "id": "ai:my62rdrsxtka",
+      "type": "ai",
+      "title": "Моя карточка · aux: sling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** sling\n**emoji:** 🩹\n**who:** I / he / they\n**whoRu:** не вспомогательный глагол: обычный смысловой глагол, согласуется с подлежащим по лицу и числу\n**sense:** нужен, когда говорят о том, как что-то подвешивают, перекидывают через плечо или швыряют.\n\n**rules:**\n- sling — slung — slung: неправильный глагол, три формы.\n- В роли вспомогательного не употребляется; в Continuous и Perfect работает с be/have: he is slinging, he has slung.\n- 3-е лицо ед. ч.: he/she slings (sling + s).\n\n**examples:**\n- **h:** She slung her bag over her shoulder. · **hl:** slung · **Перевод:** Она перекинула сумку через плечо.\n- **h:** He slings the rope across the gap. · **hl:** slings · **Перевод:** Он перебрасывает верёвку через провал.\n**tone:** c-lav\n**forWord:** sling",
+      "at": 1798389643384
+    },
+    {
+      "id": "ai:my62rcialpuq",
+      "type": "ai",
+      "title": "Моя карточка · core: sling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** sling\n**Перевод:** перевязь; праща\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** sling",
+      "at": 1798389641747
+    },
+    {
+      "id": "ai:my62rbyen7aa",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: sling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** sling\n**emoji:** 🎯\n**Перевод:** ремень для метания; швырнуть\n\n**items:**\n- **w:** throw · **Перевод:** бросить, нейтральное · **ex:** He threw the ball to me.\n- **w:** hurl · **Перевод:** швырнуть с силой · **ex:** She hurled the stone across the river.\n- **w:** fling · **Перевод:** швырнуть резко, небрежно · **ex:** He flung his coat onto the chair.\n- **w:** toss · **Перевод:** подбросить, легко кинуть · **ex:** Toss me the keys, please.\n- **w:** pitch · **Перевод:** бросить (мяч, сено) · **ex:** He pitched the ball to the catcher.\n**tone:** c-lav\n**forWord:** sling",
+      "at": 1798389641030
+    },
+    {
+      "id": "ai:my62raulq1f2",
+      "type": "ai",
+      "title": "Моя карточка · topics: sling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Sling\n**emoji:** 🩹\n\n**items:**\n- **Английский:** sling · **Перевод:** перевязь для руки\n- **Английский:** arm sling · **Перевод:** косыночная повязка на руку\n- **Английский:** to wear a sling · **Перевод:** носить перевязь\n- **Английский:** to put your arm in a sling · **Перевод:** подвесить руку на перевязь\n- **Английский:** to take off a sling · **Перевод:** снять перевязь\n- **Английский:** shoulder strap · **Перевод:** плечевой ремень\n- **Английский:** to support the arm · **Перевод:** поддерживать руку\n- **Английский:** broken arm · **Перевод:** сломанная рука\n- **Английский:** sprained wrist · **Перевод:** растяжение запястья\n- **Английский:** to keep the arm still · **Перевод:** держать руку неподвижно\n**tone:** c-lav\n**forWord:** sling",
+      "at": 1798389639597
+    },
+    {
+      "id": "ai:my62r9whqkb6",
+      "type": "ai",
+      "title": "Моя карточка · families: sling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** sling\n**emoji:** 🩹\n**Перевод:** ремень; праща; вешать через плечо\n\n**Формы:**\n- **Слово:** sling · **affix:** корень · **Перевод:** ремень; праща; вешать через плечо · **emoji:** 🩹\n- **Слово:** slings · **affix:** -s · **Перевод:** ремни; пращи (мн. ч.) · **emoji:** 🩹\n- **Слово:** slung · **affix:** -ung (неправ. прош. вр.) · **Перевод:** повесил через плечо; бросил из пращи · **emoji:** 🎯\n- **Слово:** slinging · **affix:** -ing · **Перевод:** вешающий через плечо; бросающий · **emoji:** 🎯\n- **Слово:** slingshot · **affix:** sling + shot · **Перевод:** рогатка · **emoji:** 🎯\n- **Слово:** gunslinger · **affix:** gun + sling + -er · **Перевод:** стрелок, ганфайтер · **emoji:** 🤠\n**tone:** c-lav\n**forWord:** sling",
+      "at": 1798389638369
+    },
     {
       "id": "ai:my62ajns90jn",
       "type": "ai",
@@ -3602,6 +3656,53 @@
   "myCards": {
     "families": [
       {
+        "base": "sling",
+        "emoji": "🩹",
+        "ru": "ремень; праща; вешать через плечо",
+        "forms": [
+          {
+            "word": "sling",
+            "affix": "корень",
+            "ru": "ремень; праща; вешать через плечо",
+            "emoji": "🩹"
+          },
+          {
+            "word": "slings",
+            "affix": "-s",
+            "ru": "ремни; пращи (мн. ч.)",
+            "emoji": "🩹"
+          },
+          {
+            "word": "slung",
+            "affix": "-ung (неправ. прош. вр.)",
+            "ru": "повесил через плечо; бросил из пращи",
+            "emoji": "🎯"
+          },
+          {
+            "word": "slinging",
+            "affix": "-ing",
+            "ru": "вешающий через плечо; бросающий",
+            "emoji": "🎯"
+          },
+          {
+            "word": "slingshot",
+            "affix": "sling + shot",
+            "ru": "рогатка",
+            "emoji": "🎯"
+          },
+          {
+            "word": "gunslinger",
+            "affix": "gun + sling + -er",
+            "ru": "стрелок, ганфайтер",
+            "emoji": "🤠"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "sling",
+        "mine": true,
+        "id": "my:families:my62r9wdl2d"
+      },
+      {
         "base": "hang",
         "emoji": "🪝",
         "ru": "вешать; висеть",
@@ -6774,6 +6875,42 @@
     ],
     "synonyms": [
       {
+        "base": "sling",
+        "emoji": "🎯",
+        "ru": "ремень для метания; швырнуть",
+        "items": [
+          {
+            "w": "throw",
+            "ru": "бросить, нейтральное",
+            "ex": "He threw the ball to me."
+          },
+          {
+            "w": "hurl",
+            "ru": "швырнуть с силой",
+            "ex": "She hurled the stone across the river."
+          },
+          {
+            "w": "fling",
+            "ru": "швырнуть резко, небрежно",
+            "ex": "He flung his coat onto the chair."
+          },
+          {
+            "w": "toss",
+            "ru": "подбросить, легко кинуть",
+            "ex": "Toss me the keys, please."
+          },
+          {
+            "w": "pitch",
+            "ru": "бросить (мяч, сено)",
+            "ex": "He pitched the ball to the catcher."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "sling",
+        "mine": true,
+        "id": "my:synonyms:my62rbyb8f9"
+      },
+      {
         "base": "hang",
         "emoji": "🪝",
         "ru": "вешать; висеть",
@@ -7856,6 +7993,15 @@
     ],
     "core": [
       {
+        "en": "sling",
+        "ru": "перевязь; праща",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "sling",
+        "mine": true,
+        "id": "my:core:my62rci7v3c"
+      },
+      {
         "en": "hang",
         "ru": "вешать; висеть",
         "emoji": "✨",
@@ -8726,6 +8872,56 @@
       }
     ],
     "topics": [
+      {
+        "title": "Sling",
+        "emoji": "🩹",
+        "items": [
+          {
+            "en": "sling",
+            "ru": "перевязь для руки"
+          },
+          {
+            "en": "arm sling",
+            "ru": "косыночная повязка на руку"
+          },
+          {
+            "en": "to wear a sling",
+            "ru": "носить перевязь"
+          },
+          {
+            "en": "to put your arm in a sling",
+            "ru": "подвесить руку на перевязь"
+          },
+          {
+            "en": "to take off a sling",
+            "ru": "снять перевязь"
+          },
+          {
+            "en": "shoulder strap",
+            "ru": "плечевой ремень"
+          },
+          {
+            "en": "to support the arm",
+            "ru": "поддерживать руку"
+          },
+          {
+            "en": "broken arm",
+            "ru": "сломанная рука"
+          },
+          {
+            "en": "sprained wrist",
+            "ru": "растяжение запястья"
+          },
+          {
+            "en": "to keep the arm still",
+            "ru": "держать руку неподвижно"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "sling",
+        "mine": true,
+        "id": "my:topics:my62rauiqn3"
+      },
       {
         "title": "Глагол hang: вешать и висеть",
         "emoji": "🪝",
@@ -9812,6 +10008,34 @@
     ],
     "aux": [
       {
+        "aux": "sling",
+        "emoji": "🩹",
+        "who": "I / he / they",
+        "whoRu": "не вспомогательный глагол: обычный смысловой глагол, согласуется с подлежащим по лицу и числу",
+        "sense": "нужен, когда говорят о том, как что-то подвешивают, перекидывают через плечо или швыряют.",
+        "rules": [
+          "sling — slung — slung: неправильный глагол, три формы.",
+          "В роли вспомогательного не употребляется; в Continuous и Perfect работает с be/have: he is slinging, he has slung.",
+          "3-е лицо ед. ч.: he/she slings (sling + s)."
+        ],
+        "examples": [
+          {
+            "h": "She slung her bag over her shoulder.",
+            "hl": "slung",
+            "ru": "Она перекинула сумку через плечо."
+          },
+          {
+            "h": "He slings the rope across the gap.",
+            "hl": "slings",
+            "ru": "Он перебрасывает верёвку через провал."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "sling",
+        "mine": true,
+        "id": "my:aux:my62rdroql2"
+      },
+      {
         "aux": "hang",
         "emoji": "🪢",
         "who": "I / he / they",
@@ -10284,6 +10508,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "sling",
+        "emoji": "🎒",
+        "items": [
+          {
+            "w": "sling a bag over your shoulder",
+            "ru": "перекинуть сумку через плечо",
+            "ex": "He slung his bag over his shoulder and left."
+          },
+          {
+            "w": "sling mud at someone",
+            "ru": "поливать кого-то грязью (ругать)",
+            "ex": "The papers slung mud at the mayor for weeks."
+          },
+          {
+            "w": "sling insults",
+            "ru": "бросаться оскорблениями",
+            "ex": "They slung insults at each other across the table."
+          },
+          {
+            "w": "sling someone in jail",
+            "ru": "бросить кого-то в тюрьму",
+            "ex": "The judge slung him in jail for a month."
+          },
+          {
+            "w": "sling hash",
+            "ru": "работать официантом (разг.)",
+            "ex": "She slung hash in a diner for two years."
+          },
+          {
+            "w": "sling your hook",
+            "ru": "убираться, сматываться (брит. разг.)",
+            "ex": "Sling your hook, you're not welcome here."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "sling",
+        "mine": true,
+        "id": "my:hubs:my62rf18ee8"
+      },
       {
         "title_en": "hang",
         "emoji": "🪝",
@@ -13449,6 +13713,20 @@
     {
       "en": "hang",
       "ru": "вешать",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "slinging",
+      "ru": "",
+      "note": "в наборе «sling» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "sling",
+      "ru": "",
       "note": "",
       "box": 0,
       "due": "2026-12-27"
@@ -19148,6 +19426,49 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:slinging": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "slinging",
+        "ru": "",
+        "note": "в наборе «sling» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:sling": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "sling",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -19219,7 +19540,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 168
+      "2026-12-27": 170
     },
     "goal": 20,
     "reminder": {
