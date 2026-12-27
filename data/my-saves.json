@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T09:21:11.749Z",
+  "savedAt": "2026-12-27T09:22:42.073Z",
   "summary": {
-    "srs": 204,
-    "artifacts": 249,
-    "myCards": 168,
-    "words": 136,
+    "srs": 205,
+    "artifacts": 251,
+    "myCards": 169,
+    "words": 137,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5n3v3fjagx",
+      "type": "ai",
+      "title": "Слово: few",
+      "kind": "cheats",
+      "tab": "tab13",
+      "body": "**Примеры:**\n1. Few people came. — Пришло мало людей.\n2. I have few friends here. — У меня здесь мало друзей.\n3. Few of us knew the truth. — Немногие из нас знали правду.\n\n**Типичная ошибка:** путают *few* (мало, почти нет — негативный оттенок) и *a few* (несколько — нейтрально/позитивно). «I have few questions» = вопросов почти нет, а не «у меня есть пара вопросов» — там нужно *a few questions*.\n\n**Синоним:** *little* — но только с неисчисляемыми: *little time* (мало времени). С исчисляемыми *little* не используют.",
+      "at": 1798363351851
+    },
+    {
+      "id": "ai:my5n2lyugi4s",
+      "type": "ai",
+      "title": "Моя карточка · aux: few",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** few\n**emoji:** 🔢\n**who:** I / he / they\n**whoRu:** не глагол: слово-квантификатор, не согласуется с подлежащим\n**sense:** нужен, чтобы сказать «мало, недостаточно» о чём-то исчисляемом.\n\n**rules:**\n- few + исчисляемое мн. число: few books, few friends\n- a few = «несколько, немного» (есть), few = «мало» (не хватает)\n- с неисчисляемым не используется — там little / a little\n\n**examples:**\n- **h:** Few students came to the lecture. · **hl:** Few · **Перевод:** Мало студентов пришло на лекцию.\n- **h:** I have a few questions about the task. · **hl:** a few · **Перевод:** У меня есть несколько вопросов по заданию.\n**tone:** c-lav",
+      "at": 1798363293366
+    },
     {
       "id": "ai:my5n1weeanrg",
       "type": "ai",
@@ -5986,7 +6004,35 @@
         "id": "my:topics:my2gxow3vaw"
       }
     ],
-    "aux": [],
+    "aux": [
+      {
+        "aux": "few",
+        "emoji": "🔢",
+        "who": "I / he / they",
+        "whoRu": "не глагол: слово-квантификатор, не согласуется с подлежащим",
+        "sense": "нужен, чтобы сказать «мало, недостаточно» о чём-то исчисляемом.",
+        "rules": [
+          "few + исчисляемое мн. число: few books, few friends",
+          "a few = «несколько, немного» (есть), few = «мало» (не хватает)",
+          "с неисчисляемым не используется — там little / a little"
+        ],
+        "examples": [
+          {
+            "h": "Few students came to the lecture.",
+            "hl": "Few",
+            "ru": "Мало студентов пришло на лекцию."
+          },
+          {
+            "h": "I have a few questions about the task.",
+            "hl": "a few",
+            "ru": "У меня есть несколько вопросов по заданию."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:aux:my5n2lysrv1"
+      }
+    ],
     "hubs": [
       {
         "title_en": "meet",
@@ -7337,6 +7383,13 @@
     {
       "en": "few",
       "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "brother",
+      "ru": "Твой брат играет в крикет?",
       "note": "",
       "box": 0,
       "due": "2026-12-27"
@@ -11334,6 +11387,24 @@
         "cat": "mine",
         "at": "2026-12-25",
         "fresh": true
+      },
+      "en:brother": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "brother",
+        "ru": "Твой брат играет в крикет?",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "aux",
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -11396,7 +11467,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 93
+      "2026-12-27": 94
     },
     "goal": 20,
     "reminder": {
