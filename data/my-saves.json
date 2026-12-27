@@ -1,15 +1,60 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T16:05:15.438Z",
+  "savedAt": "2026-12-27T16:17:43.465Z",
   "summary": {
-    "srs": 274,
-    "artifacts": 389,
-    "myCards": 319,
-    "words": 201,
+    "srs": 275,
+    "artifacts": 394,
+    "myCards": 324,
+    "words": 202,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my61wsspj7cg",
+      "type": "ai",
+      "title": "Моя карточка · hubs: fling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** fling\n**emoji:** 🤾\n\n**items:**\n- **w:** fling open · **Перевод:** распахнуть · **ex:** She flung the door open and stormed out.\n- **w:** fling away · **Перевод:** отшвырнуть, выбросить · **ex:** He flung the letter away in anger.\n- **w:** fling off · **Перевод:** сбросить, отшвырнуть · **ex:** The dog flung off the water and shook itself.\n- **w:** fling out · **Перевод:** вышвырнуть; выпалить · **ex:** They flung him out of the bar.\n- **w:** fling at · **Перевод:** швырнуть в кого-то · **ex:** The kids were flinging stones at the fence.\n- **w:** fling oneself into · **Перевод:** с головой окунуться во что-то · **ex:** She flung herself into her new job.\n**tone:** c-lav\n**forWord:** fling",
+      "at": 1798388216521
+    },
+    {
+      "id": "ai:my61wrozsv12",
+      "type": "ai",
+      "title": "Моя карточка · aux: fling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** fling\n**emoji:** 🤾\n**who:** I / he / they\n**whoRu:** не вспомогательный: обычный глагол, согласуется с подлежащим (he flings, they fling)\n**sense:** бросать, швырять что-то резко и с силой; также «бросаться» (fling oneself)\n\n**rules:**\n- Неправильный: fling – flung – flung.\n- 3-е лицо ед. ч.: flings; -ing: flinging (без удвоения n).\n- Часто с частицами: fling away/off/out — отшвырнуть, выбросить.\n\n**examples:**\n- **h:** He flung the keys onto the table. · **hl:** flung · **Перевод:** Он швырнул ключи на стол.\n- **h:** She flings her coat on the chair every evening. · **hl:** flings · **Перевод:** Каждый вечер она бросает пальто на стул.\n**tone:** c-lav\n**forWord:** fling",
+      "at": 1798388215091
+    },
+    {
+      "id": "ai:my61wqi7gfob",
+      "type": "ai",
+      "title": "Моя карточка · core: fling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** fling\n**Перевод:** швырнуть; роман\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** fling",
+      "at": 1798388213551
+    },
+    {
+      "id": "ai:my61wpsnfcql",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: fling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** throw\n**emoji:** 🤾\n**Перевод:** бросать, швырять\n\n**items:**\n- **w:** fling · **Перевод:** швырнуть с силой, раздражённо · **ex:** She flung the keys onto the table.\n- **w:** hurl · **Перевод:** метнуть изо всех сил · **ex:** He hurled the ball across the field.\n- **w:** toss · **Перевод:** подбросить, небрежно кинуть · **ex:** Toss me the towel, please.\n- **w:** pitch · **Перевод:** бросить (мяч, тюк) с замахом · **ex:** He pitched the ball to the batter.\n- **w:** cast · **Перевод:** бросить (сеть, тень, взгляд) · **ex:** She cast the net into the water.\n**tone:** c-lav\n**forWord:** fling",
+      "at": 1798388212632
+    },
+    {
+      "id": "ai:my61worogbaz",
+      "type": "ai",
+      "title": "Моя карточка · topics: fling",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Fling — бросок и роман\n**emoji:** 🎯\n\n**items:**\n- **Английский:** fling · **Перевод:** бросать, швырять\n- **Английский:** fling open · **Перевод:** распахнуть (дверь, окно)\n- **Английский:** fling off · **Перевод:** сбросить, скинуть\n- **Английский:** fling away · **Перевод:** отшвырнуть, выбросить\n- **Английский:** fling out · **Перевод:** вышвырнуть; выпалить\n- **Английский:** fling up · **Перевод:** вскинуть (руки, голову)\n- **Английский:** fling down · **Перевод:** швырнуть на пол\n- **Английский:** fling oneself · **Перевод:** броситься, кинуться\n- **Английский:** a fling · **Перевод:** мимолётный роман, интрижка\n- **Английский:** have a fling · **Перевод:** погулять, развлечься\n- **Английский:** flung · **Перевод:** бросил (past, past participle)\n- **Английский:** flinging · **Перевод:** швыряя (ing-форма)\n**tone:** c-lav\n**forWord:** fling",
+      "at": 1798388211300
+    },
     {
       "id": "ai:my61hjtfniji",
       "type": "ai",
@@ -6612,6 +6657,42 @@
     ],
     "synonyms": [
       {
+        "base": "throw",
+        "emoji": "🤾",
+        "ru": "бросать, швырять",
+        "items": [
+          {
+            "w": "fling",
+            "ru": "швырнуть с силой, раздражённо",
+            "ex": "She flung the keys onto the table."
+          },
+          {
+            "w": "hurl",
+            "ru": "метнуть изо всех сил",
+            "ex": "He hurled the ball across the field."
+          },
+          {
+            "w": "toss",
+            "ru": "подбросить, небрежно кинуть",
+            "ex": "Toss me the towel, please."
+          },
+          {
+            "w": "pitch",
+            "ru": "бросить (мяч, тюк) с замахом",
+            "ex": "He pitched the ball to the batter."
+          },
+          {
+            "w": "cast",
+            "ru": "бросить (сеть, тень, взгляд)",
+            "ex": "She cast the net into the water."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "fling",
+        "mine": true,
+        "id": "my:synonyms:my61wpsj8ub"
+      },
+      {
         "base": "cling",
         "emoji": "🧲",
         "ru": "цепляться, держаться крепко",
@@ -7622,6 +7703,15 @@
     ],
     "core": [
       {
+        "en": "fling",
+        "ru": "швырнуть; роман",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "fling",
+        "mine": true,
+        "id": "my:core:my61wqi4b42"
+      },
+      {
         "en": "cling",
         "ru": "цепляться, прилипать",
         "emoji": "✨",
@@ -8474,6 +8564,64 @@
       }
     ],
     "topics": [
+      {
+        "title": "Fling — бросок и роман",
+        "emoji": "🎯",
+        "items": [
+          {
+            "en": "fling",
+            "ru": "бросать, швырять"
+          },
+          {
+            "en": "fling open",
+            "ru": "распахнуть (дверь, окно)"
+          },
+          {
+            "en": "fling off",
+            "ru": "сбросить, скинуть"
+          },
+          {
+            "en": "fling away",
+            "ru": "отшвырнуть, выбросить"
+          },
+          {
+            "en": "fling out",
+            "ru": "вышвырнуть; выпалить"
+          },
+          {
+            "en": "fling up",
+            "ru": "вскинуть (руки, голову)"
+          },
+          {
+            "en": "fling down",
+            "ru": "швырнуть на пол"
+          },
+          {
+            "en": "fling oneself",
+            "ru": "броситься, кинуться"
+          },
+          {
+            "en": "a fling",
+            "ru": "мимолётный роман, интрижка"
+          },
+          {
+            "en": "have a fling",
+            "ru": "погулять, развлечься"
+          },
+          {
+            "en": "flung",
+            "ru": "бросил (past, past participle)"
+          },
+          {
+            "en": "flinging",
+            "ru": "швыряя (ing-форма)"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "fling",
+        "mine": true,
+        "id": "my:topics:my61workyqi"
+      },
       {
         "title": "Cling — цепляться, льнуть",
         "emoji": "🫳",
@@ -9452,6 +9600,34 @@
     ],
     "aux": [
       {
+        "aux": "fling",
+        "emoji": "🤾",
+        "who": "I / he / they",
+        "whoRu": "не вспомогательный: обычный глагол, согласуется с подлежащим (he flings, they fling)",
+        "sense": "бросать, швырять что-то резко и с силой; также «бросаться» (fling oneself)",
+        "rules": [
+          "Неправильный: fling – flung – flung.",
+          "3-е лицо ед. ч.: flings; -ing: flinging (без удвоения n).",
+          "Часто с частицами: fling away/off/out — отшвырнуть, выбросить."
+        ],
+        "examples": [
+          {
+            "h": "He flung the keys onto the table.",
+            "hl": "flung",
+            "ru": "Он швырнул ключи на стол."
+          },
+          {
+            "h": "She flings her coat on the chair every evening.",
+            "hl": "flings",
+            "ru": "Каждый вечер она бросает пальто на стул."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "fling",
+        "mine": true,
+        "id": "my:aux:my61wroveh9"
+      },
+      {
         "aux": "cling",
         "emoji": "🧲",
         "who": "I / he / they",
@@ -9868,6 +10044,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "fling",
+        "emoji": "🤾",
+        "items": [
+          {
+            "w": "fling open",
+            "ru": "распахнуть",
+            "ex": "She flung the door open and stormed out."
+          },
+          {
+            "w": "fling away",
+            "ru": "отшвырнуть, выбросить",
+            "ex": "He flung the letter away in anger."
+          },
+          {
+            "w": "fling off",
+            "ru": "сбросить, отшвырнуть",
+            "ex": "The dog flung off the water and shook itself."
+          },
+          {
+            "w": "fling out",
+            "ru": "вышвырнуть; выпалить",
+            "ex": "They flung him out of the bar."
+          },
+          {
+            "w": "fling at",
+            "ru": "швырнуть в кого-то",
+            "ex": "The kids were flinging stones at the fence."
+          },
+          {
+            "w": "fling oneself into",
+            "ru": "с головой окунуться во что-то",
+            "ex": "She flung herself into her new job."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "fling",
+        "mine": true,
+        "id": "my:hubs:my61wssmfzl"
+      },
       {
         "title_en": "cling",
         "emoji": "🧲",
@@ -12580,13 +12796,6 @@
       "due": "2026-12-27"
     },
     {
-      "en": "fling",
-      "ru": "",
-      "note": "",
-      "box": 0,
-      "due": "2026-12-27"
-    },
-    {
       "en": "beget",
       "ru": "",
       "note": "",
@@ -12917,6 +13126,20 @@
     },
     {
       "en": "cling",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "flinger",
+      "ru": "тот, кто швыряет",
+      "note": "в наборе «fling» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "fling",
       "ru": "",
       "note": "",
       "box": 0,
@@ -17429,24 +17652,6 @@
         "at": "2026-12-27",
         "fresh": true
       },
-      "en:fling": {
-        "b": 0,
-        "d": "2026-12-27",
-        "seen": 1,
-        "ok": 0,
-        "en": "fling",
-        "ru": "",
-        "note": "",
-        "type": "word",
-        "cat": "families",
-        "cats": [
-          "families"
-        ],
-        "kind": "word",
-        "own": 1,
-        "at": "2026-12-27",
-        "fresh": true
-      },
       "en:fling-something-at-someone": {
         "b": 0,
         "d": "2026-12-27",
@@ -18509,6 +18714,49 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:flinger": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "flinger",
+        "ru": "тот, кто швыряет",
+        "note": "в наборе «fling» · -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:fling": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "fling",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -18580,7 +18828,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 163
+      "2026-12-27": 164
     },
     "goal": 20,
     "reminder": {
