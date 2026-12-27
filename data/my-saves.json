@@ -1,15 +1,51 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T12:07:24.159Z",
+  "savedAt": "2026-12-27T12:09:03.553Z",
   "summary": {
     "srs": 243,
-    "artifacts": 318,
-    "myCards": 235,
+    "artifacts": 322,
+    "myCards": 239,
     "words": 171,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5t1so2f96a",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: relief",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** relieve\n**ipa:** rɪˈliːv\n**Перевод:** облегчать, освобождать от чего-либо\n**emoji:** 😌\n\n**items:**\n- **pv:** relieve of · **Перевод:** освобождать от (обязанности, груза, боли) · **ex:** The nurse relieved him of his pain. · **exru:** Медсестра сняла у него боль.\n- **pv:** relieve from · **Перевод:** освобождать от (должности, обязанностей) · **ex:** He was relieved from duty after the shift. · **exru:** Его освободили от дежурства после смены.\n- **pv:** relieve against · **Перевод:** служить контрастом на фоне чего-либо · **ex:** The dark trees relieve against the pale sky. · **exru:** Тёмные деревья выделяются на фоне бледного неба.\n- **pv:** relieve oneself · **Перевод:** справить нужду (эвфемизм) · **ex:** He stopped by the roadside to relieve himself. · **exru:** Он остановился у обочины, чтобы справить нужду.\n- **pv:** relieve on · **Перевод:** сменять (на посту, в карауле) · **ex:** The next guard relieved him on watch at midnight. · **exru:** Следующий караульный сменил его на посту в полночь.\n**tone:** c-lav\n**forWord:** relief",
+      "at": 1798373333090
+    },
+    {
+      "id": "ai:my5t1r6hlno9",
+      "type": "ai",
+      "title": "Моя карточка · adjprep: relief",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**adj:** relieved\n**prep:** about\n**Перевод:** испытывающий облегчение по поводу чего-л.\n**ex:** She was relieved about the test results.\n**exru:** Она испытала облегчение из-за результатов теста.\n**emoji:** 😌\n**tone:** c-lav\n**forWord:** relief",
+      "at": 1798373331161
+    },
+    {
+      "id": "ai:my5t1qhfkr9j",
+      "type": "ai",
+      "title": "Моя карточка · linkers: relief",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** for relief\n**Перевод:** для облегчения / чтобы снять напряжение\n**Заметка:** когда нужно сказать, что действие сделано, чтобы снять боль, стресс или неловкость; чаще в письменной речи, в разговорной — to relieve\n**ex:** She took a walk for relief from the stress.\n**exru:** Она пошла прогуляться, чтобы снять напряжение.\n**emoji:** 😌\n**fn:** причина\n**tone:** c-lav\n**forWord:** relief",
+      "at": 1798373330259
+    },
+    {
+      "id": "ai:my5t1p3ucp3x",
+      "type": "ai",
+      "title": "Моя карточка · life: relief",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** relief: два разных слова\n**Метка:** Грамматика\n**emoji:** 😌\n**text:** relief — существительное «облегчение»; relieve — глагол «облегчать». Не путай: after the exam I felt relief, а не «I felt relieve».\n**ex:** The medicine gave him some relief. — Лекарство принесло ему облегчение.\n**tone:** c-lav\n**forWord:** relief",
+      "at": 1798373328474
+    },
     {
       "id": "ai:my5sznk00ib2",
       "type": "ai",
@@ -5936,6 +5972,19 @@
     ],
     "linkers": [
       {
+        "en": "for relief",
+        "ru": "для облегчения / чтобы снять напряжение",
+        "note": "когда нужно сказать, что действие сделано, чтобы снять боль, стресс или неловкость; чаще в письменной речи, в разговорной — to relieve",
+        "ex": "She took a walk for relief from the stress.",
+        "exru": "Она пошла прогуляться, чтобы снять напряжение.",
+        "emoji": "😌",
+        "fn": "причина",
+        "tone": "c-lav",
+        "forWord": "relief",
+        "mine": true,
+        "id": "my:linkers:my5t1qhc5v8"
+      },
+      {
         "en": "in short",
         "ru": "короче говоря",
         "note": "итог или сжатая формулировка сказанного; ставят в начале предложения",
@@ -6069,6 +6118,18 @@
       }
     ],
     "adjprep": [
+      {
+        "adj": "relieved",
+        "prep": "about",
+        "ru": "испытывающий облегчение по поводу чего-л.",
+        "ex": "She was relieved about the test results.",
+        "exru": "Она испытала облегчение из-за результатов теста.",
+        "emoji": "😌",
+        "tone": "c-lav",
+        "forWord": "relief",
+        "mine": true,
+        "id": "my:adjprep:my5t1r6e4zt"
+      },
       {
         "adj": "squeezed for",
         "prep": "for",
@@ -7927,6 +7988,48 @@
     ],
     "phrasal": [
       {
+        "verb": "relieve",
+        "ipa": "rɪˈliːv",
+        "ru": "облегчать, освобождать от чего-либо",
+        "emoji": "😌",
+        "items": [
+          {
+            "pv": "relieve of",
+            "ru": "освобождать от (обязанности, груза, боли)",
+            "ex": "The nurse relieved him of his pain.",
+            "exru": "Медсестра сняла у него боль."
+          },
+          {
+            "pv": "relieve from",
+            "ru": "освобождать от (должности, обязанностей)",
+            "ex": "He was relieved from duty after the shift.",
+            "exru": "Его освободили от дежурства после смены."
+          },
+          {
+            "pv": "relieve against",
+            "ru": "служить контрастом на фоне чего-либо",
+            "ex": "The dark trees relieve against the pale sky.",
+            "exru": "Тёмные деревья выделяются на фоне бледного неба."
+          },
+          {
+            "pv": "relieve oneself",
+            "ru": "справить нужду (эвфемизм)",
+            "ex": "He stopped by the roadside to relieve himself.",
+            "exru": "Он остановился у обочины, чтобы справить нужду."
+          },
+          {
+            "pv": "relieve on",
+            "ru": "сменять (на посту, в карауле)",
+            "ex": "The next guard relieved him on watch at midnight.",
+            "exru": "Следующий караульный сменил его на посту в полночь."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "relief",
+        "mine": true,
+        "id": "my:phrasal:my5t1snzj2m"
+      },
+      {
         "verb": "squeeze",
         "ipa": "/skwiːz/",
         "ru": "сжимать, выжимать",
@@ -8399,6 +8502,17 @@
       }
     ],
     "life": [
+      {
+        "title": "relief: два разных слова",
+        "tag": "Грамматика",
+        "emoji": "😌",
+        "text": "relief — существительное «облегчение»; relieve — глагол «облегчать». Не путай: after the exam I felt relief, а не «I felt relieve».",
+        "ex": "The medicine gave him some relief. — Лекарство принесло ему облегчение.",
+        "tone": "c-lav",
+        "forWord": "relief",
+        "mine": true,
+        "id": "my:life:my5t1p3r2br"
+      },
       {
         "title": "Squeeze: три значения",
         "tag": "Грамматика",
@@ -14650,7 +14764,11 @@
           "synonyms",
           "core",
           "aux",
-          "hubs"
+          "hubs",
+          "life",
+          "linkers",
+          "adjprep",
+          "phrasal"
         ],
         "kind": "word",
         "own": 1,
