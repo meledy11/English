@@ -1,15 +1,60 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T15:05:01.290Z",
+  "savedAt": "2026-12-27T15:10:35.462Z",
   "summary": {
-    "srs": 263,
-    "artifacts": 360,
-    "myCards": 282,
-    "words": 190,
+    "srs": 266,
+    "artifacts": 365,
+    "myCards": 287,
+    "words": 193,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my5zj8mb0xao",
+      "type": "ai",
+      "title": "Моя карточка · hubs: seek",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** seek\n**emoji:** 🔍\n\n**items:**\n- **w:** seek advice · **Перевод:** обращаться за советом · **ex:** You should seek advice from a lawyer.\n- **w:** seek help · **Перевод:** обращаться за помощью · **ex:** He was too proud to seek help.\n- **w:** seek permission · **Перевод:** просить разрешения · **ex:** They sought permission to build a shed.\n- **w:** seek employment · **Перевод:** искать работу · **ex:** She moved to the city to seek employment.\n- **w:** seek a solution · **Перевод:** искать решение · **ex:** We must seek a solution to this problem.\n- **w:** seek to do sth · **Перевод:** стремиться сделать что-л. · **ex:** The company seeks to reduce costs.\n**tone:** c-lav\n**forWord:** seek",
+      "at": 1798384224611
+    },
+    {
+      "id": "ai:my5zj7ldk4mr",
+      "type": "ai",
+      "title": "Моя карточка · aux: seek",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** do\n**emoji:** 🔍\n**who:** I / you / we / they\n**whoRu:** согласуется с I, you, we, they и множественным числом\n**sense:** Нужен для вопросов и отрицаний в Present Simple, когда в предложении нет другого вспомогательного глагола.\n\n**rules:**\n- do + подлежащее + глагол в начальной форме: Do you seek help?\n- do not (don't) + глагол: I don't seek revenge.\n- С he/she/it используется does, а не do: Does he seek work?\n\n**examples:**\n- **h:** Do you seek a new job? · **hl:** Do · **Перевод:** Ты ищешь новую работу?\n- **h:** They don't seek attention. · **hl:** don't · **Перевод:** Они не ищут внимания.\n**tone:** c-lav\n**forWord:** seek",
+      "at": 1798384223281
+    },
+    {
+      "id": "ai:my5zj6kg619i",
+      "type": "ai",
+      "title": "Моя карточка · core: seek",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** seek\n**Перевод:** искать, стремиться\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** seek",
+      "at": 1798384221952
+    },
+    {
+      "id": "ai:my5zj620w1aw",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: seek",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** seek\n**emoji:** 🔍\n**Перевод:** искать, стремиться\n\n**items:**\n- **w:** search · **Перевод:** тщательно обыскивать, обшаривать · **ex:** Police searched the house for evidence.\n- **w:** look for · **Перевод:** нейтральное «искать» в быту · **ex:** I'm looking for my keys.\n- **w:** hunt for · **Перевод:** настойчиво, азартно разыскивать · **ex:** They hunted for a cheap flat for weeks.\n- **w:** pursue · **Перевод:** добиваться цели, гнаться за чем-то · **ex:** She moved abroad to pursue a career in music.\n- **w:** strive for · **Перевод:** стремиться, прилагать усилия · **ex:** We strive for perfection in every detail.\n**tone:** c-lav\n**forWord:** seek",
+      "at": 1798384221288
+    },
+    {
+      "id": "ai:my5zj4xt3ssm",
+      "type": "ai",
+      "title": "Моя карточка · topics: seek",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Seek — искать, стремиться\n**emoji:** 🔍\n\n**items:**\n- **Английский:** seek · **Перевод:** искать, стремиться\n- **Английский:** seek advice · **Перевод:** обращаться за советом\n- **Английский:** seek help · **Перевод:** обращаться за помощью\n- **Английский:** seek permission · **Перевод:** просить разрешения\n- **Английский:** seek a solution · **Перевод:** искать решение\n- **Английский:** seek employment · **Перевод:** искать работу\n- **Английский:** seek shelter · **Перевод:** искать укрытие\n- **Английский:** seek refuge · **Перевод:** искать убежища\n- **Английский:** seek the truth · **Перевод:** искать правду\n- **Английский:** seek to do sth · **Перевод:** стремиться сделать что-л.\n- **Английский:** sought · **Перевод:** искал (past, past participle)\n- **Английский:** sought-after · **Перевод:** востребованный\n**tone:** c-lav\n**forWord:** seek",
+      "at": 1798384219842
+    },
     {
       "id": "ai:my5z81qbe7qs",
       "type": "ai",
@@ -6247,6 +6292,42 @@
     ],
     "synonyms": [
       {
+        "base": "seek",
+        "emoji": "🔍",
+        "ru": "искать, стремиться",
+        "items": [
+          {
+            "w": "search",
+            "ru": "тщательно обыскивать, обшаривать",
+            "ex": "Police searched the house for evidence."
+          },
+          {
+            "w": "look for",
+            "ru": "нейтральное «искать» в быту",
+            "ex": "I'm looking for my keys."
+          },
+          {
+            "w": "hunt for",
+            "ru": "настойчиво, азартно разыскивать",
+            "ex": "They hunted for a cheap flat for weeks."
+          },
+          {
+            "w": "pursue",
+            "ru": "добиваться цели, гнаться за чем-то",
+            "ex": "She moved abroad to pursue a career in music."
+          },
+          {
+            "w": "strive for",
+            "ru": "стремиться, прилагать усилия",
+            "ex": "We strive for perfection in every detail."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "seek",
+        "mine": true,
+        "id": "my:synonyms:my5zj61wwxt"
+      },
+      {
         "base": "fight",
         "emoji": "🥊",
         "ru": "драться; бороться",
@@ -7100,6 +7181,15 @@
     ],
     "core": [
       {
+        "en": "seek",
+        "ru": "искать, стремиться",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "seek",
+        "mine": true,
+        "id": "my:core:my5zj6kceaa"
+      },
+      {
         "en": "unfightable",
         "ru": "непобедимый, с которым нельзя справиться (редко)",
         "mine": true,
@@ -7841,6 +7931,64 @@
       }
     ],
     "topics": [
+      {
+        "title": "Seek — искать, стремиться",
+        "emoji": "🔍",
+        "items": [
+          {
+            "en": "seek",
+            "ru": "искать, стремиться"
+          },
+          {
+            "en": "seek advice",
+            "ru": "обращаться за советом"
+          },
+          {
+            "en": "seek help",
+            "ru": "обращаться за помощью"
+          },
+          {
+            "en": "seek permission",
+            "ru": "просить разрешения"
+          },
+          {
+            "en": "seek a solution",
+            "ru": "искать решение"
+          },
+          {
+            "en": "seek employment",
+            "ru": "искать работу"
+          },
+          {
+            "en": "seek shelter",
+            "ru": "искать укрытие"
+          },
+          {
+            "en": "seek refuge",
+            "ru": "искать убежища"
+          },
+          {
+            "en": "seek the truth",
+            "ru": "искать правду"
+          },
+          {
+            "en": "seek to do sth",
+            "ru": "стремиться сделать что-л."
+          },
+          {
+            "en": "sought",
+            "ru": "искал (past, past participle)"
+          },
+          {
+            "en": "sought-after",
+            "ru": "востребованный"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "seek",
+        "mine": true,
+        "id": "my:topics:my5zj4xqkes"
+      },
       {
         "title": "Драка и ссора",
         "emoji": "🥊",
@@ -8661,6 +8809,34 @@
     ],
     "aux": [
       {
+        "aux": "do",
+        "emoji": "🔍",
+        "who": "I / you / we / they",
+        "whoRu": "согласуется с I, you, we, they и множественным числом",
+        "sense": "Нужен для вопросов и отрицаний в Present Simple, когда в предложении нет другого вспомогательного глагола.",
+        "rules": [
+          "do + подлежащее + глагол в начальной форме: Do you seek help?",
+          "do not (don't) + глагол: I don't seek revenge.",
+          "С he/she/it используется does, а не do: Does he seek work?"
+        ],
+        "examples": [
+          {
+            "h": "Do you seek a new job?",
+            "hl": "Do",
+            "ru": "Ты ищешь новую работу?"
+          },
+          {
+            "h": "They don't seek attention.",
+            "hl": "don't",
+            "ru": "Они не ищут внимания."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "seek",
+        "mine": true,
+        "id": "my:aux:my5zj7l95lu"
+      },
+      {
         "aux": "did",
         "emoji": "🥊",
         "who": "I / he / they",
@@ -8965,6 +9141,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "seek",
+        "emoji": "🔍",
+        "items": [
+          {
+            "w": "seek advice",
+            "ru": "обращаться за советом",
+            "ex": "You should seek advice from a lawyer."
+          },
+          {
+            "w": "seek help",
+            "ru": "обращаться за помощью",
+            "ex": "He was too proud to seek help."
+          },
+          {
+            "w": "seek permission",
+            "ru": "просить разрешения",
+            "ex": "They sought permission to build a shed."
+          },
+          {
+            "w": "seek employment",
+            "ru": "искать работу",
+            "ex": "She moved to the city to seek employment."
+          },
+          {
+            "w": "seek a solution",
+            "ru": "искать решение",
+            "ex": "We must seek a solution to this problem."
+          },
+          {
+            "w": "seek to do sth",
+            "ru": "стремиться сделать что-л.",
+            "ex": "The company seeks to reduce costs."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "seek",
+        "mine": true,
+        "id": "my:hubs:my5zj8m783l"
+      },
       {
         "title_en": "fight",
         "emoji": "🥊",
@@ -11686,6 +11902,27 @@
     },
     {
       "en": "fight",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "seeker",
+      "ru": "",
+      "note": "в наборе «seek» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "seeking",
+      "ru": "",
+      "note": "в наборе «seek» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "seek",
       "ru": "",
       "note": "",
       "box": 0,
@@ -17023,6 +17260,69 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:seeker": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "seeker",
+        "ru": "",
+        "note": "в наборе «seek» · -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:seeking": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "seeking",
+        "ru": "",
+        "note": "в наборе «seek» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:seek": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "seek",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -17094,7 +17394,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 152
+      "2026-12-27": 155
     },
     "goal": 20,
     "reminder": {
