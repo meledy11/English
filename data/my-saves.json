@@ -1,9 +1,9 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:24:17.122Z",
+  "savedAt": "2026-12-27T01:25:47.169Z",
   "summary": {
-    "srs": 177,
+    "srs": 178,
     "artifacts": 228,
     "myCards": 146,
     "words": 110,
@@ -9815,6 +9815,24 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:you-were": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "you were",
+        "ru": "ты был",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "families",
+          "affixes"
+        ],
+        "kind": "phrase",
+        "cat": "affixes",
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -9877,7 +9895,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 65
+      "2026-12-27": 66
     },
     "goal": 20,
     "reminder": {
