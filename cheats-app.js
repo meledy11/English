@@ -358,6 +358,7 @@
     document.querySelectorAll('#addWordDigest .wd-cat[data-wd-cat]').forEach(function (c) {
       c.classList.toggle('on', on);
       c.classList.toggle('wd-cat-off', !on);
+      noteCatChoice(c.getAttribute('data-wd-cat'), on);   // «все»/«никуда» — тоже заданные категории
     });
   }, true);
 
@@ -413,12 +414,32 @@
     /* v152: раздел, который пользователь САМ включил в выжимке, запоминаем —
        при добавлении ИИ соберёт туда карточку (авто-включённые разделы не в счёт) */
     var wdId = c.getAttribute('data-wd-cat');
-    if (wdId && addw.touchedCats) {
-      var tIdx = addw.touchedCats.indexOf(wdId);
-      if (!wasOn && tIdx === -1) addw.touchedCats.push(wdId);
-      if (wasOn && tIdx !== -1) addw.touchedCats.splice(tIdx, 1);
-    }
+    if (wdId) noteCatChoice(wdId, !wasOn);
   }, true);
+  /* ── выбор разделов в выжимке: что пользователь включила/выключила САМА ──
+     touchedCats — включила кликом; catVeto — выключила кликом (сильнее сохранённого
+     набора); choiceWord — слово, к которому выбор относится: повторный input того же
+     слова (автодополнение) выбор не сбрасывает, а вот genuinely новое слово — да. */
+  function curAddWord() {
+    var el = document.getElementById('addWordEn');
+    return String((el && el.value) || '').trim().toLowerCase().split(/[,;\n]/)[0].trim();
+  }
+  function noteCatChoice(id, on) {
+    if (!id) return;
+    if (!addw.catVeto) addw.catVeto = {};
+    if (!addw.touchedCats) addw.touchedCats = [];
+    addw.choiceWord = curAddWord();
+    var i = addw.touchedCats.indexOf(id);
+    if (on) {
+      if (i === -1) addw.touchedCats.push(id);
+      delete addw.catVeto[id];
+    } else {
+      if (i !== -1) addw.touchedCats.splice(i, 1);
+      addw.catVeto[id] = 1;
+    }
+  }
+  function resetCatChoices() { addw.touchedCats = []; addw.catVeto = {}; addw.choiceWord = ''; }
+
   /* выбранные разделы запоминаются: настроила один раз — дальше все слова туда */
   var CATS_KEY = 'enAddWordCats:v1';
   function savedCats() {
@@ -435,11 +456,25 @@
   function applySavedCats() {
     var saved = savedCats();
     var box = document.getElementById('addWordDigest');
-    if (!saved || !box) return;
+    if (!box) return;
+    if (saved) {
+      box.querySelectorAll('.wd-cat[data-wd-cat]').forEach(function (c) {
+        var id = c.getAttribute('data-wd-cat');
+        // запомненный набор ДОБАВЛЯЕТСЯ к подходящим по базе, а не заменяет их
+        if (saved.cats.indexOf(id) !== -1) {
+          c.classList.add('on');
+          c.classList.remove('wd-cat-off');
+        }
+      });
+    }
+    /* ручные включения/отключения ЭТОГО слова сильнее сохранённого набора:
+       перерисовка выжимки не должна их терять и «воскрешать» снятые разделы */
     box.querySelectorAll('.wd-cat[data-wd-cat]').forEach(function (c) {
       var id = c.getAttribute('data-wd-cat');
-      // запомненный набор ДОБАВЛЯЕТСЯ к подходящим по базе, а не заменяет их
-      if (saved.cats.indexOf(id) !== -1) {
+      if (addw.catVeto && addw.catVeto[id]) {
+        c.classList.remove('on');
+        c.classList.add('wd-cat-off');
+      } else if (addw.touchedCats && addw.touchedCats.indexOf(id) !== -1) {
         c.classList.add('on');
         c.classList.remove('wd-cat-off');
       }
@@ -528,7 +563,7 @@
   }
 
   /* ── ➕ новое слово: с ИИ или вручную → в повторение ───────────── */
-  var addw = { busy: false, err: '', items: [], list: false, msg: '', editId: null, touchedCats: [] };
+  var addw = { busy: false, err: '', items: [], list: false, msg: '', editId: null, touchedCats: [], catVeto: {}, choiceWord: '' };
   var MY_LIST_CAP = 60;          // сколько своих слов рисуем за раз
   var addwShown = 0;             // «＋ показать ещё»
 
@@ -890,8 +925,17 @@
     }
     push(explicitCat);
     (addw.touchedCats || []).forEach(push);
-    addw.touchedCats = [];               // выбор потреблён — для следующего слова заново
-    return out.slice(0, 3);               // не больше трёх карточек ИИ за одно добавление
+    /* сохранённый набор («настроила один раз — дальше все слова туда») —
+       тоже заданные категории: берём включённые в выжимке, кроме вручную снятых */
+    var savedCatsNow = savedCats();
+    if (savedCatsNow && savedCatsNow.cats) {
+      savedCatsNow.cats.forEach(function (id) {
+        if (addw.catVeto && addw.catVeto[id]) return;
+        if (document.querySelector('#addWordDigest .wd-cat[data-wd-cat="' + id + '"].on')) push(id);
+      });
+    }
+    resetCatChoices();                    // выбор потреблён — для следующего слова заново
+    return out.slice(0, 6);               // не больше шести карточек ИИ за одно добавление
   }
 
   function sectionHasCard(en, sec) {
@@ -1229,10 +1273,12 @@
     var all = allEl ? !!allEl.checked : true;
     var picked = pickedCats();
     var pickedAny = document.querySelectorAll('#addWordDigest .wd-cat[data-wd-cat]').length > 0;
-    if (pickedAny) saveCats(picked);   // запомнили набор для следующих слов
     /* v152: выбрала раздел сама (категория или включила в выжимке) — ИИ соберёт
-       карточку сразу здесь; авто-наборы и несколько слов ИИ-карточек не получают */
+       карточку сразу здесь; авто-наборы и несколько слов ИИ-карточек не получают.
+       Цели считаем ДО saveCats: иначе только что сохранённые авто-чипы этого же
+       слова тут же примут за «сохранённый набор» и получат ИИ-карточки сами собой. */
     var aiTargets = (words.length === 1) ? labAiTargets(cat) : [];
+    if (pickedAny) saveCats(picked);   // запомнили набор для следующих слов
     addw.items = words.map(function (w) {
       var card = { en: w, ru: ru, pos: '', ipa: '', example: '', example_ru: '', note: '', family: [], kind: kind, cat: cat, all: all,
         cats: picked, catsLock: pickedAny };
@@ -2015,7 +2061,7 @@
     if (awEn) {
       var tmr = null;
       awEn.addEventListener('input', function () {
-        addw.touchedCats = [];   // новое слово — «сама включила раздел» сбрасываем
+        if (addw.choiceWord && curAddWord() !== addw.choiceWord) resetCatChoices();   // новое слово сбрасывает выбор; повторный input того же — нет
         if (tmr) clearTimeout(tmr);
         tmr = setTimeout(updateAddWordInfo, 160);
       });
