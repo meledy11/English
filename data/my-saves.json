@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T01:46:39.715Z",
+  "savedAt": "2026-12-27T01:48:08.898Z",
   "summary": {
     "srs": 201,
-    "artifacts": 235,
-    "myCards": 151,
+    "artifacts": 237,
+    "myCards": 153,
     "words": 133,
     "lessons": 2
   },
   "artifacts": [
+    {
+      "id": "ai:my56vi4n1tfn",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: leader",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** lead\n**ipa:** /liːd/\n**Перевод:** вести, руководить\n**emoji:** 🧭\n\n**items:**\n- **pv:** lead to · **Перевод:** приводить к, вести к · **ex:** Poor planning led to serious delays. · **exru:** Плохое планирование привело к серьёзным задержкам.\n- **pv:** lead on · **Перевод:** обнадёживать, водить за нос · **ex:** He led her on for months without any intention to commit. · **exru:** Он месяцами водил её за нос, не собираясь связывать себя обязательствами.\n- **pv:** lead off · **Перевод:** начинать, открывать (мероприятие) · **ex:** She led off the meeting with a short summary. · **exru:** Она открыла совещание кратким резюме.\n- **pv:** lead up to · **Перевод:** подводить к, предшествовать · **ex:** The weeks leading up to the exam were stressful. · **exru:** Недели перед экзаменом были напряжёнными.\n- **pv:** lead with · **Перевод:** начинать с, выносить в начало · **ex:** The article leads with the latest figures. · **exru:** Статья начинается с последних цифр.\n- **pv:** lead back to · **Перевод:** возвращать к, снова приводить к · **ex:** Every question led back to the same problem. · **exru:** Каждый вопрос снова приводил к одной и той же проблеме.\n**tone:** c-lav",
+      "at": 1798336087943
+    },
+    {
+      "id": "ai:my56u8wvddla",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: bot",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** bot\n**ipa:** /bɒt/\n**Перевод:** бот; автоматизированная программа\n**emoji:** 🤖\n\n**items:**\n- **pv:** bot up · **Перевод:** поднять бота, запустить автоматизированную программу · **ex:** We bot up the support account before the launch. · **exru:** Мы подняли бота поддержки перед запуском.\n- **pv:** bot out · **Перевод:** отключить бота, вывести его из работы · **ex:** They bot out the old scraper after the update. · **exru:** После обновления они отключили старого скрапера.\n- **pv:** bot around · **Перевод:** гонять бота без цели, тестировать наугад · **ex:** Stop botting around and fix the script. · **exru:** Хватит гонять бота наугад, почини скрипт.\n- **pv:** bot through · **Перевод:** прогнать бота по списку, обработать всё автоматически · **ex:** The script bots through a thousand pages a night. · **exru:** Скрипт за ночь прогоняет бота по тысяче страниц.\n- **pv:** bot back · **Перевод:** вернуть бота в работу, перезапустить · **ex:** We bot back the checker after the ban. · **exru:** После бана мы вернули чекер в работу.\n- **pv:** bot in · **Перевод:** завести бота, подключить его к системе · **ex:** They bot in a new assistant for the chat. · **exru:** Они завели нового бота для чата.\n**tone:** c-lav",
+      "at": 1798336029343
+    },
     {
       "id": "ai:my56q6rsy6vo",
       "type": "ai",
@@ -5788,6 +5806,100 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "lead",
+        "ipa": "/liːd/",
+        "ru": "вести, руководить",
+        "emoji": "🧭",
+        "items": [
+          {
+            "pv": "lead to",
+            "ru": "приводить к, вести к",
+            "ex": "Poor planning led to serious delays.",
+            "exru": "Плохое планирование привело к серьёзным задержкам."
+          },
+          {
+            "pv": "lead on",
+            "ru": "обнадёживать, водить за нос",
+            "ex": "He led her on for months without any intention to commit.",
+            "exru": "Он месяцами водил её за нос, не собираясь связывать себя обязательствами."
+          },
+          {
+            "pv": "lead off",
+            "ru": "начинать, открывать (мероприятие)",
+            "ex": "She led off the meeting with a short summary.",
+            "exru": "Она открыла совещание кратким резюме."
+          },
+          {
+            "pv": "lead up to",
+            "ru": "подводить к, предшествовать",
+            "ex": "The weeks leading up to the exam were stressful.",
+            "exru": "Недели перед экзаменом были напряжёнными."
+          },
+          {
+            "pv": "lead with",
+            "ru": "начинать с, выносить в начало",
+            "ex": "The article leads with the latest figures.",
+            "exru": "Статья начинается с последних цифр."
+          },
+          {
+            "pv": "lead back to",
+            "ru": "возвращать к, снова приводить к",
+            "ex": "Every question led back to the same problem.",
+            "exru": "Каждый вопрос снова приводил к одной и той же проблеме."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my56vi4ktcr"
+      },
+      {
+        "verb": "bot",
+        "ipa": "/bɒt/",
+        "ru": "бот; автоматизированная программа",
+        "emoji": "🤖",
+        "items": [
+          {
+            "pv": "bot up",
+            "ru": "поднять бота, запустить автоматизированную программу",
+            "ex": "We bot up the support account before the launch.",
+            "exru": "Мы подняли бота поддержки перед запуском."
+          },
+          {
+            "pv": "bot out",
+            "ru": "отключить бота, вывести его из работы",
+            "ex": "They bot out the old scraper after the update.",
+            "exru": "После обновления они отключили старого скрапера."
+          },
+          {
+            "pv": "bot around",
+            "ru": "гонять бота без цели, тестировать наугад",
+            "ex": "Stop botting around and fix the script.",
+            "exru": "Хватит гонять бота наугад, почини скрипт."
+          },
+          {
+            "pv": "bot through",
+            "ru": "прогнать бота по списку, обработать всё автоматически",
+            "ex": "The script bots through a thousand pages a night.",
+            "exru": "Скрипт за ночь прогоняет бота по тысяче страниц."
+          },
+          {
+            "pv": "bot back",
+            "ru": "вернуть бота в работу, перезапустить",
+            "ex": "We bot back the checker after the ban.",
+            "exru": "После бана мы вернули чекер в работу."
+          },
+          {
+            "pv": "bot in",
+            "ru": "завести бота, подключить его к системе",
+            "ex": "They bot in a new assistant for the chat.",
+            "exru": "Они завели нового бота для чата."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my56u8wsas6"
+      },
       {
         "verb": "forgive",
         "ipa": "fəˈɡɪv",
