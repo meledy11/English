@@ -1,15 +1,69 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-27T11:18:26.863Z",
+  "savedAt": "2026-12-27T11:20:33.596Z",
   "summary": {
-    "srs": 236,
-    "artifacts": 292,
-    "myCards": 209,
-    "words": 164,
+    "srs": 239,
+    "artifacts": 298,
+    "myCards": 215,
+    "words": 167,
     "lessons": 3
   },
   "artifacts": [
+    {
+      "id": "ai:my5rbfen54p5",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** wring\n**ipa:** rɪŋ\n**Перевод:** выкручивать, отжимать; вымогать\n**emoji:** 🧺\n\n**items:**\n- **pv:** wring out · **Перевод:** выжимать, отжимать (мокрое) · **ex:** Wring out the towel before you hang it up. · **exru:** Выжми полотенце, прежде чем повесить его.\n- **pv:** wring from / wring out of · **Перевод:** вытянуть, вымогать (признание, деньги) · **ex:** They finally wrung a confession out of him. · **exru:** В конце концов из него вытянули признание.\n- **pv:** wring off · **Перевод:** открутить, оторвать с усилием · **ex:** He wrung the cap off the bottle. · **exru:** Он с усилием открутил крышку с бутылки.\n- **pv:** wring dry · **Перевод:** отжать досуха · **ex:** She wrung the shirt dry and put it on. · **exru:** Она отжала рубашку досуха и надела её.\n- **pv:** wring one's hands · **Перевод:** ломать руки (от волнения) · **ex:** He stood there wringing his hands with worry. · **exru:** Он стоял и от волнения ломал руки.\n- **pv:** wring out of · **Перевод:** выжать из кого-либо (силой, уговорами) · **ex:** You won't wring any money out of me. · **exru:** Ты из меня денег не выжмешь.\n**tone:** c-lav",
+      "at": 1798370423231
+    },
+    {
+      "id": "ai:my5rbdwujt9f",
+      "type": "ai",
+      "title": "Моя карточка · hubs: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** wring\n**emoji:** 💧\n\n**items:**\n- **w:** wring out · **Перевод:** выжимать (мокрое) · **ex:** Wring out the towel before you hang it up.\n- **w:** wring one's hands · **Перевод:** ломать руки (от волнения) · **ex:** She was wringing her hands, waiting for the news.\n- **w:** wring a promise from sb · **Перевод:** вырвать обещание у кого-л. · **ex:** He finally wrung a promise from her.\n- **w:** wring a confession out of sb · **Перевод:** выбить признание из кого-л. · **ex:** The police wrung a confession out of him.\n- **w:** wring sb's neck · **Перевод:** свернуть шею кому-л. (разг., от злости) · **ex:** I could wring his neck for that.\n- **w:** wring every drop of · **Перевод:** выжать всё до капли из · **ex:** They wring every drop of profit out of the business.\n**tone:** c-lav",
+      "at": 1798370421294
+    },
+    {
+      "id": "ai:my5rbcpzkhfh",
+      "type": "ai",
+      "title": "Моя карточка · aux: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** wring\n**emoji:** 🧺\n**who:** I / he / they\n**whoRu:** не вспомогательный глагол: обычный смысловой глагол, согласуется с подлежащим по лицу и числу\n**sense:** «выжимать, отжимать» (мокрую ткань, бельё) — не вспомогательный, а смысловой глагол\n\n**rules:**\n- Формы: wring – wrung – wrung; 3-е л. ед. ч. wrings, -ing форма wringing.\n- Неправильный глагол: прошедшее и причастие — wrung, не «wringed».\n- Частые сочетания: wring out (выжать), wring one's hands (ломать руки).\n\n**examples:**\n- **h:** She wrung out the wet towel. · **hl:** wrung · **Перевод:** Она выжала мокрое полотенце.\n- **h:** He was wringing his hands nervously. · **hl:** wringing · **Перевод:** Он нервно ломал руки.\n**tone:** c-lav",
+      "at": 1798370419751
+    },
+    {
+      "id": "ai:my5rbbggl6o8",
+      "type": "ai",
+      "title": "Моя карточка · topics: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Отжим и выкручивание\n**emoji:** 🧺\n\n**items:**\n- **Английский:** wring · **Перевод:** выкручивать, отжимать\n- **Английский:** wring out · **Перевод:** отжать (бельё)\n- **Английский:** wringing wet · **Перевод:** насквозь мокрый\n- **Английский:** wring one's hands · **Перевод:** ломать руки (от волнения)\n- **Английский:** wring a promise from someone · **Перевод:** вырвать обещание у кого-л.\n- **Английский:** wring the truth out of someone · **Перевод:** вытянуть правду из кого-л.\n- **Английский:** wringer · **Перевод:** отжимное устройство, валик для отжима\n- **Английский:** spin dryer · **Перевод:** центрифуга\n- **Английский:** spin cycle · **Перевод:** режим отжима\n- **Английский:** squeeze · **Перевод:** сжимать, выжимать\n- **Английский:** twist · **Перевод:** скручивать, выкручивать\n**tone:** c-lav",
+      "at": 1798370418112
+    },
+    {
+      "id": "ai:my5rbacpaalv",
+      "type": "ai",
+      "title": "Моя карточка · core: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** wring\n**Перевод:** выжимать, выкручивать\n**emoji:** ✨\n**tone:** c-lav",
+      "at": 1798370416681
+    },
+    {
+      "id": "ai:my5rb9suwafg",
+      "type": "ai",
+      "title": "Моя карточка · families: wring",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** wring\n**emoji:** 💦\n**Перевод:** выкручивать, выжимать\n\n**Формы:**\n- **Слово:** wring · **affix:** корень · **Перевод:** выкручивать, выжимать · **emoji:** 💦\n- **Слово:** wrings · **affix:** -s · **Перевод:** выкручивает (3 л. ед. ч.) · **emoji:** 💦\n- **Слово:** wrung · **affix:** корень (форма прош. вр.) · **Перевод:** выкрутил, выжал · **emoji:** 💦\n- **Слово:** wringing · **affix:** -ing · **Перевод:** выкручивание; выкручивающий · **emoji:** 💦\n- **Слово:** wringer · **affix:** -er · **Перевод:** отжимное устройство, выжималка · **emoji:** 🧺\n- **Слово:** wringable · **affix:** -able · **Перевод:** поддающийся отжиму (редко) · **emoji:** 💦\n\n**examples:**\n- **Английский:** She wrung the wet towel over the sink. · **Перевод:** Она выжала мокрое полотенце над раковиной.\n- **Английский:** He wrung his hands nervously. · **Перевод:** Он нервно ломал руки.\n**tone:** c-lav",
+      "at": 1798370415966
+    },
     {
       "id": "ai:my5r8pla4x1o",
       "type": "ai",
@@ -2629,6 +2683,62 @@
   ],
   "myCards": {
     "families": [
+      {
+        "base": "wring",
+        "emoji": "💦",
+        "ru": "выкручивать, выжимать",
+        "forms": [
+          {
+            "word": "wring",
+            "affix": "корень",
+            "ru": "выкручивать, выжимать",
+            "emoji": "💦"
+          },
+          {
+            "word": "wrings",
+            "affix": "-s",
+            "ru": "выкручивает (3 л. ед. ч.)",
+            "emoji": "💦"
+          },
+          {
+            "word": "wrung",
+            "affix": "корень (форма прош. вр.)",
+            "ru": "выкрутил, выжал",
+            "emoji": "💦"
+          },
+          {
+            "word": "wringing",
+            "affix": "-ing",
+            "ru": "выкручивание; выкручивающий",
+            "emoji": "💦"
+          },
+          {
+            "word": "wringer",
+            "affix": "-er",
+            "ru": "отжимное устройство, выжималка",
+            "emoji": "🧺"
+          },
+          {
+            "word": "wringable",
+            "affix": "-able",
+            "ru": "поддающийся отжиму (редко)",
+            "emoji": "💦"
+          }
+        ],
+        "examples": [
+          {
+            "en": "She wrung the wet towel over the sink.",
+            "ru": "Она выжала мокрое полотенце над раковиной."
+          },
+          {
+            "en": "He wrung his hands nervously.",
+            "ru": "Он нервно ломал руки."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:families:my5rb9srfvt"
+      },
       {
         "base": "run",
         "emoji": "🏃",
@@ -5604,6 +5714,14 @@
     ],
     "core": [
       {
+        "en": "wring",
+        "ru": "выжимать, выкручивать",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:core:my5rbacl4a9"
+      },
+      {
         "en": "run",
         "ru": "бежать; управлять",
         "emoji": "✨",
@@ -6212,6 +6330,59 @@
     ],
     "topics": [
       {
+        "title": "Отжим и выкручивание",
+        "emoji": "🧺",
+        "items": [
+          {
+            "en": "wring",
+            "ru": "выкручивать, отжимать"
+          },
+          {
+            "en": "wring out",
+            "ru": "отжать (бельё)"
+          },
+          {
+            "en": "wringing wet",
+            "ru": "насквозь мокрый"
+          },
+          {
+            "en": "wring one's hands",
+            "ru": "ломать руки (от волнения)"
+          },
+          {
+            "en": "wring a promise from someone",
+            "ru": "вырвать обещание у кого-л."
+          },
+          {
+            "en": "wring the truth out of someone",
+            "ru": "вытянуть правду из кого-л."
+          },
+          {
+            "en": "wringer",
+            "ru": "отжимное устройство, валик для отжима"
+          },
+          {
+            "en": "spin dryer",
+            "ru": "центрифуга"
+          },
+          {
+            "en": "spin cycle",
+            "ru": "режим отжима"
+          },
+          {
+            "en": "squeeze",
+            "ru": "сжимать, выжимать"
+          },
+          {
+            "en": "twist",
+            "ru": "скручивать, выкручивать"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my5rbbgda83"
+      },
+      {
         "title": "Глагол run: основные значения",
         "emoji": "🏃",
         "items": [
@@ -6646,6 +6817,33 @@
     ],
     "aux": [
       {
+        "aux": "wring",
+        "emoji": "🧺",
+        "who": "I / he / they",
+        "whoRu": "не вспомогательный глагол: обычный смысловой глагол, согласуется с подлежащим по лицу и числу",
+        "sense": "«выжимать, отжимать» (мокрую ткань, бельё) — не вспомогательный, а смысловой глагол",
+        "rules": [
+          "Формы: wring – wrung – wrung; 3-е л. ед. ч. wrings, -ing форма wringing.",
+          "Неправильный глагол: прошедшее и причастие — wrung, не «wringed».",
+          "Частые сочетания: wring out (выжать), wring one's hands (ломать руки)."
+        ],
+        "examples": [
+          {
+            "h": "She wrung out the wet towel.",
+            "hl": "wrung",
+            "ru": "Она выжала мокрое полотенце."
+          },
+          {
+            "h": "He was wringing his hands nervously.",
+            "hl": "wringing",
+            "ru": "Он нервно ломал руки."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:aux:my5rbcpwnln"
+      },
+      {
         "aux": "run",
         "emoji": "🏃",
         "who": "I / you / we / they",
@@ -6755,6 +6953,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "wring",
+        "emoji": "💧",
+        "items": [
+          {
+            "w": "wring out",
+            "ru": "выжимать (мокрое)",
+            "ex": "Wring out the towel before you hang it up."
+          },
+          {
+            "w": "wring one's hands",
+            "ru": "ломать руки (от волнения)",
+            "ex": "She was wringing her hands, waiting for the news."
+          },
+          {
+            "w": "wring a promise from sb",
+            "ru": "вырвать обещание у кого-л.",
+            "ex": "He finally wrung a promise from her."
+          },
+          {
+            "w": "wring a confession out of sb",
+            "ru": "выбить признание из кого-л.",
+            "ex": "The police wrung a confession out of him."
+          },
+          {
+            "w": "wring sb's neck",
+            "ru": "свернуть шею кому-л. (разг., от злости)",
+            "ex": "I could wring his neck for that."
+          },
+          {
+            "w": "wring every drop of",
+            "ru": "выжать всё до капли из",
+            "ex": "They wring every drop of profit out of the business."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my5rbdwqdv8"
+      },
       {
         "title_en": "run",
         "emoji": "🏃",
@@ -6991,6 +7228,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "wring",
+        "ipa": "rɪŋ",
+        "ru": "выкручивать, отжимать; вымогать",
+        "emoji": "🧺",
+        "items": [
+          {
+            "pv": "wring out",
+            "ru": "выжимать, отжимать (мокрое)",
+            "ex": "Wring out the towel before you hang it up.",
+            "exru": "Выжми полотенце, прежде чем повесить его."
+          },
+          {
+            "pv": "wring from / wring out of",
+            "ru": "вытянуть, вымогать (признание, деньги)",
+            "ex": "They finally wrung a confession out of him.",
+            "exru": "В конце концов из него вытянули признание."
+          },
+          {
+            "pv": "wring off",
+            "ru": "открутить, оторвать с усилием",
+            "ex": "He wrung the cap off the bottle.",
+            "exru": "Он с усилием открутил крышку с бутылки."
+          },
+          {
+            "pv": "wring dry",
+            "ru": "отжать досуха",
+            "ex": "She wrung the shirt dry and put it on.",
+            "exru": "Она отжала рубашку досуха и надела её."
+          },
+          {
+            "pv": "wring one's hands",
+            "ru": "ломать руки (от волнения)",
+            "ex": "He stood there wringing his hands with worry.",
+            "exru": "Он стоял и от волнения ломал руки."
+          },
+          {
+            "pv": "wring out of",
+            "ru": "выжать из кого-либо (силой, уговорами)",
+            "ex": "You won't wring any money out of me.",
+            "exru": "Ты из меня денег не выжмешь."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my5rbfel4b2"
+      },
       {
         "verb": "become",
         "ipa": "/bɪˈkʌm/",
@@ -8746,6 +9030,27 @@
     {
       "en": "run",
       "ru": "бежать",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "wringer",
+      "ru": "",
+      "note": "в наборе «wring» · -er",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "wringing",
+      "ru": "",
+      "note": "в наборе «wring» · -ing",
+      "box": 0,
+      "due": "2026-12-27"
+    },
+    {
+      "en": "wring",
+      "ru": "",
       "note": "",
       "box": 0,
       "due": "2026-12-27"
@@ -13363,6 +13668,64 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:wringer": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "wringer",
+        "ru": "",
+        "note": "в наборе «wring» · -er",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:wringing": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "wringing",
+        "ru": "",
+        "note": "в наборе «wring» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
+      },
+      "en:wring": {
+        "b": 0,
+        "d": "2026-12-27",
+        "seen": 1,
+        "ok": 0,
+        "en": "wring",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-27",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -13425,7 +13788,7 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 125
+      "2026-12-27": 128
     },
     "goal": 20,
     "reminder": {
