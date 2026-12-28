@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-28T23:19:36.316Z",
+  "savedAt": "2026-12-28T23:21:06.473Z",
   "summary": {
     "srs": 283,
-    "artifacts": 420,
-    "myCards": 342,
+    "artifacts": 422,
+    "myCards": 345,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my7whwgqq4eu",
+      "type": "ai",
+      "title": "Моя карточка · hubs: Love lives",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** love\n**emoji:** ❤️\n\n**items:**\n- **w:** love lives · **Перевод:** любовь живёт (в ком-то/где-то) · **ex:** Love lives in small everyday things.\n- **w:** fall in love · **Перевод:** влюбиться · **ex:** They fell in love on a trip to Italy.\n- **w:** be in love with · **Перевод:** быть влюблённым в · **ex:** He's been in love with her for years.\n- **w:** love at first sight · **Перевод:** любовь с первого взгляда · **ex:** For them it was love at first sight.\n- **w:** make love · **Перевод:** заниматься любовью · **ex:** They made love and fell asleep.\n- **w:** for the love of · **Перевод:** ради (чего-то), из любви к · **ex:** She paints for the love of it, not for money.\n**tone:** c-lav",
+      "at": 1798500055706
+    },
+    {
+      "id": "ai:my7wh6q63c0j",
+      "type": "ai",
+      "title": "Моя карточка · hubs: I don't want to ruin",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** ruin\n**emoji:** 💥\n\n**items:**\n- **w:** ruin a plan · **Перевод:** сорвать план · **ex:** The rain ruined our plan for the weekend.\n- **w:** ruin a surprise · **Перевод:** испортить сюрприз · **ex:** Don't tell him — you'll ruin the surprise.\n- **w:** ruin your mood · **Перевод:** испортить настроение · **ex:** That email ruined my mood.\n- **w:** ruin your chances · **Перевод:** загубить шансы · **ex:** One bad answer can ruin your chances.\n- **w:** ruin a relationship · **Перевод:** разрушить отношения · **ex:** Lies ruin relationships.\n- **w:** ruin it for everyone · **Перевод:** испортить всё остальным · **ex:** Don't ruin it for everyone else.\n**tone:** c-lav",
+      "at": 1798500022350
+    },
     {
       "id": "ai:my7wfz8wzl6x",
       "type": "ai",
@@ -10635,6 +10653,84 @@
     ],
     "hubs": [
       {
+        "title_en": "love",
+        "emoji": "❤️",
+        "items": [
+          {
+            "w": "love lives",
+            "ru": "любовь живёт (в ком-то/где-то)",
+            "ex": "Love lives in small everyday things."
+          },
+          {
+            "w": "fall in love",
+            "ru": "влюбиться",
+            "ex": "They fell in love on a trip to Italy."
+          },
+          {
+            "w": "be in love with",
+            "ru": "быть влюблённым в",
+            "ex": "He's been in love with her for years."
+          },
+          {
+            "w": "love at first sight",
+            "ru": "любовь с первого взгляда",
+            "ex": "For them it was love at first sight."
+          },
+          {
+            "w": "make love",
+            "ru": "заниматься любовью",
+            "ex": "They made love and fell asleep."
+          },
+          {
+            "w": "for the love of",
+            "ru": "ради (чего-то), из любви к",
+            "ex": "She paints for the love of it, not for money."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my7whwgmhaj"
+      },
+      {
+        "title_en": "ruin",
+        "emoji": "💥",
+        "items": [
+          {
+            "w": "ruin a plan",
+            "ru": "сорвать план",
+            "ex": "The rain ruined our plan for the weekend."
+          },
+          {
+            "w": "ruin a surprise",
+            "ru": "испортить сюрприз",
+            "ex": "Don't tell him — you'll ruin the surprise."
+          },
+          {
+            "w": "ruin your mood",
+            "ru": "испортить настроение",
+            "ex": "That email ruined my mood."
+          },
+          {
+            "w": "ruin your chances",
+            "ru": "загубить шансы",
+            "ex": "One bad answer can ruin your chances."
+          },
+          {
+            "w": "ruin a relationship",
+            "ru": "разрушить отношения",
+            "ex": "Lies ruin relationships."
+          },
+          {
+            "w": "ruin it for everyone",
+            "ru": "испортить всё остальным",
+            "ex": "Don't ruin it for everyone else."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my7wh6q2xwh"
+      },
+      {
         "title_en": "sling",
         "emoji": "🎒",
         "items": [
@@ -11389,6 +11485,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "live",
+        "ipa": "/lɪv/",
+        "ru": "жить",
+        "emoji": "🏠",
+        "items": [
+          {
+            "pv": "live in",
+            "ru": "жить в (месте)",
+            "ex": "They live in a small town near the coast.",
+            "exru": "Они живут в маленьком городке у побережья."
+          },
+          {
+            "pv": "live on",
+            "ru": "жить на (доход, деньги)",
+            "ex": "He lives on a small pension.",
+            "exru": "Он живёт на маленькую пенсию."
+          },
+          {
+            "pv": "live with",
+            "ru": "жить с кем-то; мириться с чем-то",
+            "ex": "I can't live with that noise any longer.",
+            "exru": "Я больше не могу мириться с этим шумом."
+          },
+          {
+            "pv": "live for",
+            "ru": "жить ради чего-то",
+            "ex": "She lives for her music.",
+            "exru": "Она живёт ради своей музыки."
+          },
+          {
+            "pv": "live up to",
+            "ru": "оправдывать (ожидания)",
+            "ex": "The film didn't live up to the hype.",
+            "exru": "Фильм не оправдал ажиотажа."
+          },
+          {
+            "pv": "live through",
+            "ru": "пережить, выдержать",
+            "ex": "My grandparents lived through the war.",
+            "exru": "Мои бабушка с дедушкой пережили войну."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my7wgphce13"
+      },
       {
         "verb": "ruin",
         "ipa": "/ˈruːɪn/",
