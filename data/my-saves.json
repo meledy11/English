@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-28T23:18:04.658Z",
+  "savedAt": "2026-12-28T23:19:36.316Z",
   "summary": {
     "srs": 283,
-    "artifacts": 419,
-    "myCards": 341,
+    "artifacts": 420,
+    "myCards": 342,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my7wfz8wzl6x",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: I don't want to ruin",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** ruin\n**ipa:** /ˈruːɪn/\n**Перевод:** губить, портить, разрушать\n**emoji:** 💥\n\n**items:**\n- **pv:** ruin for · **Перевод:** испортить (что-то) для кого-то · **ex:** One bad review ruined the restaurant for me. · **exru:** Один плохой отзыв испортил мне этот ресторан.\n- **pv:** ruin it for · **Перевод:** испортить всё (кому-то) · **ex:** Don't ruin it for everyone else. · **exru:** Не порть всё остальным.\n- **pv:** ruin the mood · **Перевод:** испортить настроение · **ex:** Let's not talk about work — it ruins the mood. · **exru:** Давай не о работе — это портит настроение.\n- **pv:** ruin the surprise · **Перевод:** испортить сюрприз · **ex:** He ruined the surprise by telling her. · **exru:** Он испортил сюрприз, рассказав ей.\n- **pv:** ruin your chances · **Перевод:** загубить свои шансы · **ex:** Lying now would ruin your chances. · **exru:** Солгать сейчас — значит загубить свои шансы.\n- **pv:** ruin a good thing · **Перевод:** испортить хорошее · **ex:** Don't ruin a good thing over one argument. · **exru:** Не порть хорошее из-за одной ссоры.\n**tone:** c-lav",
+      "at": 1798499966000
+    },
     {
       "id": "ai:my7we0n5iupx",
       "type": "ai",
@@ -11380,6 +11389,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "ruin",
+        "ipa": "/ˈruːɪn/",
+        "ru": "губить, портить, разрушать",
+        "emoji": "💥",
+        "items": [
+          {
+            "pv": "ruin for",
+            "ru": "испортить (что-то) для кого-то",
+            "ex": "One bad review ruined the restaurant for me.",
+            "exru": "Один плохой отзыв испортил мне этот ресторан."
+          },
+          {
+            "pv": "ruin it for",
+            "ru": "испортить всё (кому-то)",
+            "ex": "Don't ruin it for everyone else.",
+            "exru": "Не порть всё остальным."
+          },
+          {
+            "pv": "ruin the mood",
+            "ru": "испортить настроение",
+            "ex": "Let's not talk about work — it ruins the mood.",
+            "exru": "Давай не о работе — это портит настроение."
+          },
+          {
+            "pv": "ruin the surprise",
+            "ru": "испортить сюрприз",
+            "ex": "He ruined the surprise by telling her.",
+            "exru": "Он испортил сюрприз, рассказав ей."
+          },
+          {
+            "pv": "ruin your chances",
+            "ru": "загубить свои шансы",
+            "ex": "Lying now would ruin your chances.",
+            "exru": "Солгать сейчас — значит загубить свои шансы."
+          },
+          {
+            "pv": "ruin a good thing",
+            "ru": "испортить хорошее",
+            "ex": "Don't ruin a good thing over one argument.",
+            "exru": "Не порть хорошее из-за одной ссоры."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my7wfz8sf40"
+      },
       {
         "verb": "live",
         "ipa": "/lɪv/",
