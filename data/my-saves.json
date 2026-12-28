@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-28T23:22:37.479Z",
+  "savedAt": "2026-12-28T23:24:11.303Z",
   "summary": {
     "srs": 283,
-    "artifacts": 424,
-    "myCards": 347,
+    "artifacts": 425,
+    "myCards": 348,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my7wlvfquqmr",
+      "type": "ai",
+      "title": "Моя карточка · topics: личная жизнь",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Личная жизнь\n**emoji:** 💬\n\n**items:**\n- **Английский:** relationship · **Перевод:** отношения\n- **Английский:** partner · **Перевод:** партнёр\n- **Английский:** date · **Перевод:** свидание\n- **Английский:** to date someone · **Перевод:** встречаться с кем-то\n- **Английский:** couple · **Перевод:** пара\n- **Английский:** to fall in love · **Перевод:** влюбиться\n- **Английский:** to get married · **Перевод:** жениться / выйти замуж\n- **Английский:** to break up · **Перевод:** расстаться\n- **Английский:** close friend · **Перевод:** близкий друг\n- **Английский:** to hang out with friends · **Перевод:** проводить время с друзьями\n**tone:** c-lav",
+      "at": 1798500240998
+    },
     {
       "id": "ai:my7wjouqhuep",
       "type": "ai",
@@ -9034,6 +9043,55 @@
       }
     ],
     "topics": [
+      {
+        "title": "Личная жизнь",
+        "emoji": "💬",
+        "items": [
+          {
+            "en": "relationship",
+            "ru": "отношения"
+          },
+          {
+            "en": "partner",
+            "ru": "партнёр"
+          },
+          {
+            "en": "date",
+            "ru": "свидание"
+          },
+          {
+            "en": "to date someone",
+            "ru": "встречаться с кем-то"
+          },
+          {
+            "en": "couple",
+            "ru": "пара"
+          },
+          {
+            "en": "to fall in love",
+            "ru": "влюбиться"
+          },
+          {
+            "en": "to get married",
+            "ru": "жениться / выйти замуж"
+          },
+          {
+            "en": "to break up",
+            "ru": "расстаться"
+          },
+          {
+            "en": "close friend",
+            "ru": "близкий друг"
+          },
+          {
+            "en": "to hang out with friends",
+            "ru": "проводить время с друзьями"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:topics:my7wlvfmbqt"
+      },
       {
         "title": "Любовь и отношения",
         "emoji": "❤️",
