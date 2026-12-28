@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-28T23:27:20.291Z",
+  "savedAt": "2026-12-28T23:34:52.188Z",
   "summary": {
     "srs": 283,
-    "artifacts": 428,
-    "myCards": 350,
+    "artifacts": 429,
+    "myCards": 351,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my7wzlgob253",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: Back in time",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** back\n**ipa:** bæk\n**Перевод:** поддерживать; возвращаться\n**emoji:** 🔙\n\n**items:**\n- **pv:** back up · **Перевод:** поддерживать; делать резервную копию · **ex:** Back up your files before you update. · **exru:** Сделай резервную копию файлов перед обновлением.\n- **pv:** back down · **Перевод:** отступить, сдать назад · **ex:** He refused to back down in the argument. · **exru:** Он отказался отступить в споре.\n- **pv:** back out · **Перевод:** выйти из дела, отказаться от обещания · **ex:** They backed out of the deal at the last minute. · **exru:** Они вышли из сделки в последний момент.\n- **pv:** back off · **Перевод:** отступить, отстать · **ex:** Back off and give her some space. · **exru:** Отойди и дай ей немного пространства.\n- **pv:** back onto · **Перевод:** выходить окнами на · **ex:** The kitchen backs onto a small garden. · **exru:** Кухня выходит окнами в маленький сад.\n- **pv:** back away · **Перевод:** пятиться, отступать · **ex:** She backed away from the dog slowly. · **exru:** Она медленно попятилась от собаки.\n**tone:** c-lav",
+      "at": 1798500881257
+    },
     {
       "id": "ai:my7wpcybfgv1",
       "type": "ai",
@@ -11818,6 +11827,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "back",
+        "ipa": "bæk",
+        "ru": "поддерживать; возвращаться",
+        "emoji": "🔙",
+        "items": [
+          {
+            "pv": "back up",
+            "ru": "поддерживать; делать резервную копию",
+            "ex": "Back up your files before you update.",
+            "exru": "Сделай резервную копию файлов перед обновлением."
+          },
+          {
+            "pv": "back down",
+            "ru": "отступить, сдать назад",
+            "ex": "He refused to back down in the argument.",
+            "exru": "Он отказался отступить в споре."
+          },
+          {
+            "pv": "back out",
+            "ru": "выйти из дела, отказаться от обещания",
+            "ex": "They backed out of the deal at the last minute.",
+            "exru": "Они вышли из сделки в последний момент."
+          },
+          {
+            "pv": "back off",
+            "ru": "отступить, отстать",
+            "ex": "Back off and give her some space.",
+            "exru": "Отойди и дай ей немного пространства."
+          },
+          {
+            "pv": "back onto",
+            "ru": "выходить окнами на",
+            "ex": "The kitchen backs onto a small garden.",
+            "exru": "Кухня выходит окнами в маленький сад."
+          },
+          {
+            "pv": "back away",
+            "ru": "пятиться, отступать",
+            "ex": "She backed away from the dog slowly.",
+            "exru": "Она медленно попятилась от собаки."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my7wzlgkbh7"
+      },
       {
         "verb": "live",
         "ipa": "/lɪv/",
