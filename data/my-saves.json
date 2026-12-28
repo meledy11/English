@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-28T23:16:26.128Z",
+  "savedAt": "2026-12-28T23:18:04.658Z",
   "summary": {
     "srs": 283,
-    "artifacts": 417,
-    "myCards": 340,
+    "artifacts": 419,
+    "myCards": 341,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my7we0n5iupx",
+      "type": "ai",
+      "title": "Разбор текста: Don't want to ruin your love lives",
+      "kind": "razbor",
+      "tab": "tab29",
+      "body": "**Кратко:** Короткая фраза о нежелании испортить чью-то личную жизнь. Главная проблема — пропущено подлежащее: в английском предложение не может начинаться с глагола без субъекта.\n**Уровень:** A2\n\n**Времена:**\n- **Фраза:** Don't want · **Форма:** Present Simple, отрицание с do · **Почему:** речь о текущем нежелании/намерении, обычное настоящее время\n\n**Конструкции:**\n- **Фраза:** Don't want to ruin · **Конструкция:** want to + инфинитив · **Заметка:** после want всегда to + глагол: I don't want to ruin...\n\n**Частицы:**\n- **Слово:** Don't · **Роль:** вспомогательный глагол · **Заметка:** do + not для отрицания в Present Simple; без него нужно would not / not want, но структура меняется\n- **Слово:** to · **Роль:** частица · **Заметка:** частица инфинитива после want; без неё ruin станет голым глаголом и конструкция сломается\n\n**Ошибки:**\n- **Было:** Don't want to ruin your love lives · **Нужно:** I don't want to ruin your love lives · **Почему:** В английском нужно подлежащее: без I непонятно, кто не хочет. · **Тип:** порядок слов\n**Исправленный текст:** I don't want to ruin your love lives.\n**Перевод исправленного:** Я не хочу испортить вашу личную жизнь.\n\n**Советы:**\n- В английском предложении всегда есть подлежащее: I don't want..., She doesn't want...\n- Отрицание в Present Simple: don't/doesn't + глагол без -s.\n- После want — to + глагол: want to ruin, want to go.\n- Если речь о будущем («не хотел бы»), лучше: I wouldn't want to ruin...",
+      "at": 1798499874497
+    },
+    {
+      "id": "ai:my7wcd419iai",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: love lives",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** live\n**ipa:** /lɪv/\n**Перевод:** жить\n**emoji:** 🏠\n\n**items:**\n- **pv:** live in · **Перевод:** жить в (месте) · **ex:** They live in a small town near the coast. · **exru:** Они живут в маленьком городке у побережья.\n- **pv:** live on · **Перевод:** жить на (доход, деньги) · **ex:** He lives on a small pension. · **exru:** Он живёт на маленькую пенсию.\n- **pv:** live with · **Перевод:** жить с кем-то; мириться с чем-то · **ex:** I can't live with that noise any longer. · **exru:** Я больше не могу мириться с этим шумом.\n- **pv:** live for · **Перевод:** жить ради чего-то · **ex:** She lives for her music. · **exru:** Она живёт ради своей музыки.\n- **pv:** live up to · **Перевод:** оправдывать (ожидания) · **ex:** The film didn't live up to the hype. · **exru:** Фильм не оправдал ажиотажа.\n- **pv:** live through · **Перевод:** пережить, выдержать · **ex:** My grandparents lived through the war. · **exru:** Мои бабушка с дедушкой пережили войну.\n**tone:** c-lav",
+      "at": 1798499797345
+    },
     {
       "id": "ai:my7wb90tut4v",
       "type": "ai",
@@ -11363,6 +11381,53 @@
     ],
     "phrasal": [
       {
+        "verb": "live",
+        "ipa": "/lɪv/",
+        "ru": "жить",
+        "emoji": "🏠",
+        "items": [
+          {
+            "pv": "live in",
+            "ru": "жить в (месте)",
+            "ex": "They live in a small town near the coast.",
+            "exru": "Они живут в маленьком городке у побережья."
+          },
+          {
+            "pv": "live on",
+            "ru": "жить на (доход, деньги)",
+            "ex": "He lives on a small pension.",
+            "exru": "Он живёт на маленькую пенсию."
+          },
+          {
+            "pv": "live with",
+            "ru": "жить с кем-то; мириться с чем-то",
+            "ex": "I can't live with that noise any longer.",
+            "exru": "Я больше не могу мириться с этим шумом."
+          },
+          {
+            "pv": "live for",
+            "ru": "жить ради чего-то",
+            "ex": "She lives for her music.",
+            "exru": "Она живёт ради своей музыки."
+          },
+          {
+            "pv": "live up to",
+            "ru": "оправдывать (ожидания)",
+            "ex": "The film didn't live up to the hype.",
+            "exru": "Фильм не оправдал ажиотажа."
+          },
+          {
+            "pv": "live through",
+            "ru": "пережить, выдержать",
+            "ex": "My grandparents lived through the war.",
+            "exru": "Мои бабушка с дедушкой пережили войну."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my7wcd3xdxq"
+      },
+      {
         "verb": "look",
         "ipa": "lʊk",
         "ru": "смотреть",
@@ -14626,7 +14691,7 @@
     "enFavorites:v1": "[{\"id\":\"cheat:trap:i-have-a-few-friends-so-i-m-not-lonely\",\"type\":\"other\",\"title\":\"I have a few friends, so I'm not lonely.\",\"subtitle\":\"Русская ловушка\",\"translation\":\"I have few friends, so I'm not lonely.\",\"speakText\":\"I have a few friends, so I'm not lonely.\",\"note\":\"Русские ловушки\",\"addedAt\":1798363102505},{\"id\":\"ai:семья-слова-outside-\",\"type\":\"other\",\"title\":\"Семья слова «OUTSIDE»\",\"subtitle\":\"Ответ ИИ\",\"translation\":\"1) Семья слова - outside = out + side: «вне» + «сторона» → «снаружи, вне». - outside — предлог места: outside the house «вне дома». - outsid\",\"speakText\":\"Семья слова «OUTSIDE»\",\"note\":\"ИИ · 27.12.2026\",\"addedAt\":1798331567102},{\"id\":\"save:ai:my542du5opn0\",\"type\":\"other\",\"title\":\"Перевод: outside\",\"subtitle\":\"Моё сохранение ИИ\",\"translation\":\"outside [ˌaʊtˈsaɪd] — снаружи; вне; на улице; внешний Часть речи: наречие, предлог, прилагательное, существительное Разбор: Основное значение — «снаружи, вне помещения»: находиться, идти, ждать снаруж\",\"speakText\":\"Перевод: outside\",\"note\":\"27 дек., 03:29\",\"addedAt\":1798331449602}]",
     "enCheatsShelves:v1": "{\"words\":true,\"practice\":true,\"tools\":true}",
     "enTrans:v1": "[{\"at\":1798383702463,\"q\":\"seek все формы с транскрипцией и примерами\",\"dir\":\"en-ru\",\"data\":{\"src\":\"seek\",\"en\":\"seek\",\"ru\":\"искать, стремиться (к чему-л.)\",\"ipa\":\"[siːk]\",\"pos\":\"глагол (переходный)\",\"kind\":\"word\",\"meaning\":\"Seek — книжное, формальное «искать, добиваться, стремиться получить». Часто подразумевает не физический поиск потерянного, а целенаправленное стремление к чему-то (работы, помощи, убежища, истины). В разговорной речи чаще говорят look for.\",\"usage\":\"Уместно в письменной и официальной речи: объявления, документы, новости, юридические тексты. В быту о поиске ключей или очков лучше сказать look for, а не seek.\",\"forms\":\"sought — sought; seeking; множественного числа нет (глагол)\",\"collocations\":[\"seek help — обращаться за помощью\",\"seek employment — искать работу\",\"seek asylum — просить убежища\",\"seek advice — обращаться за советом\"],\"synonyms\":[\"look for — нейтральное, разговорное «искать»\",\"search for — тщательный, систематический поиск\",\"pursue — «добиваться, преследовать цель», акцент на цели\"],\"examples\":[{\"en\":\"She decided to seek legal advice.\",\"ru\":\"Она решила обратиться за юридической консультацией.\"},{\"en\":\"The company is seeking new investors.\",\"ru\":\"Компания ищет новых инвесторов.\"},{\"en\":\"He sought refuge in a nearby church.\",\"ru\":\"Он нашёл убежище в соседней церкви.\"}],\"trap\":\"Не переводите seek как «искать» в бытовом смысле: «Я ищу ключи» — это I'm looking for my keys, а не I'm seeking my keys.\"}},{\"at\":1798331370123,\"q\":\"outside\",\"dir\":\"en-ru\",\"data\":{\"src\":\"outside\",\"en\":\"outside\",\"ru\":\"снаружи; вне; на улице; внешний\",\"ipa\":\"[ˌaʊtˈsaɪd]\",\"pos\":\"наречие, предлог, прилагательное, существительное\",\"kind\":\"word\",\"meaning\":\"Основное значение — «снаружи, вне помещения»: находиться, идти, ждать снаружи. Как предлог — «за пределами чего-либо» (outside the building — вне здания). Как прилагательное — «внешний, наружный» (outside wall — наружная стена).\",\"usage\":\"Говорят о положении вне здания или за границей чего-либо. Не используют для «за границей страны» в значении «за рубежом» — там нужно abroad.\",\"forms\":\"мн. ч. — outsides (редко); -ing и прошедшего времени нет (не глагол в этом значении)\",\"collocations\":[\"outside the box — нестандартно, вне шаблона\",\"from the outside — со стороны, снаружи\",\"outside world — внешний мир\",\"outside chance — маловероятный шанс\"],\"synonyms\":[\"outdoors — на открытом воздухе (только про помещение/природу)\",\"beyond — за пределами (книжнее, с абстрактными границами)\",\"external — внешний (о свойствах, не о местоположении)\"],\"examples\":[{\"en\":\"Let's wait outside.\",\"ru\":\"Давай подождём снаружи.\"},{\"en\":\"The shop is just outside the city.\",\"ru\":\"Магазин находится сразу за городом.\"},{\"en\":\"We need an outside opinion.\",\"ru\":\"Нам нужно мнение со стороны.\"}],\"trap\":\"Не переводите «outside» как «за границей»: «он живёт за границей» — he lives abroad, а не he lives outside.\"}},{\"at\":1798331299109,\"q\":\"commute\",\"dir\":\"en-ru\",\"data\":{\"src\":\"commute\",\"en\":\"commute\",\"ru\":\"ездить на работу (и обратно); пригородная поездка\",\"ipa\":\"[kəˈmjuːt]\",\"pos\":\"глагол; также существительное\",\"kind\":\"word\",\"meaning\":\"Как глагол: регулярно ездить на работу или учёбу из пригорода в город и обратно. Как существительное: сама такая поездка («a long commute»). Оттенок — именно регулярная маятниковая дорога, а не разовая поездка.\",\"usage\":\"Говорят о ежедневных поездках на работу/учёбу, особенно из пригорода. Не используют для разового путешествия или для поездки в отпуск — там travel, trip, go.\",\"forms\":\"commuted, commuting; мн. ч. commutes\",\"collocations\":[\"commute to work — ездить на работу\",\"a long commute — долгая дорога (на работу)\",\"daily commute — ежедневная поездка\",\"commute by train — ездить на электричке\"],\"synonyms\":[\"travel — общее «путешествовать», без регулярности\",\"get to work — нейтрально «добираться до работы»\",\"drive — только если за рулём\"],\"examples\":[{\"en\":\"I commute to London every day.\",\"ru\":\"Я каждый день езжу в Лондон на работу.\"},{\"en\":\"Her commute takes over an hour.\",\"ru\":\"Дорога на работу занимает у неё больше часа.\"},{\"en\":\"He commutes by train.\",\"ru\":\"Он ездит на работу на электричке.\"}],\"trap\":\"Не переводите «commute» как «коммутировать» и не путайте с «communicate» — по-русски это просто «ездить на работу».\"}},{\"at\":1798331246877,\"q\":\"commute\",\"dir\":\"en-ru\",\"data\":{\"src\":\"commute\",\"en\":\"commute\",\"ru\":\"ездить на работу (и обратно); пригородная поездка\",\"ipa\":\"[kəˈmjuːt]\",\"pos\":\"глагол; также существительное\",\"kind\":\"word\",\"meaning\":\"Как глагол: регулярно ездить на работу или учёбу из пригорода в город и обратно. Как существительное: сама такая поездка («a long commute»). Оттенок — именно регулярная маятниковая дорога, а не разовая поездка.\",\"usage\":\"Говорят о ежедневных поездках на работу/учёбу, особенно из пригорода. Не используют для разового путешествия или для поездки в отпуск — там travel, trip, go.\",\"forms\":\"commuted, commuting; мн. ч. commutes\",\"collocations\":[\"commute to work — ездить на работу\",\"a long commute — долгая дорога (на работу)\",\"daily commute — ежедневная поездка\",\"commute by train — ездить на электричке\"],\"synonyms\":[\"travel — общее «путешествовать», без регулярности\",\"get to work — нейтрально «добираться до работы»\",\"drive — только если за рулём\"],\"examples\":[{\"en\":\"I commute to London every day.\",\"ru\":\"Я каждый день езжу в Лондон на работу.\"},{\"en\":\"Her commute takes over an hour.\",\"ru\":\"Дорога на работу занимает у неё больше часа.\"},{\"en\":\"He commutes by train.\",\"ru\":\"Он ездит на работу на электричке.\"}],\"trap\":\"Не переводите «commute» как «коммутировать» и не путайте с «communicate» — по-русски это просто «ездить на работу».\"}}]",
-    "enAnalyze:v1": "{\"text\":\"She's very much looking forward to it\",\"updated\":1798499685687}",
+    "enAnalyze:v1": "{\"text\":\"Don't want to ruin your love lives\",\"updated\":1798499874511}",
     "enTalk:v1": "{\"scene\":\"free\",\"level\":\"A2\",\"topic\":\"мои выходные\",\"msgs\":[{\"who\":\"ai\",\"en\":\"Hi! Tell me about your weekend. What did you do on Saturday?\",\"ru\":\"Привет! Расскажи мне о своих выходных. Что ты делал в субботу?\",\"task\":\"Ответь 2–3 простыми предложениями о субботе.\"}],\"review\":null}",
     "enAddWordCats:v1": "{\"lock\":true,\"cats\":[\"families\",\"topics\",\"synonyms\",\"core\",\"aux\",\"hubs\",\"phrasal\",\"suffix\",\"affixes\",\"false\",\"life\",\"adjprep\",\"linkers\",\"traps\"]}"
   },
