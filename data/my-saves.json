@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-28T23:14:56.683Z",
+  "savedAt": "2026-12-28T23:16:26.128Z",
   "summary": {
     "srs": 283,
-    "artifacts": 416,
-    "myCards": 339,
+    "artifacts": 417,
+    "myCards": 340,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my7wb90tut4v",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: look forward to",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** look\n**ipa:** lʊk\n**Перевод:** смотреть\n**emoji:** 👀\n\n**items:**\n- **pv:** look forward to · **Перевод:** ждать с нетерпением (чего-л.) · **ex:** I'm looking forward to the weekend. · **exru:** Я с нетерпением жду выходных.\n- **pv:** look forward to · **Перевод:** ждать с нетерпением (чего-л.) · **ex:** She looks forward to hearing from you. · **exru:** Она с нетерпением ждёт от тебя вестей.\n- **pv:** look forward to · **Перевод:** ждать с нетерпением (чего-л.) · **ex:** We look forward to working with you. · **exru:** Мы с нетерпением ждём работы с вами.\n- **pv:** look forward to · **Перевод:** ждать с нетерпением (чего-л.) · **ex:** He was looking forward to the trip all year. · **exru:** Он весь год ждал эту поездку.\n- **pv:** look forward to · **Перевод:** ждать с нетерпением (чего-л.) · **ex:** I look forward to your reply. · **exru:** Жду вашего ответа.\n- **pv:** look forward to · **Перевод:** ждать с нетерпением (чего-л.) · **ex:** They're looking forward to seeing you again. · **exru:** Они с нетерпением ждут новой встречи с тобой.\n**tone:** c-lav",
+      "at": 1798499745389
+    },
     {
       "id": "ai:my7w9yy2wnry",
       "type": "ai",
@@ -11353,6 +11362,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "look",
+        "ipa": "lʊk",
+        "ru": "смотреть",
+        "emoji": "👀",
+        "items": [
+          {
+            "pv": "look forward to",
+            "ru": "ждать с нетерпением (чего-л.)",
+            "ex": "I'm looking forward to the weekend.",
+            "exru": "Я с нетерпением жду выходных."
+          },
+          {
+            "pv": "look forward to",
+            "ru": "ждать с нетерпением (чего-л.)",
+            "ex": "She looks forward to hearing from you.",
+            "exru": "Она с нетерпением ждёт от тебя вестей."
+          },
+          {
+            "pv": "look forward to",
+            "ru": "ждать с нетерпением (чего-л.)",
+            "ex": "We look forward to working with you.",
+            "exru": "Мы с нетерпением ждём работы с вами."
+          },
+          {
+            "pv": "look forward to",
+            "ru": "ждать с нетерпением (чего-л.)",
+            "ex": "He was looking forward to the trip all year.",
+            "exru": "Он весь год ждал эту поездку."
+          },
+          {
+            "pv": "look forward to",
+            "ru": "ждать с нетерпением (чего-л.)",
+            "ex": "I look forward to your reply.",
+            "exru": "Жду вашего ответа."
+          },
+          {
+            "pv": "look forward to",
+            "ru": "ждать с нетерпением (чего-л.)",
+            "ex": "They're looking forward to seeing you again.",
+            "exru": "Они с нетерпением ждут новой встречи с тобой."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my7wb90p6cr"
+      },
       {
         "verb": "love",
         "ipa": "lʌv",
