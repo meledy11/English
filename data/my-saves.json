@@ -1,15 +1,42 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-28T23:02:28.625Z",
+  "savedAt": "2026-12-28T23:04:00.169Z",
   "summary": {
-    "srs": 281,
-    "artifacts": 411,
-    "myCards": 337,
+    "srs": 282,
+    "artifacts": 414,
+    "myCards": 339,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my7vvwr3j98r",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: Love",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** love\n**ipa:** lʌv\n**Перевод:** любить\n**emoji:** ❤️\n\n**items:**\n- **pv:** love up · **Перевод:** осыпать лаской, нежничать · **ex:** She loves up her dog every morning. · **exru:** Она каждое утро осыпает свою собаку лаской.\n- **pv:** fall in love with · **Перевод:** влюбиться в · **ex:** He fell in love with her at first sight. · **exru:** Он влюбился в неё с первого взгляда.\n- **pv:** be in love with · **Перевод:** быть влюблённым в · **ex:** They have been in love with each other for years. · **exru:** Они влюблены друг в друга уже много лет.\n- **pv:** make love · **Перевод:** заниматься любовью · **ex:** They made love by candlelight. · **exru:** Они занимались любовью при свечах.\n- **pv:** love on · **Перевод:** проявлять нежность к (разг.) · **ex:** Come here and love on me a little. · **exru:** Иди сюда и прояви ко мне немного нежности.\n- **pv:** love to bits · **Перевод:** обожать, души не чаять · **ex:** I love my grandkids to bits. · **exru:** Я души не чаю в своих внуках.\n**tone:** c-lav",
+      "at": 1798499029647
+    },
+    {
+      "id": "ai:my7vvbee0yr8",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: I’d loved do see you",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** see\n**ipa:** /siː/\n**Перевод:** видеть\n**emoji:** 👀\n\n**items:**\n- **pv:** see off · **Перевод:** провожать (в дорогу) · **ex:** We came to see her off at the airport. · **exru:** Мы приехали проводить её в аэропорту.\n- **pv:** see through · **Перевод:** видеть насквозь; довести до конца · **ex:** I can see through his excuses. · **exru:** Я вижу его отговорки насквозь.\n- **pv:** see to · **Перевод:** позаботиться о, проследить за · **ex:** I'll see to the tickets myself. · **exru:** Я сам займусь билетами.\n- **pv:** see out · **Перевод:** проводить до двери; дожить до конца · **ex:** Let me see you out. · **exru:** Позвольте проводить вас до двери.\n- **pv:** see about · **Перевод:** заняться чем-то, разузнать · **ex:** I'll see about the repairs tomorrow. · **exru:** Я займусь ремонтом завтра.\n- **pv:** see in · **Перевод:** встречать (Новый год и т.п.) · **ex:** We saw in the new year with friends. · **exru:** Мы встретили Новый год с друзьями.\n**tone:** c-lav",
+      "at": 1798499001974
+    },
+    {
+      "id": "ai:my7vumcy4v3y",
+      "type": "ai",
+      "title": "Моя фраза: I'd love to see you",
+      "kind": "other",
+      "tab": "tab19",
+      "body": "**Английский:** I'd love to see you\n**Перевод:** Я бы очень хотел тебя увидеть\n**Заметка:** Так говорят, когда хотят увидеться, но встреча пока не назначена.\n**ex:** I'd love to see you next week if you're free.\n**exru:** Я бы очень хотел увидеться с тобой на следующей неделе, если ты свободен.\n**emoji:** 🤗",
+      "at": 1798498969522
+    },
     {
       "id": "ai:my7vtors27qv",
       "type": "ai",
@@ -11309,6 +11336,100 @@
     ],
     "phrasal": [
       {
+        "verb": "love",
+        "ipa": "lʌv",
+        "ru": "любить",
+        "emoji": "❤️",
+        "items": [
+          {
+            "pv": "love up",
+            "ru": "осыпать лаской, нежничать",
+            "ex": "She loves up her dog every morning.",
+            "exru": "Она каждое утро осыпает свою собаку лаской."
+          },
+          {
+            "pv": "fall in love with",
+            "ru": "влюбиться в",
+            "ex": "He fell in love with her at first sight.",
+            "exru": "Он влюбился в неё с первого взгляда."
+          },
+          {
+            "pv": "be in love with",
+            "ru": "быть влюблённым в",
+            "ex": "They have been in love with each other for years.",
+            "exru": "Они влюблены друг в друга уже много лет."
+          },
+          {
+            "pv": "make love",
+            "ru": "заниматься любовью",
+            "ex": "They made love by candlelight.",
+            "exru": "Они занимались любовью при свечах."
+          },
+          {
+            "pv": "love on",
+            "ru": "проявлять нежность к (разг.)",
+            "ex": "Come here and love on me a little.",
+            "exru": "Иди сюда и прояви ко мне немного нежности."
+          },
+          {
+            "pv": "love to bits",
+            "ru": "обожать, души не чаять",
+            "ex": "I love my grandkids to bits.",
+            "exru": "Я души не чаю в своих внуках."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my7vvwqztg0"
+      },
+      {
+        "verb": "see",
+        "ipa": "/siː/",
+        "ru": "видеть",
+        "emoji": "👀",
+        "items": [
+          {
+            "pv": "see off",
+            "ru": "провожать (в дорогу)",
+            "ex": "We came to see her off at the airport.",
+            "exru": "Мы приехали проводить её в аэропорту."
+          },
+          {
+            "pv": "see through",
+            "ru": "видеть насквозь; довести до конца",
+            "ex": "I can see through his excuses.",
+            "exru": "Я вижу его отговорки насквозь."
+          },
+          {
+            "pv": "see to",
+            "ru": "позаботиться о, проследить за",
+            "ex": "I'll see to the tickets myself.",
+            "exru": "Я сам займусь билетами."
+          },
+          {
+            "pv": "see out",
+            "ru": "проводить до двери; дожить до конца",
+            "ex": "Let me see you out.",
+            "exru": "Позвольте проводить вас до двери."
+          },
+          {
+            "pv": "see about",
+            "ru": "заняться чем-то, разузнать",
+            "ex": "I'll see about the repairs tomorrow.",
+            "exru": "Я займусь ремонтом завтра."
+          },
+          {
+            "pv": "see in",
+            "ru": "встречать (Новый год и т.п.)",
+            "ex": "We saw in the new year with friends.",
+            "exru": "Мы встретили Новый год с друзьями."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my7vvbearqw"
+      },
+      {
         "verb": "be",
         "ipa": "biː",
         "ru": "быть",
@@ -19561,6 +19682,28 @@
         "own": 1,
         "at": "2026-12-27",
         "fresh": true
+      },
+      "en:i'd-love-to-see-you": {
+        "b": 0,
+        "d": "2026-12-29",
+        "seen": 2,
+        "ok": 0,
+        "en": "I'd love to see you",
+        "ru": "Я бы очень хотел тебя увидеть",
+        "note": "Так говорят, когда хотят увидеться, но встреча пока не назначена.",
+        "ex": "I'd love to see you next week if you're free.",
+        "exRu": "Я бы очень хотел увидеться с тобой на следующей неделе, если ты свободен.",
+        "pos": "фраза",
+        "emoji": "🤗",
+        "type": "phrase",
+        "cats": [
+          "sentences"
+        ],
+        "kind": "phrase",
+        "cat": "phrases",
+        "own": 1,
+        "at": "2026-12-29",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -19632,7 +19775,8 @@
       "2026-12-26": 43,
       "2026-12-24": 52,
       "2026-12-25": 29,
-      "2026-12-27": 170
+      "2026-12-27": 170,
+      "2026-12-29": 2
     },
     "goal": 20,
     "reminder": {
