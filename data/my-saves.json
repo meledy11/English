@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-28T23:00:59.498Z",
+  "savedAt": "2026-12-28T23:02:28.625Z",
   "summary": {
     "srs": 281,
-    "artifacts": 410,
-    "myCards": 336,
+    "artifacts": 411,
+    "myCards": 337,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my7vtors27qv",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: be right back",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** be\n**ipa:** biː\n**Перевод:** быть\n**emoji:** 🔙\n\n**items:**\n- **pv:** be right back · **Перевод:** скоро вернуться (часто в чатах: BRB) · **ex:** I'm right back after this call. · **exru:** Я скоро вернусь после этого звонка.\n- **pv:** be back · **Перевод:** вернуться · **ex:** She'll be back in ten minutes. · **exru:** Она вернётся через десять минут.\n- **pv:** be back at · **Перевод:** вернуться к (времени) · **ex:** I'll be back at six. · **exru:** Я вернусь к шести.\n- **pv:** be back in · **Перевод:** вернуться через (промежуток) · **ex:** He'll be back in an hour. · **exru:** Он вернётся через час.\n- **pv:** be back on · **Перевод:** вернуться (о работе, связи, эфире) · **ex:** The system will be back on tomorrow. · **exru:** Система снова заработает завтра.\n- **pv:** be back to · **Перевод:** вернуться к (теме, состоянию) · **ex:** Let's be back to this point later. · **exru:** Вернёмся к этому вопросу позже.\n**tone:** c-lav",
+      "at": 1798498925992
+    },
     {
       "id": "ai:my7vs0n8ihri",
       "type": "ai",
@@ -11299,6 +11308,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "be",
+        "ipa": "biː",
+        "ru": "быть",
+        "emoji": "🔙",
+        "items": [
+          {
+            "pv": "be right back",
+            "ru": "скоро вернуться (часто в чатах: BRB)",
+            "ex": "I'm right back after this call.",
+            "exru": "Я скоро вернусь после этого звонка."
+          },
+          {
+            "pv": "be back",
+            "ru": "вернуться",
+            "ex": "She'll be back in ten minutes.",
+            "exru": "Она вернётся через десять минут."
+          },
+          {
+            "pv": "be back at",
+            "ru": "вернуться к (времени)",
+            "ex": "I'll be back at six.",
+            "exru": "Я вернусь к шести."
+          },
+          {
+            "pv": "be back in",
+            "ru": "вернуться через (промежуток)",
+            "ex": "He'll be back in an hour.",
+            "exru": "Он вернётся через час."
+          },
+          {
+            "pv": "be back on",
+            "ru": "вернуться (о работе, связи, эфире)",
+            "ex": "The system will be back on tomorrow.",
+            "exru": "Система снова заработает завтра."
+          },
+          {
+            "pv": "be back to",
+            "ru": "вернуться к (теме, состоянию)",
+            "ex": "Let's be back to this point later.",
+            "exru": "Вернёмся к этому вопросу позже."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my7vtoroh19"
+      },
       {
         "verb": "teach",
         "ipa": "/tiːtʃ/",
