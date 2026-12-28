@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-28T23:04:00.169Z",
+  "savedAt": "2026-12-28T23:05:58.413Z",
   "summary": {
-    "srs": 282,
-    "artifacts": 414,
+    "srs": 283,
+    "artifacts": 415,
     "myCards": 339,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my7vyfzxkp0r",
+      "type": "ai",
+      "title": "Моя фраза: I’ll be right back",
+      "kind": "other",
+      "tab": "tab19",
+      "body": "**Английский:** I’ll be right back\n**Перевод:** Я сейчас вернусь\n**Заметка:** Говорят, когда ненадолго отходят и собираются быстро вернуться.\n**ex:** Wait here, I’ll be right back.\n**exru:** Подожди здесь, я сейчас вернусь.\n**emoji:** 🏃",
+      "at": 1798499147901
+    },
     {
       "id": "ai:my7vvwr3j98r",
       "type": "ai",
@@ -18073,23 +18082,6 @@
         "at": "2026-12-27",
         "fresh": true
       },
-      "en:burst-into-tears": {
-        "b": 0,
-        "d": "2026-12-25",
-        "seen": 1,
-        "ok": 0,
-        "en": "burst into tears",
-        "ru": "расплакаться",
-        "note": "",
-        "type": "phrase",
-        "cats": [
-          "mine"
-        ],
-        "kind": "phrase",
-        "cat": "mine",
-        "at": "2026-12-25",
-        "fresh": true
-      },
       "en:brother": {
         "b": 0,
         "d": "2026-12-27",
@@ -19704,6 +19696,45 @@
         "own": 1,
         "at": "2026-12-29",
         "fresh": true
+      },
+      "en:burst-into-tears": {
+        "b": 0,
+        "d": "2026-12-25",
+        "seen": 1,
+        "ok": 0,
+        "en": "burst into tears",
+        "ru": "расплакаться",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "mine"
+        ],
+        "kind": "phrase",
+        "cat": "mine",
+        "at": "2026-12-25",
+        "fresh": true
+      },
+      "en:i'll-be-right-back": {
+        "b": 0,
+        "d": "2026-12-29",
+        "seen": 1,
+        "ok": 0,
+        "en": "I’ll be right back",
+        "ru": "Я сейчас вернусь",
+        "note": "Говорят, когда ненадолго отходят и собираются быстро вернуться.",
+        "ex": "Wait here, I’ll be right back.",
+        "exRu": "Подожди здесь, я сейчас вернусь.",
+        "pos": "фраза",
+        "emoji": "🏃",
+        "type": "phrase",
+        "cats": [
+          "sentences"
+        ],
+        "kind": "phrase",
+        "cat": "phrases",
+        "own": 1,
+        "at": "2026-12-29",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -19776,7 +19807,7 @@
       "2026-12-24": 52,
       "2026-12-25": 29,
       "2026-12-27": 170,
-      "2026-12-29": 2
+      "2026-12-29": 3
     },
     "goal": 20,
     "reminder": {
