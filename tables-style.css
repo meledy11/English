@@ -1569,6 +1569,19 @@ button.q-opt:disabled{ cursor:default; }
 .aux-form{ font-size:1rem; font-weight:700; color:#28597f; font-family:Georgia,serif; line-height:1.1; }
 .aux-ex{ font-size:.64rem; color:#6b5133; line-height:1.3; margin-top:3px; word-break:break-word; hyphens:auto; overflow-wrap:anywhere; }
 .aux-hint{ background:#fff8e0; border:1.5px dashed #d8b978; border-radius:12px; padding:9px 11px; font-size:.78rem; line-height:1.45; color:#5e4526; margin:10px 0 14px; }
+/* 📊 Матрица сокращений this/that (kind matrix): 4 столбика, пустые ячейки — прочерк */
+.aux-grid.mx4{ grid-template-columns:44px repeat(4,minmax(0,1fr)); }
+.mx-who-ru{ font-size:.62rem; color:#7a5e3d; line-height:1.15; }
+.mx-cell{ cursor:pointer; }
+.mx-cell:hover{ background:#fdf3df; }
+.mx-empty{ display:flex; align-items:center; justify-content:center; color:#c9b79a; font-weight:900; background:#fdfbf7; }
+.mx-exru{ margin-top:2px; }
+body.hide-ru .mx-who-ru, body.hide-ru .mx-exru{ filter:blur(7px); user-select:none; cursor:pointer; }
+@media (max-width:560px){
+  .aux-grid.mx4{ grid-template-columns:36px repeat(4,minmax(0,1fr)); }
+  .mx-who-ru{ font-size:.56rem; }
+}
+
 .aux-qa{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:8px; }
 .aux-qa-col{ background:#fffdf7; border:1.5px solid #ecdcbd; border-radius:12px; padding:7px 8px 8px; }
 .aux-qa-col h4{ margin:0 0 5px; font-family:Georgia,serif; font-size:.82rem; color:#b52a1f; }

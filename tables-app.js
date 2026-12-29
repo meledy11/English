@@ -1155,7 +1155,7 @@
       POSTERS_RU.forEach(function (p) {
         register({
           id: p.id, level: p.level, group: p.group, emoji: p.emoji || '📚', tone: p.tone || 'c-cream',
-          title: p.title, ru: p.ru || '', kind: 'rich', num: !!p.num, sections: p.sections || null,
+          title: p.title, ru: p.ru || '', kind: p.matrix ? 'matrix' : 'rich', num: !!p.num, sections: p.sections || null, matrix: p.matrix || null,
           exLabel: (typeof p.exLabel !== 'undefined' ? p.exLabel : undefined),
           items: function () { return p.items || []; }
         });
@@ -1359,6 +1359,7 @@
     switch (t.kind) {
       case 'phrasal': return viewPhrasal(t);
       case 'rich': return viewRich(t);
+      case 'matrix': return viewMatrix(t);
       case 'scenes': return viewScenes(t);
       case 'donut': return viewDonuts(t);
       case 'fixed': return viewFixed(t);
@@ -1400,6 +1401,40 @@
 
 
   /* 📚 Богатые карточки новых плакатов (kind 'rich'): секции, номера, выделение ключевой фразы */
+
+  /* 📊 Матрица сокращений (kind 'matrix') — как aux-таблица be/do/have */
+  function viewMatrix(t) {
+    var m = t.matrix;
+    if (!m) return '';
+    var html = '<div class="t-section aux-block"><h3>' + esc(t.emoji || '') + ' ' + esc(t.title) + '</h3>';
+    if (m.note) html += '<div class="t-note">➕ ' + esc(m.note) + '</div>';
+    html += '<div class="aux-grid mx4">';
+    html += '<div class="aux-cell aux-head aux-head-who">' + esc(m.corner || 'что · где') + '</div>';
+    (m.cols || []).forEach(function (c) {
+      html += '<div class="aux-cell aux-head"><b>' + esc(c.name) + '</b><span>' + esc(c.hint) + '</span></div>';
+    });
+    (m.rows || []).forEach(function (row) {
+      html += '<div class="aux-cell aux-who"><b>' + esc(row.label) + '</b>' +
+        (row.ru ? '<span class="mx-who-ru ru">' + esc(row.ru) + '</span>' : '') + '</div>';
+      (row.cells || []).forEach(function (cell) {
+        if (!cell) {
+          html += '<div class="aux-cell aux-form-cell mx-empty">—</div>';
+        } else {
+          html += '<div class="aux-cell aux-form-cell mx-cell" data-t-action="speak" data-text="' + esc(cell.en) +
+            '" title="Прослушать: ' + esc(cell.en) + '">' + auxArrow() +
+            '<div class="aux-form">' + esc(cell.en) + '</div>' +
+            (cell.ex ? '<div class="aux-ex">' + esc(cell.ex) + '</div>' : '') +
+            (cell.exru ? '<div class="aux-ex mx-exru ru">' + esc(cell.exru) + '</div>' : '') +
+            '</div>';
+        }
+      });
+    });
+    html += '</div>';
+    if (m.hint) html += '<div class="t-note aux-hint">💡 ' + esc(m.hint) + '</div>';
+    html += '</div>';
+    return html;
+  }
+
   function hlRich(escapedText, hl) {
     var h = String(hl || '').trim();
     if (!h) return escapedText;

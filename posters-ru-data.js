@@ -193,6 +193,47 @@
       { name: "WILL", hint: "will — будущее", forms: ["This'll", "These'll", "That'll", "Those'll", "Here'll", "There'll"] }
     ]);
 
+  /* 📊 this/that/here/there — матрица как aux-таблица: строки × столбики, пример в каждой ячейке */
+  P[P.length - 1].matrix = {
+    corner: "что · где",
+    note: "this / that / here / there + is / are / 'd / will",
+    hint: "There's = there is («там есть»). 'd здесь чаще всего would: That'd be lovely — «это было бы чудесно».",
+    cols: [
+      { name: "IS", hint: "есть (ед. число)" },
+      { name: "ARE", hint: "есть (мн. число)" },
+      { name: "'D", hint: "would — «бы»" },
+      { name: "WILL", hint: "будет" }
+    ],
+    rows: [
+      { label: "this", ru: "этот", cells: [
+        { en: "This's", ex: "This's nice.", exru: "Это хорошо." }, null,
+        { en: "This'd", ex: "This'd be great.", exru: "Это было бы здорово." },
+        { en: "This'll", ex: "This'll be fun.", exru: "Это будет весело." } ] },
+      { label: "these", ru: "эти", cells: [
+        null, { en: "These're", ex: "These're my books.", exru: "Это мои книги." },
+        { en: "These'd", ex: "These'd be perfect.", exru: "Это было бы идеально." },
+        { en: "These'll", ex: "These'll help you.", exru: "Это тебе поможет." } ] },
+      { label: "that", ru: "тот", cells: [
+        { en: "That's", ex: "That's my brother.", exru: "Это мой брат." }, null,
+        { en: "That'd", ex: "That'd be lovely.", exru: "Это было бы чудесно." },
+        { en: "That'll", ex: "That'll take time.", exru: "Это займёт время." } ] },
+      { label: "those", ru: "те", cells: [
+        null, { en: "Those're", ex: "Those're your shoes.", exru: "Это твоя обувь." },
+        { en: "Those'd", ex: "Those'd be too expensive.", exru: "Это было бы слишком дорого." },
+        { en: "Those'll", ex: "Those'll be ready soon.", exru: "Это скоро будет готово." } ] },
+      { label: "here", ru: "здесь", cells: [
+        { en: "Here's", ex: "Here's your coffee.", exru: "Вот ваш кофе." },
+        { en: "Here're", ex: "Here're your keys.", exru: "Вот твои ключи." },
+        { en: "Here'd", ex: "Here'd be warmer.", exru: "Здесь было бы теплее." },
+        { en: "Here'll", ex: "Here'll be quieter.", exru: "Здесь будет тише." } ] },
+      { label: "there", ru: "там", cells: [
+        { en: "There's", ex: "There's a shop near here.", exru: "Там рядом есть магазин." },
+        { en: "There're", ex: "There're three cats.", exru: "Там три кошки." },
+        { en: "There'd", ex: "There'd be a problem.", exru: "Была бы проблема." },
+        { en: "There'll", ex: "There'll be a bus soon.", exru: "Скоро будет автобус." } ] }
+    ]
+  };
+
   /* ── 8–10. In front of / behind / beside ── */
   function prepPoster(id, prep, emojiP, tone, titleRu, nouns, exc) {
     var items = nouns.map(function (n) {
