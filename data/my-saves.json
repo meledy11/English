@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:13:29.025Z",
+  "savedAt": "2026-12-29T11:14:59.118Z",
   "summary": {
-    "srs": 283,
-    "artifacts": 445,
-    "myCards": 368,
-    "words": 208,
+    "srs": 284,
+    "artifacts": 447,
+    "myCards": 370,
+    "words": 209,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8lzta915kc",
+      "type": "ai",
+      "title": "Моя карточка · grammar: устойчивые фразы с can’t",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Устойчивые фразы с can’t\n**formula:** can’t + V1 (can’t stand / can’t help / can’t wait)\n**Перевод:** Готовые сочетания с can’t, где смысл не складывается из слов по отдельности.\n**ex:** I can’t stand loud music, but I can’t wait to see the band live.\n**exru:** Терпеть не могу громкую музыку, но очень жду увидеть группу вживую.\n**Заметка:** can’t help + V-ing (не могу не), can’t wait + to V (очень жду); не путай с can’t + V1 в значении «не умею».\n**emoji:** 🚫\n**tone:** c-lav",
+      "at": 1798542881793
+    },
+    {
+      "id": "ai:my8lz3etg026",
+      "type": "ai",
+      "title": "Моя карточка · grammar: Устойчивые фразы с put up",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Устойчивые фразы с put up\n**formula:** put up + with / put up + объект (без will)\n**Перевод:** Устойчивые сочетания: put up with — терпеть, мириться; put up — повесить, поставить, построить, приютить.\n**ex:** I can't put up with this noise any longer.\n**exru:** Я больше не могу терпеть этот шум.\n**Заметка:** Не путай: put up with + существительное/герундий (put up with waiting), а не с инфинитивом; после with всегда объект.\n**emoji:** 🔨\n**tone:** c-lav",
+      "at": 1798542848261
+    },
     {
       "id": "ai:my8lxzx96i8g",
       "type": "ai",
@@ -13539,6 +13557,30 @@
     "phrases": [],
     "grammar": [
       {
+        "title": "Устойчивые фразы с can’t",
+        "formula": "can’t + V1 (can’t stand / can’t help / can’t wait)",
+        "ru": "Готовые сочетания с can’t, где смысл не складывается из слов по отдельности.",
+        "ex": "I can’t stand loud music, but I can’t wait to see the band live.",
+        "exru": "Терпеть не могу громкую музыку, но очень жду увидеть группу вживую.",
+        "note": "can’t help + V-ing (не могу не), can’t wait + to V (очень жду); не путай с can’t + V1 в значении «не умею».",
+        "emoji": "🚫",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8lzta4s84"
+      },
+      {
+        "title": "Устойчивые фразы с put up",
+        "formula": "put up + with / put up + объект (без will)",
+        "ru": "Устойчивые сочетания: put up with — терпеть, мириться; put up — повесить, поставить, построить, приютить.",
+        "ex": "I can't put up with this noise any longer.",
+        "exru": "Я больше не могу терпеть этот шум.",
+        "note": "Не путай: put up with + существительное/герундий (put up with waiting), а не с инфинитивом; после with всегда объект.",
+        "emoji": "🔨",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8lz3epgn4"
+      },
+      {
         "title": "Устойчивые фразы с put",
         "formula": "put + предлог/частица + дополнение (put on, put off, put up with)",
         "ru": "Глагол put входит в устойчивые сочетания, где предлог меняет смысл — учите их целиком.",
@@ -15164,6 +15206,13 @@
       "note": "",
       "box": 0,
       "due": "2026-12-27"
+    },
+    {
+      "en": "Устойчивые фразы с put",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-29"
     }
   ],
   "lessons": [
@@ -20949,6 +20998,25 @@
         "own": 1,
         "at": "2026-12-29",
         "fresh": true
+      },
+      "en:устойчивые-фразы-с-put": {
+        "b": 0,
+        "d": "2026-12-29",
+        "seen": 1,
+        "ok": 0,
+        "en": "Устойчивые фразы с put",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cats": [
+          "phrasal",
+          "core",
+          "topics"
+        ],
+        "kind": "word",
+        "cat": "grammar",
+        "at": "2026-12-29",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -21021,7 +21089,7 @@
       "2026-12-24": 52,
       "2026-12-25": 29,
       "2026-12-27": 170,
-      "2026-12-29": 3
+      "2026-12-29": 4
     },
     "goal": 20,
     "reminder": {
