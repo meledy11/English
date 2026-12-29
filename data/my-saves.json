@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:10:29.140Z",
+  "savedAt": "2026-12-29T11:11:59.025Z",
   "summary": {
     "srs": 283,
-    "artifacts": 441,
-    "myCards": 364,
+    "artifacts": 443,
+    "myCards": 366,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8lvzhyo3wj",
+      "type": "ai",
+      "title": "Моя карточка · grammar: устойчивые фразы с back",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Устойчивые фразы с back\n**formula:** back + предлог/наречие: back to, back from, back in, back on, back up\n**Перевод:** Используем, когда речь о возвращении, возврате к прежнему состоянию или поддержке.\n**ex:** I'll be back in ten minutes.\n**exru:** Я вернусь через десять минут.\n**Заметка:** Не путай back (назад, обратно) с again (снова): come back — вернуться, do it again — сделать ещё раз.\n**emoji:** 🔙\n**tone:** c-lav",
+      "at": 1798542703222
+    },
+    {
+      "id": "ai:my8lv1bx6dts",
+      "type": "ai",
+      "title": "Моя карточка · grammar: устойчивые фразы",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Устойчивые фразы с глаголом to be\n**formula:** be + прилагательное/существительное (be tired, be late, be right)\n**Перевод:** Используем, когда состояние или характеристика выражается готовым сочетанием, а не отдельным глаголом.\n**ex:** I'm late — sorry, I was stuck in traffic.\n**exru:** Я опоздал — извини, застрял в пробке.\n**Заметка:** Не говорите «I have late» или «I am agree»: правильно I'm late, I agree (без am).\n**emoji:** 🧩\n**tone:** c-lav",
+      "at": 1798542658941
+    },
     {
       "id": "ai:my8ltwsqkwgh",
       "type": "ai",
@@ -13502,6 +13520,30 @@
     ],
     "phrases": [],
     "grammar": [
+      {
+        "title": "Устойчивые фразы с back",
+        "formula": "back + предлог/наречие: back to, back from, back in, back on, back up",
+        "ru": "Используем, когда речь о возвращении, возврате к прежнему состоянию или поддержке.",
+        "ex": "I'll be back in ten minutes.",
+        "exru": "Я вернусь через десять минут.",
+        "note": "Не путай back (назад, обратно) с again (снова): come back — вернуться, do it again — сделать ещё раз.",
+        "emoji": "🔙",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8lvzhuvwg"
+      },
+      {
+        "title": "Устойчивые фразы с глаголом to be",
+        "formula": "be + прилагательное/существительное (be tired, be late, be right)",
+        "ru": "Используем, когда состояние или характеристика выражается готовым сочетанием, а не отдельным глаголом.",
+        "ex": "I'm late — sorry, I was stuck in traffic.",
+        "exru": "Я опоздал — извини, застрял в пробке.",
+        "note": "Не говорите «I have late» или «I am agree»: правильно I'm late, I agree (без am).",
+        "emoji": "🧩",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8lv1btgx7"
+      },
       {
         "title": "Should — совет и рекомендация",
         "formula": "S + should + V1",
