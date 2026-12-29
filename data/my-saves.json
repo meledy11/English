@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:14:59.118Z",
+  "savedAt": "2026-12-29T11:16:29.186Z",
   "summary": {
     "srs": 284,
-    "artifacts": 447,
-    "myCards": 370,
+    "artifacts": 449,
+    "myCards": 372,
     "words": 209,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8m1vxvp50q",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: Push",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** push\n**ipa:** pʊʃ\n**Перевод:** толкать\n**emoji:** 👉\n\n**items:**\n- **pv:** push for · **Перевод:** добиваться, настаивать на · **ex:** The workers are pushing for higher pay. · **exru:** Рабочие добиваются повышения зарплаты.\n- **pv:** push through · **Перевод:** проталкивать, проводить (закон, решение) · **ex:** They pushed the bill through parliament. · **exru:** Они провели законопроект через парламент.\n- **pv:** push back · **Перевод:** отодвигать; откладывать; давать отпор · **ex:** The meeting was pushed back to Friday. · **exru:** Встречу перенесли на пятницу.\n- **pv:** push aside · **Перевод:** отстранять, отодвигать в сторону · **ex:** He pushed aside his doubts and agreed. · **exru:** Он отбросил сомнения и согласился.\n- **pv:** push on · **Перевод:** продолжать, не останавливаться · **ex:** It was late, but we pushed on. · **exru:** Было поздно, но мы продолжали путь.\n- **pv:** push around · **Перевод:** помыкать, грубо обращаться · **ex:** Stop pushing him around. · **exru:** Хватит им помыкать.\n**tone:** c-lav",
+      "at": 1798542978547
+    },
+    {
+      "id": "ai:my8m13pbctwb",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: put",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** put\n**ipa:** pʊt\n**Перевод:** класть, ставить\n**emoji:** 📥\n\n**items:**\n- **pv:** put off · **Перевод:** откладывать; отбивать желание · **ex:** Don't put off the meeting till Friday. · **exru:** Не откладывай встречу до пятницы.\n- **pv:** put on · **Перевод:** надевать; включать · **ex:** Put on your coat, it's cold. · **exru:** Надень пальто, холодно.\n- **pv:** put up with · **Перевод:** мириться, терпеть · **ex:** I can't put up with this noise. · **exru:** Я не могу терпеть этот шум.\n- **pv:** put out · **Перевод:** тушить; выносить наружу · **ex:** They put out the fire quickly. · **exru:** Они быстро потушили пожар.\n- **pv:** put away · **Перевод:** убирать на место · **ex:** Put away your toys, please. · **exru:** Убери, пожалуйста, свои игрушки.\n- **pv:** put down · **Перевод:** класть, опускать; записывать · **ex:** Put down your phone and listen. · **exru:** Положи телефон и слушай.\n**tone:** c-lav",
+      "at": 1798542941951
+    },
     {
       "id": "ai:my8lzta915kc",
       "type": "ai",
@@ -12169,6 +12187,100 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "push",
+        "ipa": "pʊʃ",
+        "ru": "толкать",
+        "emoji": "👉",
+        "items": [
+          {
+            "pv": "push for",
+            "ru": "добиваться, настаивать на",
+            "ex": "The workers are pushing for higher pay.",
+            "exru": "Рабочие добиваются повышения зарплаты."
+          },
+          {
+            "pv": "push through",
+            "ru": "проталкивать, проводить (закон, решение)",
+            "ex": "They pushed the bill through parliament.",
+            "exru": "Они провели законопроект через парламент."
+          },
+          {
+            "pv": "push back",
+            "ru": "отодвигать; откладывать; давать отпор",
+            "ex": "The meeting was pushed back to Friday.",
+            "exru": "Встречу перенесли на пятницу."
+          },
+          {
+            "pv": "push aside",
+            "ru": "отстранять, отодвигать в сторону",
+            "ex": "He pushed aside his doubts and agreed.",
+            "exru": "Он отбросил сомнения и согласился."
+          },
+          {
+            "pv": "push on",
+            "ru": "продолжать, не останавливаться",
+            "ex": "It was late, but we pushed on.",
+            "exru": "Было поздно, но мы продолжали путь."
+          },
+          {
+            "pv": "push around",
+            "ru": "помыкать, грубо обращаться",
+            "ex": "Stop pushing him around.",
+            "exru": "Хватит им помыкать."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my8m1vxrulw"
+      },
+      {
+        "verb": "put",
+        "ipa": "pʊt",
+        "ru": "класть, ставить",
+        "emoji": "📥",
+        "items": [
+          {
+            "pv": "put off",
+            "ru": "откладывать; отбивать желание",
+            "ex": "Don't put off the meeting till Friday.",
+            "exru": "Не откладывай встречу до пятницы."
+          },
+          {
+            "pv": "put on",
+            "ru": "надевать; включать",
+            "ex": "Put on your coat, it's cold.",
+            "exru": "Надень пальто, холодно."
+          },
+          {
+            "pv": "put up with",
+            "ru": "мириться, терпеть",
+            "ex": "I can't put up with this noise.",
+            "exru": "Я не могу терпеть этот шум."
+          },
+          {
+            "pv": "put out",
+            "ru": "тушить; выносить наружу",
+            "ex": "They put out the fire quickly.",
+            "exru": "Они быстро потушили пожар."
+          },
+          {
+            "pv": "put away",
+            "ru": "убирать на место",
+            "ex": "Put away your toys, please.",
+            "exru": "Убери, пожалуйста, свои игрушки."
+          },
+          {
+            "pv": "put down",
+            "ru": "класть, опускать; записывать",
+            "ex": "Put down your phone and listen.",
+            "exru": "Положи телефон и слушай."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my8m13p6ex6"
+      },
       {
         "verb": "back",
         "ipa": "bæk",
