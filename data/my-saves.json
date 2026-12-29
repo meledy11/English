@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:50:14.181Z",
+  "savedAt": "2026-12-29T12:48:06.590Z",
   "summary": {
     "srs": 286,
-    "artifacts": 456,
-    "myCards": 379,
+    "artifacts": 458,
+    "myCards": 380,
     "words": 210,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8pbpr8z0sc",
+      "type": "ai",
+      "title": "Проще: Волшебные a / an / the и my / your",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "Представь, что a/an — это ярлычок «какой-то один», а the — палец, указывающий на конкретный предмет: «вон тот самый». My/your — это просто «чей»: мой и твой.\n\nПравило на пальцах. Если предмет один и ты говоришь о нём впервые — ставь a или an. An — перед гласным звуком (an apple, an hour — тут «h» не звучит). Если предмет уже известен или ты показываешь на него пальцем — the. My и your ставь вместо артикля, когда говоришь «мой/твой»: my friend, your house. Вместе a и my не ставятся — только одно из двух.\n\nПримеры:\nThis is a book. — Это книга.\nThe book is interesting. — Книга интересная.\nMy friend has an apple. — У моего друга есть яблоко.\n\nЛайфхак: спроси себя «я показываю пальцем на что-то конкретное?» Да — the. Нет, просто называю один предмет — a/an. А если звучит «мой/твой» — сразу my/your, артикль не нужен.",
+      "at": 1798548475940
+    },
+    {
+      "id": "ai:my8na1qu67xj",
+      "type": "ai",
+      "title": "Моя карточка · grammar: I have no doubt that...",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Конструкция I have no doubt that...\n**formula:** S + have/has no doubt (that) + придаточное предложение\n**Перевод:** Используем, чтобы уверенно заявить о своей убеждённости в чём-то.\n**ex:** I have no doubt that she will pass the exam.\n**exru:** Я не сомневаюсь, что она сдаст экзамен.\n**Заметка:** После that идёт обычное предложение с подлежащим и сказуемым; в 3-м лице ед. ч. — has no doubt, а не have.\n**emoji:** ✅\n**tone:** c-lav",
+      "at": 1798545038935
+    },
     {
       "id": "ai:my8n8xrjrjte",
       "type": "ai",
@@ -13854,6 +13872,18 @@
     ],
     "phrases": [],
     "grammar": [
+      {
+        "title": "Конструкция I have no doubt that...",
+        "formula": "S + have/has no doubt (that) + придаточное предложение",
+        "ru": "Используем, чтобы уверенно заявить о своей убеждённости в чём-то.",
+        "ex": "I have no doubt that she will pass the exam.",
+        "exru": "Я не сомневаюсь, что она сдаст экзамен.",
+        "note": "После that идёт обычное предложение с подлежащим и сказуемым; в 3-м лице ед. ч. — has no doubt, а не have.",
+        "emoji": "✅",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8na1qq2u7"
+      },
       {
         "title": "Конструкция I strongly believe that...",
         "formula": "I strongly believe (that) + S + V (полное предложение)",
