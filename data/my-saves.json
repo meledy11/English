@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:48:26.462Z",
+  "savedAt": "2026-12-29T11:49:27.860Z",
   "summary": {
     "srs": 285,
-    "artifacts": 454,
-    "myCards": 377,
+    "artifacts": 455,
+    "myCards": 378,
     "words": 210,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8n7dffjcvp",
+      "type": "ai",
+      "title": "Моя карточка · grammar: I’m sure that",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** I’m sure that — уверенность в факте\n**formula:** S + am/is/are + sure + (that) + S + V (наст. вр.)\n**Перевод:** Говорим, что уверены в чём-то как в факте; после sure можно ставить that или опускать его.\n**ex:** I’m sure that he is at home.\n**exru:** Я уверен, что он дома.\n**Заметка:** Частая ошибка: «I’m sure he will be at home» о текущем факте — для настоящего момента нужен is, а не will.\n**emoji:** ✅\n**tone:** c-lav",
+      "at": 1798544914107
+    },
     {
       "id": "ai:my8n6ak0k7up",
       "type": "ai",
@@ -13836,6 +13845,18 @@
     ],
     "phrases": [],
     "grammar": [
+      {
+        "title": "I’m sure that — уверенность в факте",
+        "formula": "S + am/is/are + sure + (that) + S + V (наст. вр.)",
+        "ru": "Говорим, что уверены в чём-то как в факте; после sure можно ставить that или опускать его.",
+        "ex": "I’m sure that he is at home.",
+        "exru": "Я уверен, что он дома.",
+        "note": "Частая ошибка: «I’m sure he will be at home» о текущем факте — для настоящего момента нужен is, а не will.",
+        "emoji": "✅",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8n7dfbfjp"
+      },
       {
         "title": "It seems to me that…",
         "formula": "It seems to me (that) + S + V",
