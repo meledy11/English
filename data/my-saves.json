@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T10:36:06.327Z",
+  "savedAt": "2026-12-29T10:48:15.936Z",
   "summary": {
     "srs": 283,
-    "artifacts": 433,
-    "myCards": 355,
+    "artifacts": 434,
+    "myCards": 356,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8l1li446yk",
+      "type": "ai",
+      "title": "Моя карточка · grammar: вопросы и отрицания",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Вопросы и отрицания в Present Simple\n**formula:** Do/Does + S + V1? / S + do/does + not + V1\n**Перевод:** Используем для вопросов и отрицаний с действиями в настоящем, когда нет am/is/are или модального глагола.\n**ex:** She doesn't work on Sundays. Does she work on Saturdays?\n**exru:** Она не работает по воскресеньям. Она работает по субботам?\n**Заметка:** С he/she/it — does/doesn't, и глагол без -s: Does he like...? He doesn't like...\n**emoji:** ❓\n**tone:** c-lav",
+      "at": 1798541285404
+    },
     {
       "id": "ai:my8klyjeicad",
       "type": "ai",
@@ -13430,6 +13439,18 @@
     ],
     "phrases": [],
     "grammar": [
+      {
+        "title": "Вопросы и отрицания в Present Simple",
+        "formula": "Do/Does + S + V1? / S + do/does + not + V1",
+        "ru": "Используем для вопросов и отрицаний с действиями в настоящем, когда нет am/is/are или модального глагола.",
+        "ex": "She doesn't work on Sundays. Does she work on Saturdays?",
+        "exru": "Она не работает по воскресеньям. Она работает по субботам?",
+        "note": "С he/she/it — does/doesn't, и глагол без -s: Does he like...? He doesn't like...",
+        "emoji": "❓",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8l1li0ei5"
+      },
       {
         "title": "Неопределённый артикль a/an",
         "formula": "a + согласный звук / an + гласный звук + исчисляемое сущ. в ед. ч.",
