@@ -1134,6 +1134,22 @@
         }
       });
     }
+    /* 🧭 Грамматика A2–B1: 60 правил в 9 темах (grammar-data.js) */
+    if (typeof GRAMMAR_THEMES !== 'undefined' && GRAMMAR_THEMES.length) {
+      GRAMMAR_THEMES.forEach(function (t) {
+        register({
+          id: 'gram-' + t.id, level: 'A2', group: 'Грамматика A2–B1', emoji: t.emoji || '🧭', tone: t.tone || 'c-lav',
+          title: t.title_en, ru: t.title_ru + (t.sub ? ' · ' + t.sub : ''),
+          kind: 'cols',
+          items: function () {
+            return (t.rules || []).map(function (r) {
+              return { en: r.title, ru: (r.formula ? r.formula + ' — ' : '') + r.ru, ex: r.ex, exru: r.exru,
+                emoji: r.emoji || '', n: r.n, note: (r.extra || []).join(' · ') };
+            });
+          }
+        });
+      });
+    }
   }
 
   function tableById(id) {

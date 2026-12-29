@@ -848,6 +848,11 @@ body.night .ch-search-clear { background: #55493a; color: #f3e9d6; }
 .wd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .wd-say { margin-right: 5px; vertical-align: -1px; }
 .wd-head .wd-say { font-size: 18px; margin-right: 7px; }
+/* 🧭 грамматика A2–B1: номер правила, формула-выделение, когда употребляем */
+.gram-num { font-weight: 800; font-size: 12px; background: #274156; color: #fff; border-radius: 6px; padding: 2px 7px; margin-right: 7px; vertical-align: 2px; }
+.gram-formula { font-weight: 800; font-size: 15px; color: #b3402a; margin: 7px 0 2px; }
+.gram-ru { font-size: 13px; color: #45576b; margin-bottom: 6px; }
+.gram-extra li { font-size: 12.5px; }
 .wd-word { font-size: 20px; color: #1b2a38; }
 .wd-tr { font-size: 13px; color: #7a8b9c; }
 .wd-ru { font-size: 15px; color: #2b3f52; }

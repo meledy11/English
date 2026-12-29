@@ -21,7 +21,7 @@
     topics: '🗂 Темы словаря', phrasal: '📓 Фразовые', hubs: '🎁 Сочетания', suffix: '🏷️ Словообразование',
     affixes: '🧬 Приставки и корни', prefixes: '🧬 Приставки и корни', false: '⚠️ Ложные друзья',
     traps: '🇷🇺 Русские ловушки', aux: '🧩 Вспомогательные', life: '🧠 Лайфхаки',
-    adjprep: '🧲 Предлог + прил.', dict: '📖 Словарь', mine: '➕ Моё'
+    adjprep: '🧲 Предлог + прил.', grammar: '🧭 Грамматика', dict: '📖 Словарь', mine: '➕ Моё'
   };
   var POS_RU = {
     verb: 'глагол', noun: 'существительное', adjective: 'прилагательное', adverb: 'наречие',
@@ -320,6 +320,11 @@
     });
     (data('PHRASAL100') || []).forEach(function (x) {
       if (x && x.w) push('phrasal', x.w, x.ru || '', '', x.ex || '', x.exru || '');
+    });
+    (data('GRAMMAR_THEMES') || []).forEach(function (t) {
+      (t.rules || []).forEach(function (r) {
+        push('grammar', r.title || '', r.ru || '', r.formula || '', r.ex || '', r.exru || '', (r.extra || []).join(' '));
+      });
     });
     SEC_INDEX = idx;
     return idx;
@@ -772,6 +777,23 @@
     });
     return out;
   }
+  function richGrammar(w) {
+    var out = '', hits = 0, rx;
+    try { rx = new RegExp('(^|[^a-z\u0430-\u044f])' + String(w).replace(/[^a-z\u0430-\u044f ]/g, '') + '([^a-z\u0430-\u044f]|$)', 'i'); } catch (e) { rx = null; }
+    if (!rx) return '';
+    (data('GRAMMAR_THEMES') || []).forEach(function (t) {
+      (t.rules || []).forEach(function (r) {
+        var hay = [r.title, r.formula, r.ex, (r.extra || []).join(' ')].join(' ');
+        if (!rx.test(hay) && norm(r.title) !== w) return;
+        if (hits >= 4) { hits++; return; }
+        hits++;
+        out += wdHead((r.emoji ? r.emoji + ' ' : '') + (r.n ? (('0' + r.n).slice(-2) + ' · ') : '') + (r.title || '') +
+          (t.title_ru ? ' · ' + t.title_ru : ''));
+        out += wdLine(r.formula || r.title || '', r.ru || '', (r.extra || []).join(' · '), r.ex || '', r.exru || '', false);
+      });
+    });
+    return out + (hits > 4 ? wdMore(hits - 4) : '');
+  }
   function richAux(w) {
     var out = '';
     (data('AUX_CHEATS') || []).forEach(function (a) {
@@ -858,7 +880,8 @@
     var rich = {
       synonyms: richSynonyms, suffix: richSuffix, phrasal: richPhrasal, families: richFamilies,
       linkers: richLinkers, adjprep: richAdjPrep, false: richFalse, traps: richTraps,
-      life: richLife, aux: richAux, topics: richTopics, core: richCore, hubs: richHubs, affixes: richAffixes
+      life: richLife, aux: richAux, topics: richTopics, core: richCore, hubs: richHubs, affixes: richAffixes,
+      grammar: richGrammar
     };
     var built = {};
     Object.keys(rich).forEach(function (sec) {
@@ -1022,7 +1045,7 @@
 
     /* 9. КУДА ПОПАДЁТ (переключаемые чипсы — только в лаборатории) */
     var sectAll = ['core', 'topics', 'aux', 'hubs', 'phrasal', 'families', 'suffix', 'affixes',
-      'synonyms', 'false', 'life', 'adjprep', 'linkers', 'traps'];
+      'synonyms', 'false', 'life', 'grammar', 'adjprep', 'linkers', 'traps'];
     var on = (d.cats || []).slice();
     function chip(c, isOn, muted) {
       return '<button type="button" class="wd-chip wd-cat' + (isOn ? ' on' : '') + (muted ? ' wd-cat-off' : '') +

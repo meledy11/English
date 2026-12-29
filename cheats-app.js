@@ -875,7 +875,7 @@
 
   /* тип и категория: что выбрала пользовательница, иначе решает ИИ/правило */
   var CAT_SET = ['families', 'synonyms', 'linkers', 'core', 'topics', 'phrasal', 'hubs', 'suffix',
-    'prefixes', 'affixes', 'aux', 'life', 'adjprep', 'false', 'traps', 'mine', 'sentences', 'text'];
+    'prefixes', 'affixes', 'aux', 'life', 'grammar', 'adjprep', 'false', 'traps', 'mine', 'sentences', 'text'];
   function readWordKind(first) {
     var sel = document.getElementById('addWordKind');
     var v = sel ? sel.value : '';
@@ -1417,7 +1417,8 @@
     phrasal: 'глагол, например: take, look',
     affixes: 'приставка, суффикс или корень: re-, -ness, port',
     phrases: 'фраза целиком, например: take a nap, as soon as',
-    life: 'тема лайфхака, например: произношение -ed'
+    life: 'тема лайфхака, например: произношение -ed',
+    grammar: 'правило или время, например: Present Perfect, will + V1'
   };
   var MY_SECTION_TIP = {
     families: 'ИИ соберёт семью: приставки, суффиксы, перевод каждой формы и примеры.',
@@ -1434,7 +1435,8 @@
     phrasal: 'ИИ соберёт 5–6 фразовых глаголов от этого глагола.',
     affixes: 'ИИ сделает карточку: что значит, с какими словами живёт, примеры.',
     phrases: 'ИИ добавит фразу с переводом и примером — в «Фразы» и в повторение.',
-    life: 'ИИ сформулирует правило-лайфхак с примером.'
+    life: 'ИИ сформулирует правило-лайфхак с примером.',
+    grammar: 'ИИ соберёт карточку правила: формулу, пример и мини-подсказку.'
   };
 
   function myCardBar(sec) {
@@ -1530,6 +1532,7 @@
     false: ['w', 'ru'], traps: ['wrong', 'right'], linkers: ['en', 'ru'],
     adjprep: ['adj', 'prep'], core: ['en', 'ru'], topics: ['title', 'items'],
     aux: ['aux'], hubs: ['title_en', 'items'], phrasal: ['verb', 'items'], life: ['title', 'text'],
+    grammar: ['title', 'formula'],
     affixes: ['affix', 'words']
   };
   /* 🧬 аффиксы от ИИ: приводим слова/корень к общему виду карточки */
@@ -2501,6 +2504,32 @@
         say(it.adj) + '</div>';
     });
     html += '</div></article>';
+    return html;
+  }
+
+  /* 🧭 грамматика A2–B1: формула подсвечена, пример с озвучкой, мини-подсказки списком */
+  function grammarCard(r, tone) {
+    var mine = !!r.mine;
+    var num = r.n ? ('0' + r.n).slice(-2) : '✎';
+    var html = '<article class="ch-card gram-card' + (mine ? ' my-card' : '') + '">';
+    html += '<div class="ch-head">' + sticker(r.emoji || '🧭', r.tone || tone || 'c-lav') +
+      '<div class="ch-headtxt"><h3 class="ch-word"><span class="gram-num">' + num + '</span>' + esc(r.title || '') + '</h3>' +
+      '<div class="ch-sub"><span class="ch-ru ru">грамматика A2–B1</span>' +
+      (mine ? ' <span class="ch-tag ch-tag-mine">моё</span>' : '') + '</div></div>' +
+      '<div class="ch-headbtns">' + (mine ? myDelChip('grammar', r.id) : '') +
+      fav({ id: 'cheat:gram:' + (r.n || slug(r.title || '')), type: 'other', title: r.title, subtitle: r.formula, translation: r.ru, speakText: r.ex || r.title, note: 'Грамматика A2–B1' }) +
+      say(r.ex || r.title) + '</div></div>';
+    if (r.formula) html += '<div class="gram-formula">' + esc(r.formula) + '</div>';
+    if (r.ru) html += '<div class="gram-ru ru">' + esc(r.ru) + '</div>';
+    if (r.ex) {
+      html += '<div class="ch-ex"><div class="ch-ex-main"><span class="ch-en">' + esc(r.ex) + '</span>' +
+        (r.exru ? '<span class="ch-ex-ru ru">' + esc(r.exru) + '</span>' : '') + '</div>' + say(r.ex) + '</div>';
+    }
+    var extra = r.extra || (r.note ? [r.note] : []);
+    if (extra.length) {
+      html += '<ul class="ch-rules gram-extra">' + extra.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    }
+    html += '</article>';
     return html;
   }
 
@@ -3526,6 +3555,30 @@
             items: [{ adj: x.adj, ru: x.ru || '', ex: x.ex || '', exru: x.exru || '', mine: x.mine, id: x.id }] };
         })).map(adjPrepCard).join('') + '</div>';
     }
+    if (id === 'grammar' && typeof GRAMMAR_THEMES !== 'undefined') {
+      var gThemes = GRAMMAR_THEMES || [];
+      var gTotal = gThemes.reduce(function (s, t) { return s + (t.rules || []).length; }, 0);
+      var myGram = myAll('grammar');
+      var htmlG = sectionHead('🧭', 'Грамматика A2–B1', gTotal + myGram.length) +
+        '<div class="t-note">🧭 <b>60 правил в 9 темах — от шести времён до пассива и косвенной речи.</b> ' +
+        'Формула подсвечена, под ней — когда употребляем и пример с озвучкой 🔊; ниже — мини-подсказки: отрицание, вопрос или типичная ошибка.</div>' +
+        myCardBar('grammar');
+      if (myGram.length) {
+        htmlG += '<details class="ch-core-band my-band" open><summary><span class="ch-core-title">➕ Мои правила</span>' +
+          '<span class="ch-core-count">' + myGram.length + '</span></summary>' +
+          '<div class="ch-band-list">' + myGram.map(function (r) { return grammarCard(Object.assign({}, r, { mine: true }), 'c-cream'); }).join('') + '</div></details>';
+      }
+      gThemes.forEach(function (t, ti) {
+        htmlG += '<details class="ch-core-band gram-band"' + (ti === 0 ? ' open' : '') + '>' +
+          '<summary><span class="ch-core-title">' + (t.emoji || '🧭') + ' ' + esc(t.title_ru) + '</span>' +
+          '<span class="ch-core-count">' + (t.rules || []).length + ' правил</span></summary>' +
+          '<div class="ch-core-note">' + esc(t.title_en) + (t.sub ? ' · ' + esc(t.sub) : '') + '</div>' +
+          (t.hint ? '<div class="t-note gram-hint">💡 ' + esc(t.hint) + '</div>' : '') +
+          '<div class="ch-band-list">' + (t.rules || []).map(function (r) { return grammarCard(r, t.tone); }).join('') + '</div>' +
+          '</details>';
+      });
+      return htmlG;
+    }
     if (id === 'traps' && typeof RU_TRAPS !== 'undefined') {
       var trAll = RU_TRAPS.concat(myAll('traps'));
       return sectionHead('🇷🇺', 'Русские ловушки', trAll.length) +
@@ -3551,6 +3604,7 @@
     { id: 'adjprep', emoji: '🧲', title: 'Предлог + прил.' },
     { id: 'linkers', emoji: '🔗', title: 'Связки' },
     { id: 'traps', emoji: '🇷🇺', title: 'Русские ловушки' },
+    { id: 'grammar', emoji: '🧭', title: 'Грамматика A2–B1' },
     /* полка «мои инструменты» — всегда в конце, чтобы не искать */
     { id: 'dict', emoji: '📖', title: 'Все слова' },
     { id: 'mine', emoji: '➕', title: 'Мои слова' },
@@ -4769,7 +4823,7 @@
     prefixes: '🧬 приставки', affixes: '🧬 приставки и корни', phrases: '💬 фразы',
     traps: '🇷🇺 ловушки', ai: '🎓 от ИИ', mine: '➕ моё',
     sentences: '💬 предложение', text: '📄 текст', adjprep: '🧲 предлог + прил.', false: '⚠️ ложный друг',
-    life: '🧠 лайфхаки', aux: '🧩 вспомогательные',
+    life: '🧠 лайфхаки', aux: '🧩 вспомогательные', grammar: '🧭 грамматика',
     dict: '📖 словарь', hubs: '🎁 сочетания'
   };
   function isOwn(c) { return !!(c && (c.own || c.cat === 'ai' || !c.cat)); }

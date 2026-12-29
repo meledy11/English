@@ -21,7 +21,7 @@
   'use strict';
 
   var KEY = 'enMyCards:v1';
-  var SECTIONS = ['core', 'topics', 'aux', 'hubs', 'phrasal', 'families', 'suffix', 'synonyms', 'false', 'traps', 'linkers', 'adjprep', 'life', 'affixes', 'phrases'];
+  var SECTIONS = ['core', 'topics', 'aux', 'hubs', 'phrasal', 'families', 'suffix', 'synonyms', 'false', 'traps', 'linkers', 'adjprep', 'life', 'grammar', 'affixes', 'phrases'];
 
   function read() {
     var d = null;

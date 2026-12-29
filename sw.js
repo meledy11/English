@@ -4,7 +4,7 @@
 // кэш — офлайн-фолбэк и обновление в фоне.
 // ═══════════════════════════════════════════════════════════
 
-const CACHE_VERSION = 'english-cards-v164';
+const CACHE_VERSION = 'english-cards-v165';
 const CACHE_NAME = `${CACHE_VERSION}-cache`;
 
 // Файлы для предзагрузки (важно: одного 404 не должно быть —
@@ -49,6 +49,7 @@ const PRECACHE_ASSETS = [
   './tables2-data.js',
   './banks-data.js',
   './tables3-data.js',
+  './grammar-data.js',
   './tables-app.js',
   './cheats-data.js',
   './core-data.js',
