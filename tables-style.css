@@ -320,6 +320,20 @@ body.hide-ru .tf-ru.ru-shown{ filter:none; user-select:auto; }
 }
 .t-ph .exbox b{ color:#d6396f; }
 .t-ph .say{ display:flex; gap:8px; justify-content:center; }
+/* 📚 Богатые карточки новых плакатов (kind rich): номер, формула, подсказка */
+.t-rich-card{ position:relative; }
+.t-rich-num{
+  position:absolute; top:-2px; left:-2px; min-width:32px; height:32px; border-radius:999px;
+  background:#d6396f; color:#fff; font-weight:900; font-size:.8rem; padding:0 6px;
+  display:flex; align-items:center; justify-content:center; z-index:1;
+}
+.t-rich-formula{
+  text-align:center; font-weight:900; font-size:.95rem; color:#b3402a;
+  background:#fdf0e7; border:1.5px dashed #e0a184; border-radius:10px; padding:5px 8px;
+}
+.t-rich-note{ font-size:.78rem; color:#7a6a55; background:#fbf6ea; border-radius:10px; padding:6px 8px; line-height:1.35; }
+.t-ph .bar b.t-rich-hl{ color:#b3402a; }
+
 
 /* Круглая кнопка озвучки */
 .t-say-btn{

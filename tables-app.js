@@ -1140,11 +1140,11 @@
         register({
           id: 'gram-' + t.id, level: 'A2', group: 'Грамматика A2–B1', emoji: t.emoji || '🧭', tone: t.tone || 'c-lav',
           title: t.title_en, ru: t.title_ru + (t.sub ? ' · ' + t.sub : ''),
-          kind: 'cols',
+          kind: 'rich',
           items: function () {
             return (t.rules || []).map(function (r) {
-              return { en: r.title, ru: (r.formula ? r.formula + ' — ' : '') + r.ru, ex: r.ex, exru: r.exru,
-                emoji: r.emoji || '', n: r.n, note: (r.extra || []).join(' · ') };
+              return { en: r.title, ru: r.ru, formula: r.formula, ex: r.ex, exru: r.exru,
+                emoji: r.emoji || '', badge: ('0' + r.n).slice(-2), note: (r.extra || []).join(' · ') };
             });
           }
         });
@@ -1155,7 +1155,8 @@
       POSTERS_RU.forEach(function (p) {
         register({
           id: p.id, level: p.level, group: p.group, emoji: p.emoji || '📚', tone: p.tone || 'c-cream',
-          title: p.title, ru: p.ru || '', kind: 'cols',
+          title: p.title, ru: p.ru || '', kind: 'rich', num: !!p.num, sections: p.sections || null,
+          exLabel: (typeof p.exLabel !== 'undefined' ? p.exLabel : undefined),
           items: function () { return p.items || []; }
         });
       });
@@ -1357,6 +1358,7 @@
   function kindHtml(t) {
     switch (t.kind) {
       case 'phrasal': return viewPhrasal(t);
+      case 'rich': return viewRich(t);
       case 'scenes': return viewScenes(t);
       case 'donut': return viewDonuts(t);
       case 'fixed': return viewFixed(t);
@@ -1393,6 +1395,71 @@
     if (all.length > items.length) {
       html += '<div style="text-align:center;margin:14px 0;"><button type="button" class="t-pill" data-t-action="more">⬇ Показать ещё (' + (all.length - items.length) + ')</button></div>';
     }
+    return html;
+  }
+
+
+  /* 📚 Богатые карточки новых плакатов (kind 'rich'): секции, номера, выделение ключевой фразы */
+  function hlRich(escapedText, hl) {
+    var h = String(hl || '').trim();
+    if (!h) return escapedText;
+    try {
+      var re = new RegExp(esc(h).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+      return escapedText.replace(re, function (m) { return '<b class="t-rich-hl">' + m + '</b>'; });
+    } catch (e) { return escapedText; }
+  }
+  function exLabelOf(t, it) {
+    if (typeof it.exLabel !== 'undefined') return it.exLabel;
+    if (typeof t.exLabel !== 'undefined') return t.exLabel;
+    return 'Example:';
+  }
+  function viewRich(t) {
+    var all = t.items() || [];
+    var groups = [];
+    if (t.sections && t.sections.length) {
+      var idx = 0;
+      t.sections.forEach(function (s) {
+        var n = Math.max(0, s.n || 0);
+        groups.push({ name: s.name || '', emoji: s.emoji || '', hint: s.hint || '', items: all.slice(idx, idx + n) });
+        idx += n;
+      });
+      if (idx < all.length) groups.push({ name: '', emoji: '', hint: '', items: all.slice(idx) });
+    } else {
+      groups.push({ name: '', emoji: '', hint: '', items: all });
+    }
+    var html = '', gnum = 0;
+    groups.forEach(function (g) {
+      if (g.name) {
+        html += '<div class="t-section"><h3>' + (g.emoji ? esc(g.emoji) + ' ' : '') + esc(g.name) +
+          ' <span class="badge">' + g.items.length + '</span></h3></div>' +
+          (g.hint ? '<div class="t-note">' + esc(g.hint) + '</div>' : '');
+      }
+      html += '<div class="t-ph-grid">';
+      g.items.forEach(function (it) {
+        gnum++;
+        var badge = it.badge || (t.num ? String(gnum) : '');
+        var art = it.emoji ? '<div class="art">' + esc(it.emoji) + '</div>' :
+          '<div class="art pv-art">' + pvMini(it.en) + '</div>';
+        html += '<div class="t-ph t-rich-card">' +
+          (badge ? '<div class="t-rich-num">' + esc(badge) + '</div>' : '') +
+          art +
+          '<div class="bar">' + hlRich(esc(cap(it.en)), it.hl) + '</div>' +
+          (it.formula ? '<div class="t-rich-formula">' + esc(it.formula) + '</div>' : '') +
+          (ipa(it.en) ? '<div class="ipa t-ipa">[' + esc(ipa(it.en)) + ']</div>' : '') +
+          (it.sub ? '<div class="en">' + esc(it.sub) + '</div>' : '') +
+          (it.ru ? '<div class="t-ph-ru ru">' + esc(it.ru) + '</div>' : '');
+        if (it.ex) {
+          var lbl = exLabelOf(t, it);
+          var exHl = (it.hl && String(it.ex).toLowerCase().indexOf(String(it.hl).toLowerCase()) !== -1) ? it.hl : it.en;
+          html += '<div class="exbox">' + (lbl ? '<b>' + esc(lbl) + '</b> ' : '') + hlRich(esc(it.ex), exHl) +
+            (it.exru ? '<div class="ru" style="margin-top:4px;">' + esc(it.exru) + '</div>' : '') + '</div>';
+        }
+        if (it.note) html += '<div class="t-rich-note">💡 ' + esc(it.note) + '</div>';
+        html += '<div class="say">' + sayBtn(it.en, '🔊') + (it.ex ? sayBtn(it.ex, '🔈') : '') + '</div>' +
+          '</div>';
+      });
+      html += '</div>';
+    });
     return html;
   }
 
