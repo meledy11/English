@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T10:51:15.092Z",
+  "savedAt": "2026-12-29T11:08:59.852Z",
   "summary": {
     "srs": 283,
-    "artifacts": 437,
-    "myCards": 360,
+    "artifacts": 439,
+    "myCards": 362,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8ls9c102ij",
+      "type": "ai",
+      "title": "Моя карточка · grammar: предлоги времени",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Предлоги времени at / on / in\n**formula:** at + время; on + день/дата; in + месяц/год/часть дня\n**Перевод:** at — точное время, on — дни и даты, in — месяцы, годы, сезоны и части дня.\n**ex:** The meeting is at 9 a.m. on Monday in January.\n**exru:** Встреча в 9 утра в понедельник в январе.\n**Заметка:** Частая ошибка: in Monday, at January — запомни: on Monday, in January; но at night, in the morning.\n**emoji:** 🕒\n**tone:** c-lav",
+      "at": 1798542529345
+    },
+    {
+      "id": "ai:my8l5u950vjn",
+      "type": "ai",
+      "title": "Моя карточка · grammar: все модальные глаголы и правила к ним",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Модальные глаголы: общие правила\n**formula:** S + modal (can/must/should/may) + V1; отрицание: modal + not + V1; вопрос: modal + S + V1?\n**Перевод:** Модальные глаголы выражают возможность, обязанность, разрешение и совет и не меняются по лицам и числам.\n**ex:** She must finish the report today.\n**exru:** Она должна закончить отчёт сегодня.\n**Заметка:** После модального — только инфинитив без to (кроме have to, ought to); нет -s в 3-м лице и нет do/does в вопросах и отрицаниях.\n**emoji:** 🔑\n**tone:** c-lav",
+      "at": 1798541483369
+    },
     {
       "id": "ai:my8l4zggkitc",
       "type": "ai",
@@ -13466,6 +13484,30 @@
     ],
     "phrases": [],
     "grammar": [
+      {
+        "title": "Предлоги времени at / on / in",
+        "formula": "at + время; on + день/дата; in + месяц/год/часть дня",
+        "ru": "at — точное время, on — дни и даты, in — месяцы, годы, сезоны и части дня.",
+        "ex": "The meeting is at 9 a.m. on Monday in January.",
+        "exru": "Встреча в 9 утра в понедельник в январе.",
+        "note": "Частая ошибка: in Monday, at January — запомни: on Monday, in January; но at night, in the morning.",
+        "emoji": "🕒",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8ls9bxu3t"
+      },
+      {
+        "title": "Модальные глаголы: общие правила",
+        "formula": "S + modal (can/must/should/may) + V1; отрицание: modal + not + V1; вопрос: modal + S + V1?",
+        "ru": "Модальные глаголы выражают возможность, обязанность, разрешение и совет и не меняются по лицам и числам.",
+        "ex": "She must finish the report today.",
+        "exru": "Она должна закончить отчёт сегодня.",
+        "note": "После модального — только инфинитив без to (кроме have to, ought to); нет -s в 3-м лице и нет do/does в вопросах и отрицаниях.",
+        "emoji": "🔑",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8l5u915ue"
+      },
       {
         "title": "Модальный глагол can",
         "formula": "S + can + V1 (без to)",
