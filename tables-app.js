@@ -866,10 +866,17 @@
       ]
     },
     {
-      title: 'BE', emoji: '🅱️', rules: ['am / is / are — настоящее', 'was / were — прошедшее', 'Continuous и пассив'], examples: [
+      title: 'BE', emoji: '🅱️', rules: ['am / is / are — настоящее', 'was / were — прошедшее', 'will be — будущее', 'Continuous и пассив'], examples: [
         { h: 'She <em>is</em> at home.', ru: 'Она дома.' },
         { h: 'I <em>am</em> tired today.', ru: 'Я сегодня устал.' },
         { h: 'They <em>were</em> at home yesterday.', ru: 'Вчера они были дома.' }
+      ]
+    },
+    {
+      title: 'WILL', emoji: '🔮', rules: ['Будущее время: will + V1', 'Одинаков для всех лиц', 'После will глагол без -s и без -ed'], examples: [
+        { h: 'I <em>will</em> help you.', ru: 'Я тебе помогу.' },
+        { h: 'She <em>will</em> come tomorrow.', ru: 'Она придёт завтра.' },
+        { h: '<em>Will</em> they win?', ru: 'Они выиграют?' }
       ]
     }
   ];
@@ -909,7 +916,7 @@
 
     register({
       id: 'aux', level: 'A1', group: 'Глаголы', emoji: '🧩', tone: 'c-pink',
-      title: 'DO · DOES · DID · HAS · HAVE · HAD · BE', ru: 'Вспомогательные глаголы: правила и примеры',
+      title: 'DO · DOES · DID · HAS · HAVE · HAD · BE · WILL', ru: 'Вспомогательные глаголы: правила и примеры',
       kind: 'aux',
       items: function () {
         var out = [];
@@ -1775,6 +1782,66 @@
         { who: ['he', 'she', 'it'], ex: ['He was at home.', 'She did her best.', 'He had a cold last week.'] },
         { who: ['you', 'we', 'they'], ex: ['We were happy.', 'They did nothing.', 'We had a good time.'] }
       ]
+    },
+    {
+      key: 'future',
+      title: 'Будущее время · Future Simple',
+      note: 'will be / will do / will have · will одинаков для всех лиц',
+      cols: [
+        { head: 'be', ru: 'будет (will be)', forms: ['will be', 'will be', 'will be'] },
+        { head: 'do', ru: 'будет делать (will do)', forms: ['will do', 'will do', 'will do'] },
+        { head: 'have', ru: 'будет иметь (will have)', forms: ['will have', 'will have', 'will have'] }
+      ],
+      rows: [
+        { who: ['I'], ex: ['I will be at home.', 'I will do my homework.', 'I will have time.'] },
+        { who: ['he', 'she', 'it'], ex: ['She will be a teacher.', 'He will do his work.', 'She will have a new phone.'] },
+        { who: ['you', 'we', 'they'], ex: ['They will be my friends.', 'We will do it together.', 'They will have two children.'] }
+      ]
+    },
+    {
+      key: 'present-perfect',
+      title: 'Настоящее завершённое · Present Perfect',
+      note: 'have / has + V3: have been · have done · have had',
+      cols: [
+        { head: 'be', ru: 'был когда-то (have been)', forms: ['have been', 'has been', 'have been'] },
+        { head: 'do', ru: 'сделал (have done)', forms: ['have done', 'has done', 'have done'] },
+        { head: 'have', ru: 'имел (have had)', forms: ['have had', 'has had', 'have had'] }
+      ],
+      rows: [
+        { who: ['I'], ex: ['I have been to London.', 'I have done my homework.', 'I have had breakfast.'] },
+        { who: ['he', 'she', 'it'], ex: ['She has been a teacher for ten years.', 'He has done his work.', 'She has had a cold.'] },
+        { who: ['you', 'we', 'they'], ex: ['They have been my friends for years.', 'We have done it together.', 'They have had two children.'] }
+      ]
+    },
+    {
+      key: 'past-perfect',
+      title: 'Прошедшее завершённое · Past Perfect',
+      note: 'had + V3 для всех лиц: had been · had done · had had',
+      cols: [
+        { head: 'be', ru: 'был раньше (had been)', forms: ['had been', 'had been', 'had been'] },
+        { head: 'do', ru: 'сделал раньше (had done)', forms: ['had done', 'had done', 'had done'] },
+        { head: 'have', ru: 'имел раньше (had had)', forms: ['had had', 'had had', 'had had'] }
+      ],
+      rows: [
+        { who: ['I'], ex: ['I had been to London before.', 'I had done my homework before dinner.', 'I had had breakfast before seven.'] },
+        { who: ['he', 'she', 'it'], ex: ['She had been a teacher before 2020.', 'He had done his work before noon.', 'She had had a cold before the trip.'] },
+        { who: ['you', 'we', 'they'], ex: ['They had been friends before school.', 'We had done it together before.', 'They had had two children before moving.'] }
+      ]
+    },
+    {
+      key: 'future-perfect',
+      title: 'Будущее завершённое · Future Perfect',
+      note: 'will have + V3 для всех лиц: will have been · will have done · will have had',
+      cols: [
+        { head: 'be', ru: 'побывал к тому времени (will have been)', forms: ['will have been', 'will have been', 'will have been'] },
+        { head: 'do', ru: 'сделает к тому времени (will have done)', forms: ['will have done', 'will have done', 'will have done'] },
+        { head: 'have', ru: 'будет иметь к тому времени (will have had)', forms: ['will have had', 'will have had', 'will have had'] }
+      ],
+      rows: [
+        { who: ['I'], ex: ['I will have been to London by June.', 'I will have done my homework by evening.', 'I will have had breakfast by eight.'] },
+        { who: ['he', 'she', 'it'], ex: ['She will have been a teacher for ten years by May.', 'He will have done his work by noon.', 'She will have had lunch by two.'] },
+        { who: ['you', 'we', 'they'], ex: ['They will have been friends for years by then.', 'We will have done it together by Friday.', 'They will have had two children by then.'] }
+      ]
     }
   ];
 
@@ -1809,6 +1876,21 @@
       ['I had breakfast at seven.', 'Я позавтракал в семь.'],
       ['He had a cold last week.', 'На прошлой неделе он простудился.'],
       ['We had a good time.', 'Мы хорошо провели время.']
+    ] },
+    { head: 'be · будущее', emoji: '🔮', items: [
+      ['I will be at home.', 'Я буду дома.'],
+      ['She will be a teacher.', 'Она будет учителем.'],
+      ['They will be my friends.', 'Они будут моими друзьями.']
+    ] },
+    { head: 'do · будущее', emoji: '🔮', items: [
+      ['I will do my homework.', 'Я сделаю домашнее задание.'],
+      ['He will do his work.', 'Он сделает свою работу.'],
+      ['We will do it together.', 'Мы сделаем это вместе.']
+    ] },
+    { head: 'have · будущее', emoji: '🔮', items: [
+      ['I will have a car.', 'У меня будет машина.'],
+      ['She will have a new phone.', 'У неё будет новый телефон.'],
+      ['They will have two children.', 'У них будет двое детей.']
     ] }
   ];
 
@@ -1850,7 +1932,8 @@
     /* правило-плашка */
     html += '<div class="t-note aux-hint">💡 После <b>does</b> и <b>did</b> у глагола нет <b>-s</b> и нет <b>-ed</b>: ' +
       'Does she <b>work</b>? · Did she <b>work</b>? А <b>am · is · are · was · were</b> в вопросе идут вперёд сами: ' +
-      'Is she…? · Were they…?</div>';
+      'Is she…? · Were they…? В будущем везде <b>will</b> + глагол без изменений: <b>will be · will do · will have</b> — одинаково для всех лиц (she will, they will). ' +
+      'Perfect — это <b>have / has / had + V3</b>: <b>has done</b>, <b>had been</b>, <b>will have done</b>. Continuous — это <b>be + V-ing</b>: <b>is doing</b> · <b>was doing</b> · <b>will be doing</b>.</div>';
 
     /* вопрос и отрицание */
     html += '<div class="t-section aux-block"><h3>❓ Вопрос и отрицание</h3><div class="aux-qa">';
@@ -1863,7 +1946,9 @@
     html += '</div></div>';
 
     /* примеры */
-    html += '<div class="t-section"><h3>📚 Примеры к таблице <span class="badge">18</span></h3><div class="aux-ex-grid">';
+    var exCount = 0;
+    AUX_EXAMPLES.forEach(function (b) { exCount += (b.items || []).length; });
+    html += '<div class="t-section"><h3>📚 Примеры к таблице <span class="badge">' + exCount + '</span></h3><div class="aux-ex-grid">';
     AUX_EXAMPLES.forEach(function (b) {
       html += '<div class="aux-ex-card"><h4>' + b.emoji + ' ' + esc(b.head) + '</h4>';
       b.items.forEach(function (it) {
