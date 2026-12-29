@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T15:58:11.736Z",
+  "savedAt": "2026-12-29T18:31:05.748Z",
   "summary": {
     "srs": 288,
-    "artifacts": 468,
-    "myCards": 383,
+    "artifacts": 469,
+    "myCards": 384,
     "words": 211,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my91ksuyk6in",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: showed",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** show\n**ipa:** ʃəʊ\n**Перевод:** показывать\n**emoji:** 👀\n\n**items:**\n- **pv:** show off · **Перевод:** хвастаться, выпендриваться · **ex:** He likes to show off his new car. · **exru:** Он любит хвастаться своей новой машиной.\n- **pv:** show up · **Перевод:** появляться, приходить · **ex:** She showed up an hour late. · **exru:** Она появилась на час позже.\n- **pv:** show around · **Перевод:** проводить экскурсию, показывать место · **ex:** Let me show you around the office. · **exru:** Позвольте показать вам офис.\n- **pv:** show in · **Перевод:** проводить внутрь, впускать · **ex:** The secretary showed me in. · **exru:** Секретарь проводила меня внутрь.\n- **pv:** show out · **Перевод:** провожать до выхода · **ex:** He showed the guests out. · **exru:** Он проводил гостей до выхода.\n- **pv:** show through · **Перевод:** просвечивать, быть заметным сквозь · **ex:** The stains show through the paint. · **exru:** Пятна просвечивают сквозь краску.\n**tone:** c-lav",
+      "at": 1798569055258
+    },
     {
       "id": "ai:my8w4685pvi2",
       "type": "ai",
@@ -12559,6 +12568,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "show",
+        "ipa": "ʃəʊ",
+        "ru": "показывать",
+        "emoji": "👀",
+        "items": [
+          {
+            "pv": "show off",
+            "ru": "хвастаться, выпендриваться",
+            "ex": "He likes to show off his new car.",
+            "exru": "Он любит хвастаться своей новой машиной."
+          },
+          {
+            "pv": "show up",
+            "ru": "появляться, приходить",
+            "ex": "She showed up an hour late.",
+            "exru": "Она появилась на час позже."
+          },
+          {
+            "pv": "show around",
+            "ru": "проводить экскурсию, показывать место",
+            "ex": "Let me show you around the office.",
+            "exru": "Позвольте показать вам офис."
+          },
+          {
+            "pv": "show in",
+            "ru": "проводить внутрь, впускать",
+            "ex": "The secretary showed me in.",
+            "exru": "Секретарь проводила меня внутрь."
+          },
+          {
+            "pv": "show out",
+            "ru": "провожать до выхода",
+            "ex": "He showed the guests out.",
+            "exru": "Он проводил гостей до выхода."
+          },
+          {
+            "pv": "show through",
+            "ru": "просвечивать, быть заметным сквозь",
+            "ex": "The stains show through the paint.",
+            "exru": "Пятна просвечивают сквозь краску."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my91ksuttck"
+      },
       {
         "verb": "go",
         "ipa": "ɡəʊ",
