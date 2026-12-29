@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:19:55.913Z",
+  "savedAt": "2026-12-29T11:22:30.141Z",
   "summary": {
     "srs": 285,
-    "artifacts": 450,
-    "myCards": 373,
+    "artifacts": 451,
+    "myCards": 374,
     "words": 210,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8m9n4zqqg8",
+      "type": "ai",
+      "title": "Моя карточка · hubs: sit",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** sit\n**emoji:** 🪑\n\n**items:**\n- **w:** sit down · **Перевод:** садиться, сесть · **ex:** Please sit down and wait a minute.\n- **w:** sit up · **Перевод:** сесть прямо; засидеться допоздна · **ex:** Sit up straight, the doctor is coming.\n- **w:** sit back · **Перевод:** откинуться; расслабиться, не вмешиваться · **ex:** Sit back and enjoy the show.\n- **w:** sit in on · **Перевод:** присутствовать (на занятии, встрече) в качестве наблюдателя · **ex:** Can I sit in on your class tomorrow?\n- **w:** sit out · **Перевод:** пропустить, не участвовать (в танце, игре) · **ex:** He sat out the next round with a bad knee.\n- **w:** sit for · **Перевод:** позировать (художнику); сдавать (экзамен) · **ex:** She sat for her portrait last week.\n**tone:** c-lav",
+      "at": 1798543340387
+    },
     {
       "id": "ai:my8m43gwdpd9",
       "type": "ai",
@@ -11420,6 +11429,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "sit",
+        "emoji": "🪑",
+        "items": [
+          {
+            "w": "sit down",
+            "ru": "садиться, сесть",
+            "ex": "Please sit down and wait a minute."
+          },
+          {
+            "w": "sit up",
+            "ru": "сесть прямо; засидеться допоздна",
+            "ex": "Sit up straight, the doctor is coming."
+          },
+          {
+            "w": "sit back",
+            "ru": "откинуться; расслабиться, не вмешиваться",
+            "ex": "Sit back and enjoy the show."
+          },
+          {
+            "w": "sit in on",
+            "ru": "присутствовать (на занятии, встрече) в качестве наблюдателя",
+            "ex": "Can I sit in on your class tomorrow?"
+          },
+          {
+            "w": "sit out",
+            "ru": "пропустить, не участвовать (в танце, игре)",
+            "ex": "He sat out the next round with a bad knee."
+          },
+          {
+            "w": "sit for",
+            "ru": "позировать (художнику); сдавать (экзамен)",
+            "ex": "She sat for her portrait last week."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my8m9n4vr2q"
+      },
       {
         "title_en": "love",
         "emoji": "❤️",
