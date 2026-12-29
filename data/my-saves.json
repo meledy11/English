@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T12:54:54.457Z",
+  "savedAt": "2026-12-29T12:56:30.621Z",
   "summary": {
     "srs": 286,
-    "artifacts": 459,
+    "artifacts": 461,
     "myCards": 380,
     "words": 210,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8pmjg4z5pu",
+      "type": "ai",
+      "title": "Вопрос учителю: Напиши таблицу с примерами и приставками по теме",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "{\"short\":\"Приставок здесь нет: множественное число образуют окончания -s/-es, а this меняется на these.\",\"table\":{\"head\":[\"Один (ед. ч.)\",\"Много (мн. ч.)\",\"Правило\"],\"rows\":[[\"a book\",\"books\",\"+ -s\"],[\"a box\",\"boxes\",\"после -x, -s, -sh, -ch: + -es\"],[\"a bus\",\"buses\",\"после -s: + -es\"],[\"this cat\",\"these cats\",\"this → these\"]],\"example\":\"This is a box. — These are boxes. — Это коробка. — Это коробки.\",\"tip\":\"-es после шипящих и -s; this → these, is → are.\",\"words\":[{\"en\":\"this\",\"ru\":\"этот, эта, это\"},{\"en\":\"these\",\"ru\":\"эти\"},{\"en\":\"box — boxes\",\"ru\":\"коробка — коробки\"},{\"en\":\"bus — buses\",\"ru\":\"автобус — автобусы\"}]}",
+      "at": 1798548980980
+    },
+    {
+      "id": "ai:my8pllbfkhkp",
+      "type": "ai",
+      "title": "Примеры: Один — много: -s / -es и this → these",
+      "kind": "lesson",
+      "tab": "tab33",
+      "body": "This book is new. — Эта книга новая.\nThese books are on the desk. — Эти книги на столе.\nThis box is small. — Эта коробка маленькая.\nThese boxes are heavy. — Эти коробки тяжёлые.\nThis city is big. — Этот город большой.\nThese cities are in Russia. — Эти города в России.",
+      "at": 1798548936747
+    },
     {
       "id": "ai:my8pkh6ds728",
       "type": "ai",
