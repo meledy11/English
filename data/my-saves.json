@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:49:27.860Z",
+  "savedAt": "2026-12-29T11:50:14.181Z",
   "summary": {
-    "srs": 285,
-    "artifacts": 455,
-    "myCards": 378,
+    "srs": 286,
+    "artifacts": 456,
+    "myCards": 379,
     "words": 210,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8n8xrjrjte",
+      "type": "ai",
+      "title": "Моя карточка · grammar: 23. I strongly believe that...",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Конструкция I strongly believe that...\n**formula:** I strongly believe (that) + S + V (полное предложение)\n**Перевод:** Используем, чтобы уверенно и вежливо высказать своё мнение или убеждение.\n**ex:** I strongly believe that regular practice is the key to fluency.\n**exru:** Я твёрдо убеждён, что регулярная практика — ключ к свободному владению языком.\n**Заметка:** После that идёт целое предложение с подлежащим и глаголом; that можно опустить. Частая ошибка — ставить после believe инфинитив: не «I believe to be», а «I believe that it is».\n**emoji:** 💬\n**tone:** c-lav",
+      "at": 1798544987120
+    },
     {
       "id": "ai:my8n7dffjcvp",
       "type": "ai",
@@ -13846,6 +13855,18 @@
     "phrases": [],
     "grammar": [
       {
+        "title": "Конструкция I strongly believe that...",
+        "formula": "I strongly believe (that) + S + V (полное предложение)",
+        "ru": "Используем, чтобы уверенно и вежливо высказать своё мнение или убеждение.",
+        "ex": "I strongly believe that regular practice is the key to fluency.",
+        "exru": "Я твёрдо убеждён, что регулярная практика — ключ к свободному владению языком.",
+        "note": "После that идёт целое предложение с подлежащим и глаголом; that можно опустить. Частая ошибка — ставить после believe инфинитив: не «I believe to be», а «I believe that it is».",
+        "emoji": "💬",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8n8xrf580"
+      },
+      {
         "title": "I’m sure that — уверенность в факте",
         "formula": "S + am/is/are + sure + (that) + S + V (наст. вр.)",
         "ru": "Говорим, что уверены в чём-то как в факте; после sure можно ставить that или опускать его.",
@@ -21367,6 +21388,23 @@
         "cat": "aux",
         "at": "2026-12-29",
         "fresh": true
+      },
+      "en:i-strongly-believe-that": {
+        "b": 0,
+        "d": "2026-12-29",
+        "seen": 1,
+        "ok": 0,
+        "en": "I strongly believe that...",
+        "ru": "",
+        "note": "",
+        "type": "phrase",
+        "cats": [
+          "sentences"
+        ],
+        "kind": "phrase",
+        "cat": "grammar",
+        "at": "2026-12-29",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -21439,7 +21477,7 @@
       "2026-12-24": 52,
       "2026-12-25": 29,
       "2026-12-27": 170,
-      "2026-12-29": 6
+      "2026-12-29": 7
     },
     "goal": 20,
     "reminder": {
