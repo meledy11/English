@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:24:06.734Z",
+  "savedAt": "2026-12-29T11:47:13.108Z",
   "summary": {
     "srs": 285,
-    "artifacts": 452,
-    "myCards": 375,
+    "artifacts": 453,
+    "myCards": 376,
     "words": 210,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8n5eprphyo",
+      "type": "ai",
+      "title": "Моя карточка · grammar: from my point off view",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** From my point of view\n**formula:** From my point of view, + S + V (полное предложение)\n**Перевод:** Используем, чтобы высказать своё мнение: «с моей точки зрения».\n**ex:** From my point of view, this plan is too risky.\n**exru:** С моей точки зрения, этот план слишком рискованный.\n**Заметка:** Частая ошибка: «point off view» — правильно только «point of view»; после запятой идёт обычное предложение, а не инфинитив.\n**emoji:** 👀\n**tone:** c-lav",
+      "at": 1798544822463
+    },
     {
       "id": "ai:my8ma90bqaad",
       "type": "ai",
@@ -13818,6 +13827,18 @@
     ],
     "phrases": [],
     "grammar": [
+      {
+        "title": "From my point of view",
+        "formula": "From my point of view, + S + V (полное предложение)",
+        "ru": "Используем, чтобы высказать своё мнение: «с моей точки зрения».",
+        "ex": "From my point of view, this plan is too risky.",
+        "exru": "С моей точки зрения, этот план слишком рискованный.",
+        "note": "Частая ошибка: «point off view» — правильно только «point of view»; после запятой идёт обычное предложение, а не инфинитив.",
+        "emoji": "👀",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8n5epll7l"
+      },
       {
         "title": "Устойчивые фразы с can’t",
         "formula": "can’t + V1 (can’t stand / can’t help / can’t wait)",
