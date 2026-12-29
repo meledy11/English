@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:47:13.108Z",
+  "savedAt": "2026-12-29T11:48:07.644Z",
   "summary": {
     "srs": 285,
-    "artifacts": 453,
-    "myCards": 376,
+    "artifacts": 454,
+    "myCards": 377,
     "words": 210,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8n6ak0k7up",
+      "type": "ai",
+      "title": "Моя карточка · grammar: it seems to meet that",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** It seems to me that…\n**formula:** It seems to me (that) + S + V\n**Перевод:** Мягкое выражение личного мнения: «мне кажется, что…».\n**ex:** It seems to me that he is right.\n**exru:** Мне кажется, что он прав.\n**Заметка:** Частая ошибка: «It seems to me that» — не «It seems to meet that». После that — полное предложение с подлежащим и сказуемым.\n**emoji:** 🤔\n**tone:** c-lav",
+      "at": 1798544863729
+    },
     {
       "id": "ai:my8n5eprphyo",
       "type": "ai",
@@ -13827,6 +13836,18 @@
     ],
     "phrases": [],
     "grammar": [
+      {
+        "title": "It seems to me that…",
+        "formula": "It seems to me (that) + S + V",
+        "ru": "Мягкое выражение личного мнения: «мне кажется, что…».",
+        "ex": "It seems to me that he is right.",
+        "exru": "Мне кажется, что он прав.",
+        "note": "Частая ошибка: «It seems to me that» — не «It seems to meet that». После that — полное предложение с подлежащим и сказуемым.",
+        "emoji": "🤔",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8n6ajwy2v"
+      },
       {
         "title": "From my point of view",
         "formula": "From my point of view, + S + V (полное предложение)",
