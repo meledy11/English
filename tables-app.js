@@ -1150,6 +1150,16 @@
         });
       });
     }
+    /* 📚 Постеры с картинок с русским переводом (posters-ru-data.js) */
+    if (typeof POSTERS_RU !== 'undefined' && POSTERS_RU.length) {
+      POSTERS_RU.forEach(function (p) {
+        register({
+          id: p.id, level: p.level, group: p.group, emoji: p.emoji || '📚', tone: p.tone || 'c-cream',
+          title: p.title, ru: p.ru || '', kind: 'cols',
+          items: function () { return p.items || []; }
+        });
+      });
+    }
   }
 
   function tableById(id) {
