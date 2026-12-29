@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:11:59.025Z",
+  "savedAt": "2026-12-29T11:13:29.025Z",
   "summary": {
     "srs": 283,
-    "artifacts": 443,
-    "myCards": 366,
+    "artifacts": 445,
+    "myCards": 368,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8lxzx96i8g",
+      "type": "ai",
+      "title": "Моя карточка · grammar: устойчивые фразы put",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Устойчивые фразы с put\n**formula:** put + предлог/частица + дополнение (put on, put off, put up with)\n**Перевод:** Глагол put входит в устойчивые сочетания, где предлог меняет смысл — учите их целиком.\n**ex:** I can't put up with this noise any longer.\n**exru:** Я больше не могу мириться с этим шумом.\n**Заметка:** Частая ошибка: путать put off (отложить) и put out (потушить); put on — надеть, а не «положить на».\n**emoji:** 📌\n**tone:** c-lav",
+      "at": 1798542797085
+    },
+    {
+      "id": "ai:my8lx11l2l0p",
+      "type": "ai",
+      "title": "Моя карточка · grammar: Устойчивые фразы away",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Устойчивые фразы с away\n**formula:** глагол + away (go away, throw away, put away, run away, give away)\n**Перевод:** away после глагола часто значит «прочь, в сторону, убрать» — такие сочетания надо запоминать целиком.\n**ex:** Please put your toys away.\n**exru:** Пожалуйста, убери свои игрушки.\n**Заметка:** Не путай: put away — убрать на место, give away — отдать даром, throw away — выбросить; после away не ставим предлог to.\n**emoji:** 📦\n**tone:** c-lav",
+      "at": 1798542751881
+    },
     {
       "id": "ai:my8lvzhyo3wj",
       "type": "ai",
@@ -13520,6 +13538,30 @@
     ],
     "phrases": [],
     "grammar": [
+      {
+        "title": "Устойчивые фразы с put",
+        "formula": "put + предлог/частица + дополнение (put on, put off, put up with)",
+        "ru": "Глагол put входит в устойчивые сочетания, где предлог меняет смысл — учите их целиком.",
+        "ex": "I can't put up with this noise any longer.",
+        "exru": "Я больше не могу мириться с этим шумом.",
+        "note": "Частая ошибка: путать put off (отложить) и put out (потушить); put on — надеть, а не «положить на».",
+        "emoji": "📌",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8lxzx58zl"
+      },
+      {
+        "title": "Устойчивые фразы с away",
+        "formula": "глагол + away (go away, throw away, put away, run away, give away)",
+        "ru": "away после глагола часто значит «прочь, в сторону, убрать» — такие сочетания надо запоминать целиком.",
+        "ex": "Please put your toys away.",
+        "exru": "Пожалуйста, убери свои игрушки.",
+        "note": "Не путай: put away — убрать на место, give away — отдать даром, throw away — выбросить; после away не ставим предлог to.",
+        "emoji": "📦",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8lx11h986"
+      },
       {
         "title": "Устойчивые фразы с back",
         "formula": "back + предлог/наречие: back to, back from, back in, back on, back up",
