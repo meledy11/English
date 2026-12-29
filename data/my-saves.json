@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T10:49:45.172Z",
+  "savedAt": "2026-12-29T10:51:15.092Z",
   "summary": {
     "srs": 283,
-    "artifacts": 435,
-    "myCards": 358,
+    "artifacts": 437,
+    "myCards": 360,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8l4zggkitc",
+      "type": "ai",
+      "title": "Моя карточка · grammar: модальный глагол can",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Модальный глагол can\n**formula:** S + can + V1 (без to)\n**Перевод:** Умение, способность или возможность что-то сделать.\n**ex:** She can swim very well.\n**exru:** Она очень хорошо умеет плавать.\n**Заметка:** Отрицание: can't (cannot); вопрос: Can you...? Частая ошибка — can to swim.\n**emoji:** 💪\n**tone:** c-lav",
+      "at": 1798541443456
+    },
+    {
+      "id": "ai:my8l3v7ln79w",
+      "type": "ai",
+      "title": "Моя карточка · grammar: Модальные глаголы",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Модальный глагол must (обязанность)\n**formula:** S + must + V1\n**Перевод:** Сильная обязанность или необходимость, часто по правилам или внутреннему убеждению говорящего.\n**ex:** You must wear a seatbelt in the car.\n**exru:** В машине нужно пристёгиваться ремнём.\n**Заметка:** Отрицание mustn't = запрет (нельзя), а не «не обязан»; «не обязан» — don't have to.\n**emoji:** ❗\n**tone:** c-lav",
+      "at": 1798541391297
+    },
     {
       "id": "ai:my8l2ou5tufr",
       "type": "ai",
@@ -13448,6 +13466,30 @@
     ],
     "phrases": [],
     "grammar": [
+      {
+        "title": "Модальный глагол can",
+        "formula": "S + can + V1 (без to)",
+        "ru": "Умение, способность или возможность что-то сделать.",
+        "ex": "She can swim very well.",
+        "exru": "Она очень хорошо умеет плавать.",
+        "note": "Отрицание: can't (cannot); вопрос: Can you...? Частая ошибка — can to swim.",
+        "emoji": "💪",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8l4zgcolr"
+      },
+      {
+        "title": "Модальный глагол must (обязанность)",
+        "formula": "S + must + V1",
+        "ru": "Сильная обязанность или необходимость, часто по правилам или внутреннему убеждению говорящего.",
+        "ex": "You must wear a seatbelt in the car.",
+        "exru": "В машине нужно пристёгиваться ремнём.",
+        "note": "Отрицание mustn't = запрет (нельзя), а не «не обязан»; «не обязан» — don't have to.",
+        "emoji": "❗",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8l3v7hcas"
+      },
       {
         "title": "Модальный глагол must (обязанность)",
         "formula": "S + must + V1",
