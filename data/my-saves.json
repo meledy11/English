@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:08:59.852Z",
+  "savedAt": "2026-12-29T11:10:29.140Z",
   "summary": {
     "srs": 283,
-    "artifacts": 439,
-    "myCards": 362,
+    "artifacts": 441,
+    "myCards": 364,
     "words": 208,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8ltwsqkwgh",
+      "type": "ai",
+      "title": "Моя карточка · grammar: should",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Should — совет и рекомендация\n**formula:** S + should + V1\n**Перевод:** Даём совет или рекомендацию: «следует, стоит».\n**ex:** You should drink more water.\n**exru:** Тебе стоит пить больше воды.\n**Заметка:** Отрицание: should not (shouldn't) + V1. Вопрос: Should + S + V1? Частая ошибка: should to go — без to.\n**emoji:** 💡\n**tone:** c-lav",
+      "at": 1798542606410
+    },
+    {
+      "id": "ai:my8lt72m7qkz",
+      "type": "ai",
+      "title": "Моя карточка · grammar: артикли the, a и без артикля",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Артикли: a/an, the и без артикля\n**formula:** a/an + сущ. ед.ч. (новое) | the + сущ. (известное) | ∅ + мн.ч./неисчисл. (в общем)\n**Перевод:** a/an — предмет впервые или один из многих, the — конкретный, уже известный, без артикля — общее понятие или множественное число.\n**ex:** I saw a dog. The dog was big. Dogs are friendly.\n**exru:** Я увидел собаку. Собака была большая. Собаки дружелюбны.\n**Заметка:** Частая ошибка: «I like the dogs» вместо «I like dogs» — про общее говорят без the.\n**emoji:** 📘\n**tone:** c-lav",
+      "at": 1798542573070
+    },
     {
       "id": "ai:my8ls9c102ij",
       "type": "ai",
@@ -13484,6 +13502,30 @@
     ],
     "phrases": [],
     "grammar": [
+      {
+        "title": "Should — совет и рекомендация",
+        "formula": "S + should + V1",
+        "ru": "Даём совет или рекомендацию: «следует, стоит».",
+        "ex": "You should drink more water.",
+        "exru": "Тебе стоит пить больше воды.",
+        "note": "Отрицание: should not (shouldn't) + V1. Вопрос: Should + S + V1? Частая ошибка: should to go — без to.",
+        "emoji": "💡",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8ltwsm048"
+      },
+      {
+        "title": "Артикли: a/an, the и без артикля",
+        "formula": "a/an + сущ. ед.ч. (новое) | the + сущ. (известное) | ∅ + мн.ч./неисчисл. (в общем)",
+        "ru": "a/an — предмет впервые или один из многих, the — конкретный, уже известный, без артикля — общее понятие или множественное число.",
+        "ex": "I saw a dog. The dog was big. Dogs are friendly.",
+        "exru": "Я увидел собаку. Собака была большая. Собаки дружелюбны.",
+        "note": "Частая ошибка: «I like the dogs» вместо «I like dogs» — про общее говорят без the.",
+        "emoji": "📘",
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:grammar:my8lt72io1z"
+      },
       {
         "title": "Предлоги времени at / on / in",
         "formula": "at + время; on + день/дата; in + месяц/год/часть дня",
