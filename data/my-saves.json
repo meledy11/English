@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T15:54:10.781Z",
+  "savedAt": "2026-12-29T15:55:39.972Z",
   "summary": {
-    "srs": 287,
-    "artifacts": 464,
-    "myCards": 380,
+    "srs": 288,
+    "artifacts": 466,
+    "myCards": 381,
     "words": 211,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8w09xmnj8o",
+      "type": "ai",
+      "title": "Моя фраза: It's too late to go back.",
+      "kind": "other",
+      "tab": "tab19",
+      "body": "**Английский:** It's too late to go back.\n**Перевод:** Слишком поздно возвращаться.\n**Заметка:** Говорят, когда решение уже принято и отменить его нельзя.\n**ex:** We've signed the contract — it's too late to go back now.\n**exru:** Мы подписали контракт — теперь слишком поздно отступать.\n**emoji:** ⏰",
+      "at": 1798559699531
+    },
+    {
+      "id": "ai:my8vzsl7jlcg",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: It's late to go back",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** go\n**ipa:** ɡəʊ\n**Перевод:** идти, ехать\n**emoji:** 🚶\n\n**items:**\n- **pv:** go back · **Перевод:** возвращаться · **ex:** It's late to go back now. · **exru:** Сейчас уже поздно возвращаться.\n- **pv:** go on · **Перевод:** продолжаться; продолжать · **ex:** The meeting went on for two hours. · **exru:** Встреча продолжалась два часа.\n- **pv:** go out · **Перевод:** выходить из дома; гаснуть · **ex:** We went out for dinner last night. · **exru:** Вчера вечером мы пошли ужинать в кафе.\n- **pv:** go away · **Перевод:** уезжать, уходить · **ex:** Go away and leave me alone. · **exru:** Уйди и оставь меня в покое.\n- **pv:** go over · **Перевод:** просматривать, повторять · **ex:** Let's go over the plan once more. · **exru:** Давай ещё раз пройдёмся по плану.\n- **pv:** go through · **Перевод:** проходить через; переживать · **ex:** She went through a difficult time. · **exru:** Она пережила трудный период.\n**tone:** c-lav",
+      "at": 1798559677051
+    },
     {
       "id": "ai:my8vz0bdqy81",
       "type": "ai",
@@ -12446,6 +12464,53 @@
     ],
     "phrasal": [
       {
+        "verb": "go",
+        "ipa": "ɡəʊ",
+        "ru": "идти, ехать",
+        "emoji": "🚶",
+        "items": [
+          {
+            "pv": "go back",
+            "ru": "возвращаться",
+            "ex": "It's late to go back now.",
+            "exru": "Сейчас уже поздно возвращаться."
+          },
+          {
+            "pv": "go on",
+            "ru": "продолжаться; продолжать",
+            "ex": "The meeting went on for two hours.",
+            "exru": "Встреча продолжалась два часа."
+          },
+          {
+            "pv": "go out",
+            "ru": "выходить из дома; гаснуть",
+            "ex": "We went out for dinner last night.",
+            "exru": "Вчера вечером мы пошли ужинать в кафе."
+          },
+          {
+            "pv": "go away",
+            "ru": "уезжать, уходить",
+            "ex": "Go away and leave me alone.",
+            "exru": "Уйди и оставь меня в покое."
+          },
+          {
+            "pv": "go over",
+            "ru": "просматривать, повторять",
+            "ex": "Let's go over the plan once more.",
+            "exru": "Давай ещё раз пройдёмся по плану."
+          },
+          {
+            "pv": "go through",
+            "ru": "проходить через; переживать",
+            "ex": "She went through a difficult time.",
+            "exru": "Она пережила трудный период."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:my8vzsl26kd"
+      },
+      {
         "verb": "push",
         "ipa": "pʊʃ",
         "ru": "толкать",
@@ -21514,6 +21579,28 @@
         "cat": "ai",
         "at": "2026-12-29",
         "fresh": true
+      },
+      "en:it's-too-late-to-go-back": {
+        "b": 0,
+        "d": "2026-12-29",
+        "seen": 1,
+        "ok": 0,
+        "en": "It's too late to go back.",
+        "ru": "Слишком поздно возвращаться.",
+        "note": "Говорят, когда решение уже принято и отменить его нельзя.",
+        "ex": "We've signed the contract — it's too late to go back now.",
+        "exRu": "Мы подписали контракт — теперь слишком поздно отступать.",
+        "pos": "фраза",
+        "emoji": "⏰",
+        "type": "phrase",
+        "cats": [
+          "sentences"
+        ],
+        "kind": "phrase",
+        "cat": "phrases",
+        "own": 1,
+        "at": "2026-12-29",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -21586,7 +21673,7 @@
       "2026-12-24": 52,
       "2026-12-25": 29,
       "2026-12-27": 170,
-      "2026-12-29": 8
+      "2026-12-29": 9
     },
     "goal": 20,
     "reminder": {
