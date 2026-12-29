@@ -1,15 +1,33 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T15:55:39.972Z",
+  "savedAt": "2026-12-29T15:58:11.736Z",
   "summary": {
     "srs": 288,
-    "artifacts": 466,
-    "myCards": 381,
+    "artifacts": 468,
+    "myCards": 383,
     "words": 211,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8w4685pvi2",
+      "type": "ai",
+      "title": "Моя карточка · hubs: Just sign right there",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** sign\n**emoji:** ✍️\n\n**items:**\n- **w:** sign right there · **Перевод:** расписаться прямо здесь · **ex:** Just sign right there on the dotted line.\n- **w:** sign here · **Перевод:** расписаться здесь · **ex:** Please sign here and date it.\n- **w:** sign a contract · **Перевод:** подписать договор · **ex:** We signed a contract last week.\n- **w:** sign your name · **Перевод:** поставить подпись · **ex:** Sign your name at the bottom of the page.\n- **w:** sign up for · **Перевод:** записаться на · **ex:** I signed up for a yoga class.\n- **w:** sign off on · **Перевод:** утвердить, дать добро · **ex:** The manager has to sign off on the budget.\n**tone:** c-lav",
+      "at": 1798559881349
+    },
+    {
+      "id": "ai:my8w182fewy2",
+      "type": "ai",
+      "title": "Моя карточка · hubs: It's late to go back.",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** late\n**emoji:** ⏰\n\n**items:**\n- **w:** it's late to go back · **Перевод:** поздно возвращаться · **ex:** It's late to go back now — we've already signed the contract.\n- **w:** it's late to change · **Перевод:** поздно что-то менять · **ex:** It's late to change the plan; everyone is already on the way.\n- **w:** it's too late to · **Перевод:** слишком поздно делать что-л. · **ex:** It's too late to apologize.\n- **w:** it's late to start · **Перевод:** поздно начинать · **ex:** It's late to start a new project this year.\n- **w:** it's late to ask · **Перевод:** поздно спрашивать · **ex:** It's late to ask for help — the deadline was yesterday.\n- **w:** it's late to say · **Перевод:** поздно говорить · **ex:** It's late to say you're sorry.\n**tone:** c-lav",
+      "at": 1798559743767
+    },
     {
       "id": "ai:my8w09xmnj8o",
       "type": "ai",
@@ -11591,6 +11609,84 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "sign",
+        "emoji": "✍️",
+        "items": [
+          {
+            "w": "sign right there",
+            "ru": "расписаться прямо здесь",
+            "ex": "Just sign right there on the dotted line."
+          },
+          {
+            "w": "sign here",
+            "ru": "расписаться здесь",
+            "ex": "Please sign here and date it."
+          },
+          {
+            "w": "sign a contract",
+            "ru": "подписать договор",
+            "ex": "We signed a contract last week."
+          },
+          {
+            "w": "sign your name",
+            "ru": "поставить подпись",
+            "ex": "Sign your name at the bottom of the page."
+          },
+          {
+            "w": "sign up for",
+            "ru": "записаться на",
+            "ex": "I signed up for a yoga class."
+          },
+          {
+            "w": "sign off on",
+            "ru": "утвердить, дать добро",
+            "ex": "The manager has to sign off on the budget."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my8w4680r69"
+      },
+      {
+        "title_en": "late",
+        "emoji": "⏰",
+        "items": [
+          {
+            "w": "it's late to go back",
+            "ru": "поздно возвращаться",
+            "ex": "It's late to go back now — we've already signed the contract."
+          },
+          {
+            "w": "it's late to change",
+            "ru": "поздно что-то менять",
+            "ex": "It's late to change the plan; everyone is already on the way."
+          },
+          {
+            "w": "it's too late to",
+            "ru": "слишком поздно делать что-л.",
+            "ex": "It's too late to apologize."
+          },
+          {
+            "w": "it's late to start",
+            "ru": "поздно начинать",
+            "ex": "It's late to start a new project this year."
+          },
+          {
+            "w": "it's late to ask",
+            "ru": "поздно спрашивать",
+            "ex": "It's late to ask for help — the deadline was yesterday."
+          },
+          {
+            "w": "it's late to say",
+            "ru": "поздно говорить",
+            "ex": "It's late to say you're sorry."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:my8w182b3v1"
+      },
       {
         "title_en": "sit",
         "emoji": "🪑",
