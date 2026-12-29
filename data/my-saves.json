@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-29T11:22:30.141Z",
+  "savedAt": "2026-12-29T11:24:06.734Z",
   "summary": {
     "srs": 285,
-    "artifacts": 451,
-    "myCards": 374,
+    "artifacts": 452,
+    "myCards": 375,
     "words": 210,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:my8ma90bqaad",
+      "type": "ai",
+      "title": "Моя карточка · aux: Put up at",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** put up at\n**emoji:** 🏨\n**who:** I / he / they\n**whoRu:** не согласуется по лицу: форма put up at одинакова для всех подлежащих\n**sense:** Когда говоришь, что остановился (переночевал, пожил) в гостинице, у знакомых и т.п.\n\n**rules:**\n- Это фразовый глагол, а не вспомогательный: put up at + место (отель, дом, адрес).\n- Форма put не меняется: he put up at, they put up at — без -s и без -ed.\n- Время показывает контекст или глагол be: we are putting up at, we put up at (прошлое).\n\n**examples:**\n- **h:** We put up at a small hotel near the station. · **hl:** put up at · **Перевод:** Мы остановились в маленькой гостинице у вокзала.\n- **h:** He always puts up at his aunt's when he's in town. · **hl:** puts up at · **Перевод:** Он всегда останавливается у тёти, когда бывает в городе.\n**tone:** c-lav",
+      "at": 1798543368731
+    },
     {
       "id": "ai:my8m9n4zqqg8",
       "type": "ai",
@@ -10929,6 +10938,33 @@
     ],
     "aux": [
       {
+        "aux": "put up at",
+        "emoji": "🏨",
+        "who": "I / he / they",
+        "whoRu": "не согласуется по лицу: форма put up at одинакова для всех подлежащих",
+        "sense": "Когда говоришь, что остановился (переночевал, пожил) в гостинице, у знакомых и т.п.",
+        "rules": [
+          "Это фразовый глагол, а не вспомогательный: put up at + место (отель, дом, адрес).",
+          "Форма put не меняется: he put up at, they put up at — без -s и без -ed.",
+          "Время показывает контекст или глагол be: we are putting up at, we put up at (прошлое)."
+        ],
+        "examples": [
+          {
+            "h": "We put up at a small hotel near the station.",
+            "hl": "put up at",
+            "ru": "Мы остановились в маленькой гостинице у вокзала."
+          },
+          {
+            "h": "He always puts up at his aunt's when he's in town.",
+            "hl": "puts up at",
+            "ru": "Он всегда останавливается у тёти, когда бывает в городе."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:aux:my8ma9075ax"
+      },
+      {
         "aux": "sling",
         "emoji": "🩹",
         "who": "I / he / they",
@@ -21340,7 +21376,7 @@
       "2026-12-24": 52,
       "2026-12-25": 29,
       "2026-12-27": 170,
-      "2026-12-29": 5
+      "2026-12-29": 6
     },
     "goal": 20,
     "reminder": {
