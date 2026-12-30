@@ -1,15 +1,69 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-30T14:18:30.603Z",
+  "savedAt": "2026-12-30T14:20:53.566Z",
   "summary": {
-    "srs": 288,
-    "artifacts": 470,
-    "myCards": 384,
-    "words": 211,
+    "srs": 290,
+    "artifacts": 476,
+    "myCards": 390,
+    "words": 213,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:mya82wn8la55",
+      "type": "ai",
+      "title": "Моя карточка · hubs: accidentally",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** accidentally\n**emoji:** 🎲\n\n**items:**\n- **w:** accidentally on purpose · **Перевод:** нарочно, под видом случайности · **ex:** He broke the vase accidentally on purpose.\n- **w:** accidentally delete · **Перевод:** случайно удалить · **ex:** I accidentally deleted the whole folder.\n- **w:** accidentally send · **Перевод:** случайно отправить · **ex:** She accidentally sent the message to the wrong chat.\n- **w:** accidentally spill · **Перевод:** случайно разлить · **ex:** He accidentally spilled coffee on his laptop.\n- **w:** accidentally knock over · **Перевод:** случайно опрокинуть · **ex:** I accidentally knocked over the glass.\n- **w:** accidentally meet · **Перевод:** случайно встретить · **ex:** We accidentally met at the airport.\n**tone:** c-lav\n**forWord:** accidentally",
+      "at": 1798640443845
+    },
+    {
+      "id": "ai:mya82vtlnels",
+      "type": "ai",
+      "title": "Моя карточка · aux: accidentally",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** did\n**emoji:** ❓\n**who:** I / he / they — все лица\n**whoRu:** не согласуется по лицу: did одинаково для всех\n**sense:** нужен для вопроса и отрицания в Past Simple\n\n**rules:**\n- Вопрос: Did + подлежащее + глагол в начальной форме.\n- Отрицание: подлежащее + did not (didn't) + глагол в начальной форме.\n- После did смысловой глагол не ставится в прошедшем времени: did you go, а не did you went.\n\n**examples:**\n- **h:** Did you accidentally delete the file? · **hl:** Did · **Перевод:** Ты случайно удалил файл?\n- **h:** He didn't accidentally send that message. · **hl:** didn't · **Перевод:** Он не отправлял это сообщение случайно.\n**tone:** c-lav\n**forWord:** accidentally",
+      "at": 1798640442777
+    },
+    {
+      "id": "ai:mya82uucjn5d",
+      "type": "ai",
+      "title": "Моя карточка · core: accidentally",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** accidentally\n**Перевод:** случайно, нечаянно\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** accidentally",
+      "at": 1798640441508
+    },
+    {
+      "id": "ai:mya82ub7fiuk",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: accidentally",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** accidentally\n**emoji:** 🎲\n**Перевод:** случайно, нечаянно\n\n**items:**\n- **w:** by accident · **Перевод:** случайно, ненамеренно (нейтрально) · **ex:** I deleted the file by accident.\n- **w:** by mistake · **Перевод:** по ошибке, перепутав · **ex:** She took my coat by mistake.\n- **w:** unintentionally · **Перевод:** непреднамеренно (книжн., офиц.) · **ex:** He unintentionally hurt her feelings.\n- **w:** unwittingly · **Перевод:** неосознанно, сам того не зная · **ex:** They unwittingly broke the rules.\n- **w:** by chance · **Перевод:** случайно, по воле случая (часто о совпадении) · **ex:** We met by chance at the station.\n**tone:** c-lav\n**forWord:** accidentally",
+      "at": 1798640440819
+    },
+    {
+      "id": "ai:mya82tfq6117",
+      "type": "ai",
+      "title": "Моя карточка · topics: accidentally",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Случайно и нечаянно\n**emoji:** 🎲\n\n**items:**\n- **Английский:** accidentally · **Перевод:** случайно, нечаянно\n- **Английский:** by accident · **Перевод:** случайно\n- **Английский:** by mistake · **Перевод:** по ошибке\n- **Английский:** unintentionally · **Перевод:** непреднамеренно\n- **Английский:** unwittingly · **Перевод:** неосознанно, невольно\n- **Английский:** by chance · **Перевод:** случайно, по воле случая\n- **Английский:** accidental · **Перевод:** случайный\n- **Английский:** accident · **Перевод:** случайность; авария\n- **Английский:** on purpose · **Перевод:** нарочно (антоним)\n- **Английский:** deliberately · **Перевод:** намеренно (антоним)\n**tone:** c-lav\n**forWord:** accidentally",
+      "at": 1798640439686
+    },
+    {
+      "id": "ai:mya82snjcyek",
+      "type": "ai",
+      "title": "Моя карточка · families: accidentally",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** accident\n**emoji:** ⚠️\n**Перевод:** случайность; несчастный случай\n\n**Формы:**\n- **Слово:** accident · **affix:** корень · **Перевод:** случайность; авария · **emoji:** ⚠️\n- **Слово:** accidental · **affix:** -al · **Перевод:** случайный · **emoji:** 🎲\n- **Слово:** accidentally · **affix:** -al + -ly · **Перевод:** случайно · **emoji:** 🎲\n- **Слово:** accidents · **affix:** -s · **Перевод:** случайности; аварии · **emoji:** ⚠️\n- **Слово:** accident-prone · **affix:** -prone · **Перевод:** склонный к несчастным случаям · **emoji:** 🤕\n\n**examples:**\n- **Английский:** I accidentally deleted the file. · **Перевод:** Я случайно удалил файл.\n- **Английский:** It was an accident, not a mistake. · **Перевод:** Это была случайность, а не ошибка.\n**tone:** c-lav\n**forWord:** accidentally",
+      "at": 1798640438671
+    },
     {
       "id": "ai:mya7ztzlpw42",
       "type": "ai",
@@ -4232,6 +4286,57 @@
   "myCards": {
     "families": [
       {
+        "base": "accident",
+        "emoji": "⚠️",
+        "ru": "случайность; несчастный случай",
+        "forms": [
+          {
+            "word": "accident",
+            "affix": "корень",
+            "ru": "случайность; авария",
+            "emoji": "⚠️"
+          },
+          {
+            "word": "accidental",
+            "affix": "-al",
+            "ru": "случайный",
+            "emoji": "🎲"
+          },
+          {
+            "word": "accidentally",
+            "affix": "-al + -ly",
+            "ru": "случайно",
+            "emoji": "🎲"
+          },
+          {
+            "word": "accidents",
+            "affix": "-s",
+            "ru": "случайности; аварии",
+            "emoji": "⚠️"
+          },
+          {
+            "word": "accident-prone",
+            "affix": "-prone",
+            "ru": "склонный к несчастным случаям",
+            "emoji": "🤕"
+          }
+        ],
+        "examples": [
+          {
+            "en": "I accidentally deleted the file.",
+            "ru": "Я случайно удалил файл."
+          },
+          {
+            "en": "It was an accident, not a mistake.",
+            "ru": "Это была случайность, а не ошибка."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "accidentally",
+        "mine": true,
+        "id": "my:families:mya82snf8e7"
+      },
+      {
         "base": "study",
         "emoji": "📚",
         "ru": "учиться; изучать",
@@ -7755,6 +7860,42 @@
     ],
     "synonyms": [
       {
+        "base": "accidentally",
+        "emoji": "🎲",
+        "ru": "случайно, нечаянно",
+        "items": [
+          {
+            "w": "by accident",
+            "ru": "случайно, ненамеренно (нейтрально)",
+            "ex": "I deleted the file by accident."
+          },
+          {
+            "w": "by mistake",
+            "ru": "по ошибке, перепутав",
+            "ex": "She took my coat by mistake."
+          },
+          {
+            "w": "unintentionally",
+            "ru": "непреднамеренно (книжн., офиц.)",
+            "ex": "He unintentionally hurt her feelings."
+          },
+          {
+            "w": "unwittingly",
+            "ru": "неосознанно, сам того не зная",
+            "ex": "They unwittingly broke the rules."
+          },
+          {
+            "w": "by chance",
+            "ru": "случайно, по воле случая (часто о совпадении)",
+            "ex": "We met by chance at the station."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "accidentally",
+        "mine": true,
+        "id": "my:synonyms:mya82ub3jtx"
+      },
+      {
         "base": "sling",
         "emoji": "🎯",
         "ru": "ремень для метания; швырнуть",
@@ -8873,6 +9014,15 @@
     ],
     "core": [
       {
+        "en": "accidentally",
+        "ru": "случайно, нечаянно",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "accidentally",
+        "mine": true,
+        "id": "my:core:mya82uu8vqc"
+      },
+      {
         "en": "sling",
         "ru": "перевязь; праща",
         "emoji": "✨",
@@ -9752,6 +9902,56 @@
       }
     ],
     "topics": [
+      {
+        "title": "Случайно и нечаянно",
+        "emoji": "🎲",
+        "items": [
+          {
+            "en": "accidentally",
+            "ru": "случайно, нечаянно"
+          },
+          {
+            "en": "by accident",
+            "ru": "случайно"
+          },
+          {
+            "en": "by mistake",
+            "ru": "по ошибке"
+          },
+          {
+            "en": "unintentionally",
+            "ru": "непреднамеренно"
+          },
+          {
+            "en": "unwittingly",
+            "ru": "неосознанно, невольно"
+          },
+          {
+            "en": "by chance",
+            "ru": "случайно, по воле случая"
+          },
+          {
+            "en": "accidental",
+            "ru": "случайный"
+          },
+          {
+            "en": "accident",
+            "ru": "случайность; авария"
+          },
+          {
+            "en": "on purpose",
+            "ru": "нарочно (антоним)"
+          },
+          {
+            "en": "deliberately",
+            "ru": "намеренно (антоним)"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "accidentally",
+        "mine": true,
+        "id": "my:topics:mya82tfmdl5"
+      },
       {
         "title": "Глагол put",
         "emoji": "📥",
@@ -11100,6 +11300,34 @@
     ],
     "aux": [
       {
+        "aux": "did",
+        "emoji": "❓",
+        "who": "I / he / they — все лица",
+        "whoRu": "не согласуется по лицу: did одинаково для всех",
+        "sense": "нужен для вопроса и отрицания в Past Simple",
+        "rules": [
+          "Вопрос: Did + подлежащее + глагол в начальной форме.",
+          "Отрицание: подлежащее + did not (didn't) + глагол в начальной форме.",
+          "После did смысловой глагол не ставится в прошедшем времени: did you go, а не did you went."
+        ],
+        "examples": [
+          {
+            "h": "Did you accidentally delete the file?",
+            "hl": "Did",
+            "ru": "Ты случайно удалил файл?"
+          },
+          {
+            "h": "He didn't accidentally send that message.",
+            "hl": "didn't",
+            "ru": "Он не отправлял это сообщение случайно."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "accidentally",
+        "mine": true,
+        "id": "my:aux:mya82vtgux8"
+      },
+      {
         "aux": "put up at",
         "emoji": "🏨",
         "who": "I / he / they",
@@ -11627,6 +11855,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "accidentally",
+        "emoji": "🎲",
+        "items": [
+          {
+            "w": "accidentally on purpose",
+            "ru": "нарочно, под видом случайности",
+            "ex": "He broke the vase accidentally on purpose."
+          },
+          {
+            "w": "accidentally delete",
+            "ru": "случайно удалить",
+            "ex": "I accidentally deleted the whole folder."
+          },
+          {
+            "w": "accidentally send",
+            "ru": "случайно отправить",
+            "ex": "She accidentally sent the message to the wrong chat."
+          },
+          {
+            "w": "accidentally spill",
+            "ru": "случайно разлить",
+            "ex": "He accidentally spilled coffee on his laptop."
+          },
+          {
+            "w": "accidentally knock over",
+            "ru": "случайно опрокинуть",
+            "ex": "I accidentally knocked over the glass."
+          },
+          {
+            "w": "accidentally meet",
+            "ru": "случайно встретить",
+            "ex": "We accidentally met at the airport."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "accidentally",
+        "mine": true,
+        "id": "my:hubs:mya82wn4nuk"
+      },
       {
         "title_en": "sign",
         "emoji": "✍️",
@@ -15883,6 +16151,20 @@
       "note": "урок: Один — много: -s / -es и this → these",
       "box": 0,
       "due": "2026-12-29"
+    },
+    {
+      "en": "accidental",
+      "ru": "",
+      "note": "в наборе «accidentally»",
+      "box": 0,
+      "due": "2026-12-30"
+    },
+    {
+      "en": "accidentally",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-30"
     }
   ],
   "lessons": [
@@ -21762,6 +22044,51 @@
         "own": 1,
         "at": "2026-12-29",
         "fresh": true
+      },
+      "en:accidental": {
+        "b": 0,
+        "d": "2026-12-30",
+        "seen": 1,
+        "ok": 0,
+        "en": "accidental",
+        "ru": "",
+        "note": "в наборе «accidentally»",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-30",
+        "fresh": true
+      },
+      "en:accidentally": {
+        "b": 0,
+        "d": "2026-12-30",
+        "seen": 1,
+        "ok": 0,
+        "en": "accidentally",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-30",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -21834,7 +22161,8 @@
       "2026-12-24": 52,
       "2026-12-25": 29,
       "2026-12-27": 170,
-      "2026-12-29": 9
+      "2026-12-29": 9,
+      "2026-12-30": 2
     },
     "goal": 20,
     "reminder": {
