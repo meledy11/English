@@ -1,15 +1,69 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-30T14:22:56.455Z",
+  "savedAt": "2026-12-30T14:24:26.398Z",
   "summary": {
-    "srs": 290,
-    "artifacts": 477,
-    "myCards": 390,
-    "words": 213,
+    "srs": 292,
+    "artifacts": 483,
+    "myCards": 396,
+    "words": 215,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:mya86y2lz2kw",
+      "type": "ai",
+      "title": "Моя карточка · hubs: untouched",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** untouched\n**emoji:** 🫧\n\n**items:**\n- **w:** leave untouched · **Перевод:** не трогать, оставить как есть · **ex:** Leave the old walls untouched.\n- **w:** remain untouched · **Перевод:** остаться нетронутым · **ex:** The forest remained untouched for centuries.\n- **w:** go untouched · **Перевод:** остаться без внимания, не тронутым · **ex:** His lunch went untouched.\n- **w:** untouched by · **Перевод:** не затронутый чем-либо · **ex:** The village was untouched by the flood.\n- **w:** untouched nature · **Перевод:** нетронутая природа · **ex:** They travelled to see untouched nature.\n- **w:** completely untouched · **Перевод:** совершенно нетронутый · **ex:** The room was completely untouched.\n**tone:** c-lav\n**forWord:** untouched",
+      "at": 1798640632317
+    },
+    {
+      "id": "ai:mya86x15yodf",
+      "type": "ai",
+      "title": "Моя карточка · aux: untouched",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** do\n**emoji:** ❓\n**who:** I / you / we / they\n**whoRu:** с I, you, we, they и множественным числом\n**sense:** Нужен для вопросов и отрицаний в Present Simple, когда в предложении нет be или модального глагола.\n\n**rules:**\n- Вопрос: Do + подлежащее + глагол в начальной форме?\n- Отрицание: подлежащее + do not (don't) + глагол в начальной форме\n- Смысловой глагол после do не меняется: Do you like...? — не likes\n\n**examples:**\n- **h:** Do you like coffee? · **hl:** Do · **Перевод:** Ты любишь кофе?\n- **h:** They don't live here. · **hl:** don't · **Перевод:** Они здесь не живут.\n**tone:** c-lav\n**forWord:** untouched",
+      "at": 1798640630969
+    },
+    {
+      "id": "ai:mya86w1ni75b",
+      "type": "ai",
+      "title": "Моя карточка · core: untouched",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** untouched\n**Перевод:** нетронутый\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** untouched",
+      "at": 1798640629691
+    },
+    {
+      "id": "ai:mya86vkihpd7",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: untouched",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** untouched\n**emoji:** 🫧\n**Перевод:** нетронутый, не тронутый\n\n**items:**\n- **w:** pristine · **Перевод:** безупречно чистый, в первозданном виде · **ex:** The beach was pristine, with no footprints at all.\n- **w:** unspoiled · **Перевод:** неиспорченный, нетронутый цивилизацией · **ex:** They found an unspoiled valley deep in the mountains.\n- **w:** intact · **Перевод:** целый, неповреждённый · **ex:** The seal on the box was still intact.\n- **w:** unblemished · **Перевод:** незапятнанный, без изъянов · **ex:** His record remained unblemished for twenty years.\n- **w:** virgin · **Перевод:** девственный, ещё не освоенный · **ex:** They cut a path through virgin forest.\n**tone:** c-lav\n**forWord:** untouched",
+      "at": 1798640629074
+    },
+    {
+      "id": "ai:mya86u810ik5",
+      "type": "ai",
+      "title": "Моя карточка · topics: untouched",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Нетронутый, нетронутый\n**emoji:** 🪶\n\n**items:**\n- **Английский:** untouched · **Перевод:** нетронутый\n- **Английский:** pristine · **Перевод:** первозданный, нетронутый\n- **Английский:** unspoiled · **Перевод:** неиспорченный\n- **Английский:** intact · **Перевод:** целый, неповреждённый\n- **Английский:** unharmed · **Перевод:** невредимый\n- **Английский:** undisturbed · **Перевод:** непотревоженный\n- **Английский:** unblemished · **Перевод:** незапятнанный\n- **Английский:** virgin · **Перевод:** девственный, нетронутый\n- **Английский:** unscathed · **Перевод:** невредимый\n- **Английский:** unmarked · **Перевод:** без отметин, нетронутый\n**tone:** c-lav\n**forWord:** untouched",
+      "at": 1798640627329
+    },
+    {
+      "id": "ai:mya86tc80rqr",
+      "type": "ai",
+      "title": "Моя карточка · families: untouched",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** touch\n**emoji:** 🤚\n**Перевод:** касаться\n\n**Формы:**\n- **Слово:** untouched · **affix:** un- · **Перевод:** нетронутый · **emoji:** 🛡️\n- **Слово:** touching · **affix:** -ing · **Перевод:** трогательный · **emoji:** 🥹\n- **Слово:** touched · **affix:** -ed · **Перевод:** тронутый · **emoji:** 💫\n- **Слово:** touchable · **affix:** -able · **Перевод:** осязаемый · **emoji:** 👆\n- **Слово:** touchy · **affix:** -y · **Перевод:** обидчивый · **emoji:** 😤\n- **Слово:** retouch · **affix:** re- · **Перевод:** ретушировать · **emoji:** 🖌️\n\n**examples:**\n- **Английский:** The snow lay untouched on the roof. · **Перевод:** Снег лежал на крыше нетронутым.\n- **Английский:** Her story was deeply touching. · **Перевод:** Её история была очень трогательной.\n**tone:** c-lav\n**forWord:** untouched",
+      "at": 1798640626184
+    },
     {
       "id": "ai:mya85jfrdpb9",
       "type": "ai",
@@ -4295,6 +4349,63 @@
   "myCards": {
     "families": [
       {
+        "base": "touch",
+        "emoji": "🤚",
+        "ru": "касаться",
+        "forms": [
+          {
+            "word": "untouched",
+            "affix": "un-",
+            "ru": "нетронутый",
+            "emoji": "🛡️"
+          },
+          {
+            "word": "touching",
+            "affix": "-ing",
+            "ru": "трогательный",
+            "emoji": "🥹"
+          },
+          {
+            "word": "touched",
+            "affix": "-ed",
+            "ru": "тронутый",
+            "emoji": "💫"
+          },
+          {
+            "word": "touchable",
+            "affix": "-able",
+            "ru": "осязаемый",
+            "emoji": "👆"
+          },
+          {
+            "word": "touchy",
+            "affix": "-y",
+            "ru": "обидчивый",
+            "emoji": "😤"
+          },
+          {
+            "word": "retouch",
+            "affix": "re-",
+            "ru": "ретушировать",
+            "emoji": "🖌️"
+          }
+        ],
+        "examples": [
+          {
+            "en": "The snow lay untouched on the roof.",
+            "ru": "Снег лежал на крыше нетронутым."
+          },
+          {
+            "en": "Her story was deeply touching.",
+            "ru": "Её история была очень трогательной."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "untouched",
+        "mine": true,
+        "id": "my:families:mya86tc4cpv"
+      },
+      {
         "base": "accident",
         "emoji": "⚠️",
         "ru": "случайность; несчастный случай",
@@ -7869,6 +7980,42 @@
     ],
     "synonyms": [
       {
+        "base": "untouched",
+        "emoji": "🫧",
+        "ru": "нетронутый, не тронутый",
+        "items": [
+          {
+            "w": "pristine",
+            "ru": "безупречно чистый, в первозданном виде",
+            "ex": "The beach was pristine, with no footprints at all."
+          },
+          {
+            "w": "unspoiled",
+            "ru": "неиспорченный, нетронутый цивилизацией",
+            "ex": "They found an unspoiled valley deep in the mountains."
+          },
+          {
+            "w": "intact",
+            "ru": "целый, неповреждённый",
+            "ex": "The seal on the box was still intact."
+          },
+          {
+            "w": "unblemished",
+            "ru": "незапятнанный, без изъянов",
+            "ex": "His record remained unblemished for twenty years."
+          },
+          {
+            "w": "virgin",
+            "ru": "девственный, ещё не освоенный",
+            "ex": "They cut a path through virgin forest."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "untouched",
+        "mine": true,
+        "id": "my:synonyms:mya86vke0i9"
+      },
+      {
         "base": "accidentally",
         "emoji": "🎲",
         "ru": "случайно, нечаянно",
@@ -9023,6 +9170,15 @@
     ],
     "core": [
       {
+        "en": "untouched",
+        "ru": "нетронутый",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "untouched",
+        "mine": true,
+        "id": "my:core:mya86w1jusy"
+      },
+      {
         "en": "accidentally",
         "ru": "случайно, нечаянно",
         "emoji": "✨",
@@ -9911,6 +10067,56 @@
       }
     ],
     "topics": [
+      {
+        "title": "Нетронутый, нетронутый",
+        "emoji": "🪶",
+        "items": [
+          {
+            "en": "untouched",
+            "ru": "нетронутый"
+          },
+          {
+            "en": "pristine",
+            "ru": "первозданный, нетронутый"
+          },
+          {
+            "en": "unspoiled",
+            "ru": "неиспорченный"
+          },
+          {
+            "en": "intact",
+            "ru": "целый, неповреждённый"
+          },
+          {
+            "en": "unharmed",
+            "ru": "невредимый"
+          },
+          {
+            "en": "undisturbed",
+            "ru": "непотревоженный"
+          },
+          {
+            "en": "unblemished",
+            "ru": "незапятнанный"
+          },
+          {
+            "en": "virgin",
+            "ru": "девственный, нетронутый"
+          },
+          {
+            "en": "unscathed",
+            "ru": "невредимый"
+          },
+          {
+            "en": "unmarked",
+            "ru": "без отметин, нетронутый"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "untouched",
+        "mine": true,
+        "id": "my:topics:mya86u7xcij"
+      },
       {
         "title": "Случайно и нечаянно",
         "emoji": "🎲",
@@ -11309,6 +11515,34 @@
     ],
     "aux": [
       {
+        "aux": "do",
+        "emoji": "❓",
+        "who": "I / you / we / they",
+        "whoRu": "с I, you, we, they и множественным числом",
+        "sense": "Нужен для вопросов и отрицаний в Present Simple, когда в предложении нет be или модального глагола.",
+        "rules": [
+          "Вопрос: Do + подлежащее + глагол в начальной форме?",
+          "Отрицание: подлежащее + do not (don't) + глагол в начальной форме",
+          "Смысловой глагол после do не меняется: Do you like...? — не likes"
+        ],
+        "examples": [
+          {
+            "h": "Do you like coffee?",
+            "hl": "Do",
+            "ru": "Ты любишь кофе?"
+          },
+          {
+            "h": "They don't live here.",
+            "hl": "don't",
+            "ru": "Они здесь не живут."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "untouched",
+        "mine": true,
+        "id": "my:aux:mya86x11lhb"
+      },
+      {
         "aux": "did",
         "emoji": "❓",
         "who": "I / he / they — все лица",
@@ -11864,6 +12098,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "untouched",
+        "emoji": "🫧",
+        "items": [
+          {
+            "w": "leave untouched",
+            "ru": "не трогать, оставить как есть",
+            "ex": "Leave the old walls untouched."
+          },
+          {
+            "w": "remain untouched",
+            "ru": "остаться нетронутым",
+            "ex": "The forest remained untouched for centuries."
+          },
+          {
+            "w": "go untouched",
+            "ru": "остаться без внимания, не тронутым",
+            "ex": "His lunch went untouched."
+          },
+          {
+            "w": "untouched by",
+            "ru": "не затронутый чем-либо",
+            "ex": "The village was untouched by the flood."
+          },
+          {
+            "w": "untouched nature",
+            "ru": "нетронутая природа",
+            "ex": "They travelled to see untouched nature."
+          },
+          {
+            "w": "completely untouched",
+            "ru": "совершенно нетронутый",
+            "ex": "The room was completely untouched."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "untouched",
+        "mine": true,
+        "id": "my:hubs:mya86y2fjuy"
+      },
       {
         "title_en": "accidentally",
         "emoji": "🎲",
@@ -16170,6 +16444,20 @@
     },
     {
       "en": "accidentally",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-30"
+    },
+    {
+      "en": "touched",
+      "ru": "",
+      "note": "в наборе «untouched»",
+      "box": 0,
+      "due": "2026-12-30"
+    },
+    {
+      "en": "untouched",
       "ru": "",
       "note": "",
       "box": 0,
@@ -22098,6 +22386,51 @@
         "own": 1,
         "at": "2026-12-30",
         "fresh": true
+      },
+      "en:touched": {
+        "b": 0,
+        "d": "2026-12-30",
+        "seen": 1,
+        "ok": 0,
+        "en": "touched",
+        "ru": "",
+        "note": "в наборе «untouched»",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-30",
+        "fresh": true
+      },
+      "en:untouched": {
+        "b": 0,
+        "d": "2026-12-30",
+        "seen": 1,
+        "ok": 0,
+        "en": "untouched",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "families",
+          "affixes",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-30",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -22171,7 +22504,7 @@
       "2026-12-25": 29,
       "2026-12-27": 170,
       "2026-12-29": 9,
-      "2026-12-30": 2
+      "2026-12-30": 4
     },
     "goal": 20,
     "reminder": {
