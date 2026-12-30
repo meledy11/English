@@ -1,15 +1,123 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-30T14:24:26.398Z",
+  "savedAt": "2026-12-30T14:25:59.113Z",
   "summary": {
-    "srs": 292,
-    "artifacts": 483,
-    "myCards": 396,
-    "words": 215,
+    "srs": 298,
+    "artifacts": 495,
+    "myCards": 408,
+    "words": 221,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:mya89ghcapn8",
+      "type": "ai",
+      "title": "Моя карточка · hubs: standalone",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** standalone\n**emoji:** 🧍\n\n**items:**\n- **w:** standalone application · **Перевод:** отдельное приложение · **ex:** This is a standalone application that needs no internet.\n- **w:** standalone system · **Перевод:** автономная система · **ex:** The device works as a standalone system.\n- **w:** standalone unit · **Перевод:** отдельный блок · **ex:** The sensor is sold as a standalone unit.\n- **w:** standalone version · **Перевод:** отдельная версия · **ex:** They released a standalone version of the tool.\n- **w:** standalone mode · **Перевод:** автономный режим · **ex:** You can run the program in standalone mode.\n- **w:** standalone device · **Перевод:** автономное устройство · **ex:** It is a standalone device with its own battery.\n**tone:** c-lav\n**forWord:** standalone",
+      "at": 1798640749488
+    },
+    {
+      "id": "ai:mya89fohmmok",
+      "type": "ai",
+      "title": "Моя карточка · aux: standalone",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** do\n**emoji:** ❓\n**who:** I / you / we / they\n**whoRu:** с I, you, we, they и с существительными во множественном числе\n**sense:** Нужен для вопросов и отрицаний в Present Simple, когда в предложении нет другого вспомогательного глагола.\n\n**rules:**\n- Вопрос: Do + подлежащее + глагол в начальной форме.\n- Отрицание: do not (don't) + глагол в начальной форме.\n- Смысловой глагол после do всегда без -s и без -ed.\n\n**examples:**\n- **h:** Do you like coffee? · **hl:** Do · **Перевод:** Ты любишь кофе?\n- **h:** They don't live here. · **hl:** don't · **Перевод:** Они здесь не живут.\n**tone:** c-lav\n**forWord:** standalone",
+      "at": 1798640748449
+    },
+    {
+      "id": "ai:mya89etfe4cp",
+      "type": "ai",
+      "title": "Моя карточка · core: standalone",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** standalone\n**Перевод:** автономный, отдельный\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** standalone",
+      "at": 1798640747331
+    },
+    {
+      "id": "ai:mya89ef31l85",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: standalone",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** standalone\n**emoji:** 🧩\n**Перевод:** автономный, отдельный\n\n**items:**\n- **w:** independent · **Перевод:** независимый, не требующий другого · **ex:** The module is fully independent of the main system.\n- **w:** self-contained · **Перевод:** самодостаточный, со всем внутри · **ex:** It's a self-contained unit with its own power supply.\n- **w:** freestanding · **Перевод:** отдельно стоящий, не прикреплённый · **ex:** They installed a freestanding kiosk in the lobby.\n- **w:** self-sufficient · **Перевод:** самообеспечивающийся · **ex:** The village is self-sufficient in water and power.\n- **w:** detached · **Перевод:** обособленный, отделённый · **ex:** The garage is a detached building behind the house.\n**tone:** c-lav\n**forWord:** standalone",
+      "at": 1798640746815
+    },
+    {
+      "id": "ai:mya89djhdowb",
+      "type": "ai",
+      "title": "Моя карточка · topics: standalone",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Автономные устройства\n**emoji:** 🔌\n\n**items:**\n- **Английский:** standalone · **Перевод:** автономный, самостоятельный\n- **Английский:** standalone device · **Перевод:** автономное устройство\n- **Английский:** standalone app · **Перевод:** приложение, работающее без сети\n- **Английский:** offline mode · **Перевод:** режим без подключения\n- **Английский:** offline access · **Перевод:** доступ без интернета\n- **Английский:** self-contained · **Перевод:** самодостаточный, встроенный\n- **Английский:** built-in · **Перевод:** встроенный\n- **Английский:** plug and play · **Перевод:** подключай и работай\n- **Английский:** no setup required · **Перевод:** не требует настройки\n- **Английский:** battery-powered · **Перевод:** работающий от батареи\n- **Английский:** wireless · **Перевод:** беспроводной\n- **Английский:** portable · **Перевод:** портативный\n**tone:** c-lav\n**forWord:** standalone",
+      "at": 1798640745677
+    },
+    {
+      "id": "ai:mya89cn2dld0",
+      "type": "ai",
+      "title": "Моя карточка · families: standalone",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** stand\n**emoji:** 🧍\n**Перевод:** стоять\n\n**Формы:**\n- **Слово:** stand · **affix:** корень · **Перевод:** стоять; стойка · **emoji:** 🧍\n- **Слово:** standing · **affix:** -ing · **Перевод:** стоящий; стоя · **emoji:** 🧍‍♂️\n- **Слово:** stander · **affix:** -er · **Перевод:** стоящий человек · **emoji:** 🧍\n- **Слово:** standstill · **affix:** stand + still · **Перевод:** застой, остановка · **emoji:** 🛑\n- **Слово:** standpoint · **affix:** stand + point · **Перевод:** точка зрения · **emoji:** 👁️\n- **Слово:** standalone · **affix:** stand + alone · **Перевод:** автономный, отдельный · **emoji:** 📦\n- **Слово:** understand · **affix:** under- · **Перевод:** понимать · **emoji:** 💡\n\n**examples:**\n- **Английский:** The app works as a standalone tool. · **Перевод:** Приложение работает как автономный инструмент.\n- **Английский:** From my standpoint, the plan is risky. · **Перевод:** С моей точки зрения, план рискованный.\n**tone:** c-lav\n**forWord:** standalone",
+      "at": 1798640744510
+    },
+    {
+      "id": "ai:mya87yq5a4bh",
+      "type": "ai",
+      "title": "Моя карточка · hubs: separate",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** separate\n**emoji:** ✂️\n\n**items:**\n- **w:** separate from · **Перевод:** отделять от; отдельный от · **ex:** Keep raw meat separate from cooked food.\n- **w:** separate into · **Перевод:** разделять на · **ex:** The class was separated into four groups.\n- **w:** separate out · **Перевод:** выделять, отделять (из общей массы) · **ex:** We need to separate out the useful data.\n- **w:** separate the wheat from the chaff · **Перевод:** отделять зёрна от плевел, отделять главное от второстепенного · **ex:** The test separates the wheat from the chaff.\n- **w:** go their separate ways · **Перевод:** разойтись (о людях, путях) · **ex:** After college they went their separate ways.\n- **w:** separate but equal · **Перевод:** раздельный, но равный (о сегрегации) · **ex:** The court rejected the 'separate but equal' doctrine.\n**tone:** c-lav\n**forWord:** separate",
+      "at": 1798640679821
+    },
+    {
+      "id": "ai:mya87xjx7ler",
+      "type": "ai",
+      "title": "Моя карточка · aux: separate",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** separate\n**emoji:** ✂️\n**who:** I / you / we / they (и he / she / it в значении «разделять» — обычный глагол, не вспомогательный)\n**whoRu:** ни с кем не согласуется как вспомогательный: separate — не вспомогательный глагол, а смысловой; в роли вспомогательного не употребляется\n**sense:** Это не вспомогательный глагол: separate — обычный смысловой глагол «разделять, отделять», поэтому в карточку aux он попал по ошибке.\n\n**rules:**\n- separate — смысловой глагол, не aux: не образует вопросов и отрицаний, не имеет сокращённых форм.\n- Формы: separate / separates / separated / separating; в значении «отделять» — переходный глагол: separate A from B.\n- В значении «разделяться, расходиться» — непереходный: The paths separate here.\n\n**examples:**\n- **h:** Please separate the white clothes from the coloured ones. · **hl:** separate · **Перевод:** Пожалуйста, отдели белые вещи от цветных.\n- **h:** The two roads separate after the bridge. · **hl:** separate · **Перевод:** Две дороги расходятся после моста.\n**tone:** c-lav\n**forWord:** separate",
+      "at": 1798640678301
+    },
+    {
+      "id": "ai:mya87w28wziv",
+      "type": "ai",
+      "title": "Моя карточка · core: separate",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** separate\n**Перевод:** отдельный; разделять\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** separate",
+      "at": 1798640676368
+    },
+    {
+      "id": "ai:mya87vm1xdop",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: separate",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** separate\n**emoji:** ✂️\n**Перевод:** разделять, отдельный\n\n**items:**\n- **w:** divide · **Перевод:** делить на части · **ex:** Divide the cake into eight pieces.\n- **w:** split · **Перевод:** раскалывать, разбивать на две части · **ex:** They split the bill.\n- **w:** detach · **Перевод:** отделять, отсоединять · **ex:** Detach the coupon from the form.\n- **w:** isolate · **Перевод:** изолировать, обособлять · **ex:** The patient was isolated from others.\n- **w:** distinguish · **Перевод:** различать, отделять одно от другого · **ex:** It's hard to distinguish the twins.\n**tone:** c-lav\n**forWord:** separate",
+      "at": 1798640675785
+    },
+    {
+      "id": "ai:mya87uqw7fny",
+      "type": "ai",
+      "title": "Моя карточка · topics: separate",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Разделять и отделять\n**emoji:** ✂️\n\n**items:**\n- **Английский:** separate · **Перевод:** отделять, разделять\n- **Английский:** divide · **Перевод:** делить, разделять на части\n- **Английский:** split · **Перевод:** раскалывать, разделять на две части\n- **Английский:** detach · **Перевод:** отсоединять, отделять\n- **Английский:** disconnect · **Перевод:** отключать, разъединять\n- **Английский:** isolate · **Перевод:** изолировать, обособлять\n- **Английский:** distinguish · **Перевод:** различать, отделять одно от другого\n- **Английский:** apart · **Перевод:** врозь, отдельно\n- **Английский:** separately · **Перевод:** отдельно, по отдельности\n- **Английский:** separation · **Перевод:** разделение, разлука\n**tone:** c-lav\n**forWord:** separate",
+      "at": 1798640674664
+    },
+    {
+      "id": "ai:mya87twsew75",
+      "type": "ai",
+      "title": "Моя карточка · families: separate",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** separate\n**emoji:** ✂️\n**Перевод:** отделять; отдельный\n\n**Формы:**\n- **Слово:** separate · **affix:** корень · **Перевод:** отделять; отдельный · **emoji:** ✂️\n- **Слово:** separately · **affix:** -ly · **Перевод:** отдельно, по отдельности · **emoji:** 🔀\n- **Слово:** separation · **affix:** -ion · **Перевод:** разделение, разлука · **emoji:** 🚧\n- **Слово:** separator · **affix:** -or · **Перевод:** сепаратор, разделитель · **emoji:** ⚙️\n- **Слово:** separable · **affix:** -able · **Перевод:** отделимый · **emoji:** 🧩\n- **Слово:** inseparable · **affix:** in- + -able · **Перевод:** неразлучный, неотделимый · **emoji:** 🔗\n- **Слово:** separatist · **affix:** -ist · **Перевод:** сепаратист · **emoji:** 🏴\n\n**examples:**\n- **Английский:** Please separate the white clothes from the coloured ones. · **Перевод:** Пожалуйста, отдели белые вещи от цветных.\n- **Английский:** They live separately now. · **Перевод:** Теперь они живут отдельно.\n**tone:** c-lav\n**forWord:** separate",
+      "at": 1798640673580
+    },
     {
       "id": "ai:mya86y2lz2kw",
       "type": "ai",
@@ -4349,6 +4457,132 @@
   "myCards": {
     "families": [
       {
+        "base": "stand",
+        "emoji": "🧍",
+        "ru": "стоять",
+        "forms": [
+          {
+            "word": "stand",
+            "affix": "корень",
+            "ru": "стоять; стойка",
+            "emoji": "🧍"
+          },
+          {
+            "word": "standing",
+            "affix": "-ing",
+            "ru": "стоящий; стоя",
+            "emoji": "🧍‍♂️"
+          },
+          {
+            "word": "stander",
+            "affix": "-er",
+            "ru": "стоящий человек",
+            "emoji": "🧍"
+          },
+          {
+            "word": "standstill",
+            "affix": "stand + still",
+            "ru": "застой, остановка",
+            "emoji": "🛑"
+          },
+          {
+            "word": "standpoint",
+            "affix": "stand + point",
+            "ru": "точка зрения",
+            "emoji": "👁️"
+          },
+          {
+            "word": "standalone",
+            "affix": "stand + alone",
+            "ru": "автономный, отдельный",
+            "emoji": "📦"
+          },
+          {
+            "word": "understand",
+            "affix": "under-",
+            "ru": "понимать",
+            "emoji": "💡"
+          }
+        ],
+        "examples": [
+          {
+            "en": "The app works as a standalone tool.",
+            "ru": "Приложение работает как автономный инструмент."
+          },
+          {
+            "en": "From my standpoint, the plan is risky.",
+            "ru": "С моей точки зрения, план рискованный."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "standalone",
+        "mine": true,
+        "id": "my:families:mya89cmy3f9"
+      },
+      {
+        "base": "separate",
+        "emoji": "✂️",
+        "ru": "отделять; отдельный",
+        "forms": [
+          {
+            "word": "separate",
+            "affix": "корень",
+            "ru": "отделять; отдельный",
+            "emoji": "✂️"
+          },
+          {
+            "word": "separately",
+            "affix": "-ly",
+            "ru": "отдельно, по отдельности",
+            "emoji": "🔀"
+          },
+          {
+            "word": "separation",
+            "affix": "-ion",
+            "ru": "разделение, разлука",
+            "emoji": "🚧"
+          },
+          {
+            "word": "separator",
+            "affix": "-or",
+            "ru": "сепаратор, разделитель",
+            "emoji": "⚙️"
+          },
+          {
+            "word": "separable",
+            "affix": "-able",
+            "ru": "отделимый",
+            "emoji": "🧩"
+          },
+          {
+            "word": "inseparable",
+            "affix": "in- + -able",
+            "ru": "неразлучный, неотделимый",
+            "emoji": "🔗"
+          },
+          {
+            "word": "separatist",
+            "affix": "-ist",
+            "ru": "сепаратист",
+            "emoji": "🏴"
+          }
+        ],
+        "examples": [
+          {
+            "en": "Please separate the white clothes from the coloured ones.",
+            "ru": "Пожалуйста, отдели белые вещи от цветных."
+          },
+          {
+            "en": "They live separately now.",
+            "ru": "Теперь они живут отдельно."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "separate",
+        "mine": true,
+        "id": "my:families:mya87twoyc2"
+      },
+      {
         "base": "touch",
         "emoji": "🤚",
         "ru": "касаться",
@@ -7980,6 +8214,78 @@
     ],
     "synonyms": [
       {
+        "base": "standalone",
+        "emoji": "🧩",
+        "ru": "автономный, отдельный",
+        "items": [
+          {
+            "w": "independent",
+            "ru": "независимый, не требующий другого",
+            "ex": "The module is fully independent of the main system."
+          },
+          {
+            "w": "self-contained",
+            "ru": "самодостаточный, со всем внутри",
+            "ex": "It's a self-contained unit with its own power supply."
+          },
+          {
+            "w": "freestanding",
+            "ru": "отдельно стоящий, не прикреплённый",
+            "ex": "They installed a freestanding kiosk in the lobby."
+          },
+          {
+            "w": "self-sufficient",
+            "ru": "самообеспечивающийся",
+            "ex": "The village is self-sufficient in water and power."
+          },
+          {
+            "w": "detached",
+            "ru": "обособленный, отделённый",
+            "ex": "The garage is a detached building behind the house."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "standalone",
+        "mine": true,
+        "id": "my:synonyms:mya89eeyyo8"
+      },
+      {
+        "base": "separate",
+        "emoji": "✂️",
+        "ru": "разделять, отдельный",
+        "items": [
+          {
+            "w": "divide",
+            "ru": "делить на части",
+            "ex": "Divide the cake into eight pieces."
+          },
+          {
+            "w": "split",
+            "ru": "раскалывать, разбивать на две части",
+            "ex": "They split the bill."
+          },
+          {
+            "w": "detach",
+            "ru": "отделять, отсоединять",
+            "ex": "Detach the coupon from the form."
+          },
+          {
+            "w": "isolate",
+            "ru": "изолировать, обособлять",
+            "ex": "The patient was isolated from others."
+          },
+          {
+            "w": "distinguish",
+            "ru": "различать, отделять одно от другого",
+            "ex": "It's hard to distinguish the twins."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "separate",
+        "mine": true,
+        "id": "my:synonyms:mya87vlxcez"
+      },
+      {
         "base": "untouched",
         "emoji": "🫧",
         "ru": "нетронутый, не тронутый",
@@ -9170,6 +9476,24 @@
     ],
     "core": [
       {
+        "en": "standalone",
+        "ru": "автономный, отдельный",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "standalone",
+        "mine": true,
+        "id": "my:core:mya89etbhnk"
+      },
+      {
+        "en": "separate",
+        "ru": "отдельный; разделять",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "separate",
+        "mine": true,
+        "id": "my:core:mya87w24kjd"
+      },
+      {
         "en": "untouched",
         "ru": "нетронутый",
         "emoji": "✨",
@@ -10067,6 +10391,114 @@
       }
     ],
     "topics": [
+      {
+        "title": "Автономные устройства",
+        "emoji": "🔌",
+        "items": [
+          {
+            "en": "standalone",
+            "ru": "автономный, самостоятельный"
+          },
+          {
+            "en": "standalone device",
+            "ru": "автономное устройство"
+          },
+          {
+            "en": "standalone app",
+            "ru": "приложение, работающее без сети"
+          },
+          {
+            "en": "offline mode",
+            "ru": "режим без подключения"
+          },
+          {
+            "en": "offline access",
+            "ru": "доступ без интернета"
+          },
+          {
+            "en": "self-contained",
+            "ru": "самодостаточный, встроенный"
+          },
+          {
+            "en": "built-in",
+            "ru": "встроенный"
+          },
+          {
+            "en": "plug and play",
+            "ru": "подключай и работай"
+          },
+          {
+            "en": "no setup required",
+            "ru": "не требует настройки"
+          },
+          {
+            "en": "battery-powered",
+            "ru": "работающий от батареи"
+          },
+          {
+            "en": "wireless",
+            "ru": "беспроводной"
+          },
+          {
+            "en": "portable",
+            "ru": "портативный"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "standalone",
+        "mine": true,
+        "id": "my:topics:mya89djdqvy"
+      },
+      {
+        "title": "Разделять и отделять",
+        "emoji": "✂️",
+        "items": [
+          {
+            "en": "separate",
+            "ru": "отделять, разделять"
+          },
+          {
+            "en": "divide",
+            "ru": "делить, разделять на части"
+          },
+          {
+            "en": "split",
+            "ru": "раскалывать, разделять на две части"
+          },
+          {
+            "en": "detach",
+            "ru": "отсоединять, отделять"
+          },
+          {
+            "en": "disconnect",
+            "ru": "отключать, разъединять"
+          },
+          {
+            "en": "isolate",
+            "ru": "изолировать, обособлять"
+          },
+          {
+            "en": "distinguish",
+            "ru": "различать, отделять одно от другого"
+          },
+          {
+            "en": "apart",
+            "ru": "врозь, отдельно"
+          },
+          {
+            "en": "separately",
+            "ru": "отдельно, по отдельности"
+          },
+          {
+            "en": "separation",
+            "ru": "разделение, разлука"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "separate",
+        "mine": true,
+        "id": "my:topics:mya87uqrn70"
+      },
       {
         "title": "Нетронутый, нетронутый",
         "emoji": "🪶",
@@ -11518,6 +11950,62 @@
         "aux": "do",
         "emoji": "❓",
         "who": "I / you / we / they",
+        "whoRu": "с I, you, we, they и с существительными во множественном числе",
+        "sense": "Нужен для вопросов и отрицаний в Present Simple, когда в предложении нет другого вспомогательного глагола.",
+        "rules": [
+          "Вопрос: Do + подлежащее + глагол в начальной форме.",
+          "Отрицание: do not (don't) + глагол в начальной форме.",
+          "Смысловой глагол после do всегда без -s и без -ed."
+        ],
+        "examples": [
+          {
+            "h": "Do you like coffee?",
+            "hl": "Do",
+            "ru": "Ты любишь кофе?"
+          },
+          {
+            "h": "They don't live here.",
+            "hl": "don't",
+            "ru": "Они здесь не живут."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "standalone",
+        "mine": true,
+        "id": "my:aux:mya89fodihx"
+      },
+      {
+        "aux": "separate",
+        "emoji": "✂️",
+        "who": "I / you / we / they (и he / she / it в значении «разделять» — обычный глагол, не вспомогательный)",
+        "whoRu": "ни с кем не согласуется как вспомогательный: separate — не вспомогательный глагол, а смысловой; в роли вспомогательного не употребляется",
+        "sense": "Это не вспомогательный глагол: separate — обычный смысловой глагол «разделять, отделять», поэтому в карточку aux он попал по ошибке.",
+        "rules": [
+          "separate — смысловой глагол, не aux: не образует вопросов и отрицаний, не имеет сокращённых форм.",
+          "Формы: separate / separates / separated / separating; в значении «отделять» — переходный глагол: separate A from B.",
+          "В значении «разделяться, расходиться» — непереходный: The paths separate here."
+        ],
+        "examples": [
+          {
+            "h": "Please separate the white clothes from the coloured ones.",
+            "hl": "separate",
+            "ru": "Пожалуйста, отдели белые вещи от цветных."
+          },
+          {
+            "h": "The two roads separate after the bridge.",
+            "hl": "separate",
+            "ru": "Две дороги расходятся после моста."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "separate",
+        "mine": true,
+        "id": "my:aux:mya87xjvklr"
+      },
+      {
+        "aux": "do",
+        "emoji": "❓",
+        "who": "I / you / we / they",
         "whoRu": "с I, you, we, they и множественным числом",
         "sense": "Нужен для вопросов и отрицаний в Present Simple, когда в предложении нет be или модального глагола.",
         "rules": [
@@ -12098,6 +12586,86 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "standalone",
+        "emoji": "🧍",
+        "items": [
+          {
+            "w": "standalone application",
+            "ru": "отдельное приложение",
+            "ex": "This is a standalone application that needs no internet."
+          },
+          {
+            "w": "standalone system",
+            "ru": "автономная система",
+            "ex": "The device works as a standalone system."
+          },
+          {
+            "w": "standalone unit",
+            "ru": "отдельный блок",
+            "ex": "The sensor is sold as a standalone unit."
+          },
+          {
+            "w": "standalone version",
+            "ru": "отдельная версия",
+            "ex": "They released a standalone version of the tool."
+          },
+          {
+            "w": "standalone mode",
+            "ru": "автономный режим",
+            "ex": "You can run the program in standalone mode."
+          },
+          {
+            "w": "standalone device",
+            "ru": "автономное устройство",
+            "ex": "It is a standalone device with its own battery."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "standalone",
+        "mine": true,
+        "id": "my:hubs:mya89gh8h2a"
+      },
+      {
+        "title_en": "separate",
+        "emoji": "✂️",
+        "items": [
+          {
+            "w": "separate from",
+            "ru": "отделять от; отдельный от",
+            "ex": "Keep raw meat separate from cooked food."
+          },
+          {
+            "w": "separate into",
+            "ru": "разделять на",
+            "ex": "The class was separated into four groups."
+          },
+          {
+            "w": "separate out",
+            "ru": "выделять, отделять (из общей массы)",
+            "ex": "We need to separate out the useful data."
+          },
+          {
+            "w": "separate the wheat from the chaff",
+            "ru": "отделять зёрна от плевел, отделять главное от второстепенного",
+            "ex": "The test separates the wheat from the chaff."
+          },
+          {
+            "w": "go their separate ways",
+            "ru": "разойтись (о людях, путях)",
+            "ex": "After college they went their separate ways."
+          },
+          {
+            "w": "separate but equal",
+            "ru": "раздельный, но равный (о сегрегации)",
+            "ex": "The court rejected the 'separate but equal' doctrine."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "separate",
+        "mine": true,
+        "id": "my:hubs:mya87yq3dg8"
+      },
       {
         "title_en": "untouched",
         "emoji": "🫧",
@@ -16458,6 +17026,48 @@
     },
     {
       "en": "untouched",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-30"
+    },
+    {
+      "en": "separated",
+      "ru": "",
+      "note": "в наборе «separate» · -ed",
+      "box": 0,
+      "due": "2026-12-30"
+    },
+    {
+      "en": "separatist",
+      "ru": "",
+      "note": "в наборе «separate» · -ist",
+      "box": 0,
+      "due": "2026-12-30"
+    },
+    {
+      "en": "separately",
+      "ru": "",
+      "note": "в наборе «separate» · -ly",
+      "box": 0,
+      "due": "2026-12-30"
+    },
+    {
+      "en": "separating",
+      "ru": "",
+      "note": "в наборе «separate» · -ing",
+      "box": 0,
+      "due": "2026-12-30"
+    },
+    {
+      "en": "separate",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2026-12-30"
+    },
+    {
+      "en": "standalone",
       "ru": "",
       "note": "",
       "box": 0,
@@ -22431,6 +23041,133 @@
         "own": 1,
         "at": "2026-12-30",
         "fresh": true
+      },
+      "en:separated": {
+        "b": 0,
+        "d": "2026-12-30",
+        "seen": 1,
+        "ok": 0,
+        "en": "separated",
+        "ru": "",
+        "note": "в наборе «separate» · -ed",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-30",
+        "fresh": true
+      },
+      "en:separatist": {
+        "b": 0,
+        "d": "2026-12-30",
+        "seen": 1,
+        "ok": 0,
+        "en": "separatist",
+        "ru": "",
+        "note": "в наборе «separate» · -ist",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-30",
+        "fresh": true
+      },
+      "en:separately": {
+        "b": 0,
+        "d": "2026-12-30",
+        "seen": 1,
+        "ok": 0,
+        "en": "separately",
+        "ru": "",
+        "note": "в наборе «separate» · -ly",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-30",
+        "fresh": true
+      },
+      "en:separating": {
+        "b": 0,
+        "d": "2026-12-30",
+        "seen": 1,
+        "ok": 0,
+        "en": "separating",
+        "ru": "",
+        "note": "в наборе «separate» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-30",
+        "fresh": true
+      },
+      "en:separate": {
+        "b": 0,
+        "d": "2026-12-30",
+        "seen": 1,
+        "ok": 0,
+        "en": "separate",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "topics",
+        "cats": [
+          "topics",
+          "families",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-30",
+        "fresh": true
+      },
+      "en:standalone": {
+        "b": 0,
+        "d": "2026-12-30",
+        "seen": 1,
+        "ok": 0,
+        "en": "standalone",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "mine",
+        "cats": [
+          "mine",
+          "families",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2026-12-30",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -22504,7 +23241,7 @@
       "2026-12-25": 29,
       "2026-12-27": 170,
       "2026-12-29": 9,
-      "2026-12-30": 4
+      "2026-12-30": 10
     },
     "goal": 20,
     "reminder": {
