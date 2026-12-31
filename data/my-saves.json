@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-31T11:02:06.237Z",
+  "savedAt": "2026-12-31T11:03:34.892Z",
   "summary": {
     "srs": 299,
-    "artifacts": 507,
-    "myCards": 418,
+    "artifacts": 508,
+    "myCards": 419,
     "words": 221,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:mybgg4v0um21",
+      "type": "ai",
+      "title": "Моя карточка · hubs: pressure anybody",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** pressure\n**emoji:** 🔨\n\n**items:**\n- **w:** put pressure on · **Перевод:** оказывать давление на · **ex:** They put pressure on him to sign.\n- **w:** under pressure · **Перевод:** под давлением · **ex:** She works well under pressure.\n- **w:** apply pressure · **Перевод:** давить, надавливать · **ex:** Apply pressure to the wound.\n- **w:** pressure somebody into · **Перевод:** вынудить кого-то (сделать) · **ex:** Don't pressure her into agreeing.\n- **w:** high-pressure · **Перевод:** с высоким давлением; жёсткий · **ex:** It's a high-pressure job.\n- **w:** blood pressure · **Перевод:** кровяное давление · **ex:** His blood pressure is high.\n**tone:** c-lav",
+      "at": 1798714964124
+    },
     {
       "id": "ai:mybgf30kwpoi",
       "type": "ai",
@@ -12936,6 +12945,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "pressure",
+        "emoji": "🔨",
+        "items": [
+          {
+            "w": "put pressure on",
+            "ru": "оказывать давление на",
+            "ex": "They put pressure on him to sign."
+          },
+          {
+            "w": "under pressure",
+            "ru": "под давлением",
+            "ex": "She works well under pressure."
+          },
+          {
+            "w": "apply pressure",
+            "ru": "давить, надавливать",
+            "ex": "Apply pressure to the wound."
+          },
+          {
+            "w": "pressure somebody into",
+            "ru": "вынудить кого-то (сделать)",
+            "ex": "Don't pressure her into agreeing."
+          },
+          {
+            "w": "high-pressure",
+            "ru": "с высоким давлением; жёсткий",
+            "ex": "It's a high-pressure job."
+          },
+          {
+            "w": "blood pressure",
+            "ru": "кровяное давление",
+            "ex": "His blood pressure is high."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:mybgg4uvk1y"
+      },
       {
         "title_en": "pressure",
         "emoji": "🌡️",
