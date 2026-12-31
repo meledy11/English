@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-31T10:46:57.923Z",
+  "savedAt": "2026-12-31T10:48:26.852Z",
   "summary": {
     "srs": 299,
-    "artifacts": 503,
-    "myCards": 414,
+    "artifacts": 504,
+    "myCards": 415,
     "words": 221,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:mybfx9cllylg",
+      "type": "ai",
+      "title": "Моя карточка · hubs: I would love that",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** would love\n**emoji:** 😍\n\n**items:**\n- **w:** I would love that · **Перевод:** я бы с удовольствием (согласие на предложение) · **ex:** — Want to join us for dinner? — I would love that.\n- **w:** I'd love to · **Перевод:** я бы с радостью (сделать что-то) · **ex:** I'd love to come, but I'm busy tonight.\n- **w:** I would love to see you · **Перевод:** я бы очень хотел тебя увидеть · **ex:** I would love to see you again soon.\n- **w:** I would love to know · **Перевод:** мне очень хотелось бы знать · **ex:** I would love to know how you did it.\n- **w:** I would love nothing more · **Перевод:** больше всего на свете хотел бы · **ex:** I would love nothing more than a quiet weekend.\n- **w:** would love for you to · **Перевод:** хотел бы, чтобы ты… · **ex:** We would love for you to stay with us.\n**tone:** c-lav",
+      "at": 1798714083477
+    },
     {
       "id": "ai:mybfvmhhc96l",
       "type": "ai",
@@ -12838,6 +12847,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "would love",
+        "emoji": "😍",
+        "items": [
+          {
+            "w": "I would love that",
+            "ru": "я бы с удовольствием (согласие на предложение)",
+            "ex": "— Want to join us for dinner? — I would love that."
+          },
+          {
+            "w": "I'd love to",
+            "ru": "я бы с радостью (сделать что-то)",
+            "ex": "I'd love to come, but I'm busy tonight."
+          },
+          {
+            "w": "I would love to see you",
+            "ru": "я бы очень хотел тебя увидеть",
+            "ex": "I would love to see you again soon."
+          },
+          {
+            "w": "I would love to know",
+            "ru": "мне очень хотелось бы знать",
+            "ex": "I would love to know how you did it."
+          },
+          {
+            "w": "I would love nothing more",
+            "ru": "больше всего на свете хотел бы",
+            "ex": "I would love nothing more than a quiet weekend."
+          },
+          {
+            "w": "would love for you to",
+            "ru": "хотел бы, чтобы ты…",
+            "ex": "We would love for you to stay with us."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:mybfx9chgos"
+      },
       {
         "title_en": "get",
         "emoji": "🔑",
