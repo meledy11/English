@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-31T10:48:26.852Z",
+  "savedAt": "2026-12-31T10:58:59.403Z",
   "summary": {
     "srs": 299,
-    "artifacts": 504,
-    "myCards": 415,
+    "artifacts": 505,
+    "myCards": 416,
     "words": 221,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:mybgb34senqe",
+      "type": "ai",
+      "title": "Моя карточка · hubs: I’d loved do see you",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** would like\n**emoji:** 🙋\n\n**items:**\n- **w:** I'd like to see you · **Перевод:** я хотел бы тебя увидеть · **ex:** I'd like to see you tomorrow.\n- **w:** I'd love to see you · **Перевод:** мне очень хочется тебя увидеть · **ex:** I'd love to see you again.\n- **w:** I'd like to go · **Перевод:** я хотел бы пойти · **ex:** I'd like to go home now.\n- **w:** I'd love to help · **Перевод:** я с радостью помогу · **ex:** I'd love to help you with that.\n- **w:** I'd like you to come · **Перевод:** я хочу, чтобы ты пришёл · **ex:** I'd like you to come with us.\n- **w:** I'd rather see you · **Перевод:** я предпочёл бы увидеть тебя · **ex:** I'd rather see you in person.\n**tone:** c-lav",
+      "at": 1798714728604
+    },
     {
       "id": "ai:mybfx9cllylg",
       "type": "ai",
@@ -12847,6 +12856,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "would like",
+        "emoji": "🙋",
+        "items": [
+          {
+            "w": "I'd like to see you",
+            "ru": "я хотел бы тебя увидеть",
+            "ex": "I'd like to see you tomorrow."
+          },
+          {
+            "w": "I'd love to see you",
+            "ru": "мне очень хочется тебя увидеть",
+            "ex": "I'd love to see you again."
+          },
+          {
+            "w": "I'd like to go",
+            "ru": "я хотел бы пойти",
+            "ex": "I'd like to go home now."
+          },
+          {
+            "w": "I'd love to help",
+            "ru": "я с радостью помогу",
+            "ex": "I'd love to help you with that."
+          },
+          {
+            "w": "I'd like you to come",
+            "ru": "я хочу, чтобы ты пришёл",
+            "ex": "I'd like you to come with us."
+          },
+          {
+            "w": "I'd rather see you",
+            "ru": "я предпочёл бы увидеть тебя",
+            "ex": "I'd rather see you in person."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:mybgb34otag"
+      },
       {
         "title_en": "would love",
         "emoji": "😍",
