@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2026-12-31T11:00:28.550Z",
+  "savedAt": "2026-12-31T11:02:06.237Z",
   "summary": {
     "srs": 299,
-    "artifacts": 506,
-    "myCards": 417,
+    "artifacts": 507,
+    "myCards": 418,
     "words": 221,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:mybgf30kwpoi",
+      "type": "ai",
+      "title": "Моя карточка · hubs: pressure",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** pressure\n**emoji:** 🌡️\n\n**items:**\n- **w:** under pressure · **Перевод:** под давлением · **ex:** He works well under pressure.\n- **w:** put pressure on · **Перевод:** оказывать давление на · **ex:** They put pressure on him to sign.\n- **w:** apply pressure · **Перевод:** давить, оказывать давление · **ex:** The union applied pressure to the management.\n- **w:** pressure cooker · **Перевод:** скороварка; обстановка накала · **ex:** The office is a pressure cooker before deadlines.\n- **w:** blood pressure · **Перевод:** кровяное давление · **ex:** My blood pressure is normal.\n- **w:** high-pressure · **Перевод:** связанный с высоким давлением; настойчивый · **ex:** It's a high-pressure job.\n**tone:** c-lav",
+      "at": 1798714915076
+    },
     {
       "id": "ai:mybgc714l0cl",
       "type": "ai",
@@ -12927,6 +12936,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "pressure",
+        "emoji": "🌡️",
+        "items": [
+          {
+            "w": "under pressure",
+            "ru": "под давлением",
+            "ex": "He works well under pressure."
+          },
+          {
+            "w": "put pressure on",
+            "ru": "оказывать давление на",
+            "ex": "They put pressure on him to sign."
+          },
+          {
+            "w": "apply pressure",
+            "ru": "давить, оказывать давление",
+            "ex": "The union applied pressure to the management."
+          },
+          {
+            "w": "pressure cooker",
+            "ru": "скороварка; обстановка накала",
+            "ex": "The office is a pressure cooker before deadlines."
+          },
+          {
+            "w": "blood pressure",
+            "ru": "кровяное давление",
+            "ex": "My blood pressure is normal."
+          },
+          {
+            "w": "high-pressure",
+            "ru": "связанный с высоким давлением; настойчивый",
+            "ex": "It's a high-pressure job."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:mybgf30fj84"
+      },
       {
         "title_en": "would like",
         "emoji": "🙋",
