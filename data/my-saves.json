@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2027-01-02T16:38:51.535Z",
+  "savedAt": "2027-01-02T16:40:20.497Z",
   "summary": {
     "srs": 310,
-    "artifacts": 526,
-    "myCards": 433,
+    "artifacts": 527,
+    "myCards": 434,
     "words": 232,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:myendk1op5wu",
+      "type": "ai",
+      "title": "Моя карточка · hubs: I can’t take this",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** take\n**emoji:** 🤲\n\n**items:**\n- **w:** take this · **Перевод:** взять это / принять это · **ex:** Take this — it's for you.\n- **w:** can't take it · **Перевод:** не вынести, не выдержать · **ex:** I can't take this noise any longer.\n- **w:** take a break · **Перевод:** сделать перерыв · **ex:** Let's take a break for ten minutes.\n- **w:** take part in · **Перевод:** участвовать в · **ex:** She took part in the discussion.\n- **w:** take care of · **Перевод:** заботиться о, заниматься чем-то · **ex:** I'll take care of the tickets.\n- **w:** take it easy · **Перевод:** не переживать, не напрягаться · **ex:** Take it easy, we have time.\n**tone:** c-lav",
+      "at": 1798907999676
+    },
     {
       "id": "ai:myenbv7emonn",
       "type": "ai",
@@ -13526,6 +13535,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "take",
+        "emoji": "🤲",
+        "items": [
+          {
+            "w": "take this",
+            "ru": "взять это / принять это",
+            "ex": "Take this — it's for you."
+          },
+          {
+            "w": "can't take it",
+            "ru": "не вынести, не выдержать",
+            "ex": "I can't take this noise any longer."
+          },
+          {
+            "w": "take a break",
+            "ru": "сделать перерыв",
+            "ex": "Let's take a break for ten minutes."
+          },
+          {
+            "w": "take part in",
+            "ru": "участвовать в",
+            "ex": "She took part in the discussion."
+          },
+          {
+            "w": "take care of",
+            "ru": "заботиться о, заниматься чем-то",
+            "ex": "I'll take care of the tickets."
+          },
+          {
+            "w": "take it easy",
+            "ru": "не переживать, не напрягаться",
+            "ex": "Take it easy, we have time."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:myendk1jhrt"
+      },
       {
         "title_en": "belong",
         "emoji": "🔗",
