@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2027-01-02T16:50:27.697Z",
+  "savedAt": "2027-01-02T18:12:38.369Z",
   "summary": {
     "srs": 313,
-    "artifacts": 537,
-    "myCards": 442,
+    "artifacts": 538,
+    "myCards": 443,
     "words": 234,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:myeqoh7xzo6a",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: Last in case",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** last\n**ipa:** lɑːst\n**Перевод:** длиться, продолжаться\n**emoji:** ⏳\n\n**items:**\n- **pv:** last out · **Перевод:** продержаться, выдержать до конца · **ex:** The battery won't last out the night. · **exru:** Батарея не протянет до утра.\n- **pv:** last through · **Перевод:** продержаться в течение чего-то · **ex:** We lasted through the whole storm. · **exru:** Мы продержались всю грозу.\n- **pv:** last for · **Перевод:** длиться (какой-то срок) · **ex:** The meeting lasted for two hours. · **exru:** Встреча длилась два часа.\n- **pv:** last until · **Перевод:** продлиться до какого-то момента · **ex:** The rain lasted until noon. · **exru:** Дождь шёл до полудня.\n- **pv:** last longer than · **Перевод:** продержаться дольше, чем · **ex:** This phone lasts longer than mine. · **exru:** Этот телефон держит заряд дольше моего.\n- **pv:** make it last · **Перевод:** растянуть, чтобы хватило надолго · **ex:** Try to make the money last till Friday. · **exru:** Постарайся растянуть деньги до пятницы.\n**tone:** c-lav",
+      "at": 1798913548077
+    },
     {
       "id": "ai:myenqsvzfeba",
       "type": "ai",
@@ -15277,6 +15286,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "last",
+        "ipa": "lɑːst",
+        "ru": "длиться, продолжаться",
+        "emoji": "⏳",
+        "items": [
+          {
+            "pv": "last out",
+            "ru": "продержаться, выдержать до конца",
+            "ex": "The battery won't last out the night.",
+            "exru": "Батарея не протянет до утра."
+          },
+          {
+            "pv": "last through",
+            "ru": "продержаться в течение чего-то",
+            "ex": "We lasted through the whole storm.",
+            "exru": "Мы продержались всю грозу."
+          },
+          {
+            "pv": "last for",
+            "ru": "длиться (какой-то срок)",
+            "ex": "The meeting lasted for two hours.",
+            "exru": "Встреча длилась два часа."
+          },
+          {
+            "pv": "last until",
+            "ru": "продлиться до какого-то момента",
+            "ex": "The rain lasted until noon.",
+            "exru": "Дождь шёл до полудня."
+          },
+          {
+            "pv": "last longer than",
+            "ru": "продержаться дольше, чем",
+            "ex": "This phone lasts longer than mine.",
+            "exru": "Этот телефон держит заряд дольше моего."
+          },
+          {
+            "pv": "make it last",
+            "ru": "растянуть, чтобы хватило надолго",
+            "ex": "Try to make the money last till Friday.",
+            "exru": "Постарайся растянуть деньги до пятницы."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:myeqoh7tma5"
+      },
       {
         "verb": "dream",
         "ipa": "/driːm/",
