@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2027-01-02T16:47:11.683Z",
+  "savedAt": "2027-01-02T16:48:56.356Z",
   "summary": {
     "srs": 313,
-    "artifacts": 535,
-    "myCards": 440,
+    "artifacts": 536,
+    "myCards": 441,
     "words": 234,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:myenouq6p600",
+      "type": "ai",
+      "title": "Моя карточка · hubs: And I dream about you all the time",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** dream\n**emoji:** 💭\n\n**items:**\n- **w:** dream about · **Перевод:** видеть во сне, мечтать о · **ex:** I dream about you all the time.\n- **w:** dream of · **Перевод:** мечтать о (чаще о цели) · **ex:** She dreams of becoming a doctor.\n- **w:** have a dream · **Перевод:** видеть сон · **ex:** I had a strange dream last night.\n- **w:** bad dream · **Перевод:** плохой сон, кошмар · **ex:** The child woke up after a bad dream.\n- **w:** dream come true · **Перевод:** мечта сбылась · **ex:** The trip was a dream come true.\n- **w:** daydream · **Перевод:** мечтать наяву, витать в облаках · **ex:** He daydreams during lessons.\n**tone:** c-lav",
+      "at": 1798908526734
+    },
     {
       "id": "ai:myenmda2kxr8",
       "type": "ai",
@@ -13795,6 +13804,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "dream",
+        "emoji": "💭",
+        "items": [
+          {
+            "w": "dream about",
+            "ru": "видеть во сне, мечтать о",
+            "ex": "I dream about you all the time."
+          },
+          {
+            "w": "dream of",
+            "ru": "мечтать о (чаще о цели)",
+            "ex": "She dreams of becoming a doctor."
+          },
+          {
+            "w": "have a dream",
+            "ru": "видеть сон",
+            "ex": "I had a strange dream last night."
+          },
+          {
+            "w": "bad dream",
+            "ru": "плохой сон, кошмар",
+            "ex": "The child woke up after a bad dream."
+          },
+          {
+            "w": "dream come true",
+            "ru": "мечта сбылась",
+            "ex": "The trip was a dream come true."
+          },
+          {
+            "w": "daydream",
+            "ru": "мечтать наяву, витать в облаках",
+            "ex": "He daydreams during lessons."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:myenouq28i1"
+      },
       {
         "title_en": "miles",
         "emoji": "🛣️",
