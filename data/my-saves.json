@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2027-01-02T16:48:56.356Z",
+  "savedAt": "2027-01-02T16:50:27.697Z",
   "summary": {
     "srs": 313,
-    "artifacts": 536,
-    "myCards": 441,
+    "artifacts": 537,
+    "myCards": 442,
     "words": 234,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:myenqsvzfeba",
+      "type": "ai",
+      "title": "Моя карточка · phrasal: dream about somebody",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**verb:** dream\n**ipa:** /driːm/\n**Перевод:** видеть сон; мечтать\n**emoji:** 💭\n\n**items:**\n- **pv:** dream about somebody · **Перевод:** видеть кого-то во сне; мечтать о ком-то · **ex:** I dreamed about my old teacher last night. · **exru:** Прошлой ночью мне приснился старый учитель.\n- **pv:** dream about something · **Перевод:** видеть что-то во сне; мечтать о чём-то · **ex:** She dreams about a house by the sea. · **exru:** Она мечтает о доме у моря.\n- **pv:** dream of doing something · **Перевод:** мечтать сделать что-то · **ex:** He dreams of becoming a pilot. · **exru:** Он мечтает стать пилотом.\n- **pv:** dream up · **Перевод:** выдумать, придумать · **ex:** Who dreamed up this crazy plan? · **exru:** Кто придумал этот безумный план?\n- **pv:** dream away · **Перевод:** проводить время в мечтах, мечтать впустую · **ex:** Stop dreaming away and get to work. · **exru:** Хватит витать в облаках, берись за работу.\n- **pv:** dream on · **Перевод:** мечтай (разг., ирон.: этого не будет) · **ex:** You think she'll call you? Dream on! · **exru:** Думаешь, она тебе позвонит? Мечтай!\n**tone:** c-lav",
+      "at": 1798908617664
+    },
     {
       "id": "ai:myenouq6p600",
       "type": "ai",
@@ -15268,6 +15277,53 @@
       }
     ],
     "phrasal": [
+      {
+        "verb": "dream",
+        "ipa": "/driːm/",
+        "ru": "видеть сон; мечтать",
+        "emoji": "💭",
+        "items": [
+          {
+            "pv": "dream about somebody",
+            "ru": "видеть кого-то во сне; мечтать о ком-то",
+            "ex": "I dreamed about my old teacher last night.",
+            "exru": "Прошлой ночью мне приснился старый учитель."
+          },
+          {
+            "pv": "dream about something",
+            "ru": "видеть что-то во сне; мечтать о чём-то",
+            "ex": "She dreams about a house by the sea.",
+            "exru": "Она мечтает о доме у моря."
+          },
+          {
+            "pv": "dream of doing something",
+            "ru": "мечтать сделать что-то",
+            "ex": "He dreams of becoming a pilot.",
+            "exru": "Он мечтает стать пилотом."
+          },
+          {
+            "pv": "dream up",
+            "ru": "выдумать, придумать",
+            "ex": "Who dreamed up this crazy plan?",
+            "exru": "Кто придумал этот безумный план?"
+          },
+          {
+            "pv": "dream away",
+            "ru": "проводить время в мечтах, мечтать впустую",
+            "ex": "Stop dreaming away and get to work.",
+            "exru": "Хватит витать в облаках, берись за работу."
+          },
+          {
+            "pv": "dream on",
+            "ru": "мечтай (разг., ирон.: этого не будет)",
+            "ex": "You think she'll call you? Dream on!",
+            "exru": "Думаешь, она тебе позвонит? Мечтай!"
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:phrasal:myenqsvv9qw"
+      },
       {
         "verb": "press",
         "ipa": "pres",
