@@ -1,15 +1,69 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2027-01-02T16:42:42.340Z",
+  "savedAt": "2027-01-02T16:44:12.231Z",
   "summary": {
-    "srs": 311,
-    "artifacts": 527,
-    "myCards": 434,
-    "words": 232,
+    "srs": 313,
+    "artifacts": 533,
+    "myCards": 440,
+    "words": 234,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:myeni9j2xowc",
+      "type": "ai",
+      "title": "Моя карточка · hubs: Miles",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** miles\n**emoji:** 🛣️\n\n**items:**\n- **w:** miles away · **Перевод:** очень далеко · **ex:** She lives miles away from here.\n- **w:** miles from anywhere · **Перевод:** в глуши, далеко от всего · **ex:** The cottage is miles from anywhere.\n- **w:** go the extra mile · **Перевод:** сделать больше, чем требуется · **ex:** He always goes the extra mile for clients.\n- **w:** by a mile · **Перевод:** с большим отрывом, намного · **ex:** This is the best option by a mile.\n- **w:** miles apart · **Перевод:** сильно различаться; далеко друг от друга · **ex:** Our views are miles apart.\n- **w:** mile after mile · **Перевод:** миля за милей, долго и однообразно · **ex:** We drove mile after mile through the desert.\n**tone:** c-lav\n**forWord:** Miles",
+      "at": 1798908219326
+    },
+    {
+      "id": "ai:myeni7jx72r5",
+      "type": "ai",
+      "title": "Моя карточка · aux: Miles",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** will\n**emoji:** 🔮\n**who:** I / he / they — со всеми лицами одинаково\n**whoRu:** не согласуется с подлежащим: форма will одна для всех лиц\n**sense:** Нужен для будущего времени и для вежливых просьб.\n\n**rules:**\n- Будущее: will + глагол в начальной форме (без to): I will call.\n- Отрицание: will not = won't; вопрос: Will you...?\n- Просьба: Will you help me? — вежливее, чем Can you.\n\n**examples:**\n- **h:** I will call you tomorrow. · **hl:** will · **Перевод:** Я позвоню тебе завтра.\n- **h:** Will you help me with this box? · **hl:** Will · **Перевод:** Ты поможешь мне с этой коробкой?\n**tone:** c-lav\n**forWord:** Miles",
+      "at": 1798908216766
+    },
+    {
+      "id": "ai:myeni5xzx8kh",
+      "type": "ai",
+      "title": "Моя карточка · core: Miles",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** miles\n**Перевод:** мили\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** Miles",
+      "at": 1798908214679
+    },
+    {
+      "id": "ai:myeni5ccmp5i",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: Miles",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** miles\n**emoji:** 🛣️\n**Перевод:** мили (расстояние); далеко\n\n**items:**\n- **w:** kilometres · **Перевод:** километры; метрическая мера · **ex:** The town is 20 kilometres away.\n- **w:** distance · **Перевод:** расстояние, дистанция · **ex:** What's the distance from here to the airport?\n- **w:** far · **Перевод:** далеко (наречие) · **ex:** It's not far from the station.\n- **w:** a long way · **Перевод:** далёкий путь, далеко · **ex:** We've come a long way since then.\n- **w:** mileage · **Перевод:** пробег; расход в милях · **ex:** The car has low mileage.\n**tone:** c-lav\n**forWord:** Miles",
+      "at": 1798908213900
+    },
+    {
+      "id": "ai:myeni42vzww7",
+      "type": "ai",
+      "title": "Моя карточка · topics: Miles",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Расстояние и мили\n**emoji:** 🛣️\n\n**items:**\n- **Английский:** mile · **Перевод:** миля\n- **Английский:** miles · **Перевод:** мили\n- **Английский:** mileage · **Перевод:** пробег; расход на милю\n- **Английский:** mile marker · **Перевод:** километровый столб (на трассе)\n- **Английский:** milepost · **Перевод:** верстовой столб\n- **Английский:** miles per hour · **Перевод:** миль в час\n- **Английский:** mph · **Перевод:** миль в час (сокр.)\n- **Английский:** a mile away · **Перевод:** в миле отсюда\n- **Английский:** miles apart · **Перевод:** далеко друг от друга\n- **Английский:** go the extra mile · **Перевод:** сделать больше, чем требуется\n- **Английский:** mile-long · **Перевод:** длиной в милю\n- **Английский:** nautical mile · **Перевод:** морская миля\n**tone:** c-lav\n**forWord:** Miles",
+      "at": 1798908212263
+    },
+    {
+      "id": "ai:myeni2t9vbpt",
+      "type": "ai",
+      "title": "Моя карточка · families: Miles",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** mile\n**emoji:** 🛣️\n**Перевод:** миля\n\n**Формы:**\n- **Слово:** miles · **affix:** -s · **Перевод:** мили · **emoji:** 🛣️\n- **Слово:** mileage · **affix:** -age · **Перевод:** пробег; расход топлива на милю · **emoji:** ⛽\n- **Слово:** miler · **affix:** -er · **Перевод:** бегун на милю · **emoji:** 🏃\n- **Слово:** milestone · **affix:** mile + stone · **Перевод:** важный этап; веха · **emoji:** 🚩\n- **Слово:** milepost · **affix:** mile + post · **Перевод:** верстовой столб · **emoji:** 🪧\n- **Слово:** mile-long · **affix:** mile + long · **Перевод:** длиной в милю · **emoji:** 📏\n\n**examples:**\n- **Английский:** The town is ten miles from here. · **Перевод:** Город в десяти милях отсюда.\n- **Английский:** Finishing the project was a real milestone. · **Перевод:** Завершение проекта стало настоящей вехой.\n**tone:** c-lav\n**forWord:** Miles",
+      "at": 1798908210622
+    },
     {
       "id": "ai:myendk1op5wu",
       "type": "ai",
@@ -4745,6 +4799,63 @@
   "myCards": {
     "families": [
       {
+        "base": "mile",
+        "emoji": "🛣️",
+        "ru": "миля",
+        "forms": [
+          {
+            "word": "miles",
+            "affix": "-s",
+            "ru": "мили",
+            "emoji": "🛣️"
+          },
+          {
+            "word": "mileage",
+            "affix": "-age",
+            "ru": "пробег; расход топлива на милю",
+            "emoji": "⛽"
+          },
+          {
+            "word": "miler",
+            "affix": "-er",
+            "ru": "бегун на милю",
+            "emoji": "🏃"
+          },
+          {
+            "word": "milestone",
+            "affix": "mile + stone",
+            "ru": "важный этап; веха",
+            "emoji": "🚩"
+          },
+          {
+            "word": "milepost",
+            "affix": "mile + post",
+            "ru": "верстовой столб",
+            "emoji": "🪧"
+          },
+          {
+            "word": "mile-long",
+            "affix": "mile + long",
+            "ru": "длиной в милю",
+            "emoji": "📏"
+          }
+        ],
+        "examples": [
+          {
+            "en": "The town is ten miles from here.",
+            "ru": "Город в десяти милях отсюда."
+          },
+          {
+            "en": "Finishing the project was a real milestone.",
+            "ru": "Завершение проекта стало настоящей вехой."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "Miles",
+        "mine": true,
+        "id": "my:families:myeni2t4p1n"
+      },
+      {
         "base": "belong",
         "emoji": "🔗",
         "ru": "принадлежать",
@@ -8775,6 +8886,42 @@
     ],
     "synonyms": [
       {
+        "base": "miles",
+        "emoji": "🛣️",
+        "ru": "мили (расстояние); далеко",
+        "items": [
+          {
+            "w": "kilometres",
+            "ru": "километры; метрическая мера",
+            "ex": "The town is 20 kilometres away."
+          },
+          {
+            "w": "distance",
+            "ru": "расстояние, дистанция",
+            "ex": "What's the distance from here to the airport?"
+          },
+          {
+            "w": "far",
+            "ru": "далеко (наречие)",
+            "ex": "It's not far from the station."
+          },
+          {
+            "w": "a long way",
+            "ru": "далёкий путь, далеко",
+            "ex": "We've come a long way since then."
+          },
+          {
+            "w": "mileage",
+            "ru": "пробег; расход в милях",
+            "ex": "The car has low mileage."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "Miles",
+        "mine": true,
+        "id": "my:synonyms:myeni5c69fc"
+      },
+      {
         "base": "belong",
         "emoji": "🔗",
         "ru": "принадлежать; быть частью",
@@ -10156,6 +10303,15 @@
     ],
     "core": [
       {
+        "en": "miles",
+        "ru": "мили",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "Miles",
+        "mine": true,
+        "id": "my:core:myeni5xw5i7"
+      },
+      {
         "en": "belong",
         "ru": "принадлежать",
         "emoji": "✨",
@@ -11098,6 +11254,64 @@
       }
     ],
     "topics": [
+      {
+        "title": "Расстояние и мили",
+        "emoji": "🛣️",
+        "items": [
+          {
+            "en": "mile",
+            "ru": "миля"
+          },
+          {
+            "en": "miles",
+            "ru": "мили"
+          },
+          {
+            "en": "mileage",
+            "ru": "пробег; расход на милю"
+          },
+          {
+            "en": "mile marker",
+            "ru": "километровый столб (на трассе)"
+          },
+          {
+            "en": "milepost",
+            "ru": "верстовой столб"
+          },
+          {
+            "en": "miles per hour",
+            "ru": "миль в час"
+          },
+          {
+            "en": "mph",
+            "ru": "миль в час (сокр.)"
+          },
+          {
+            "en": "a mile away",
+            "ru": "в миле отсюда"
+          },
+          {
+            "en": "miles apart",
+            "ru": "далеко друг от друга"
+          },
+          {
+            "en": "go the extra mile",
+            "ru": "сделать больше, чем требуется"
+          },
+          {
+            "en": "mile-long",
+            "ru": "длиной в милю"
+          },
+          {
+            "en": "nautical mile",
+            "ru": "морская миля"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "Miles",
+        "mine": true,
+        "id": "my:topics:myeni42q4sr"
+      },
       {
         "title": "Принадлежность (Belong)",
         "emoji": "🔗",
@@ -12812,6 +13026,34 @@
     ],
     "aux": [
       {
+        "aux": "will",
+        "emoji": "🔮",
+        "who": "I / he / they — со всеми лицами одинаково",
+        "whoRu": "не согласуется с подлежащим: форма will одна для всех лиц",
+        "sense": "Нужен для будущего времени и для вежливых просьб.",
+        "rules": [
+          "Будущее: will + глагол в начальной форме (без to): I will call.",
+          "Отрицание: will not = won't; вопрос: Will you...?",
+          "Просьба: Will you help me? — вежливее, чем Can you."
+        ],
+        "examples": [
+          {
+            "h": "I will call you tomorrow.",
+            "hl": "will",
+            "ru": "Я позвоню тебе завтра."
+          },
+          {
+            "h": "Will you help me with this box?",
+            "hl": "Will",
+            "ru": "Ты поможешь мне с этой коробкой?"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "Miles",
+        "mine": true,
+        "id": "my:aux:myeni7jt2iz"
+      },
+      {
         "aux": "belong",
         "emoji": "🔑",
         "who": "it / they",
@@ -13535,6 +13777,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "miles",
+        "emoji": "🛣️",
+        "items": [
+          {
+            "w": "miles away",
+            "ru": "очень далеко",
+            "ex": "She lives miles away from here."
+          },
+          {
+            "w": "miles from anywhere",
+            "ru": "в глуши, далеко от всего",
+            "ex": "The cottage is miles from anywhere."
+          },
+          {
+            "w": "go the extra mile",
+            "ru": "сделать больше, чем требуется",
+            "ex": "He always goes the extra mile for clients."
+          },
+          {
+            "w": "by a mile",
+            "ru": "с большим отрывом, намного",
+            "ex": "This is the best option by a mile."
+          },
+          {
+            "w": "miles apart",
+            "ru": "сильно различаться; далеко друг от друга",
+            "ex": "Our views are miles apart."
+          },
+          {
+            "w": "mile after mile",
+            "ru": "миля за милей, долго и однообразно",
+            "ex": "We drove mile after mile through the desert."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "Miles",
+        "mine": true,
+        "id": "my:hubs:myeni9iv5vo"
+      },
       {
         "title_en": "take",
         "emoji": "🤲",
@@ -18418,6 +18700,20 @@
       "en": "belong",
       "ru": "",
       "note": "в наборе «Belong»",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "myles",
+      "ru": "",
+      "note": "в наборе «Miles»",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "miles",
+      "ru": "",
+      "note": "в наборе «Miles»",
       "box": 0,
       "due": "2027-01-02"
     }
@@ -24785,6 +25081,47 @@
         "cat": "hubs",
         "at": "2027-01-02",
         "fresh": true
+      },
+      "en:myles": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "myles",
+        "ru": "",
+        "note": "в наборе «Miles»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:miles": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "miles",
+        "ru": "",
+        "note": "в наборе «Miles»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "topics",
+          "synonyms",
+          "core",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -24859,7 +25196,7 @@
       "2026-12-27": 170,
       "2026-12-29": 9,
       "2026-12-30": 11,
-      "2027-01-02": 12
+      "2027-01-02": 14
     },
     "goal": 20,
     "reminder": {
