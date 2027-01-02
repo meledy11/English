@@ -1,7 +1,21 @@
 {
-  "updatedAt": "2027-01-02T11:57:07.153Z",
+  "updatedAt": "2027-01-02T18:15:10.004Z",
   "keep": 3,
   "snapshots": [
+    {
+      "file": "progress-2027-01-02-2114.json",
+      "savedAt": "2027-01-02T18:14:30.947Z",
+      "summary": {
+        "steps": 0,
+        "stepsTotal": 29,
+        "favorites": 7,
+        "artifacts": 539,
+        "lessons": 0,
+        "idioms": 0,
+        "talkMsgs": 1,
+        "keys": 22
+      }
+    },
     {
       "file": "progress-2027-01-02-1457.json",
       "savedAt": "2027-01-02T11:57:00.815Z",
@@ -24,20 +38,6 @@
         "stepsTotal": 29,
         "favorites": 3,
         "artifacts": 503,
-        "lessons": 0,
-        "idioms": 0,
-        "talkMsgs": 1,
-        "keys": 22
-      }
-    },
-    {
-      "file": "progress-2026-12-30-1718.json",
-      "savedAt": "2026-12-30T14:18:33.403Z",
-      "summary": {
-        "steps": 0,
-        "stepsTotal": 29,
-        "favorites": 3,
-        "artifacts": 470,
         "lessons": 0,
         "idioms": 0,
         "talkMsgs": 1,
