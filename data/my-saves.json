@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2027-01-02T18:12:38.369Z",
+  "savedAt": "2027-01-02T18:14:16.309Z",
   "summary": {
     "srs": 313,
-    "artifacts": 538,
-    "myCards": 443,
+    "artifacts": 539,
+    "myCards": 444,
     "words": 234,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:myeqp1f93pv1",
+      "type": "ai",
+      "title": "Моя карточка · hubs: Just in case",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** just in case\n**emoji:** 🛟\n\n**items:**\n- **w:** just in case · **Перевод:** на всякий случай · **ex:** Take an umbrella just in case.\n- **w:** just in case of · **Перевод:** на случай чего-либо · **ex:** Keep some cash just in case of an emergency.\n- **w:** just in case you need it · **Перевод:** на случай, если понадобится · **ex:** Here's my number, just in case you need it.\n- **w:** just in case anything happens · **Перевод:** на случай, если что-то случится · **ex:** Save the file, just in case anything happens.\n- **w:** have a backup just in case · **Перевод:** иметь запасной вариант на всякий случай · **ex:** We have a backup plan just in case.\n- **w:** carry it just in case · **Перевод:** носить с собой на всякий случай · **ex:** I always carry a charger just in case.\n**tone:** c-lav",
+      "at": 1798913574261
+    },
     {
       "id": "ai:myeqoh7xzo6a",
       "type": "ai",
@@ -13822,6 +13831,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "just in case",
+        "emoji": "🛟",
+        "items": [
+          {
+            "w": "just in case",
+            "ru": "на всякий случай",
+            "ex": "Take an umbrella just in case."
+          },
+          {
+            "w": "just in case of",
+            "ru": "на случай чего-либо",
+            "ex": "Keep some cash just in case of an emergency."
+          },
+          {
+            "w": "just in case you need it",
+            "ru": "на случай, если понадобится",
+            "ex": "Here's my number, just in case you need it."
+          },
+          {
+            "w": "just in case anything happens",
+            "ru": "на случай, если что-то случится",
+            "ex": "Save the file, just in case anything happens."
+          },
+          {
+            "w": "have a backup just in case",
+            "ru": "иметь запасной вариант на всякий случай",
+            "ex": "We have a backup plan just in case."
+          },
+          {
+            "w": "carry it just in case",
+            "ru": "носить с собой на всякий случай",
+            "ex": "I always carry a charger just in case."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:myeqp1f5k9w"
+      },
       {
         "title_en": "dream",
         "emoji": "💭",
