@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2027-01-02T16:21:39.970Z",
+  "savedAt": "2027-01-02T16:23:09.823Z",
   "summary": {
     "srs": 299,
-    "artifacts": 514,
-    "myCards": 421,
+    "artifacts": 515,
+    "myCards": 422,
     "words": 221,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:myemr9trafcr",
+      "type": "ai",
+      "title": "Моя карточка · hubs: Consider",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** consider\n**emoji:** 🤔\n\n**items:**\n- **w:** consider doing sth · **Перевод:** рассматривать, обдумывать сделать что-то · **ex:** We're considering moving to another city.\n- **w:** consider sb/sth (to be) sth · **Перевод:** считать кого-то/что-то кем-то/чем-то · **ex:** Many consider him the best player of his generation.\n- **w:** consider sb for sth · **Перевод:** рассматривать кого-то как кандидата на что-то · **ex:** She is being considered for the manager's job.\n- **w:** consider it necessary · **Перевод:** считать это необходимым · **ex:** I consider it necessary to tell them the truth.\n- **w:** all things considered · **Перевод:** если учесть всё, в целом · **ex:** All things considered, the trip went well.\n- **w:** well considered · **Перевод:** продуманный, взвешенный · **ex:** It was a well-considered decision, not a rash one.\n**tone:** c-lav",
+      "at": 1798906959999
+    },
     {
       "id": "ai:myemprxqtdws",
       "type": "ai",
@@ -13056,6 +13065,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "consider",
+        "emoji": "🤔",
+        "items": [
+          {
+            "w": "consider doing sth",
+            "ru": "рассматривать, обдумывать сделать что-то",
+            "ex": "We're considering moving to another city."
+          },
+          {
+            "w": "consider sb/sth (to be) sth",
+            "ru": "считать кого-то/что-то кем-то/чем-то",
+            "ex": "Many consider him the best player of his generation."
+          },
+          {
+            "w": "consider sb for sth",
+            "ru": "рассматривать кого-то как кандидата на что-то",
+            "ex": "She is being considered for the manager's job."
+          },
+          {
+            "w": "consider it necessary",
+            "ru": "считать это необходимым",
+            "ex": "I consider it necessary to tell them the truth."
+          },
+          {
+            "w": "all things considered",
+            "ru": "если учесть всё, в целом",
+            "ex": "All things considered, the trip went well."
+          },
+          {
+            "w": "well considered",
+            "ru": "продуманный, взвешенный",
+            "ex": "It was a well-considered decision, not a rash one."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:myemr9tnzjv"
+      },
       {
         "title_en": "pressure",
         "emoji": "🌡️",
