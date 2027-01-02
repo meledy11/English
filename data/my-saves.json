@@ -1,15 +1,24 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2027-01-02T18:14:16.309Z",
+  "savedAt": "2027-01-02T18:14:54.698Z",
   "summary": {
     "srs": 313,
-    "artifacts": 539,
-    "myCards": 444,
+    "artifacts": 540,
+    "myCards": 445,
     "words": 234,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:myeqrcnrr1x4",
+      "type": "ai",
+      "title": "Моя карточка · hubs: Can't you're understand",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** understand\n**emoji:** 🧠\n\n**items:**\n- **w:** understand · **Перевод:** понимать · **ex:** I understand the question.\n- **w:** can't understand · **Перевод:** не могу понять · **ex:** I can't understand why he left.\n- **w:** don't understand · **Перевод:** не понимаю · **ex:** I don't understand this rule.\n- **w:** understand each other · **Перевод:** понимать друг друга · **ex:** We understand each other well.\n- **w:** make yourself understood · **Перевод:** добиться, чтобы тебя поняли · **ex:** He spoke slowly to make himself understood.\n- **w:** as I understand it · **Перевод:** насколько я понимаю · **ex:** As I understand it, the meeting is on Friday.\n**tone:** c-lav",
+      "at": 1798913682135
+    },
     {
       "id": "ai:myeqp1f93pv1",
       "type": "ai",
@@ -13831,6 +13840,45 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "understand",
+        "emoji": "🧠",
+        "items": [
+          {
+            "w": "understand",
+            "ru": "понимать",
+            "ex": "I understand the question."
+          },
+          {
+            "w": "can't understand",
+            "ru": "не могу понять",
+            "ex": "I can't understand why he left."
+          },
+          {
+            "w": "don't understand",
+            "ru": "не понимаю",
+            "ex": "I don't understand this rule."
+          },
+          {
+            "w": "understand each other",
+            "ru": "понимать друг друга",
+            "ex": "We understand each other well."
+          },
+          {
+            "w": "make yourself understood",
+            "ru": "добиться, чтобы тебя поняли",
+            "ex": "He spoke slowly to make himself understood."
+          },
+          {
+            "w": "as I understand it",
+            "ru": "насколько я понимаю",
+            "ex": "As I understand it, the meeting is on Friday."
+          }
+        ],
+        "tone": "c-lav",
+        "mine": true,
+        "id": "my:hubs:myeqrcnmovd"
+      },
       {
         "title_en": "just in case",
         "emoji": "🛟",
