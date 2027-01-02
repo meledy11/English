@@ -1,15 +1,114 @@
 {
   "app": "english-cards",
   "format": "my-saves/v1",
-  "savedAt": "2027-01-02T16:23:09.823Z",
+  "savedAt": "2027-01-02T16:38:51.535Z",
   "summary": {
-    "srs": 299,
-    "artifacts": 515,
-    "myCards": 422,
-    "words": 221,
+    "srs": 310,
+    "artifacts": 526,
+    "myCards": 433,
+    "words": 232,
     "lessons": 4
   },
   "artifacts": [
+    {
+      "id": "ai:myenbv7emonn",
+      "type": "ai",
+      "title": "Моя карточка · hubs: Belong",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**title_en:** belong\n**emoji:** 🔗\n\n**items:**\n- **w:** belong to · **Перевод:** принадлежать кому-л.; быть чьим-л. · **ex:** This book belongs to me.\n- **w:** belong to · **Перевод:** быть членом (клуба, группы) · **ex:** She belongs to a tennis club.\n- **w:** belong in · **Перевод:** место чего-л. — где-то · **ex:** These plates belong in the top cupboard.\n- **w:** belong on · **Перевод:** место чего-л. — на поверхности · **ex:** That picture belongs on the other wall.\n- **w:** belong with · **Перевод:** подходить к чему-л., быть в паре с · **ex:** This lid belongs with that pot.\n- **w:** belong together · **Перевод:** подходить друг другу, быть парой · **ex:** Those two clearly belong together.\n**tone:** c-lav\n**forWord:** Belong",
+      "at": 1798907920826
+    },
+    {
+      "id": "ai:myenbu0o5jvf",
+      "type": "ai",
+      "title": "Моя карточка · aux: Belong",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** belong\n**emoji:** 🔑\n**who:** it / they\n**whoRu:** согласуется с подлежащим: it — belongs, they — belong\n**sense:** нужен, чтобы сказать, кому что-то принадлежит или где чему место\n\n**rules:**\n- belong to + человек/группа: This book belongs to me.\n- belong in/on/at + место: These keys belong in the drawer.\n- Не употребляется в Continuous: не *is belonging*.\n\n**examples:**\n- **h:** This bag belongs to my sister. · **hl:** belongs · **Перевод:** Эта сумка принадлежит моей сестре.\n- **h:** These books belong on the top shelf. · **hl:** belong · **Перевод:** Эти книги должны стоять на верхней полке.\n**tone:** c-lav\n**forWord:** Belong",
+      "at": 1798907919288
+    },
+    {
+      "id": "ai:myenbsu2lp2t",
+      "type": "ai",
+      "title": "Моя карточка · core: Belong",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** belong\n**Перевод:** принадлежать\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** Belong",
+      "at": 1798907917754
+    },
+    {
+      "id": "ai:myenbrys8emf",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: Belong",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** belong\n**emoji:** 🔗\n**Перевод:** принадлежать; быть частью\n\n**items:**\n- **w:** own · **Перевод:** владеть (имущество, право) · **ex:** She owns the house. — Дом принадлежит ей.\n- **w:** possess · **Перевод:** обладать (формальнее, о качествах и вещах) · **ex:** He possesses great patience. — Он обладает большим терпением.\n- **w:** fit in · **Перевод:** вписываться в компанию, среду · **ex:** He doesn't fit in at work. — Он не вписывается в коллектив.\n- **w:** go with · **Перевод:** идти в комплекте, относиться к чему-то · **ex:** The key goes with this lock. — Ключ подходит к этому замку.\n- **w:** be part of · **Перевод:** быть частью чего-то · **ex:** She is part of the team. — Она часть команды.\n**tone:** c-lav\n**forWord:** Belong",
+      "at": 1798907916628
+    },
+    {
+      "id": "ai:myenbqp6635g",
+      "type": "ai",
+      "title": "Моя карточка · topics: Belong",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** Принадлежность (Belong)\n**emoji:** 🔗\n\n**items:**\n- **Английский:** belong · **Перевод:** принадлежать\n- **Английский:** belong to · **Перевод:** принадлежать кому-то\n- **Английский:** belong with · **Перевод:** подходить к чему-то, быть на своём месте\n- **Английский:** belongings · **Перевод:** вещи, пожитки\n- **Английский:** belonging · **Перевод:** чувство принадлежности\n- **Английский:** sense of belonging · **Перевод:** чувство принадлежности\n- **Английский:** belong together · **Перевод:** подходить друг другу\n- **Английский:** belong here · **Перевод:** быть здесь своим\n- **Английский:** belong in · **Перевод:** место чего-то — где-то\n- **Английский:** not belong · **Перевод:** не подходить, быть чужим\n**tone:** c-lav\n**forWord:** Belong",
+      "at": 1798907914986
+    },
+    {
+      "id": "ai:myenbplf6pg9",
+      "type": "ai",
+      "title": "Моя карточка · families: Belong",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** belong\n**emoji:** 🔗\n**Перевод:** принадлежать\n\n**Формы:**\n- **Слово:** belonging · **affix:** -ing · **Перевод:** принадлежность; чувство принадлежности · **emoji:** 🤝\n- **Слово:** belongings · **affix:** -ings · **Перевод:** вещи, пожитки · **emoji:** 🎒\n- **Слово:** belonged · **affix:** -ed · **Перевод:** принадлежал · **emoji:** 📜\n- **Слово:** belonger · **affix:** -er · **Перевод:** местный житель (редко, обычно в сочетании с приставкой) · **emoji:** 🏠\n- **Слово:** nonbelonging · **affix:** non- + -ing · **Перевод:** непринадлежность (редко) · **emoji:** 🚫\n\n**examples:**\n- **Английский:** This book belongs to me. · **Перевод:** Эта книга принадлежит мне.\n- **Английский:** She felt a sense of belonging in the new team. · **Перевод:** Она почувствовала себя частью новой команды.\n**tone:** c-lav\n**forWord:** Belong",
+      "at": 1798907913555
+    },
+    {
+      "id": "ai:myemsfg3swk4",
+      "type": "ai",
+      "title": "Моя карточка · aux: consider",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**aux:** consider\n**emoji:** 🤔\n**who:** I / you / we / they\n**whoRu:** с любым подлежащим: I, you, he, she, it, we, they\n**sense:** Нужен, когда говорим, что кто-то обдумывает вариант или считает кого-то/что-то кем-то.\n\n**rules:**\n- consider + -ing: I'm considering moving.\n- consider + somebody/something + прилагательное/существительное: We consider him a friend.\n- После consider не ставим to + инфинитив: не «consider to go», а «consider going».\n\n**examples:**\n- **h:** We are considering buying a new car. · **hl:** considering · **Перевод:** Мы обдумываем покупку новой машины.\n- **h:** They consider this plan too risky. · **hl:** consider · **Перевод:** Они считают этот план слишком рискованным.\n**tone:** c-lav\n**forWord:** consider",
+      "at": 1798907013939
+    },
+    {
+      "id": "ai:myemse9wddpw",
+      "type": "ai",
+      "title": "Моя карточка · core: consider",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Английский:** consider\n**Перевод:** считать, рассматривать\n**emoji:** ✨\n**tone:** c-lav\n**forWord:** consider",
+      "at": 1798907012420
+    },
+    {
+      "id": "ai:myemsds8w6pb",
+      "type": "ai",
+      "title": "Моя карточка · synonyms: consider",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** consider\n**emoji:** 🤔\n**Перевод:** считать, рассматривать\n\n**items:**\n- **w:** think · **Перевод:** думать, полагать — нейтрально, самое общее · **ex:** I think it's a good idea.\n- **w:** believe · **Перевод:** считать, быть убеждённым — сильнее, о мнении · **ex:** I believe he is right.\n- **w:** regard as · **Перевод:** считать кем-то/чем-то — с дополнением as · **ex:** She is regarded as an expert.\n- **w:** deem · **Перевод:** считать, полагать — формально, книжно · **ex:** The plan was deemed too risky.\n- **w:** reckon · **Перевод:** считать, прикидывать — разговорно · **ex:** I reckon it'll work.\n**tone:** c-lav\n**forWord:** consider",
+      "at": 1798907011784
+    },
+    {
+      "id": "ai:myemsckj4s3w",
+      "type": "ai",
+      "title": "Моя карточка · topics: consider",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**Тема:** consider — глаголы и сочетания\n**emoji:** 🤔\n\n**items:**\n- **Английский:** consider · **Перевод:** считать, полагать; рассматривать\n- **Английский:** consider doing · **Перевод:** рассматривать возможность сделать\n- **Английский:** consider whether · **Перевод:** обдумывать, стоит ли\n- **Английский:** consider how · **Перевод:** обдумывать, как\n- **Английский:** consider carefully · **Перевод:** тщательно обдумывать\n- **Английский:** consider seriously · **Перевод:** серьёзно рассматривать\n- **Английский:** consider an option · **Перевод:** рассматривать вариант\n- **Английский:** consider a proposal · **Перевод:** рассматривать предложение\n- **Английский:** consider the consequences · **Перевод:** учитывать последствия\n- **Английский:** consider someone for a job · **Перевод:** рассматривать кого-то как кандидата\n- **Английский:** be considered · **Перевод:** считаться, рассматриваться\n- **Английский:** all things considered · **Перевод:** если учесть всё\n**tone:** c-lav\n**forWord:** consider",
+      "at": 1798907010211
+    },
+    {
+      "id": "ai:myemsbh4ds87",
+      "type": "ai",
+      "title": "Моя карточка · families: consider",
+      "kind": "cards",
+      "tab": "tab19",
+      "body": "**base:** consider\n**emoji:** 🤔\n**Перевод:** считать, рассматривать\n\n**Формы:**\n- **Слово:** consideration · **affix:** -ation · **Перевод:** рассмотрение, обдумывание · **emoji:** 🧐\n- **Слово:** considerate · **affix:** -ate · **Перевод:** внимательный к другим · **emoji:** 🤝\n- **Слово:** considerable · **affix:** -able · **Перевод:** значительный · **emoji:** 📏\n- **Слово:** considering · **affix:** -ing · **Перевод:** учитывая · **emoji:** ⚖️\n- **Слово:** reconsider · **affix:** re- · **Перевод:** пересматривать · **emoji:** 🔄\n- **Слово:** inconsiderate · **affix:** in- + -ate · **Перевод:** невнимательный к другим · **emoji:** 🙄\n\n**examples:**\n- **Английский:** We are considering your offer. · **Перевод:** Мы рассматриваем ваше предложение.\n- **Английский:** She is very considerate of others. · **Перевод:** Она очень внимательна к другим.\n**tone:** c-lav\n**forWord:** consider",
+      "at": 1798907008792
+    },
     {
       "id": "ai:myemr9trafcr",
       "type": "ai",
@@ -4637,6 +4736,114 @@
   "myCards": {
     "families": [
       {
+        "base": "belong",
+        "emoji": "🔗",
+        "ru": "принадлежать",
+        "forms": [
+          {
+            "word": "belonging",
+            "affix": "-ing",
+            "ru": "принадлежность; чувство принадлежности",
+            "emoji": "🤝"
+          },
+          {
+            "word": "belongings",
+            "affix": "-ings",
+            "ru": "вещи, пожитки",
+            "emoji": "🎒"
+          },
+          {
+            "word": "belonged",
+            "affix": "-ed",
+            "ru": "принадлежал",
+            "emoji": "📜"
+          },
+          {
+            "word": "belonger",
+            "affix": "-er",
+            "ru": "местный житель (редко, обычно в сочетании с приставкой)",
+            "emoji": "🏠"
+          },
+          {
+            "word": "nonbelonging",
+            "affix": "non- + -ing",
+            "ru": "непринадлежность (редко)",
+            "emoji": "🚫"
+          }
+        ],
+        "examples": [
+          {
+            "en": "This book belongs to me.",
+            "ru": "Эта книга принадлежит мне."
+          },
+          {
+            "en": "She felt a sense of belonging in the new team.",
+            "ru": "Она почувствовала себя частью новой команды."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "Belong",
+        "mine": true,
+        "id": "my:families:myenbplacz8"
+      },
+      {
+        "base": "consider",
+        "emoji": "🤔",
+        "ru": "считать, рассматривать",
+        "forms": [
+          {
+            "word": "consideration",
+            "affix": "-ation",
+            "ru": "рассмотрение, обдумывание",
+            "emoji": "🧐"
+          },
+          {
+            "word": "considerate",
+            "affix": "-ate",
+            "ru": "внимательный к другим",
+            "emoji": "🤝"
+          },
+          {
+            "word": "considerable",
+            "affix": "-able",
+            "ru": "значительный",
+            "emoji": "📏"
+          },
+          {
+            "word": "considering",
+            "affix": "-ing",
+            "ru": "учитывая",
+            "emoji": "⚖️"
+          },
+          {
+            "word": "reconsider",
+            "affix": "re-",
+            "ru": "пересматривать",
+            "emoji": "🔄"
+          },
+          {
+            "word": "inconsiderate",
+            "affix": "in- + -ate",
+            "ru": "невнимательный к другим",
+            "emoji": "🙄"
+          }
+        ],
+        "examples": [
+          {
+            "en": "We are considering your offer.",
+            "ru": "Мы рассматриваем ваше предложение."
+          },
+          {
+            "en": "She is very considerate of others.",
+            "ru": "Она очень внимательна к другим."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "consider",
+        "mine": true,
+        "id": "my:families:myemsbh09xh"
+      },
+      {
         "base": "see",
         "emoji": "👀",
         "ru": "видеть",
@@ -8559,6 +8766,78 @@
     ],
     "synonyms": [
       {
+        "base": "belong",
+        "emoji": "🔗",
+        "ru": "принадлежать; быть частью",
+        "items": [
+          {
+            "w": "own",
+            "ru": "владеть (имущество, право)",
+            "ex": "She owns the house. — Дом принадлежит ей."
+          },
+          {
+            "w": "possess",
+            "ru": "обладать (формальнее, о качествах и вещах)",
+            "ex": "He possesses great patience. — Он обладает большим терпением."
+          },
+          {
+            "w": "fit in",
+            "ru": "вписываться в компанию, среду",
+            "ex": "He doesn't fit in at work. — Он не вписывается в коллектив."
+          },
+          {
+            "w": "go with",
+            "ru": "идти в комплекте, относиться к чему-то",
+            "ex": "The key goes with this lock. — Ключ подходит к этому замку."
+          },
+          {
+            "w": "be part of",
+            "ru": "быть частью чего-то",
+            "ex": "She is part of the team. — Она часть команды."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "Belong",
+        "mine": true,
+        "id": "my:synonyms:myenbryoueh"
+      },
+      {
+        "base": "consider",
+        "emoji": "🤔",
+        "ru": "считать, рассматривать",
+        "items": [
+          {
+            "w": "think",
+            "ru": "думать, полагать — нейтрально, самое общее",
+            "ex": "I think it's a good idea."
+          },
+          {
+            "w": "believe",
+            "ru": "считать, быть убеждённым — сильнее, о мнении",
+            "ex": "I believe he is right."
+          },
+          {
+            "w": "regard as",
+            "ru": "считать кем-то/чем-то — с дополнением as",
+            "ex": "She is regarded as an expert."
+          },
+          {
+            "w": "deem",
+            "ru": "считать, полагать — формально, книжно",
+            "ex": "The plan was deemed too risky."
+          },
+          {
+            "w": "reckon",
+            "ru": "считать, прикидывать — разговорно",
+            "ex": "I reckon it'll work."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "consider",
+        "mine": true,
+        "id": "my:synonyms:myemsds35fm"
+      },
+      {
         "base": "hang up",
         "emoji": "📞",
         "ru": "повесить трубку; повесить (одежду)",
@@ -9868,6 +10147,24 @@
     ],
     "core": [
       {
+        "en": "belong",
+        "ru": "принадлежать",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "Belong",
+        "mine": true,
+        "id": "my:core:myenbstxvwz"
+      },
+      {
+        "en": "consider",
+        "ru": "считать, рассматривать",
+        "emoji": "✨",
+        "tone": "c-lav",
+        "forWord": "consider",
+        "mine": true,
+        "id": "my:core:myemse9q4r8"
+      },
+      {
         "en": "The shell is hung up",
         "ru": "Оболочка зависла",
         "emoji": "✨",
@@ -10792,6 +11089,114 @@
       }
     ],
     "topics": [
+      {
+        "title": "Принадлежность (Belong)",
+        "emoji": "🔗",
+        "items": [
+          {
+            "en": "belong",
+            "ru": "принадлежать"
+          },
+          {
+            "en": "belong to",
+            "ru": "принадлежать кому-то"
+          },
+          {
+            "en": "belong with",
+            "ru": "подходить к чему-то, быть на своём месте"
+          },
+          {
+            "en": "belongings",
+            "ru": "вещи, пожитки"
+          },
+          {
+            "en": "belonging",
+            "ru": "чувство принадлежности"
+          },
+          {
+            "en": "sense of belonging",
+            "ru": "чувство принадлежности"
+          },
+          {
+            "en": "belong together",
+            "ru": "подходить друг другу"
+          },
+          {
+            "en": "belong here",
+            "ru": "быть здесь своим"
+          },
+          {
+            "en": "belong in",
+            "ru": "место чего-то — где-то"
+          },
+          {
+            "en": "not belong",
+            "ru": "не подходить, быть чужим"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "Belong",
+        "mine": true,
+        "id": "my:topics:myenbqp29xw"
+      },
+      {
+        "title": "consider — глаголы и сочетания",
+        "emoji": "🤔",
+        "items": [
+          {
+            "en": "consider",
+            "ru": "считать, полагать; рассматривать"
+          },
+          {
+            "en": "consider doing",
+            "ru": "рассматривать возможность сделать"
+          },
+          {
+            "en": "consider whether",
+            "ru": "обдумывать, стоит ли"
+          },
+          {
+            "en": "consider how",
+            "ru": "обдумывать, как"
+          },
+          {
+            "en": "consider carefully",
+            "ru": "тщательно обдумывать"
+          },
+          {
+            "en": "consider seriously",
+            "ru": "серьёзно рассматривать"
+          },
+          {
+            "en": "consider an option",
+            "ru": "рассматривать вариант"
+          },
+          {
+            "en": "consider a proposal",
+            "ru": "рассматривать предложение"
+          },
+          {
+            "en": "consider the consequences",
+            "ru": "учитывать последствия"
+          },
+          {
+            "en": "consider someone for a job",
+            "ru": "рассматривать кого-то как кандидата"
+          },
+          {
+            "en": "be considered",
+            "ru": "считаться, рассматриваться"
+          },
+          {
+            "en": "all things considered",
+            "ru": "если учесть всё"
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "consider",
+        "mine": true,
+        "id": "my:topics:myemsckfxvl"
+      },
       {
         "title": "The shell is hung up",
         "emoji": "🐚",
@@ -12398,6 +12803,62 @@
     ],
     "aux": [
       {
+        "aux": "belong",
+        "emoji": "🔑",
+        "who": "it / they",
+        "whoRu": "согласуется с подлежащим: it — belongs, they — belong",
+        "sense": "нужен, чтобы сказать, кому что-то принадлежит или где чему место",
+        "rules": [
+          "belong to + человек/группа: This book belongs to me.",
+          "belong in/on/at + место: These keys belong in the drawer.",
+          "Не употребляется в Continuous: не *is belonging*."
+        ],
+        "examples": [
+          {
+            "h": "This bag belongs to my sister.",
+            "hl": "belongs",
+            "ru": "Эта сумка принадлежит моей сестре."
+          },
+          {
+            "h": "These books belong on the top shelf.",
+            "hl": "belong",
+            "ru": "Эти книги должны стоять на верхней полке."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "Belong",
+        "mine": true,
+        "id": "my:aux:myenbu0jhis"
+      },
+      {
+        "aux": "consider",
+        "emoji": "🤔",
+        "who": "I / you / we / they",
+        "whoRu": "с любым подлежащим: I, you, he, she, it, we, they",
+        "sense": "Нужен, когда говорим, что кто-то обдумывает вариант или считает кого-то/что-то кем-то.",
+        "rules": [
+          "consider + -ing: I'm considering moving.",
+          "consider + somebody/something + прилагательное/существительное: We consider him a friend.",
+          "После consider не ставим to + инфинитив: не «consider to go», а «consider going»."
+        ],
+        "examples": [
+          {
+            "h": "We are considering buying a new car.",
+            "hl": "considering",
+            "ru": "Мы обдумываем покупку новой машины."
+          },
+          {
+            "h": "They consider this plan too risky.",
+            "hl": "consider",
+            "ru": "Они считают этот план слишком рискованным."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "consider",
+        "mine": true,
+        "id": "my:aux:myemsffz9dj"
+      },
+      {
         "aux": "is",
         "emoji": "📞",
         "who": "he / she / it",
@@ -13065,6 +13526,46 @@
       }
     ],
     "hubs": [
+      {
+        "title_en": "belong",
+        "emoji": "🔗",
+        "items": [
+          {
+            "w": "belong to",
+            "ru": "принадлежать кому-л.; быть чьим-л.",
+            "ex": "This book belongs to me."
+          },
+          {
+            "w": "belong to",
+            "ru": "быть членом (клуба, группы)",
+            "ex": "She belongs to a tennis club."
+          },
+          {
+            "w": "belong in",
+            "ru": "место чего-л. — где-то",
+            "ex": "These plates belong in the top cupboard."
+          },
+          {
+            "w": "belong on",
+            "ru": "место чего-л. — на поверхности",
+            "ex": "That picture belongs on the other wall."
+          },
+          {
+            "w": "belong with",
+            "ru": "подходить к чему-л., быть в паре с",
+            "ex": "This lid belongs with that pot."
+          },
+          {
+            "w": "belong together",
+            "ru": "подходить друг другу, быть парой",
+            "ex": "Those two clearly belong together."
+          }
+        ],
+        "tone": "c-lav",
+        "forWord": "Belong",
+        "mine": true,
+        "id": "my:hubs:myenbv78l4k"
+      },
       {
         "title_en": "consider",
         "emoji": "🤔",
@@ -17794,6 +18295,83 @@
       "note": "",
       "box": 0,
       "due": "2026-12-30"
+    },
+    {
+      "en": "considered",
+      "ru": "",
+      "note": "в наборе «consider» · -ed",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "reconsider",
+      "ru": "",
+      "note": "в наборе «consider» · re-",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "considering",
+      "ru": "",
+      "note": "в наборе «consider» · -ing",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "considerable",
+      "ru": "",
+      "note": "в наборе «consider» · -able",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "considerably",
+      "ru": "",
+      "note": "в наборе «consider» · -ably",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "reconsidered",
+      "ru": "",
+      "note": "в наборе «consider» · re- + -ed",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "reconsidering",
+      "ru": "",
+      "note": "в наборе «consider» · re- + -ing",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "consider",
+      "ru": "",
+      "note": "",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "belonged",
+      "ru": "",
+      "note": "в наборе «Belong» · -ed",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "belonging",
+      "ru": "",
+      "note": "в наборе «Belong» · -ing",
+      "box": 0,
+      "due": "2027-01-02"
+    },
+    {
+      "en": "belong",
+      "ru": "",
+      "note": "в наборе «Belong»",
+      "box": 0,
+      "due": "2027-01-02"
     }
   ],
   "lessons": [
@@ -23914,6 +24492,234 @@
         "own": 1,
         "at": "2026-12-30",
         "fresh": true
+      },
+      "en:considered": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "considered",
+        "ru": "",
+        "note": "в наборе «consider» · -ed",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:reconsider": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "reconsider",
+        "ru": "",
+        "note": "в наборе «consider» · re-",
+        "type": "word",
+        "cat": "affixes",
+        "cats": [
+          "affixes",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:considering": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "considering",
+        "ru": "",
+        "note": "в наборе «consider» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:considerable": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "considerable",
+        "ru": "",
+        "note": "в наборе «consider» · -able",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:considerably": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "considerably",
+        "ru": "",
+        "note": "в наборе «consider» · -ably",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "suffix",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:reconsidered": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "reconsidered",
+        "ru": "",
+        "note": "в наборе «consider» · re- + -ed",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:reconsidering": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "reconsidering",
+        "ru": "",
+        "note": "в наборе «consider» · re- + -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "affixes",
+          "families"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:consider": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "consider",
+        "ru": "",
+        "note": "",
+        "type": "word",
+        "cat": "core",
+        "cats": [
+          "core",
+          "topics",
+          "affixes",
+          "families",
+          "synonyms",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:belonged": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "belonged",
+        "ru": "",
+        "note": "в наборе «Belong» · -ed",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:belonging": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "belonging",
+        "ru": "",
+        "note": "в наборе «Belong» · -ing",
+        "type": "word",
+        "cat": "suffix",
+        "cats": [
+          "suffix",
+          "families",
+          "affixes"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
+      },
+      "en:belong": {
+        "b": 0,
+        "d": "2027-01-02",
+        "seen": 1,
+        "ok": 0,
+        "en": "belong",
+        "ru": "",
+        "note": "в наборе «Belong»",
+        "type": "word",
+        "cat": "families",
+        "cats": [
+          "families",
+          "affixes",
+          "core",
+          "topics",
+          "synonyms",
+          "aux",
+          "hubs"
+        ],
+        "kind": "word",
+        "own": 1,
+        "at": "2027-01-02",
+        "fresh": true
       }
     },
     "mistakes": {
@@ -23987,7 +24793,8 @@
       "2026-12-25": 29,
       "2026-12-27": 170,
       "2026-12-29": 9,
-      "2026-12-30": 11
+      "2026-12-30": 11,
+      "2027-01-02": 11
     },
     "goal": 20,
     "reminder": {
